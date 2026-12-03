@@ -12,7 +12,7 @@ Semantically tagged, PDF/UA-2 compliant LuaLaTeX edition of Bernhard Riemann's 1
 ## Licensing
 
 - **LaTeX transcription** ([`Riemann1867-Hypothesen-deu.tex`](Riemann1867-Hypothesen-deu.tex) and [`sections-deu/`](sections-deu/)): Distributed under **CC BY-SA 4.0** (matching the Deutsches Textarchiv source license; see [`LICENSE-CC-BY-SA-4.0`](LICENSE-CC-BY-SA-4.0)).
-- **Original style & build configuration** ([`riemann1867.sty`](riemann1867.sty) and [`latexmkrc`](latexmkrc)): Dedicated to the public domain under **CC0 1.0** (see [`../LICENSE`](../LICENSE)).
+- **Original style & build configuration** ([`riemann1867.sty`](riemann1867.sty) and [`latexmkrc`](latexmkrc)): Dedicated to the public domain under **CC0 1.0** (see [`../../LICENSE`](../../LICENSE)).
 
 ## Editorial & Accessibility Notes
 
@@ -26,4 +26,4 @@ Semantically tagged, PDF/UA-2 compliant LuaLaTeX edition of Bernhard Riemann's 1
 latexmk Riemann1867-Hypothesen-deu.tex
 ```
 
-Naive `lualatex Riemann1867-Hypothesen-deu.tex` also works directly via automatic `../sty/` discovery in [`riemann1867.sty`](riemann1867.sty).
+Naive `lualatex Riemann1867-Hypothesen-deu.tex` also works directly via automatic `../../sty/` discovery in [`riemann1867.sty`](riemann1867.sty).

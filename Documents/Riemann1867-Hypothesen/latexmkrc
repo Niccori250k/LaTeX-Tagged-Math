@@ -1,5 +1,5 @@
 $pdf_mode = 4;
 $lualatex = 'lualatex -interaction=nonstopmode -file-line-error %O %S';
 $biber = 'biber %O %S';
-ensure_path('TEXINPUTS', '../sty//');
-ensure_path('LUAINPUTS', '../sty//');
+ensure_path('TEXINPUTS', '../../sty//');
+ensure_path('LUAINPUTS', '../../sty//');

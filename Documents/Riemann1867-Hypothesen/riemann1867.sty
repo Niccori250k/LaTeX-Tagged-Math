@@ -2,15 +2,15 @@
 \ProvidesPackage{riemann1867}[2026/12/03 Style for Riemann 1867/1868 Hypothesen]
 
 % ============================================================================
-% 1. Automatic ../sty/ Discovery (allows naive lualatex without latexmk)
+% 1. Automatic ../../sty/ Discovery (allows naive lualatex without latexmk)
 % ============================================================================
 \makeatletter
-\@ifundefined{input@path}{\def\input@path{{../sty/}}}%
-  {\edef\input@path{\input@path{../sty/}}}
+\@ifundefined{input@path}{\def\input@path{{../../sty/}}}%
+  {\edef\input@path{\input@path{../../sty/}}}
 \makeatother
 \directlua{
   table.insert(package.searchers, 2, function(name)
-    local f = '../sty/' .. name .. '.lua'
+    local f = '../../sty/' .. name .. '.lua'
     local fh = io.open(f, 'r')
     if not fh then return '\string\n\string\tno file ' .. f end
     fh:close()

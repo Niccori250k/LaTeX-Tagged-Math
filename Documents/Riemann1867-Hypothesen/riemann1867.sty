@@ -1,0 +1,308 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{riemann1867}[2026/12/03 Style for Riemann 1867/1868 Hypothesen]
+
+% ============================================================================
+% 1. Automatic ../sty/ Discovery (allows naive lualatex without latexmk)
+% ============================================================================
+\makeatletter
+\@ifundefined{input@path}{\def\input@path{{../sty/}}}%
+  {\edef\input@path{\input@path{../sty/}}}
+\makeatother
+\directlua{
+  table.insert(package.searchers, 2, function(name)
+    local f = '../sty/' .. name .. '.lua'
+    local fh = io.open(f, 'r')
+    if not fh then return '\string\n\string\tno file ' .. f end
+    fh:close()
+    return loadfile(f), f
+  end)
+}
+
+% ============================================================================
+% 2. Language Option (before babel, csquotes, and mathpaper)
+% ============================================================================
+\ExplSyntaxOn
+\bool_new:N \l__riemann_english_bool
+\DeclareKeys[riemann1867]
+  {
+    language .choice:,
+    language / german  .code:n = { \bool_set_false:N \l__riemann_english_bool },
+    language / english .code:n = { \bool_set_true:N  \l__riemann_english_bool },
+    german             .code:n = { \bool_set_false:N \l__riemann_english_bool },
+    english            .code:n = { \bool_set_true:N  \l__riemann_english_bool },
+    language .initial:n = german,
+  }
+\ProcessKeyOptions[riemann1867]
+\cs_new_protected:Npn \__riemann_if_english:nn #1 #2
+  {
+    \bool_if:NTF \l__riemann_english_bool {#1} {#2}
+  }
+\ExplSyntaxOff
+
+% ============================================================================
+% 3. Core Packages (loaded outside \ExplSyntaxOn)
+% ============================================================================
+\csname __riemann_if_english:nn\endcsname
+  {\RequirePackage[ngerman,english]{babel}}
+  {\RequirePackage[english,ngerman]{babel}}
+\RequirePackage[autostyle=true]{csquotes}
+\RequirePackage[typearea,div=9,theorems=none,termlinks=off,diagrams=false]{mathpaper}
+
+% ============================================================================
+% 4. 1868 Göttingen Abhandlungen Layout, Sperrsatz, Rules & Footnotes
+% ============================================================================
+\linespread{1.15}
+\setlength{\parindent}{1.5em}
+
+% Accessible Sperrsatz: font tracking via microtype without space characters,
+% wrapped in an ActualText Span so screen readers & extractors never split words.
+\NewDocumentCommand{\sperr}{m}{\ActualTextSpan{#1}{\textls[75]{#1}}}
+\NewDocumentCommand{\sperrTight}{m}{\ActualTextSpan{#1}{\textls[55]{#1}}}
+\RenewDocumentCommand{\personname}{m}{\sperr{#1}}
+
+% Raised initial for the opening paragraph ("Bekanntlich", p. 133).
+\NewDocumentCommand{\RaisedInitial}{m}{{\fontsize{15pt}{15pt}\selectfont #1}}
+
+% Footnote formatting: baseline "1)" mark matching the 1868 print, tag-safe.
+\renewcommand{\thefootnote}{\arabic{footnote})}
+\setlength{\footnotemargin}{2.2em}
+\makeatletter
+\newcommand{\riemannFnMarkBox}{\hb@xt@\footnotemargin{\hss\@thefnmark\enspace}}
+\makeatother
+\renewcommand{\footnoterule}{\kern-3pt\hrule width 0.26\textwidth height 0.4pt\kern 2.6pt}
+
+\ExplSyntaxOn
+\socket_if_exist:nT { fntext/mark }
+  {
+    \NewSocketPlug{fntext/mark}{riemann}{\riemannFnMarkBox}
+    \AssignSocketPlug{fntext/mark}{riemann}
+  }
+
+% Short centered horizontal rule marked as PDF/UA-2 artifact.
+\cs_new_protected:Npn \riemann_rule:
+  {
+    \par
+    \addvspace{0.5\baselineskip}
+    \group_begin:
+      \centering
+      \leavevmode
+      \cs_if_exist:NT \tag_if_active:T
+        {
+          \tag_if_active:T
+            {
+              \tag_mc_end_push:
+              \tag_mc_begin:n { artifact }
+            }
+        }
+      \rule{0.26\textwidth}{0.4pt}
+      \cs_if_exist:NT \tag_if_active:T
+        {
+          \tag_if_active:T
+            {
+              \tag_mc_end:
+              \tag_mc_begin_pop:n {}
+            }
+        }
+      \par
+    \group_end:
+    \addvspace{0.5\baselineskip}
+  }
+\NewDocumentCommand{\riemannRule}{}{\riemann_rule:}
+\ExplSyntaxOff
+
+% ============================================================================
+% 5. Section & Subsection Headings (latex-lab headformat/heading instances)
+% ============================================================================
+\renewcommand{\thesection}{\Roman{section}.}
+\renewcommand{\thesubsection}{\S.\texorpdfstring{\,}{ }\arabic{subsection}.}
+\renewcommand{\theHsubsection}{\arabic{section}.\arabic{subsection}}
+
+\ExplSyntaxOn
+\DeclareInstance{headformat}{riemann-sec}{display}
+  {
+    heading-indent = 0pt,
+    order          = { number, separator-b, ?, title },
+    separator-b    = {\enspace},
+  }
+\DeclareInstance{headformat}{riemann-subsec}{display}
+  {
+    heading-indent = 0pt,
+    order          = { number, separator-b, ?, title },
+    separator-b    = {\enspace},
+  }
+\EditInstance{heading}{section}
+  {
+    heading-decls       = \normalfont\centering,
+    before-vspace       = 1.6em plus 0.4em minus 0.2em,
+    after-vspace        = 0.8em plus 0.2em,
+    para-indent         = true,
+    headformat-instance = riemann-sec,
+  }
+\EditInstance{heading}{subsection}
+  {
+    heading-decls       = \normalfont\centering,
+    before-vspace       = 1.2em plus 0.3em minus 0.2em,
+    after-vspace        = 0.6em plus 0.15em,
+    para-indent         = true,
+    headformat-instance = riemann-subsec,
+  }
+\ExplSyntaxOff
+
+% ============================================================================
+% 6. Alternating Running Heads under oneside
+% ============================================================================
+\makeatletter
+\newcommand{\ps@riemann}{%
+  \renewcommand{\@oddfoot}{}%
+  \renewcommand{\@evenfoot}{}%
+  \renewcommand{\@oddhead}{%
+    \ifodd\c@page
+      \hfil{\footnotesize ÜB. D. HYPOTHESEN, WELCHE DER GEOMETRIE ZU GRUNDE LIEGEN.}\hfil\llap{\small\thepage}%
+    \else
+      \rlap{\small\thepage}\hfil{\footnotesize B. \textls[75]{RIEMANN},}\hfil
+    \fi
+  }%
+  \let\@evenhead\@oddhead
+}
+\newcommand{\ps@riemannuebersicht}{%
+  \renewcommand{\@oddfoot}{}%
+  \renewcommand{\@evenfoot}{}%
+  \renewcommand{\@oddhead}{%
+    \ifodd\c@page
+      \hfil{\footnotesize\textls[75]{ÜBERSICHT}.}\hfil\llap{\small\thepage}%
+    \else
+      \rlap{\small\thepage}\hfil{\footnotesize\textls[75]{ÜBERSICHT}.}\hfil
+    \fi
+  }%
+  \let\@evenhead\@oddhead
+}
+\makeatother
+\pagestyle{riemann}
+
+% ============================================================================
+% 7. Anchors & Uebersicht Helpers
+% ============================================================================
+\newcounter{riemannanchor}
+\renewcommand{\theHriemannanchor}{\arabic{riemannanchor}}
+\NewDocumentCommand{\riemannAnchor}{m}{\refstepcounter{riemannanchor}\label{#1}}
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \riemann_dots:
+  {
+    \cs_if_exist:NTF \tag_if_active:T
+      {
+        \tag_if_active:TF
+          {
+            \tag_mc_end_push:
+            \tag_mc_begin:n { artifact }
+            \leaders\hbox to 0.9em{\hss.\hss}\hfill
+            \tag_mc_end:
+            \tag_mc_begin_pop:n {}
+          }
+          { \leaders\hbox to 0.9em{\hss.\hss}\hfill }
+      }
+      { \leaders\hbox to 0.9em{\hss.\hss}\hfill }
+  }
+\NewDocumentCommand{\riemannDots}{}{\riemann_dots:}
+
+\cs_new_protected:Npn \riemann_ueb_entry:nnnn #1 #2 #3 #4
+  {
+    \par\noindent
+    \hangindent=#1\relax
+    \hangafter=1\relax
+    \hyperref[#2]{#4}\nobreak\hspace{0.5em}\riemann_dots:\nobreak\hspace{0.5em}\hyperref[#2]{\mbox{#3~\pageref*{#2}}}%
+    \par
+  }
+
+\cs_new_protected:Npn \riemann_ueb_entry_fn:nnnnn #1 #2 #3 #4 #5
+  {
+    \par\noindent
+    \hangindent=#1\relax
+    \hangafter=1\relax
+    \hyperref[#2]{#4}\footnotemark
+    \tl_if_blank:nF {#5} { \hyperref[#2]{#5} }
+    \nobreak\hspace{0.5em}\riemann_dots:\nobreak\hspace{0.5em}\hyperref[#2]{\mbox{#3~\pageref*{#2}}}%
+    \par
+  }
+
+\NewDocumentCommand{\UebEntry}{m m +m}
+  { \riemann_ueb_entry:nnnn{1.5em}{#1}{#2}{#3} }
+\NewDocumentCommand{\UebEntryFn}{m m +m +m}
+  { \riemann_ueb_entry_fn:nnnnn{1.5em}{#1}{#2}{#3}{#4} }
+\NewDocumentCommand{\UebSubEntry}{m m +m}
+  {
+    \group_begin:
+      \leftskip=1.5em\relax
+      \riemann_ueb_entry:nnnn{2.2em}{#1}{#2}{#3}
+    \group_end:
+  }
+\NewDocumentCommand{\UebSubEntryFn}{m m +m +m}
+  {
+    \group_begin:
+      \leftskip=1.5em\relax
+      \riemann_ueb_entry_fn:nnnnn{2.2em}{#1}{#2}{#3}{#4}
+    \group_end:
+  }
+\NewDocumentCommand{\UebSubBlock}{+m}
+  {
+    \par\group_begin:
+      \leftskip=1.5em\relax
+      \parindent=0pt\relax
+      \hangindent=2.2em\relax
+      \hangafter=1\relax
+      #1\par
+    \group_end:
+  }
+\NewDocumentCommand{\UebSubItem}{+m}
+  {
+    \par\group_begin:
+      \leftskip=3.7em\relax
+      \parindent=0pt\relax
+      \hangindent=1.5em\relax
+      \hangafter=1\relax
+      #1\par
+    \group_end:
+  }
+\ExplSyntaxOff
+
+% ============================================================================
+% 8. PDF Bookmark Fallbacks (outside \ExplSyntaxOn; %-terminated lines)
+% ============================================================================
+\AddToHook{package/hyperref/after}{%
+  \pdfstringdefDisableCommands{%
+    \def\sperr#1{#1}%
+    \def\sperrTight#1{#1}%
+    \def\personname#1{#1}%
+    \def\RaisedInitial#1{#1}%
+    \def\Diff#1{d#1}%
+    \def\DiffSq#1{d#1²}%
+    \def\DiffParenSq#1{(d#1)²}%
+    \def\InitDiff#1{d#1⁰}%
+    \def\Sum{Σ}%
+    \def\Const{const.}%
+    \def\Vinculum#1#2{(#2)}%
+    \def\CoordTuple#1{(#1)}%
+  }%
+}
+
+% ============================================================================
+% 9. Semantic MathML 4 Intent Macros (defined outside \ExplSyntaxOn)
+% ============================================================================
+\NewDocumentCommand{\Diff}{m}{%
+  \MmlIntent{differential($x)}{d\MmlArg{x}{#1}}%
+}
+\NewDocumentCommand{\DiffSq}{m}{%
+  \MmlIntentGroup{power(differential($x),2)}{d\MmlArg{x}{#1}^{2}}%
+}
+\NewDocumentCommand{\DiffParenSq}{m}{%
+  \MmlIntentGroup{power(differential($x),2)}{(d\MmlArg{x}{#1})^{2}}%
+}
+\NewDocumentCommand{\InitDiff}{m}{%
+  \MmlIntentGroup{initial-differential($x)}{d\MmlArg{x}{#1}^{0}}%
+}
+\NewDocumentCommand{\Sum}{}{\MmlIntent{sum}{\sum}}
+\NewDocumentCommand{\Const}{}{\MmlIntent{constant}{\operatorname{const.}}}
+\NewDocumentCommand{\Vinculum}{m m}{\MmlIntentGroup{#1}{\overline{#2}}}
+\NewDocumentCommand{\CoordTuple}{m}{\MmlIntent{tuple($x)}{(\MmlArg{x}{#1})}}
+
+\endinput

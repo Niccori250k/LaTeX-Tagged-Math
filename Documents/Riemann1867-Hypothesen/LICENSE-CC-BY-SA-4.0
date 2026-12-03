@@ -1,0 +1,36 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+The LaTeX transcription files in this directory (`Riemann1867-Hypothesen-deu.tex`
+and `sections-deu/*.tex`) incorporate digital text data from the Deutsches
+Textarchiv (DTA), hosted by the Berlin-Brandenburg Academy of Sciences and
+Humanities (BBAW):
+
+  Bernhard Riemann: "Ueber die Hypothesen, welche der Geometrie zu Grunde
+  liegen." Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu
+  Göttingen 13 (1868), S. 133-152.
+  DTAID: 16174
+  URL: https://www.deutschestextarchiv.de/riemann_hypothesen_1867
+  URN: urn:nbn:de:kobv:b4-200905194940
+  Shelfmark: BBAW, Z 2038 (13.1867)
+
+In accordance with the Deutsches Textarchiv licensing terms, the transcribed
+text files are distributed under the Creative Commons Attribution-ShareAlike 4.0
+International License (CC BY-SA 4.0).
+
+You are free to:
+  - Share — copy and redistribute the material in any medium or format
+  - Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit, provide a link to the
+    license, and indicate if changes were made.
+  - ShareAlike — If you remix, transform, or build upon the material, you must
+    distribute your contributions under the same license as the original.
+
+Full legal text:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Note: Original style and build files authored for this repository
+(`riemann1867.sty`, `latexmkrc`) are dedicated separately under CC0 1.0
+Universal (see `../LICENSE`).

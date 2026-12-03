@@ -1,0 +1,45 @@
+\section{Right derived functors via resolution functors}
+\label{section-right-derived-functor-via-resolutions}
+
+\noindent
+The content of the following lemma is that we can simply define
+$RF(K^{\bullet}) = F(j(K^{\bullet}))$ if we are given a resolution functor $j$.
+
+\begin{lemma}[\StacksTag{05TN}]\label{lemma-right-derived-functor}
+Let $\mathcal{A}$ be an abelian category with enough injectives
+Let $F : \mathcal{A} \to \mathcal{B}$ be an additive functor into
+an abelian category. Let $(i, j)$ be a resolution functor, see
+\RefStmt{Definition}{definition-localization-functor}.
+The right derived functor $RF$ of $F$ fits into the following
+$2$-commutative diagram
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: D^+(A), K^+(I); D^+(B)}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$D^{+}(\mathcal{A})$};
+    \node (n0_2) at (4.94, 1.75) {$K^{+}(\mathcal{I})$};
+    \node (n1_1) at (2.47, 0.00) {$D^{+}(\mathcal{B})$};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$RF$} (n1_1);
+    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$j'$} (n0_2);
+    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$F$} (n1_1);
+  \end{tikzpicture}
+\end{diagramdisplay}
+where $j'$ is the functor from
+\RefStmt{Lemma}{lemma-resolution-functor-quasi-inverse}.
+\end{lemma}
+
+\begin{proof}
+By
+\RefStmt{Lemma}{lemma-injective-acyclic}
+we have $RF(K^{\bullet}) = F(j(K^{\bullet}))$.
+\end{proof}
+
+\begin{remark}[\StacksTag{0158}]\label{remark-right-derived-functor}
+In the situation of
+\RefStmt{Lemma}{lemma-right-derived-functor}
+we see that we have actually lifted the right derived
+functor to an exact functor
+$F \circ j' : D^{+}(\mathcal{A}) \to K^{+}(\mathcal{B})$.
+It is occasionally useful to use such a factorization.
+\end{remark}

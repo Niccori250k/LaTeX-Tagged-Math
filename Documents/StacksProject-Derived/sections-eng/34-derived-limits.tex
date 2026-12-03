@@ -1,0 +1,275 @@
+\section{Derived limits}
+\label{section-derived-limit}
+
+\noindent
+In a triangulated category there is a notion of derived limit.
+
+\begin{definition}[\StacksTag{08TC}]\label{definition-derived-limit}
+Let $\mathcal{D}$ be a triangulated category.
+Let $(K_n, f_n)$ be an inverse system of objects of $\mathcal{D}$.
+We say an object $K$ is a \emph{derived limit}, or a
+\emph{homotopy limit} of the system $(K_n)$ if
+the product $\prod K_n$ exists and there is a distinguished triangle
+\[
+K \to \prod K_n \to \prod K_n \to K[1]
+\]
+where the map $\prod K_n \to \prod K_n$ is given
+by $(k_n) \mapsto (k_n - f_{n + 1}(k_{n + 1}))$. If this is the
+case, then we sometimes indicate this by the notation $K = R\lim K_n$.
+\end{definition}
+
+\noindent
+By TR3 a derived limit, if it exists, is unique up to (non-unique)
+isomorphism. Moreover, by TR1 a derived limit $R\lim K_n$ exists
+as soon as $\prod K_n$ exists. The derived category $D(\textit{Ab})$
+of the category of abelian groups is an example of a triangulated category
+where all derived limits exist.
+
+\medskip\noindent
+The nonuniqueness makes it hard to pin down the derived limit. \StacksExtRef{0919}{In
+More on Algebra, Lemma~(Tag~\texttt{0919})}
+the reader finds an exact sequence
+\[
+0 \to R^1\lim \Hom(L, K_n[-1]) \to \Hom(L, R\lim K_n)
+\to \lim \Hom(L, K_n) \to 0
+\]
+describing the $\Hom$s into a derived limit in terms of the
+usual $\Hom$s.
+
+\begin{lemma}[\StacksTag{07KC}]\label{lemma-products}
+Let $\mathcal{A}$ be an abelian category with exact
+countable products. Then
+\begin{enumerate}
+\item $D(\mathcal{A})$ has countable products,
+\item countable products $\prod K_i$ in $D(\mathcal{A})$ are obtained by
+taking termwise products of any complexes representing the $K_i$, and
+\item $H^p(\prod K_i) = \prod H^p(K_i)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $K_i^{\bullet}$ be a complex representing $K_i$ in $D(\mathcal{A})$.
+Let $L^{\bullet}$ be a complex. Suppose given maps
+$\alpha_i : L^{\bullet} \to K_i^{\bullet}$ in $D(\mathcal{A})$.
+This means there exist quasi-isomorphisms $s_i : K_i^{\bullet} \to M_i^{\bullet}$
+of complexes and maps of complexes $f_i : L^{\bullet} \to M_i^{\bullet}$
+such that $\alpha_i = s_i^{-1}f_i$. By assumption the map of complexes
+\[
+s : \prod K_i^{\bullet} \longrightarrow \prod M_i^{\bullet}
+\]
+is a quasi-isomorphism. Hence setting $f = \prod f_i$ we see that
+$\alpha = s^{-1}f$ is a map in $D(\mathcal{A})$ whose composition
+with the projection $\prod K_i^{\bullet} \to K_i^{\bullet}$ is $\alpha_i$.
+We omit the verification that $\alpha$ is unique.
+\end{proof}
+
+\noindent
+The duals of \RefStmt{Lemma}{lemma-compute-colimit},
+\RefStmt{Lemma}{lemma-colim-hocolim}, and
+\RefStmt{Lemma}{lemma-commutes-with-countable-sums}
+should be stated here and proved. However, we do not know any applications
+of these lemmas for now.
+
+\begin{lemma}[\StacksTag{0BK7}]\label{lemma-inverse-limit-bounded-below}
+Let $\mathcal{A}$ be an abelian category with countable products and
+enough injectives. Let $(K_n)$ be an inverse system of $D^+(\mathcal{A})$.
+Then $R\lim K_n$ exists.
+\end{lemma}
+
+\begin{proof}
+It suffices to show that $\prod K_n$ exists in $D(\mathcal{A})$.
+For every $n$ we can represent $K_n$ by a bounded below complex
+$I_n^{\bullet}$ of injectives (\RefStmt{Lemma}{lemma-injective-resolutions-exist}).
+Then $\prod K_n$ is represented by $\prod I_n^{\bullet}$, see
+\RefStmt{Lemma}{lemma-product-K-injective}.
+\end{proof}
+
+\begin{remark}[\StacksTag{0H9J}]\label{remark-functoriality-derived-limit}
+Let $\mathcal{D}$ be a triangulated category. Let $(K_n)$ and $(L_n)$ be
+inverse systems of objects of $\mathcal{D}$ with derived limits $K$ and $L$.
+Suppose we have a morphism $a : (K_n) \to (L_n)$ of pro-objects, see
+\StacksExtRef{0G2W}{Categories, Example~(Tag~\texttt{0G2W})}.
+This means we are given maps $a_n : K_{m(n)} \to L_n$. We may assume
+$m(1) < m(2) < m(3) < \ldots$ and that the maps $a_n$ are compatible
+with the transition maps in the systems. Then we can consider the maps
+\[
+a', a'' : \prod K_n \longrightarrow \prod L_n
+\]
+defined by the rules $a'((k_n)) = (a_n(k_{m(n)}))$ and
+\[
+a''((k_n)) =
+(a_n(k_{m(n)} + f(k_{m(n) + 1}) + \ldots + f(k_{m(n + 1) - 1})))
+\]
+where each occurence of $f$ denotes a suitable transition map of
+the inverse system $(K_n)$. Then the solid diagram
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: K, K_n, K_n; L, L_n, L_n}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$K$};
+    \node (n0_1) at (2.15, 1.75) {$\prod K_n$};
+    \node (n0_2) at (4.30, 1.75) {$\prod K_n$};
+    \node (n1_0) at (0.00, 0.00) {$L$};
+    \node (n1_1) at (2.15, 0.00) {$\prod L_n$};
+    \node (n1_2) at (4.30, 0.00) {$\prod L_n$};
+    \draw[->] (n0_0) -- (n0_1);
+    \draw[->, densely dotted] (n0_0) -- (n1_0);
+    \draw[->] (n0_1) -- (n0_2);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$a'$} (n1_1);
+    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$a''$} (n1_2);
+    \draw[->] (n1_0) -- (n1_1);
+    \draw[->] (n1_1) -- (n1_2);
+  \end{tikzpicture}
+\end{diagramdisplay}
+is commutative and by TR3 we obtain the dotted arrow producing
+a morphism of distinguished triangles. We warn the reader that
+the map $K \to L$ is not unique. We will see later, that if $a$
+is a pro-isomorphism, then $K \to L$ is an isomorphism, see
+\StacksExtRef{0H9L}{More on Algebra, Lemma~(Tag~\texttt{0H9L})}.
+\end{remark}
+
+\begin{remark}[\StacksTag{0H72}]\label{remark-map-into-derived-limit-truncations}
+Let $\mathcal{A}$ be an abelian category. Let $K^{\bullet}$ be a
+complex of $\mathcal{A}$. Then $\tau_{\geq -n}K^{\bullet}$ is an
+inverse system of complexes and which in particular determines
+an inverse system in $D(\mathcal{A})$. Let us assume that
+$R\lim \tau_{\geq -n}K^{\bullet}$ exists. Then the canonical maps
+$c_n : K^{\bullet} \to \tau_{\geq -n}K^{\bullet}$ are compatible with the
+transition maps of our inverse system. By the defining distinguished
+triangle of \RefStmt{Definition}{definition-derived-limit} and
+\RefStmt{Lemma}{lemma-representable-homological}
+we conclude there exists a morphism
+\[
+c : K^{\bullet} \longrightarrow R\lim \tau_{\geq -n}K^{\bullet}
+\]
+in $D(\mathcal{A})$ such that the composition of $c$ with the projection
+$R\lim \tau_{\geq -n}K^{\bullet} \to \tau_{\geq -m}K^{\bullet}$ is equal to $c_m$.
+Now the morphism $c$ may not be unique, but we claim that whether or not
+$c$ is an isomorphism is independent of the choice of $c$ (and of our choice
+of the homotopy limit). Namely, for $i \in \Integer$ and for $m > -i$
+the composition
+\[
+H^i(K^{\bullet}) \overto{H^i(c)} H^i(R\lim \tau_{\geq -n}K^{\bullet})
+\to H^i(\tau_{\geq -m}K^{\bullet}) = H^i(K^{\bullet})
+\]
+is the identity. Hence $H^i(c)$ is an isomorphism if and only if the
+second map is an isomorphism. This is independent of $c$ and also
+independent of the choice of the homotopy limit (as any two choices
+are isomorphic).
+\end{remark}
+
+\begin{lemma}[\StacksTag{070M}]\label{lemma-difficulty-K-injectives}
+Let $\mathcal{A}$ be an abelian category with countable products and
+enough injectives. Let $K^{\bullet}$ be a complex. Let $I_n^{\bullet}$ be
+the inverse system of bounded below complexes of injectives produced by
+\RefStmt{Lemma}{lemma-special-inverse-system}. Then
+$I^{\bullet} = \lim I_n^{\bullet}$ exists, is K-injective, represents
+$R\lim \tau_{\geq -n}K^{\bullet}$ in $D(\mathcal{A})$,
+and the following are equivalent
+\begin{enumerate}
+\item the map $K^{\bullet} \to I^{\bullet}$ (see proof) is a quasi-isomorphism,
+\item the map $K^{\bullet} \to R\lim \tau_{\geq -n}K^{\bullet}$
+of \RefStmt{Remark}{remark-map-into-derived-limit-truncations}
+is an isomorphism in $D(\mathcal{A})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The statement of the lemma makes sense as $R\lim \tau_{\geq -n}K^{\bullet}$
+exists by \RefStmt{Lemma}{lemma-inverse-limit-bounded-below}.
+Each complex $I_n^{\bullet}$ is K-injective by
+\RefStmt{Lemma}{lemma-bounded-below-injectives-K-injective}.
+Choose direct sum decompositions $I_{n + 1}^p = C_{n + 1}^p \oplus I_n^p$
+for all $n \geq 1$. Set $C_1^p = I_1^p$. The complex
+$I^{\bullet} = \lim I_n^{\bullet}$ exists because we can take
+$I^p = \prod_{n \geq 1} C_n^p$. Fix $p \in \Integer$.
+We claim there is a split short exact sequence
+\[
+0 \to I^p \to \prod I_n^p \to \prod I_n^p \to 0
+\]
+of objects of $\mathcal{A}$. Here the first map is given by
+the projection maps $I^p \to I_n^p$ and the second map
+by $(x_n) \mapsto (x_n - f^p_{n + 1}(x_{n + 1}))$ where
+$f^p_n : I_n^p \to I_{n - 1}^p$ are the transition maps.
+The splitting comes from the map $\prod I_n^p \to \prod C_n^p = I^p$.
+We obtain a termwise split short exact sequence of complexes
+\[
+0 \to I^{\bullet} \to \prod I_n^{\bullet} \to \prod I_n^{\bullet} \to 0
+\]
+Hence a corresponding distinguished triangle in $K(\mathcal{A})$
+and $D(\mathcal{A})$. By \RefStmt{Lemma}{lemma-product-K-injective}
+the products are K-injective and represent the corresponding
+products in $D(\mathcal{A})$.
+It follows that $I^{\bullet}$ represents $R\lim I_n^{\bullet}$
+(\RefStmt{Definition}{definition-derived-limit}).
+Since $R\lim I_n^{\bullet} \cong R\lim \tau_{\geq -n}K^{\bullet}$
+as derived limits are defined on the level of the derived
+category, we see that $I^{\bullet}$ represents $R\lim \tau_{\geq -n}K^{\bullet}$.
+Moreover, the complex $I^{\bullet}$ is K-injective by
+\RefStmt{Lemma}{lemma-triangle-K-injective}.
+By the commutative diagram of \RefStmt{Lemma}{lemma-special-inverse-system}
+and since $K^i = (\tau_{\geq -n}K^{\bullet})^i$
+for $n \gg 0$ we see that we get a unique map
+$\gamma : K^{\bullet} \to I^{\bullet}$ such that the diagrams
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: K^*, _ -n K^*; I^*, I_n^*}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$K^{\bullet}$};
+    \node (n0_1) at (2.46, 1.75) {$\tau_{\geq -n} K^{\bullet}$};
+    \node (n1_0) at (0.00, 0.00) {$I^{\bullet}$};
+    \node (n1_1) at (2.46, 0.00) {$I_n^{\bullet}$};
+    \draw[->] (n0_0) -- (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$\gamma$} (n1_0);
+    \draw[->] (n0_1) -- (n1_1);
+    \draw[->] (n1_0) -- (n1_1);
+  \end{tikzpicture}
+\end{diagramdisplay}
+commute. It follows that $\gamma$ is a map of complexes which represents
+the map $c : K^{\bullet} \to R\lim \tau_{\geq -n}K^{\bullet}$ of
+\RefStmt{Remark}{remark-map-into-derived-limit-truncations}
+in $D(\mathcal{A})$. In other words, the diagram
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: K^* c, Rlim _ -n K^*; I^* ~=, Rlim I_n^*}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$K^{\bullet} c$};
+    \node (n0_1) at (2.98, 1.75) {$R\lim \tau_{\geq -n} K^{\bullet}$};
+    \node (n1_0) at (0.00, 0.00) {$I^{\bullet} {\cong}$};
+    \node (n1_1) at (2.98, 0.00) {$R\lim I_n^{\bullet}$};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$-$} (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$\gamma$} (n1_0);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$\cong$} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$-$} (n1_1);
+  \end{tikzpicture}
+\end{diagramdisplay}
+is commutative in $D(\mathcal{A})$. The lemma follows.
+\end{proof}
+
+\begin{lemma}[\StacksTag{090Y}]\label{lemma-enough-K-injectives-Ab4-star}
+Let $\mathcal{A}$ be an abelian category having enough injectives
+and exact countable products. Then for every complex
+there is a quasi-isomorphism to a K-injective complex.
+\end{lemma}
+
+\begin{proof}
+By \RefStmt{Lemma}{lemma-difficulty-K-injectives} it suffices to show that
+$K \to R\lim\tau_{\geq -n}K$ is an isomorphism for all $K$ in $D(\mathcal{A})$.
+Consider the defining distinguished triangle
+\[
+R\lim\tau_{\geq -n}K \to
+\prod \tau_{\geq -n}K \to
+\prod \tau_{\geq -n}K \to
+(R\lim\tau_{\geq -n}K)[1]
+\]
+By \RefStmt{Lemma}{lemma-products} we have
+\[
+H^p(\prod \tau_{\geq -n}K) = \prod\nolimits_{p \geq -n} H^p(K)
+\]
+It follows in a straightforward manner from the long exact cohomology
+sequence of the displayed distinguished triangle
+that $H^p(R\lim \tau_{\geq -n}K) = H^p(K)$.
+\end{proof}

@@ -1,0 +1,260 @@
+\section{K-injective complexes}
+\label{section-K-injective}
+
+\noindent
+The following types of complexes can be used to compute right derived
+functors on the unbounded derived category.
+
+\begin{definition}[\StacksTag{070H}]\label{definition-K-injective}
+Let $\mathcal{A}$ be an abelian category. A complex $I^{\bullet}$
+is \emph{K-injective} if for every acyclic complex $M^{\bullet}$ we
+have $\Hom_{K(\mathcal{A})}(M^{\bullet}, I^{\bullet}) = 0$.
+\end{definition}
+
+\noindent
+In the situation of the definition we have in fact
+$\Hom_{K(\mathcal{A})}(M^{\bullet}[i], I^{\bullet}) = 0$ for all $i$
+as the translate of an acyclic complex is acyclic.
+
+\begin{lemma}[\StacksTag{070I}]\label{lemma-K-injective}
+Let $\mathcal{A}$ be an abelian category.
+Let $I^{\bullet}$ be a complex. The following are equivalent
+\begin{enumerate}
+\item $I^{\bullet}$ is K-injective,
+\item for every quasi-isomorphism $M^{\bullet} \to N^{\bullet}$ the map
+\[
+\Hom_{K(\mathcal{A})}(N^{\bullet}, I^{\bullet})
+\to \Hom_{K(\mathcal{A})}(M^{\bullet}, I^{\bullet})
+\]
+is bijective, and
+\item for every complex $N^{\bullet}$ the map
+\[
+\Hom_{K(\mathcal{A})}(N^{\bullet}, I^{\bullet})
+\to \Hom_{D(\mathcal{A})}(N^{\bullet}, I^{\bullet})
+\]
+is an isomorphism.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Assume (1). Then (2) holds because the functor
+$\Hom_{K(\mathcal{A})}( - , I^{\bullet})$ is cohomological
+and the cone on a quasi-isomorphism is acyclic.
+
+\medskip\noindent
+Assume (2). A morphism $N^{\bullet} \to I^{\bullet}$ in $D(\mathcal{A})$
+is of the form $fs^{-1} : N^{\bullet} \to I^{\bullet}$ where
+$s : M^{\bullet} \to N^{\bullet}$ is a quasi-isomorphism and
+$f : M^{\bullet} \to I^{\bullet}$ is a map. By (2) this corresponds to
+a unique morphism $N^{\bullet} \to I^{\bullet}$ in $K(\mathcal{A})$, i.e.,
+(3) holds.
+
+\medskip\noindent
+Assume (3). If $M^{\bullet}$ is acyclic then $M^{\bullet}$ is isomorphic
+to the zero complex in $D(\mathcal{A})$ hence
+$\Hom_{D(\mathcal{A})}(M^{\bullet}, I^{\bullet}) = 0$, whence
+$\Hom_{K(\mathcal{A})}(M^{\bullet}, I^{\bullet}) = 0$ by (3),
+i.e., (1) holds.
+\end{proof}
+
+\begin{lemma}[\StacksTag{090X}]\label{lemma-triangle-K-injective}
+Let $\mathcal{A}$ be an abelian category. Let $(K, L, M, f, g, h)$
+be a distinguished triangle of $K(\mathcal{A})$. If two out of
+$K$, $L$, $M$ are K-injective complexes, then the third is too.
+\end{lemma}
+
+\begin{proof}
+Follows from the definition,
+\RefStmt{Lemma}{lemma-representable-homological}, and
+the fact that $K(\mathcal{A})$ is a triangulated category
+(\RefStmt{Proposition}{proposition-homotopy-category-triangulated}).
+\end{proof}
+
+\begin{lemma}[\StacksTag{070J}]\label{lemma-bounded-below-injectives-K-injective}
+Let $\mathcal{A}$ be an abelian category. A bounded below complex of
+injectives is K-injective.
+\end{lemma}
+
+\begin{proof}
+Follows from
+\RefStmt{Lemma}{lemma-K-injective} and
+\RefStmt{Lemma}{lemma-morphisms-into-injective-complex}.
+\end{proof}
+
+\begin{lemma}[\StacksTag{0BK6}]\label{lemma-product-K-injective}
+Let $\mathcal{A}$ be an abelian category. Let $T$ be a set and for
+each $t \in T$ let $I_t^{\bullet}$ be a K-injective complex. If
+$I^n = \prod_t I_t^n$ exists for all $n$, then $I^{\bullet}$ is
+a K-injective complex. Moreover, $I^{\bullet}$ represents the
+product of the objects $I_t^{\bullet}$ in $D(\mathcal{A})$.
+\end{lemma}
+
+\begin{proof}
+Let $K^{\bullet}$ be an complex. Observe that the complex
+\[
+C :
+\prod\nolimits_b \Hom(K^{-b}, I^{b - 1}) \to
+\prod\nolimits_b \Hom(K^{-b}, I^b) \to
+\prod\nolimits_b \Hom(K^{-b}, I^{b + 1})
+\]
+has cohomology $\Hom_{K(\mathcal{A})}(K^{\bullet}, I^{\bullet})$
+in the middle. Similarly, the complex
+\[
+C_t :
+\prod\nolimits_b \Hom(K^{-b}, I_t^{b - 1}) \to
+\prod\nolimits_b \Hom(K^{-b}, I_t^b) \to
+\prod\nolimits_b \Hom(K^{-b}, I_t^{b + 1})
+\]
+computes $\Hom_{K(\mathcal{A})}(K^{\bullet}, I_t^{\bullet})$.
+Next, observe that we have
+\[
+C = \prod\nolimits_{t \in T} C_t
+\]
+as complexes of abelian groups by our choice of $I$.
+Taking products is an exact functor on the
+category of abelian groups. Hence if $K^{\bullet}$ is acyclic, then
+$\Hom_{K(\mathcal{A})}(K^{\bullet}, I_t^{\bullet}) = 0$, hence
+$C_t$ is acyclic, hence $C$ is acyclic, hence we get
+$\Hom_{K(\mathcal{A})}(K^{\bullet}, I^{\bullet}) = 0$.
+Thus we find that $I^{\bullet}$ is K-injective.
+Having said this, we can use \RefStmt{Lemma}{lemma-K-injective}
+to conclude that
+\[
+\Hom_{D(\mathcal{A})}(K^{\bullet}, I^{\bullet})
+=
+\prod\nolimits_{t \in T} \Hom_{D(\mathcal{A})}(K^{\bullet}, I_t^{\bullet})
+\]
+and indeed $I^{\bullet}$ represents the product in the derived category.
+\end{proof}
+
+\begin{lemma}[\StacksTag{070Y}]\label{lemma-K-injective-defined}
+Let $\mathcal{A}$ be an abelian category.
+Let $F : K(\mathcal{A}) \to \mathcal{D}'$ be an exact functor
+of triangulated categories. Then $RF$ is defined at every complex
+in $K(\mathcal{A})$ which is quasi-isomorphic to a
+K-injective complex. In fact, every K-injective complex computes $RF$.
+\end{lemma}
+
+\begin{proof}
+By
+\RefStmt{Lemma}{lemma-derived-inverts}
+it suffices to show that $RF$ is defined at a K-injective complex,
+i.e., it suffices to show a K-injective complex $I^{\bullet}$ computes $RF$.
+Consider a quasi-isomorphism $I^{\bullet} \to N^{\bullet}$. By
+\RefStmt{Lemma}{lemma-K-injective} it has a left inverse.
+Thus $I^{\bullet} \to I^{\bullet}$ is a final object of
+$I^{\bullet}/\Qis(\mathcal{A})$ and we win.
+\end{proof}
+
+\begin{lemma}[\StacksTag{070K}]\label{lemma-enough-K-injectives-implies}
+Let $\mathcal{A}$ be an abelian category.
+Assume every complex has a quasi-isomorphism towards a K-injective complex.
+Then any exact functor $F : K(\mathcal{A}) \to \mathcal{D}'$ of triangulated
+categories has a right derived functor
+\[
+RF : D(\mathcal{A}) \longrightarrow \mathcal{D}'
+\]
+and $RF(I^{\bullet}) = F(I^{\bullet})$ for K-injective complexes $I^{\bullet}$.
+\end{lemma}
+
+\begin{proof}
+To see this we apply
+\RefStmt{Lemma}{lemma-find-existence-computes}
+with $\mathcal{I}$ the collection of K-injective complexes. Since (1)
+holds by assumption, it suffices to prove that if $I^{\bullet} \to J^{\bullet}$
+is a quasi-isomorphism of K-injective complexes, then
+$F(I^{\bullet}) \to F(J^{\bullet})$ is an isomorphism. This is clear because
+$I^{\bullet} \to J^{\bullet}$ is a homotopy equivalence, i.e., an
+isomorphism in $K(\mathcal{A})$, by
+\RefStmt{Lemma}{lemma-K-injective}.
+\end{proof}
+
+\noindent
+The following lemma can be generalized to limits over bigger ordinals.
+
+\begin{lemma}[\StacksTag{070L}]\label{lemma-limit-K-injectives}
+
+\begin{slogan}
+The limit of a ``split'' tower of K-injective complexes is K-injective.
+\end{slogan}
+
+Let $\mathcal{A}$ be an abelian category. Let
+\[
+\ldots \to I_3^{\bullet} \to I_2^{\bullet} \to I_1^{\bullet}
+\]
+be an inverse system of complexes. Assume
+\begin{enumerate}
+\item each $I_n^{\bullet}$ is $K$-injective,
+\item each map $I_{n + 1}^m \to I_n^m$ is a split surjection,
+\item the limits $I^m = \lim I_n^m$ exist.
+\end{enumerate}
+Then the complex $I^{\bullet}$ is K-injective.
+\end{lemma}
+
+\begin{proof}
+We urge the reader to skip the proof of this lemma.
+Let $M^{\bullet}$ be an acyclic complex. Let us abbreviate
+$H_n(a, b) = \Hom_{\mathcal{A}}(M^a, I_n^b)$. With this notation
+$\Hom_{K(\mathcal{A})}(M^{\bullet}, I^{\bullet})$ is the cohomology
+of the complex
+\[
+\prod_m \lim\limits_n H_n(m, m - 2)
+\to
+\prod_m \lim\limits_n H_n(m, m - 1)
+\to
+\prod_m \lim\limits_n H_n(m, m)
+\to
+\prod_m \lim\limits_n H_n(m, m + 1)
+\]
+in the third spot from the left.
+We may exchange the order of $\prod$ and $\lim$ and each of the complexes
+\[
+\prod_m H_n(m, m - 2)
+\to
+\prod_m H_n(m, m - 1)
+\to
+\prod_m H_n(m, m)
+\to
+\prod_m H_n(m, m + 1)
+\]
+is exact by assumption (1). By assumption (2) the maps in the systems
+\[
+\ldots \to
+\prod_m H_3(m, m - 2) \to
+\prod_m H_2(m, m - 2) \to
+\prod_m H_1(m, m - 2)
+\]
+are surjective. \StacksExtRef{070B}{Thus the lemma follows from
+Homology, Lemma~(Tag~\texttt{070B})}.
+\end{proof}
+
+\noindent
+It appears that a combination of \RefStmt{Lemma}{lemma-special-inverse-system},
+\RefStmt{Lemma}{lemma-bounded-below-injectives-K-injective}, and
+\RefStmt{Lemma}{lemma-limit-K-injectives} produces ``enough K-injectives'' for any
+abelian category with enough injectives and countable products.
+Actually, this may not work! See \RefStmt{Lemma}{lemma-difficulty-K-injectives}
+for an explanation.
+
+\begin{lemma}[\StacksTag{08BJ}]\label{lemma-adjoint-preserve-K-injectives}
+Let $\mathcal{A}$ and $\mathcal{B}$ be abelian categories.
+Let $u : \mathcal{A} \to \mathcal{B}$ and
+$v : \mathcal{B} \to \mathcal{A}$ be additive functors. Assume
+\begin{enumerate}
+\item $u$ is right adjoint to $v$, and
+\item $v$ is exact.
+\end{enumerate}
+Then $u$ transforms K-injective complexes into K-injective complexes.
+\end{lemma}
+
+\begin{proof}
+Let $I^{\bullet}$ be a K-injective complex of $\mathcal{A}$.
+Let $M^{\bullet}$ be a acyclic complex of $\mathcal{B}$.
+As $v$ is exact we see that $v(M^{\bullet})$ is an acyclic complex.
+By adjointness we get
+\[
+0 = \Hom_{K(\mathcal{A})}(v(M^{\bullet}), I^{\bullet}) =
+\Hom_{K(\mathcal{B})}(M^{\bullet}, u(I^{\bullet}))
+\]
+hence the lemma follows.
+\end{proof}

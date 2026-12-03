@@ -1,0 +1,134 @@
+\section{K-groups}
+\label{section-K-groups}
+
+\noindent
+A tiny bit about $K_0$ of a triangulated category.
+
+\begin{definition}[\StacksTag{0FCN}]\label{definition-K-zero}
+Let $\mathcal{D}$ be a triangulated category. We denote $K_0(\mathcal{D})$ the
+\emph{zeroth $K$-group of $\mathcal{D}$}. It is the abelian group constructed
+as follows. Take the free abelian group on the objects on $\mathcal{D}$
+and for every distinguished triangle $X \to Y \to Z$
+impose the relation $[Y] - [X] - [Z] = 0$.
+\end{definition}
+
+\noindent
+Observe that this implies that $[X[n]] = (-1)^n[X]$ because we have
+the distinguished triangle $(X, 0, X[1], 0, 0, -\id[1])$.
+
+\begin{lemma}[\StacksTag{0FCP}]\label{lemma-K-bounded-derived}
+Let $\mathcal{A}$ be an abelian category. Then there is a canonical
+identification $K_0(D^b(\mathcal{A})) = K_0(\mathcal{A})$
+of zeroth $K$-groups.
+\end{lemma}
+
+\begin{proof}
+Given an object $A$ of $\mathcal{A}$ denote $A[0]$ the object $A$
+viewed as a complex sitting in degree $0$.
+If $0 \to A \to A' \to A'' \to 0$ is a short
+exact sequence, then we get a distinguished triangle
+$A[0] \to A'[0] \to A''[0] \to A[1]$, see
+\RefSec{section-canonical-delta-functor}.
+This shows that we obtain a map $K_0(\mathcal{A}) \to K_0(D^b(\mathcal{A}))$
+by sending $[A]$ to $[A[0]]$ with apologies for the horrendous notation.
+
+\medskip\noindent
+On the other hand, given an object $X$ of $D^b(\mathcal{A})$ we can
+consider the element
+\[
+c(X) = \sum (-1)^i[H^i(X)] \in K_0(\mathcal{A})
+\]
+Given a distinguished triangle $X \to Y \to Z$ the long exact sequence
+of cohomology \RefEq{equation-long-exact-cohomology-sequence-D}
+and the relations in $K_0(\mathcal{A})$ show that
+$c(Y) = c(X) + c(Z)$. Thus $c$ factors through a map
+$c : K_0(D^b(\mathcal{A})) \to K_0(\mathcal{A})$.
+
+\medskip\noindent
+We want to show that the two maps above are mutually inverse.
+It is clear that the composition $K_0(\mathcal{A}) \to
+K_0(D^b(\mathcal{A})) \to K_0(\mathcal{A})$ is the identity.
+Suppose that $X^{\bullet}$ is a bounded complex of $\mathcal{A}$.
+The existence of the distinguished triangles of ``stupid truncations'' (see
+\StacksExtRef{0118}{Homology, Section~(Tag~\texttt{0118})})
+\[
+\sigma_{\geq n}X^{\bullet} \to \sigma_{\geq n - 1}X^{\bullet} \to
+X^{n - 1}[-n + 1] \to (\sigma_{\geq n}X^{\bullet})[1]
+\]
+and induction show that
+\[
+[X^{\bullet}] = \sum (-1)^i[X^i[0]]
+\]
+in $K_0(D^b(\mathcal{A}))$ (with again apologies for the notation).
+It follows that the composition
+$K_0(\mathcal{A}) \to K_0(D^b(\mathcal{A}))$ is surjective
+which finishes the proof.
+\end{proof}
+
+\begin{lemma}[\StacksTag{0FCQ}]\label{lemma-map-K}
+Let $F : \mathcal{D} \to \mathcal{D}'$ be an exact functor of triangulated
+categories. Then $F$ induces a group homomorphism
+$K_0(\mathcal{D}) \to K_0(\mathcal{D}')$.
+\end{lemma}
+
+\begin{proof}
+Omitted.
+\end{proof}
+
+\begin{lemma}[\StacksTag{0FCR}]\label{lemma-homological-map-K}
+Let $H : \mathcal{D} \to \mathcal{A}$ be a homological functor
+from a triangulated category to an abelian category. Assume that
+for any $X$ in $\mathcal{D}$ only a finite number of the objects
+$H(X[i])$ are nonzero in $\mathcal{A}$. Then $H$ induces a group homomorphism
+$K_0(\mathcal{D}) \to K_0(\mathcal{A})$ sending $[X]$ to
+$\sum (-1)^i[H(X[i])]$.
+\end{lemma}
+
+\begin{proof}
+Omitted.
+\end{proof}
+
+\begin{lemma}[\StacksTag{0FCS}]\label{lemma-DBA-map-K}
+Let $\mathcal{B}$ be a weak Serre subcategory of the abelian category
+$\mathcal{A}$. There is a canonical isomorphism
+\[
+K_0(\mathcal{B}) \longrightarrow
+K_0(D^b_{\mathcal{B}}(\mathcal{A})),\quad
+[B] \longmapsto [B[0]]
+\]
+The inverse sends the class $[X]$ of $X$
+to the element $\sum (-1)^i[H^i(X)]$.
+\end{lemma}
+
+\begin{proof}
+We omit the verification that the rule for the inverse gives a well defined
+map $K_0(D^b_{\mathcal{B}}(\mathcal{A})) \to K_0(\mathcal{B})$.
+It is immediate that the composition
+$K_0(\mathcal{B}) \to
+K_0(D^b_{\mathcal{B}}(\mathcal{A})) \to
+K_0(\mathcal{B})$ is the identity. On the other hand, using the
+distinguished triangles of
+\RefStmt{Remark}{remark-truncation-distinguished-triangle} and an
+induction argument the reader may show that the displayed arrow
+in the statement of the lemma is surjective (details omitted).
+The lemma follows.
+\end{proof}
+
+\begin{lemma}[\StacksTag{0FCT}]\label{lemma-bilinear-map-K}
+Let $\mathcal{D}$, $\mathcal{D}'$, $\mathcal{D}''$ be triangulated categories.
+Let
+\[
+\otimes : \mathcal{D} \times \mathcal{D}' \longrightarrow \mathcal{D}''
+\]
+be a functor such that for fixed $X$ in $\mathcal{D}$ the functor
+$X \otimes - : \mathcal{D}' \to \mathcal{D}''$ is an exact functor and
+for fixed $X'$ in $\mathcal{D}'$ the functor
+$- \otimes X' : \mathcal{D} \to \mathcal{D}''$ is an exact functor. Then
+$\otimes$ induces a bilinear map
+$K_0(\mathcal{D}) \times K_0(\mathcal{D}') \to K_0(\mathcal{D}'')$
+which sends $([X], [X'])$ to $[X \otimes X']$.
+\end{lemma}
+
+\begin{proof}
+Omitted.
+\end{proof}

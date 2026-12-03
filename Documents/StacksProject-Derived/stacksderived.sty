@@ -1,0 +1,163 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{stacksderived}[2026/12/03 Style for Stacks Project Derived Categories]
+
+% ============================================================================
+% 1. Automatic ../../sty/ Discovery (allows naive lualatex without latexmk)
+% ============================================================================
+\makeatletter
+\@ifundefined{input@path}{\def\input@path{{../../sty/}}}%
+  {\edef\input@path{\input@path{../../sty/}}}
+\makeatother
+\directlua{
+  table.insert(package.searchers, 2, function(name)
+    local f = '../../sty/' .. name .. '.lua'
+    local fh = io.open(f, 'r')
+    if not fh then return '\string\n\string\tno file ' .. f end
+    fh:close()
+    return loadfile(f), f
+  end)
+}
+
+% ============================================================================
+% 2. Language Option (before babel, csquotes, biblatex, and mathpaper)
+% ============================================================================
+\ExplSyntaxOn
+\bool_new:N \l__sp_derived_english_bool
+\DeclareKeys[stacksderived]
+  {
+    language .choice:,
+    language / english .code:n = { \bool_set_true:N \l__sp_derived_english_bool },
+    english            .code:n = { \bool_set_true:N \l__sp_derived_english_bool },
+    language .initial:n = english,
+  }
+\ProcessKeyOptions[stacksderived]
+\ExplSyntaxOff
+
+% ============================================================================
+% 3. Core Packages (loaded outside \ExplSyntaxOn)
+% ============================================================================
+\RequirePackage[french,english]{babel}
+\RequirePackage[autostyle=true]{csquotes}
+\PassOptionsToPackage{style=alphabetic,sorting=nyt}{biblatex}
+\RequirePackage[biblatex,typearea,div=9,theorems=none,termlinks=off,diagrams=true]{mathpaper}
+\emergencystretch=3em
+
+% ============================================================================
+% 4. Theorem Environments, Unique PDF Destinations & Semantic Blocks
+% ============================================================================
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{situation}[theorem]{Situation}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+
+\renewcommand{\theHtheorem}{\arabic{section}.\arabic{theorem}}
+
+\numberwithin{equation}{section}
+\ExplSyntaxOn
+\clist_map_inline:nn { align, gather, multline, flalign, alignat }
+  { \AddToHook{env/#1/before}{\stepcounter{mpeqid}} }
+\ExplSyntaxOff
+\AtBeginDocument{\renewcommand*{\theHequation}{\arabic{section}.\arabic{mpeqid}.\arabic{equation}}}
+
+\newcounter{spanchor}
+\renewcommand{\theHspanchor}{\arabic{spanchor}}
+\NewDocumentCommand{\StacksAnchor}{m}{\refstepcounter{spanchor}\label{#1}}
+
+\NewDocumentEnvironment{slogan}{}{%
+  \par\addvspace{0.45\baselineskip}%
+  \noindent\textbf{Slogan.}\enspace\itshape\ignorespaces
+}{%
+  \par\addvspace{0.45\baselineskip}%
+}
+
+\NewDocumentEnvironment{reference}{}{%
+  \par\addvspace{0.45\baselineskip}%
+  \noindent\textbf{Reference.}\enspace\ignorespaces
+}{%
+  \par\addvspace{0.45\baselineskip}%
+}
+
+% ============================================================================
+% 5. Full-Text Cross-References & Clickable Stacks Tag Links
+% ============================================================================
+\NewDocumentCommand{\RefStmt}{m m}{\hyperref[#2]{#1~\ref*{#2}}}
+\NewDocumentCommand{\RefSec}{m}{\hyperref[#1]{Section~\ref*{#1}}}
+\NewDocumentCommand{\RefEq}{m}{\hyperref[#1]{(\ref*{#1})}}
+\NewDocumentCommand{\StacksTag}{m}{\href{https://stacks.math.columbia.edu/tag/#1}{\texttt{#1}}}
+\NewDocumentCommand{\StacksExtRef}{m m}{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\NewDocumentCommand{\StacksExtTag}{m}{\href{https://stacks.math.columbia.edu/tag/#1}{Tag~\texttt{#1}}}
+
+% ============================================================================
+% 6. Page Style (oneside with clean alternating running heads)
+% ============================================================================
+\makeatletter
+\newcommand{\ps@stacks}{%
+  \renewcommand{\@oddfoot}{}%
+  \renewcommand{\@evenfoot}{}%
+  \renewcommand{\@oddhead}{%
+    \ifodd\c@page
+      \hfil{\footnotesize\textsc{Stacks Project — Derived Categories}}\hfil\llap{\small\thepage}%
+    \else
+      \rlap{\small\thepage}\hfil{\footnotesize\leftmark}\hfil
+    \fi
+  }%
+  \let\@evenhead\@oddhead
+}
+\makeatother
+\pagestyle{stacks}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+
+% ============================================================================
+% 7. PDF Bookmark Fallbacks (outside \ExplSyntaxOn; %-terminated lines)
+% ============================================================================
+\AddToHook{package/hyperref/after}{%
+  \pdfstringdefDisableCommands{%
+    \def\StacksTag#1{#1}%
+    \def\StacksExtRef#1#2{#2}%
+    \def\StacksExtTag#1{Tag #1}%
+    \def\Ob{Ob}%
+    \def\Mor{Mor}%
+    \def\Arrows{Arrows}%
+    \def\Ext{Ext}%
+    \def\Coim{Coim}%
+    \def\colim{colim}%
+    \def\Qis{Qis}%
+    \def\Cone{Cone}%
+    \def\Comp{Comp}%
+    \def\OppCat#1{#1^opp}%
+    \def\Rlim{Rlim}%
+    \def\Hom{Hom}%
+    \def\Ker{Ker}%
+    \def\Coker{Coker}%
+    \def\ImOp{Im}%
+    \def\id{id}%
+  }%
+}
+
+% ============================================================================
+% 8. Derived-Category Semantic MathML 4 Intent Macros (outside \ExplSyntaxOn)
+% ============================================================================
+\NewDocumentCommand{\Ob}{}{\MmlIntent{objects}{\operatorname{Ob}}}
+\NewDocumentCommand{\Mor}{}{\MmlIntent{morphisms}{\operatorname{Mor}}}
+\NewDocumentCommand{\Arrows}{}{\MmlIntent{arrows}{\operatorname{Arrows}}}
+\NewDocumentCommand{\Ext}{}{\MmlIntent{ext-functor}{\operatorname{Ext}}}
+\NewDocumentCommand{\Coim}{}{\MmlIntent{coimage}{\operatorname{Coim}}}
+\NewDocumentCommand{\colim}{}{\MmlIntent{colimit}{\operatorname{colim}}}
+\NewDocumentCommand{\Qis}{}{\MmlIntent{quasi-isomorphisms}{\operatorname{Qis}}}
+\NewDocumentCommand{\Cone}{}{\MmlIntent{mapping-cone}{\operatorname{Cone}}}
+\NewDocumentCommand{\Comp}{}{\MmlIntent{category-of-complexes}{\operatorname{Comp}}}
+\NewDocumentCommand{\OppCat}{m}{%
+  \MmlIntentGroup{opposite-category($c)}{\MmlArg{c}{#1}^{\mathrm{opp}}}%
+}
+\NewDocumentCommand{\Rlim}{}{\MmlIntent{derived-limit}{\operatorname{Rlim}}}
+
+\endinput

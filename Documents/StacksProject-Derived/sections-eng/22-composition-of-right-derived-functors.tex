@@ -1,0 +1,82 @@
+\section{Composition of right derived functors}
+\label{section-composition-right-derived-functors}
+
+\noindent
+Sometimes we can compute the right derived functor of a composition.
+Suppose that $\mathcal{A}, \mathcal{B}, \mathcal{C}$ be abelian categories.
+Let $F : \mathcal{A} \to \mathcal{B}$ and $G : \mathcal{B} \to \mathcal{C}$
+be left exact functors. Assume that the right derived functors
+$RF : D^{+}(\mathcal{A}) \to D^{+}(\mathcal{B})$,
+$RG : D^{+}(\mathcal{B}) \to D^{+}(\mathcal{C})$, and
+$R(G \circ F) : D^{+}(\mathcal{A}) \to D^{+}(\mathcal{C})$
+are everywhere defined. Then there exists a canonical transformation
+\[
+t : R(G \circ F) \longrightarrow RG \circ RF
+\]
+of functors from $D^{+}(\mathcal{A})$ to $D^{+}(\mathcal{C})$, see
+\RefStmt{Lemma}{lemma-compose-derived-functors-general}.
+This transformation need not always be an isomorphism.
+
+\begin{lemma}[\StacksTag{015M}]\label{lemma-compose-derived-functors}
+Let $\mathcal{A}, \mathcal{B}, \mathcal{C}$ be abelian categories.
+Let $F : \mathcal{A} \to \mathcal{B}$ and $G : \mathcal{B} \to \mathcal{C}$
+be left exact functors. Assume $\mathcal{A}$, $\mathcal{B}$ have
+enough injectives. The following are equivalent
+\begin{enumerate}
+\item $F(I)$ is right acyclic for $G$ for each injective object $I$
+of $\mathcal{A}$, and
+\item the canonical map
+\[
+t : R(G \circ F) \longrightarrow RG \circ RF.
+\]
+is isomorphism of functors from $D^{+}(\mathcal{A})$ to $D^{+}(\mathcal{C})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If (2) holds, then (1) follows by evaluating the isomorphism
+$t$ on $RF(I) = F(I)$. Conversely, assume (1) holds.
+Let $A^{\bullet}$ be a bounded below complex of $\mathcal{A}$.
+Choose an injective resolution $A^{\bullet} \to I^{\bullet}$.
+The map $t$ is given (see proof of
+\RefStmt{Lemma}{lemma-compose-derived-functors-general})
+by the maps
+\[
+R(G \circ F)(A^{\bullet}) =
+(G \circ F)(I^{\bullet}) =
+G(F(I^{\bullet}))) \to
+RG(F(I^{\bullet})) =
+RG(RF(A^{\bullet}))
+\]
+where the arrow is an isomorphism by
+\RefStmt{Lemma}{lemma-leray-acyclicity}.
+\end{proof}
+
+\begin{lemma}[Grothendieck spectral sequence; \StacksTag{015N}]\label{lemma-grothendieck-spectral-sequence}
+With assumptions as in \RefStmt{Lemma}{lemma-compose-derived-functors}
+and assuming the equivalent conditions (1) and (2) hold.
+Let $X$ be an object of $D^{+}(\mathcal{A})$.
+There exists a spectral sequence $(E_r, d_r)_{r \geq 0}$
+consisting of bigraded objects $E_r$ of $\mathcal{C}$ with
+$d_r$ of bidegree $(r, - r + 1)$ and with
+\[
+E_2^{p, q} = R^pG(H^q(RF(X)))
+\]
+Moreover, this spectral sequence is bounded, converges to
+$H^*(R(G \circ F)(X))$, and induces a finite filtration
+on each $H^n(R(G \circ F)(X))$.
+\end{lemma}
+
+\noindent
+For an object $A$ of $\mathcal{A}$ we get
+$E_2^{p, q} = R^pG(R^qF(A))$ converging to $R^{p + q}(G \circ F)(A)$.
+
+\begin{proof}
+We may represent $X$ by a bounded below complex $A^{\bullet}$.
+Choose an injective resolution $A^{\bullet} \to I^{\bullet}$.
+Choose a Cartan-Eilenberg resolution
+$F(I^{\bullet}) \to I^{\bullet, \bullet}$ using
+\RefStmt{Lemma}{lemma-cartan-eilenberg}.
+Apply the second spectral sequence of
+\RefStmt{Lemma}{lemma-two-ss-complex-functor}.
+\end{proof}

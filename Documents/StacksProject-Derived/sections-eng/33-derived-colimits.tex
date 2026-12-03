@@ -1,0 +1,285 @@
+\section{Derived colimits}
+\label{section-derived-colimit}
+
+\noindent
+In a triangulated category there is a notion of derived colimit.
+
+\begin{definition}[\StacksTag{090Z}]\label{definition-derived-colimit}
+Let $\mathcal{D}$ be a triangulated category.
+Let $(K_n, f_n)$ be a system of objects of $\mathcal{D}$.
+We say an object $K$ is a \emph{derived colimit}, or a
+\emph{homotopy colimit} of the system $(K_n)$ if
+the direct sum $\bigoplus K_n$ exists and there is a distinguished triangle
+\[
+\bigoplus K_n \to \bigoplus K_n \to K \to \bigoplus K_n[1]
+\]
+where the map $\bigoplus K_n \to \bigoplus K_n$ is given
+by $1 - f_n$ in degree $n$. If this is the
+case, then we sometimes indicate this by the notation
+$K = \text{hocolim} K_n$.
+\end{definition}
+
+\noindent
+By TR3 a derived colimit, if it exists, is unique up to (non-unique)
+isomorphism. Moreover, by TR1 a derived colimit of $K_n$ exists
+as soon as $\bigoplus K_n$ exists. The derived category $D(\textit{Ab})$
+of the category of abelian groups is an example of a triangulated
+category where all homotopy colimits exist.
+
+\medskip\noindent
+The nonuniqueness makes it hard to pin down the derived colimit. \StacksExtRef{0CQX}{In
+More on Algebra, Lemma~(Tag~\texttt{0CQX})}
+the reader finds an exact sequence
+\[
+0 \to R^1\lim \Hom(K_n, L[-1]) \to \Hom(\text{hocolim} K_n, L)
+\to \lim \Hom(K_n, L) \to 0
+\]
+describing the $\Hom$s out of a homotopy colimit in terms of the
+usual $\Hom$s.
+
+\begin{remark}[\StacksTag{0CRH}]\label{remark-uniqueness-derived-colimit}
+Let $\mathcal{D}$ be a triangulated category.
+Let $(K_n, f_n)$ be a system of objects of $\mathcal{D}$.
+We may think of a derived colimit as an object $K$
+of $\mathcal{D}$ endowed with morphisms $i_n : K_n \to K$
+such that $i_{n + 1} \circ f_n = i_n$ and such that there
+exists a morphism $c : K \to \bigoplus K_n[1]$ with the property that
+\[
+\bigoplus K_n \overto{1 - f_n} \bigoplus K_n \overto{i_n}
+K \overto{c} \bigoplus K_n[1]
+\]
+is a distinguished triangle. If $(K', i'_n, c')$ is a second
+derived colimit, then there exists an isomorphism
+$\varphi : K \to K'$ such that $\varphi \circ i_n = i'_n$ and
+$c' \circ \varphi = c$. The existence of $\varphi$ is
+TR3 and the fact that $\varphi$ is an isomorphism is
+\RefStmt{Lemma}{lemma-third-isomorphism-triangle}.
+\end{remark}
+
+\begin{remark}[\StacksTag{0CRI}]\label{remark-functoriality-derived-colimit}
+Let $\mathcal{D}$ be a triangulated category.
+Let $(a_n) : (K_n, f_n) \to (L_n, g_n)$ be a morphism of systems
+of objects of $\mathcal{D}$. Let $(K, i_n, c)$ be a derived
+colimit of the first system and let $(L, j_n, d)$ be a derived
+colimit of the second system with notation as in
+\RefStmt{Remark}{remark-uniqueness-derived-colimit}.
+Then there exists a morphism $a : K \to L$
+such that $a \circ i_n = j_n$ and $d \circ a = (a_n[1]) \circ c$.
+This follows from TR3 applied to the defining distinguished
+triangles.
+\end{remark}
+
+\begin{lemma}[\StacksTag{0CRJ}]\label{lemma-hocolim-subsequence}
+Let $\mathcal{D}$ be a triangulated category.
+Let $(K_n, f_n)$ be a system of objects of $\mathcal{D}$.
+Let $n_1 < n_2 < n_3 < \ldots$ be a sequence of integers.
+Assume $\bigoplus K_n$ and $\bigoplus K_{n_i}$ exist.
+Then there exists an isomorphism
+$\text{hocolim} K_{n_i} \to \text{hocolim} K_n$
+such that
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: K_n_i, hocolim K_n_i; K_n_i, hocolim K_n}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$K_{n_i}$};
+    \node (n0_1) at (2.90, 1.75) {$\text{hocolim} K_{n_i}$};
+    \node (n1_0) at (0.00, 0.00) {$K_{n_i}$};
+    \node (n1_1) at (2.90, 0.00) {$\text{hocolim} K_n$};
+    \draw[->] (n0_0) -- (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$\id$} (n1_0);
+    \draw[->] (n0_1) -- (n1_1);
+    \draw[->] (n1_0) -- (n1_1);
+  \end{tikzpicture}
+\end{diagramdisplay}
+commutes for all $i$.
+\end{lemma}
+
+\begin{proof}
+Let $g_i : K_{n_i} \to K_{n_{i + 1}}$ be the composition
+$f_{n_{i + 1} - 1} \circ \ldots \circ f_{n_i}$.
+We construct commutative diagrams
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: _i K_n_i, _i K_n_i; _n K_n, _n K_n}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$\bigoplus\nolimits_i K_{n_i}$};
+    \node (n0_1) at (3.26, 1.75) {$\bigoplus\nolimits_i K_{n_i}$};
+    \node (n1_0) at (0.00, 0.00) {$\bigoplus\nolimits_n K_n$};
+    \node (n1_1) at (3.26, 0.00) {$\bigoplus\nolimits_n K_n$};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$1 - g_i$} (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$b$} (n1_0);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$a$} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$1 - f_n$} (n1_1);
+  \end{tikzpicture}
+\end{diagramdisplay}
+as follows. Let $a_i = a|_{K_{n_i}}$ be the inclusion of $K_{n_i}$
+into the direct sum. In other words, $a$ is the natural inclusion.
+Let $b_i = b|_{K_{n_i}}$ be the map
+\[
+K_{n_i}
+\overto{1,\ f_{n_i},\ f_{n_i + 1} \circ f_{n_i},
+\ \ldots,\ f_{n_{i + 1} - 2} \circ \ldots \circ f_{n_i}}
+K_{n_i} \oplus K_{n_i + 1} \oplus \ldots \oplus K_{n_{i + 1} - 1}
+\]
+If $n_{i - 1} < j \leq n_i$, then we let $c_j = c|_{K_j}$
+be the map
+\[
+K_j \overto{f_{n_i - 1} \circ \ldots \circ f_j} K_{n_i}
+\]
+We let $d_j = d|_{K_j}$ be zero if $j \not = n_i$ for any $i$
+and we let $d_{n_i}$ be the natural inclusion of $K_{n_i}$
+into the direct sum. In other words, $d$ is the natural projection.
+By TR3 these diagrams define morphisms
+\[
+\varphi : \text{hocolim} K_{n_i} \to \text{hocolim} K_n
+\quad\text{and}\quad
+\psi : \text{hocolim} K_n \to \text{hocolim} K_{n_i}
+\]
+Since $c \circ a$ and $d \circ b$ are the identity maps we see that
+$\varphi \circ \psi$ is an isomorphism by
+\RefStmt{Lemma}{lemma-third-isomorphism-triangle}.
+The other way around we get the morphisms $a \circ c$ and $b \circ d$.
+Consider the morphism
+$h = (h_j) : \bigoplus K_n \to \bigoplus K_n$ given by
+the rule: for $n_{i - 1} < j < n_i$ we set
+\[
+h_j : K_j
+\overto{1,\ f_j,\ f_{j + 1} \circ f_j,
+\ \ldots,\ f_{n_i - 1} \circ \ldots \circ f_j}
+K_j \oplus \ldots \oplus K_{n_i}
+\]
+Then the reader verifies that $(1 - f) \circ h = \id - a \circ c$
+and $h \circ (1 - f) = \id - b \circ d$. This means that
+$\id - \psi \circ \varphi$ has square zero by
+\RefStmt{Lemma}{lemma-third-map-square-zero} (small argument omitted).
+In other words, $\psi \circ \varphi$ differs from the identity
+by a nilpotent endomorphism, hence is an isomorphism. Thus
+$\varphi$ and $\psi$ are isomorphisms as desired.
+\end{proof}
+
+\begin{lemma}[\StacksTag{0A5L}]\label{lemma-direct-sums}
+Let $\mathcal{A}$ be an abelian category.
+If $\mathcal{A}$ has exact countable direct sums, then
+$D(\mathcal{A})$ has countable direct sums. In fact given
+a collection of complexes $K_i^{\bullet}$ indexed by a countable
+index set $I$ the termwise direct sum $\bigoplus K_i^{\bullet}$
+is the direct sum of $K_i^{\bullet}$ in $D(\mathcal{A})$.
+\end{lemma}
+
+\begin{proof}
+Let $L^{\bullet}$ be a complex. Suppose given maps
+$\alpha_i : K_i^{\bullet} \to L^{\bullet}$ in $D(\mathcal{A})$.
+This means there exist quasi-isomorphisms
+$s_i : M_i^{\bullet} \to K_i^{\bullet}$
+of complexes and maps of complexes $f_i : M_i^{\bullet} \to L^{\bullet}$
+such that $\alpha_i = f_is_i^{-1}$. By assumption the map of complexes
+\[
+s : \bigoplus M_i^{\bullet} \longrightarrow \bigoplus K_i^{\bullet}
+\]
+is a quasi-isomorphism. Hence setting $f = \bigoplus f_i$ we see that
+$\alpha = fs^{-1}$ is a map in $D(\mathcal{A})$ whose composition
+with the coprojection $K_i^{\bullet} \to \bigoplus K_i^{\bullet}$ is $\alpha_i$.
+We omit the verification that $\alpha$ is unique.
+\end{proof}
+
+\begin{lemma}[\StacksTag{093W}]\label{lemma-compute-colimit}
+Let $\mathcal{A}$ be an abelian category. Assume colimits over $\mathbf{N}$
+exist and are exact. Then countable direct sums exists and are exact.
+Moreover, if $(A_n, f_n)$ is a system over $\mathbf{N}$, then there is
+a short exact sequence
+\[
+0 \to \bigoplus A_n \to \bigoplus A_n \to \colim A_n \to 0
+\]
+where the first map in degree $n$ is given by $1 - f_n$.
+\end{lemma}
+
+\begin{proof}
+The first statement follows from
+$\bigoplus A_n = \colim (A_1 \oplus \ldots \oplus A_n)$.
+For the second, note that for each $n$ we have the short exact sequence
+\[
+0 \to
+A_1 \oplus \ldots \oplus A_{n - 1} \to
+A_1 \oplus \ldots \oplus A_n \to A_n \to 0
+\]
+where the first map is given by the maps $1 - f_i$ and the
+second map is the sum of the transition maps.
+Take the colimit to get the sequence of the lemma.
+\end{proof}
+
+\begin{lemma}[\StacksTag{0949}]\label{lemma-colim-hocolim}
+Let $\mathcal{A}$ be an abelian category. Let $L_n^{\bullet}$
+be a system of complexes of $\mathcal{A}$. Assume
+colimits over $\mathbf{N}$ exist and are exact in $\mathcal{A}$.
+Then the termwise
+colimit $L^{\bullet} = \colim L_n^{\bullet}$ is a homotopy colimit of the
+system in $D(\mathcal{A})$.
+\end{lemma}
+
+\begin{proof}
+We have an exact sequence of complexes
+\[
+0 \to \bigoplus L_n^{\bullet} \to \bigoplus L_n^{\bullet} \to L^{\bullet} \to 0
+\]
+by \RefStmt{Lemma}{lemma-compute-colimit}.
+The direct sums are direct sums in $D(\mathcal{A})$ by
+\RefStmt{Lemma}{lemma-direct-sums}.
+Thus the result follows from the definition
+of derived colimits in
+\RefStmt{Definition}{definition-derived-colimit}
+and the fact that a short exact sequence of complexes
+gives a distinguished triangle
+(\RefStmt{Lemma}{lemma-derived-canonical-delta-functor}).
+\end{proof}
+
+\begin{lemma}[\StacksTag{0CRK}]\label{lemma-cohomology-of-hocolim}
+Let $\mathcal{D}$ be a triangulated category having countable
+direct sums. Let $\mathcal{A}$ be an abelian category with exact
+colimits over $\mathbf{N}$.
+Let $H : \mathcal{D} \to \mathcal{A}$ be a homological functor
+commuting with countable direct sums.
+Then $H(\text{hocolim} K_n) = \colim H(K_n)$
+for any system of objects of $\mathcal{D}$.
+\end{lemma}
+
+\begin{proof}
+Write $K = \text{hocolim} K_n$. Apply $H$ to the defining
+distinguished triangle to get
+\[
+\bigoplus H(K_n) \to \bigoplus H(K_n)
+\to H(K) \to
+\bigoplus H(K_n[1]) \to \bigoplus H(K_n[1])
+\]
+where the first map is given by $1 - H(f_n)$ and the last map
+is given by $1 - H(f_n[1])$.
+Apply \RefStmt{Lemma}{lemma-compute-colimit} to see that this proves the lemma.
+\end{proof}
+
+\noindent
+The following lemma tells us that taking maps out of a compact
+object (to be defined later) commutes with derived colimits.
+
+\begin{lemma}[\StacksTag{094A}]\label{lemma-commutes-with-countable-sums}
+Let $\mathcal{D}$ be a triangulated category with countable direct sums.
+Let $K \in \mathcal{D}$ be an object such that for every
+countable set of objects $E_n \in \mathcal{D}$ the canonical map
+\[
+\bigoplus \Hom_{\mathcal{D}}(K, E_n)
+\longrightarrow
+\Hom_{\mathcal{D}}(K, \bigoplus E_n)
+\]
+is a bijection. Then, given any system $L_n$ of $\mathcal{D}$ over
+$\mathbf{N}$ whose derived colimit $L = \text{hocolim} L_n$
+exists we have that
+\[
+\colim \Hom_{\mathcal{D}}(K, L_n) \longrightarrow \Hom_{\mathcal{D}}(K, L)
+\]
+is a bijection.
+\end{lemma}
+
+\begin{proof}
+By \RefStmt{Lemma}{lemma-representable-homological}, this is a particular case
+of \RefStmt{Lemma}{lemma-cohomology-of-hocolim}.
+\end{proof}

@@ -1,0 +1,855 @@
+\section{Cones and termwise split sequences}
+\label{section-cones}
+
+\noindent
+Let $\mathcal{A}$ be an additive category, and let
+$K(\mathcal{A})$ denote the category of complexes of
+$\mathcal{A}$ with morphisms given by morphisms of
+complexes up to homotopy. Note that the shift functors
+$[n]$ on complexes, see
+\StacksExtRef{011G}{Homology, Definition~(Tag~\texttt{011G})},
+give rise to functors $[n] : K(\mathcal{A}) \to K(\mathcal{A})$
+such that $[n] \circ [m] = [n + m]$ and $[0] = \id$.
+
+\begin{definition}[\StacksTag{014E}]\label{definition-cone}
+Let $\mathcal{A}$ be an additive category.
+Let $f : K^{\bullet} \to L^{\bullet}$ be a morphism of
+complexes of $\mathcal{A}$. The \emph{cone} of $f$
+is the complex $C(f)^{\bullet}$ given by
+$C(f)^n = L^n \oplus K^{n + 1}$ and
+differential
+\[
+d_{C(f)}^n =
+\left(
+\begin{matrix}
+d^n_L & f^{n + 1} \\
+0 & -d_K^{n + 1}
+\end{matrix}
+\right)
+\]
+It comes equipped with canonical morphisms of complexes
+$i : L^{\bullet} \to C(f)^{\bullet}$ and $p : C(f)^{\bullet} \to K^{\bullet}[1]$
+induced by the obvious maps $L^n \to C(f)^n \to K^{n + 1}$.
+\end{definition}
+
+\noindent
+In other words $(K, L, C(f), f, i, p)$ forms a triangle:
+\[
+K^{\bullet} \to L^{\bullet} \to C(f)^{\bullet} \to K^{\bullet}[1]
+\]
+The formation of this triangle is
+functorial in the following sense.
+
+\begin{lemma}[\StacksTag{014F}]\label{lemma-functorial-cone}
+Suppose that
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: K_1^*, L_1^*; K_2^*, L_2^*}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$K_1^{\bullet}$};
+    \node (n0_1) at (2.42, 1.75) {$L_1^{\bullet}$};
+    \node (n1_0) at (0.00, 0.00) {$K_2^{\bullet}$};
+    \node (n1_1) at (2.42, 0.00) {$L_2^{\bullet}$};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f_1$} (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$a$} (n1_0);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$b$} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$f_2$} (n1_1);
+  \end{tikzpicture}
+\end{diagramdisplay}
+is a diagram of morphisms of complexes which is commutative
+up to homotopy. Then there exists a morphism
+$c : C(f_1)^{\bullet} \to C(f_2)^{\bullet}$ which gives rise to
+a morphism of triangles
+$(a, b, c) : (K_1^{\bullet}, L_1^{\bullet}, C(f_1)^{\bullet}, f_1, i_1, p_1)
+\to
+(K_2^{\bullet}, L_2^{\bullet}, C(f_2)^{\bullet}, f_2, i_2, p_2)$
+of $K(\mathcal{A})$.
+\end{lemma}
+
+\begin{proof}
+Let $h^n : K_1^n \to L_2^{n - 1}$ be a family of morphisms such that
+$b \circ f_1 - f_2 \circ a= d \circ h + h \circ d$.
+Define $c^n$ by the matrix
+\[
+c^n =
+\left(
+\begin{matrix}
+b^n & h^{n + 1} \\
+0 & a^{n + 1}
+\end{matrix}
+\right) :
+L_1^n \oplus K_1^{n + 1} \to L_2^n \oplus K_2^{n + 1}
+\]
+A matrix computation show that $c$ is a morphism of complexes.
+It is trivial that $c \circ i_1 = i_2 \circ b$, and it is
+trivial also to check that $p_2 \circ c = a \circ p_1$.
+\end{proof}
+
+\noindent
+Note that the morphism $c : C(f_1)^{\bullet} \to C(f_2)^{\bullet}$
+constructed in the
+proof of \RefStmt{Lemma}{lemma-functorial-cone} in general depends on the
+chosen homotopy $h$ between $f_2 \circ a$ and $b \circ f_1$.
+
+\begin{lemma}[\StacksTag{08RI}]\label{lemma-map-from-cone}
+Suppose that $f: K^{\bullet} \to L^{\bullet}$ and $g : L^{\bullet} \to M^{\bullet}$
+are morphisms of complexes such that $g \circ f$ is homotopic to zero.
+Then
+\begin{enumerate}
+\item $g$ factors through a morphism $C(f)^{\bullet} \to M^{\bullet}$, and
+\item $f$ factors through a morphism $K^{\bullet} \to C(g)^{\bullet}[-1]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The assumptions say that the diagram
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: K^*, L^*; 0, M^*}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$K^{\bullet}$};
+    \node (n0_1) at (2.15, 1.75) {$L^{\bullet}$};
+    \node (n1_0) at (0.00, 0.00) {$0$};
+    \node (n1_1) at (2.15, 0.00) {$M^{\bullet}$};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f$} (n0_1);
+    \draw[->] (n0_0) -- (n1_0);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$g$} (n1_1);
+    \draw[->] (n1_0) -- (n1_1);
+  \end{tikzpicture}
+\end{diagramdisplay}
+commutes up to homotopy.
+Since the cone on $0 \to M^{\bullet}$ is $M^{\bullet}$ the
+map $C(f)^{\bullet} \to C(0 \to M^{\bullet}) = M^{\bullet}$
+of \RefStmt{Lemma}{lemma-functorial-cone}
+is the map in (1). The cone on $K^{\bullet} \to 0$ is
+$K^{\bullet}[1]$ and applying \RefStmt{Lemma}{lemma-functorial-cone}
+gives a map $K^{\bullet}[1] \to C(g)^{\bullet}$. Applying
+$[-1]$ we obtain the map in (2).
+\end{proof}
+
+\noindent
+Note that the morphisms $C(f)^{\bullet} \to M^{\bullet}$ and
+$K^{\bullet} \to C(g)^{\bullet}[-1]$ constructed in the proof
+of \RefStmt{Lemma}{lemma-map-from-cone} in general depend on the
+chosen homotopy.
+
+\begin{definition}[\StacksTag{014G}]\label{definition-termwise-split-map}
+Let $\mathcal{A}$ be an additive category.
+A \emph{termwise split injection $\alpha : A^{\bullet} \to B^{\bullet}$}
+is a morphism of complexes such that each $A^n \to B^n$
+is isomorphic to the inclusion of a direct summand.
+A \emph{termwise split surjection $\beta : B^{\bullet} \to C^{\bullet}$}
+is a morphism of complexes such that each $B^n \to C^n$
+is isomorphic to the projection onto a direct summand.
+\end{definition}
+
+\begin{lemma}[\StacksTag{014H}]\label{lemma-make-commute-map}
+Let $\mathcal{A}$ be an additive category.
+Let
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: A^*, B^*; C^*, D^*}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$A^{\bullet}$};
+    \node (n0_1) at (2.15, 1.75) {$B^{\bullet}$};
+    \node (n1_0) at (0.00, 0.00) {$C^{\bullet}$};
+    \node (n1_1) at (2.15, 0.00) {$D^{\bullet}$};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f$} (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$a$} (n1_0);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$b$} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$g$} (n1_1);
+  \end{tikzpicture}
+\end{diagramdisplay}
+be a diagram of morphisms of complexes commuting up to homotopy.
+If $f$ is a termwise split injection, then $b$ is homotopic to a
+morphism which makes the diagram commute.
+If $g$ is a termwise split surjection, then $a$ is homotopic to a
+morphism which makes the diagram commute.
+\end{lemma}
+
+\begin{proof}
+Let $h^n : A^n \to D^{n - 1}$ be a collection of morphisms
+such that $bf - ga = dh + hd$. Suppose that $\pi^n : B^n \to A^n$
+are morphisms splitting the morphisms $f^n$.
+Take $b' = b - dh\pi - h\pi d$.
+Suppose $s^n : D^n \to C^n$ are morphisms splitting the morphisms
+$g^n : C^n \to D^n$. Take $a' = a + dsh + shd$.
+Computations omitted.
+\end{proof}
+
+\noindent
+The following lemma can be used to replace a morphism of complexes
+by a morphism where in each degree the map is the injection of a
+direct summand.
+
+\begin{lemma}[\StacksTag{013N}]\label{lemma-make-injective}
+Let $\mathcal{A}$ be an additive category.
+Let $\alpha : K^{\bullet} \to L^{\bullet}$ be a morphism
+of complexes of $\mathcal{A}$.
+There exists a factorization
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: K^*, ~L^*, L^*}
+  ]
+    \node (n0_0) at (0.00, 0.00) {$K^{\bullet}$};
+    \node (n0_1) at (2.56, 0.00) {$\tilde L^{\bullet}$};
+    \node (n0_2) at (4.73, 0.00) {$L^{\bullet}$};
+    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$\tilde \alpha$} (n0_1);
+    \draw[->] (n0_0) to[bend right=24] node[auto, swap, font=\scriptsize] {$\alpha$} (n0_2);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$\pi$} (n0_2);
+  \end{tikzpicture}
+\end{diagramdisplay}
+such that
+\begin{enumerate}
+\item $\tilde \alpha$ is a termwise split injection (see
+\RefStmt{Definition}{definition-termwise-split-map}),
+\item there is a map of complexes $s : L^{\bullet} \to \tilde L^{\bullet}$
+such that $\pi \circ s = \id_{L^{\bullet}}$ and such that
+$s \circ \pi$ is homotopic to $\id_{\tilde L^{\bullet}}$.
+\end{enumerate}
+Moreover, if both $K^{\bullet}$ and $L^{\bullet}$ are in
+$K^{+}(\mathcal{A})$, $K^{-}(\mathcal{A})$, or $K^b(\mathcal{A})$,
+then so is $\tilde L^{\bullet}$.
+\end{lemma}
+
+\begin{proof}
+We set
+\[
+\tilde L^n = L^n \oplus K^n \oplus K^{n + 1}
+\]
+and we define
+\[
+d^n_{\tilde L} =
+\left(
+\begin{matrix}
+d^n_L & 0 & 0 \\
+0 & d^n_K & \id_{K^{n + 1}} \\
+0 & 0 & -d^{n + 1}_K
+\end{matrix}
+\right)
+\]
+In other words, $\tilde L^{\bullet} = L^{\bullet} \oplus C(1_{K^{\bullet}})$.
+Moreover, we set
+\[
+\tilde \alpha =
+\left(
+\begin{matrix}
+\alpha \\
+\id_{K^n} \\
+0
+\end{matrix}
+\right)
+\]
+which is clearly a split injection. It is also clear that it defines a morphism
+of complexes. We define
+\[
+\pi =
+\left(
+\begin{matrix}
+\id_{L^n} &
+0 &
+0
+\end{matrix}
+\right)
+\]
+so that clearly $\pi \circ \tilde \alpha = \alpha$. We set
+\[
+s =
+\left(
+\begin{matrix}
+\id_{L^n} \\
+0 \\
+0
+\end{matrix}
+\right)
+\]
+so that $\pi \circ s = \id_{L^{\bullet}}$. Finally,
+let $h^n : \tilde L^n \to \tilde L^{n - 1}$ be the map
+which maps the summand $K^n$ of $\tilde L^n$ via the identity morphism
+to the summand $K^n$ of $\tilde L^{n - 1}$. Then it is a trivial matter
+(see computations in remark below) to prove that
+\[
+\id_{\tilde L^{\bullet}} - s \circ \pi
+=
+d \circ h + h \circ d
+\]
+which finishes the proof of the lemma.
+\end{proof}
+
+\begin{remark}[\StacksTag{013O}]\label{remark-compute-modules}
+To see the last displayed equality in the proof above we can argue
+with elements as follows. We have
+$s\pi(l, k, k^{+}) = (l, 0, 0)$.
+Hence the morphism of the left hand side maps
+$(l, k, k^{+})$ to $(0, k, k^{+})$.
+On the other hand $h(l, k, k^{+}) = (0, 0, k)$ and
+$d(l, k, k^{+}) = (dl, dk + k^{+}, -dk^{+})$.
+Hence $(dh + hd)(l, k, k^{+}) =
+d(0, 0, k) + h(dl, dk + k^{+}, -dk^{+}) =
+(0, k, -dk) + (0, 0, dk + k^{+}) = (0, k, k^{+})$
+as desired.
+\end{remark}
+
+\begin{lemma}[\StacksTag{0642}]\label{lemma-make-surjective}
+Let $\mathcal{A}$ be an additive category.
+Let $\alpha : K^{\bullet} \to L^{\bullet}$ be a morphism
+of complexes of $\mathcal{A}$.
+There exists a factorization
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: K^*, ~K^*, L^*}
+  ]
+    \node (n0_0) at (0.00, 0.00) {$K^{\bullet}$};
+    \node (n0_1) at (2.17, 0.00) {$\tilde K^{\bullet}$};
+    \node (n0_2) at (4.73, 0.00) {$L^{\bullet}$};
+    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$i$} (n0_1);
+    \draw[->] (n0_0) to[bend right=24] node[auto, swap, font=\scriptsize] {$\alpha$} (n0_2);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$\tilde \alpha$} (n0_2);
+  \end{tikzpicture}
+\end{diagramdisplay}
+such that
+\begin{enumerate}
+\item $\tilde \alpha$ is a termwise split surjection (see
+\RefStmt{Definition}{definition-termwise-split-map}),
+\item there is a map of complexes $s : \tilde K^{\bullet} \to K^{\bullet}$
+such that $s \circ i = \id_{K^{\bullet}}$ and such that
+$i \circ s$ is homotopic to $\id_{\tilde K^{\bullet}}$.
+\end{enumerate}
+Moreover, if both $K^{\bullet}$ and $L^{\bullet}$ are in
+$K^{+}(\mathcal{A})$, $K^{-}(\mathcal{A})$, or $K^b(\mathcal{A})$,
+then so is $\tilde K^{\bullet}$.
+\end{lemma}
+
+\begin{proof}
+Dual to \RefStmt{Lemma}{lemma-make-injective}.
+Take
+\[
+\tilde K^n = K^n \oplus L^{n - 1} \oplus L^n
+\]
+and we define
+\[
+d^n_{\tilde K} =
+\left(
+\begin{matrix}
+d^n_K & 0 & 0 \\
+0 & - d^{n - 1}_L & \id_{L^n} \\
+0 & 0 & d^n_L
+\end{matrix}
+\right)
+\]
+in other words $\tilde K^{\bullet} = K^{\bullet} \oplus C(1_{L^{\bullet}[-1]})$.
+Moreover, we set
+\[
+\tilde \alpha =
+\left(
+\begin{matrix}
+\alpha &
+0 &
+\id_{L^n}
+\end{matrix}
+\right)
+\]
+which is clearly a split surjection. It is also clear that it defines a
+morphism of complexes. We define
+\[
+i =
+\left(
+\begin{matrix}
+\id_{K^n} \\
+0 \\
+0
+\end{matrix}
+\right)
+\]
+so that clearly $\tilde \alpha \circ i = \alpha$. We set
+\[
+s =
+\left(
+\begin{matrix}
+\id_{K^n} &
+0 &
+0
+\end{matrix}
+\right)
+\]
+so that $s \circ i = \id_{K^{\bullet}}$. Finally,
+let $h^n : \tilde K^n \to \tilde K^{n - 1}$ be the map
+which maps the summand $L^{n - 1}$ of $\tilde K^n$ via the identity morphism
+to the summand $L^{n - 1}$ of $\tilde K^{n - 1}$. Then it is a trivial matter
+to prove that
+\[
+\id_{\tilde K^{\bullet}} - i \circ s
+=
+d \circ h + h \circ d
+\]
+which finishes the proof of the lemma.
+\end{proof}
+
+\begin{definition}[\StacksTag{014I}]\label{definition-split-ses}
+Let $\mathcal{A}$ be an additive category.
+A \emph{termwise split exact sequence of complexes of $\mathcal{A}$}
+is a complex of complexes
+\[
+0 \to
+A^{\bullet} \overto{\alpha}
+B^{\bullet} \overto{\beta}
+C^{\bullet} \to 0
+\]
+together with given direct sum decompositions
+$B^n = A^n \oplus C^n$
+compatible with $\alpha^n$ and $\beta^n$.
+We often write $s^n : C^n \to B^n$ and $\pi^n : B^n \to A^n$
+for the maps induced by the direct sum decompositions.
+\StacksExtRef{011J}{According to
+Homology, Lemma~(Tag~\texttt{011J})}
+we get an associated morphism of complexes
+\[
+\delta : C^{\bullet} \longrightarrow A^{\bullet}[1]
+\]
+which in degree $n$ is the map $\pi^{n + 1} \circ d_B^n \circ s^n$.
+In other words
+$(A^{\bullet}, B^{\bullet}, C^{\bullet}, \alpha, \beta, \delta)$
+forms a triangle
+\[
+A^{\bullet} \to B^{\bullet} \to C^{\bullet} \to A^{\bullet}[1]
+\]
+This will be the \emph{triangle associated to the termwise
+split sequence of complexes}.
+\end{definition}
+
+\begin{lemma}[\StacksTag{05SS}]\label{lemma-triangle-independent-splittings}
+Let $\mathcal{A}$ be an additive category. Let
+$0 \to A^{\bullet} \to B^{\bullet} \to C^{\bullet} \to 0$
+be termwise split exact sequences as in
+\RefStmt{Definition}{definition-split-ses}.
+Let $(\pi')^n$, $(s')^n$ be a second collection of splittings.
+Denote $\delta' : C^{\bullet} \longrightarrow A^{\bullet}[1]$ the
+morphism associated to this second set of splittings.
+Then
+\[
+(1, 1, 1) :
+(A^{\bullet}, B^{\bullet}, C^{\bullet}, \alpha, \beta, \delta)
+\longrightarrow
+(A^{\bullet}, B^{\bullet}, C^{\bullet}, \alpha, \beta, \delta')
+\]
+is an isomorphism of triangles in $K(\mathcal{A})$.
+\end{lemma}
+
+\begin{proof}
+The statement simply means that $\delta$ and $\delta'$ are
+homotopic maps of complexes. \StacksExtRef{011L}{This is
+Homology, Lemma~(Tag~\texttt{011L})}.
+\end{proof}
+
+\begin{remark}[\StacksTag{014J}]\label{remark-make-commute}
+Let $\mathcal{A}$ be an additive category.
+Let $0 \to A_i^{\bullet} \to B_i^{\bullet} \to C_i^{\bullet} \to 0$, $i = 1, 2$
+be termwise split exact sequences. Suppose that
+$a : A_1^{\bullet} \to A_2^{\bullet}$,
+$b : B_1^{\bullet} \to B_2^{\bullet}$, and
+$c : C_1^{\bullet} \to C_2^{\bullet}$ are morphisms of complexes
+such that
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: A_1^*, B_1^*, C_1^*; A_2^*, B_2^*, C_2^*}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$A_1^{\bullet}$};
+    \node (n0_1) at (2.33, 1.75) {$B_1^{\bullet}$};
+    \node (n0_2) at (4.65, 1.75) {$C_1^{\bullet}$};
+    \node (n1_0) at (0.00, 0.00) {$A_2^{\bullet}$};
+    \node (n1_1) at (2.33, 0.00) {$B_2^{\bullet}$};
+    \node (n1_2) at (4.65, 0.00) {$C_2^{\bullet}$};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$a$} (n1_0);
+    \draw[->] (n0_0) -- (n0_1);
+    \draw[->] (n0_1) -- (n0_2);
+    \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {$b$} (n1_1);
+    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {$c$} (n1_2);
+    \draw[->] (n1_0) -- (n1_1);
+    \draw[->] (n1_1) -- (n1_2);
+  \end{tikzpicture}
+\end{diagramdisplay}
+commutes in $K(\mathcal{A})$. In general, there does \textbf{not} exist
+a morphism $b' : B_1^{\bullet} \to B_2^{\bullet}$ which is homotopic to $b$
+such that the diagram above commutes in the category of complexes.
+Namely, consider
+Examples, Equation \StacksExtRef{087K}{(Tag~\texttt{087K})}.
+If we could replace the middle map there by a homotopic one such that
+the diagram commutes, then we would have additivity of traces which we do not.
+\end{remark}
+
+\begin{lemma}[\StacksTag{086L}]\label{lemma-nilpotent}
+Let $\mathcal{A}$ be an additive category.
+Let $0 \to A_i^{\bullet} \to B_i^{\bullet} \to C_i^{\bullet} \to 0$, $i = 1, 2, 3$
+be termwise split exact sequences of complexes. Let
+$b : B_1^{\bullet} \to B_2^{\bullet}$ and $b' : B_2^{\bullet} \to B_3^{\bullet}$
+be morphisms of complexes such that
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: A_1^*, B_1^*, C_1^*; A_2^*, B_2^*, C_2^*}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$A_1^{\bullet}$};
+    \node (n0_1) at (2.33, 1.75) {$B_1^{\bullet}$};
+    \node (n0_2) at (4.65, 1.75) {$C_1^{\bullet}$};
+    \node (n1_0) at (0.00, 0.00) {$A_2^{\bullet}$};
+    \node (n1_1) at (2.33, 0.00) {$B_2^{\bullet}$};
+    \node (n1_2) at (4.65, 0.00) {$C_2^{\bullet}$};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$0$} (n1_0);
+    \draw[->] (n0_0) -- (n0_1);
+    \draw[->] (n0_1) -- (n0_2);
+    \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {$b$} (n1_1);
+    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {$0$} (n1_2);
+    \draw[->] (n1_0) -- (n1_1);
+    \draw[->] (n1_1) -- (n1_2);
+  \end{tikzpicture}
+\end{diagramdisplay}
+commute in $K(\mathcal{A})$. Then $b' \circ b = 0$ in $K(\mathcal{A})$.
+\end{lemma}
+
+\begin{proof}
+By \RefStmt{Lemma}{lemma-make-commute-map} we can replace $b$ and $b'$ by homotopic
+maps such that the right square of the left diagram commutes and the
+left square of the right diagram commutes. In other words, we have
+$\ImOp(b^n) \subset \ImOp(A_2^n \to B_2^n)$ and
+$\Ker((b')^n) \supset \ImOp(A_2^n \to B_2^n)$.
+Then $b' \circ b = 0$ as a map of complexes.
+\end{proof}
+
+\begin{lemma}[\StacksTag{014K}]\label{lemma-third-isomorphism}
+Let $\mathcal{A}$ be an additive category.
+Let $f_1 : K_1^{\bullet} \to L_1^{\bullet}$ and
+$f_2 : K_2^{\bullet} \to L_2^{\bullet}$ be morphisms of complexes.
+Let
+\[
+(a, b, c) :
+(K_1^{\bullet}, L_1^{\bullet}, C(f_1)^{\bullet}, f_1, i_1, p_1)
+\longrightarrow
+(K_2^{\bullet}, L_2^{\bullet}, C(f_2)^{\bullet}, f_2, i_2, p_2)
+\]
+be any morphism of triangles of $K(\mathcal{A})$.
+If $a$ and $b$ are homotopy equivalences then so is $c$.
+\end{lemma}
+
+\begin{proof}
+Let $a^{-1} : K_2^{\bullet} \to K_1^{\bullet}$ be a morphism of complexes which
+is inverse to $a$ in $K(\mathcal{A})$.
+Let $b^{-1} : L_2^{\bullet} \to L_1^{\bullet}$ be a morphism of complexes which
+is inverse to $b$ in $K(\mathcal{A})$.
+Let $c' : C(f_2)^{\bullet} \to C(f_1)^{\bullet}$
+be the morphism from \RefStmt{Lemma}{lemma-functorial-cone} applied
+to $f_1 \circ a^{-1} = b^{-1} \circ f_2$. If we can show that
+$c \circ c'$ and $c' \circ c$ are isomorphisms in $K(\mathcal{A})$
+then we win. Hence it suffices to prove the following: Given
+a morphism of triangles
+$(1, 1, c) : (K^{\bullet}, L^{\bullet}, C(f)^{\bullet}, f, i, p)$
+in $K(\mathcal{A})$ the morphism $c$ is an isomorphism in $K(\mathcal{A})$.
+By assumption the two squares in the diagram
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: L^*, C(f)^*, K^*[1]; L^*, C(f)^*, K^*[1]}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$L^{\bullet}$};
+    \node (n0_1) at (2.31, 1.75) {$C(f)^{\bullet}$};
+    \node (n0_2) at (4.78, 1.75) {$K^{\bullet}[1]$};
+    \node (n1_0) at (0.00, 0.00) {$L^{\bullet}$};
+    \node (n1_1) at (2.31, 0.00) {$C(f)^{\bullet}$};
+    \node (n1_2) at (4.78, 0.00) {$K^{\bullet}[1]$};
+    \draw[->] (n0_0) -- (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$1$} (n1_0);
+    \draw[->] (n0_1) -- (n0_2);
+    \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {$c$} (n1_1);
+    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {$1$} (n1_2);
+    \draw[->] (n1_0) -- (n1_1);
+    \draw[->] (n1_1) -- (n1_2);
+  \end{tikzpicture}
+\end{diagramdisplay}
+commute up to homotopy. By construction of $C(f)^{\bullet}$ the rows
+form termwise split sequences of complexes. Thus we see that
+$(c - 1)^2 = 0$ in $K(\mathcal{A})$ by \RefStmt{Lemma}{lemma-nilpotent}.
+Hence $c$ is an isomorphism in $K(\mathcal{A})$ with inverse $2 - c$.
+\end{proof}
+
+\noindent
+Hence if $a$ and $b$ are homotopy equivalences then
+the resulting morphism of triangles is an isomorphism of triangles
+in $K(\mathcal{A})$.
+It turns out that the collection of triangles of $K(\mathcal{A})$
+given by cones and the collection of triangles of $K(\mathcal{A})$
+given by termwise split sequences of complexes are the same
+up to isomorphisms, at least up to sign!
+
+\begin{lemma}[\StacksTag{014L}]\label{lemma-the-same-up-to-isomorphisms}
+Let $\mathcal{A}$ be an additive category.
+\begin{enumerate}
+\item Given a termwise split sequence of complexes
+$(\alpha : A^{\bullet} \to B^{\bullet},
+\beta : B^{\bullet} \to C^{\bullet}, s^n, \pi^n)$
+there exists a homotopy equivalence $C(\alpha)^{\bullet} \to C^{\bullet}$
+such that the diagram
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: A^*, B^*, C(alpha)^*, A^*[1]; A^*, B^*, C^*, A^*[1]}
+  ]
+    \node (n0_0) at (0.00, 1.55) {$A^{\bullet}$};
+    \node (n0_1) at (2.15, 1.55) {$B^{\bullet}$};
+    \node (n0_2) at (4.75, 1.55) {$C(\alpha)^{\bullet}$};
+    \node (n0_3) at (7.81, 1.55) {$A^{\bullet}[1]$};
+    \node (n1_0) at (0.00, 0.00) {$A^{\bullet}$};
+    \node (n1_1) at (2.15, 0.00) {$B^{\bullet}$};
+    \node (n1_2) at (4.75, 0.00) {$C^{\bullet}$};
+    \node (n1_3) at (7.81, 0.00) {$A^{\bullet}[1]$};
+    \draw[->] (n0_0) -- (n0_1);
+    \draw[->] (n0_0) -- (n1_0);
+    \draw[->] (n0_1) -- (n1_1);
+    \draw[->] (n0_1) -- (n0_2);
+    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {$-p$} (n0_3);
+    \draw[->] (n0_2) -- (n1_2);
+    \draw[->] (n0_3) -- (n1_3);
+    \draw[->] (n1_0) -- (n1_1);
+    \draw[->] (n1_1) -- (n1_2);
+    \draw[->] (n1_2) -- node[auto, font=\scriptsize] {$\delta$} (n1_3);
+  \end{tikzpicture}
+\end{diagramdisplay}
+defines an isomorphism of triangles in $K(\mathcal{A})$.
+\item Given a morphism of complexes $f : K^{\bullet} \to L^{\bullet}$
+there exists an isomorphism of triangles
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: K^*, ~L^*, M^*, K^*[1]; K^*, L^*, C(f)^*, K^*[1]}
+  ]
+    \node (n0_0) at (0.00, 1.55) {$K^{\bullet}$};
+    \node (n0_1) at (2.17, 1.55) {$\tilde L^{\bullet}$};
+    \node (n0_2) at (4.49, 1.55) {$M^{\bullet}$};
+    \node (n0_3) at (7.26, 1.55) {$K^{\bullet}[1]$};
+    \node (n1_0) at (0.00, 0.00) {$K^{\bullet}$};
+    \node (n1_1) at (2.17, 0.00) {$L^{\bullet}$};
+    \node (n1_2) at (4.49, 0.00) {$C(f)^{\bullet}$};
+    \node (n1_3) at (7.26, 0.00) {$K^{\bullet}[1]$};
+    \draw[->] (n0_0) -- (n0_1);
+    \draw[->] (n0_0) -- (n1_0);
+    \draw[->] (n0_1) -- (n1_1);
+    \draw[->] (n0_1) -- (n0_2);
+    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {$\delta$} (n0_3);
+    \draw[->] (n0_2) -- (n1_2);
+    \draw[->] (n0_3) -- (n1_3);
+    \draw[->] (n1_0) -- (n1_1);
+    \draw[->] (n1_1) -- (n1_2);
+    \draw[->] (n1_2) -- node[auto, font=\scriptsize] {$-p$} (n1_3);
+  \end{tikzpicture}
+\end{diagramdisplay}
+where the upper triangle is the triangle associated to a
+termwise split exact sequence $K^{\bullet} \to \tilde L^{\bullet} \to M^{\bullet}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Proof of (1). We have $C(\alpha)^n = B^n \oplus A^{n + 1}$
+and we simply define $C(\alpha)^n \to C^n$ via the projection
+onto $B^n$ followed by $\beta^n$. This defines
+a morphism of complexes because the compositions
+$A^{n + 1} \to B^{n + 1} \to C^{n + 1}$ are zero.
+To get a homotopy inverse we take
+$C^{\bullet} \to C(\alpha)^{\bullet}$ given by
+$(s^n , -\delta^n)$ in degree $n$. This is a morphism of complexes
+because the morphism $\delta^n$ can be characterized as the
+unique morphism $C^n \to A^{n + 1}$ such that
+$d \circ s^n - s^{n + 1} \circ d = \alpha \circ \delta^n$,
+see proof of
+\StacksExtRef{011J}{Homology, Lemma~(Tag~\texttt{011J})}.
+The composition
+$C^{\bullet} \to C(\alpha)^{\bullet} \to C^{\bullet}$ is the identity.
+The composition $C(\alpha)^{\bullet} \to C^{\bullet} \to C(\alpha)^{\bullet}$
+is equal to the morphism
+\[
+\left(
+\begin{matrix}
+s^n \circ \beta^n & 0 \\
+-\delta^n \circ \beta^n & 0
+\end{matrix}
+\right)
+\]
+To see that this is homotopic to the identity map
+use the homotopy $h^n : C(\alpha)^n \to C(\alpha)^{n - 1}$
+given by the matrix
+\[
+\left(
+\begin{matrix}
+0 & 0 \\
+\pi^n & 0
+\end{matrix}
+\right) : C(\alpha)^n = B^n \oplus A^{n + 1} \to
+B^{n - 1} \oplus A^n = C(\alpha)^{n - 1}
+\]
+It is trivial to verify that
+\[
+\left(
+\begin{matrix}
+1 & 0 \\
+0 & 1
+\end{matrix}
+\right)
+-
+\left(
+\begin{matrix}
+s^n \\
+-\delta^n
+\end{matrix}
+\right)
+\left(
+\begin{matrix}
+\beta^n & 0
+\end{matrix}
+\right)
+=
+\left(
+\begin{matrix}
+d & \alpha^n \\
+0 & -d
+\end{matrix}
+\right)
+\left(
+\begin{matrix}
+0 & 0 \\
+\pi^n & 0
+\end{matrix}
+\right)
++
+\left(
+\begin{matrix}
+0 & 0 \\
+\pi^{n + 1} & 0
+\end{matrix}
+\right)
+\left(
+\begin{matrix}
+d & \alpha^{n + 1} \\
+0 & -d
+\end{matrix}
+\right)
+\]
+To finish the proof of (1) we have to show that the morphisms
+$-p : C(\alpha)^{\bullet} \to A^{\bullet}[1]$ (see
+\RefStmt{Definition}{definition-cone})
+and  $C(\alpha)^{\bullet} \to C^{\bullet} \to A^{\bullet}[1]$ agree up
+to homotopy. This is clear from the above. Namely, we can use the homotopy
+inverse $(s, -\delta) : C^{\bullet} \to C(\alpha)^{\bullet}$
+and check instead that the two maps
+$C^{\bullet} \to A^{\bullet}[1]$ agree. And note that
+$p \circ (s, -\delta) = -\delta$ as desired.
+
+\medskip\noindent
+Proof of (2). We let $\tilde f : K^{\bullet} \to \tilde L^{\bullet}$,
+$s : L^{\bullet} \to \tilde L^{\bullet}$
+and $\pi : \tilde L^{\bullet} \to L^{\bullet}$ be as in
+\RefStmt{Lemma}{lemma-make-injective}. By
+\RefStmt{Lemma}{lemma-functorial-cone} and \RefStmt{Lemma}{lemma-third-isomorphism}
+the triangles $(K^{\bullet}, L^{\bullet}, C(f), i, p)$ and
+$(K^{\bullet}, \tilde L^{\bullet}, C(\tilde f), \tilde i, \tilde p)$
+are isomorphic. Note that we can compose isomorphisms of
+triangles. Thus we may replace $L^{\bullet}$ by
+$\tilde L^{\bullet}$ and $f$ by $\tilde f$. In other words
+we may assume that $f$ is a termwise split injection.
+In this case the result follows from part (1).
+\end{proof}
+
+
+\begin{lemma}[\StacksTag{014M}]\label{lemma-sequence-maps-split}
+Let $\mathcal{A}$ be an additive category.
+Let $A_1^{\bullet} \to A_2^{\bullet} \to \ldots \to A_n^{\bullet}$
+be a sequence of composable morphisms of complexes.
+There exists a commutative diagram
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: A_1^*, A_2^*, ..., A_n^*; B_1^*, B_2^*, ..., B_n^*}
+  ]
+    \node (n0_0) at (0.00, 1.55) {$A_1^{\bullet}$};
+    \node (n0_1) at (2.33, 1.55) {$A_2^{\bullet}$};
+    \node (n0_2) at (4.56, 1.55) {$\ldots$};
+    \node (n0_3) at (6.80, 1.55) {$A_n^{\bullet}$};
+    \node (n1_0) at (0.00, 0.00) {$B_1^{\bullet}$};
+    \node (n1_1) at (2.33, 0.00) {$B_2^{\bullet}$};
+    \node (n1_2) at (4.56, 0.00) {$\ldots$};
+    \node (n1_3) at (6.80, 0.00) {$B_n^{\bullet}$};
+    \draw[->] (n0_0) -- (n0_1);
+    \draw[->] (n0_1) -- (n0_2);
+    \draw[->] (n0_2) -- (n0_3);
+    \draw[->] (n1_0) -- (n1_1);
+    \draw[->] (n1_0) -- (n0_0);
+    \draw[->] (n1_1) -- (n1_2);
+    \draw[->] (n1_1) -- (n0_1);
+    \draw[->] (n1_2) -- (n1_3);
+    \draw[->] (n1_3) -- (n0_3);
+  \end{tikzpicture}
+\end{diagramdisplay}
+such that each morphism $B_i^{\bullet} \to B_{i + 1}^{\bullet}$
+is a termwise split injection and each $B_i^{\bullet} \to A_i^{\bullet}$
+is a homotopy equivalence. Moreover, if all $A_i^{\bullet}$ are in
+$K^{+}(\mathcal{A})$, $K^{-}(\mathcal{A})$, or $K^b(\mathcal{A})$,
+then so are the $B_i^{\bullet}$.
+\end{lemma}
+
+\begin{proof}
+The case $n = 1$ is without content.
+\RefStmt{Lemma}{lemma-make-injective} is the case $n = 2$.
+Suppose we have constructed the diagram
+except for $B_n^{\bullet}$. Apply \RefStmt{Lemma}{lemma-make-injective} to
+the composition $B_{n - 1}^{\bullet} \to A_{n - 1}^{\bullet} \to A_n^{\bullet}$.
+The result is a factorization
+$B_{n - 1}^{\bullet} \to B_n^{\bullet} \to A_n^{\bullet}$
+as desired.
+\end{proof}
+
+\begin{lemma}[\StacksTag{014N}]\label{lemma-rotate-triangle}
+Let $\mathcal{A}$ be an additive category. Let
+$(\alpha : A^{\bullet} \to B^{\bullet}, \beta : B^{\bullet} \to C^{\bullet}, s^n,
+\pi^n)$ be a termwise split sequence of complexes.
+Let $(A^{\bullet}, B^{\bullet}, C^{\bullet}, \alpha, \beta, \delta)$
+be the associated triangle.
+Then the triangle
+$(C^{\bullet}[-1], A^{\bullet}, B^{\bullet}, \delta[-1], \alpha, \beta)$
+is isomorphic to the triangle
+$(C^{\bullet}[-1], A^{\bullet}, C(\delta[-1])^{\bullet}, \delta[-1], i, p)$.
+\end{lemma}
+
+\begin{proof}
+We write $B^n = A^n \oplus C^n$ and we identify $\alpha^n$ and $\beta^n$
+with the natural inclusion and projection maps. By construction of $\delta$ we
+have
+\[
+d_B^n =
+\left(
+\begin{matrix}
+d_A^n & \delta^n \\
+0 & d_C^n
+\end{matrix}
+\right)
+\]
+On the other hand the cone of $\delta[-1] : C^{\bullet}[-1] \to A^{\bullet}$
+is given as $C(\delta[-1])^n = A^n \oplus C^n$ with differential identical
+with the matrix above! Whence the lemma.
+\end{proof}
+
+\begin{lemma}[\StacksTag{014O}]\label{lemma-rotate-cone}
+Let $\mathcal{A}$ be an additive category.
+Let $f : K^{\bullet} \to L^{\bullet}$ be a morphism of complexes.
+The triangle $(L^{\bullet}, C(f)^{\bullet}, K^{\bullet}[1], i, p, f[1])$ is
+the triangle associated to the termwise split sequence
+\[
+0 \to L^{\bullet} \to C(f)^{\bullet} \to K^{\bullet}[1] \to 0
+\]
+coming from the definition of the cone of $f$.
+\end{lemma}
+
+\begin{proof}
+Immediate from the definitions.
+\end{proof}

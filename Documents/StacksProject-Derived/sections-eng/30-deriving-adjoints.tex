@@ -1,0 +1,120 @@
+\section{Deriving adjoints}
+\label{section-deriving-adjoints}
+
+\noindent
+Let $F : \mathcal{D} \to \mathcal{D}'$ and $G : \mathcal{D}' \to \mathcal{D}$
+be exact functors of triangulated categories.
+Let $S$, resp.\ $S'$ be a multiplicative system for
+$\mathcal{D}$, resp.\ $\mathcal{D}'$ compatible with the
+triangulated structure.
+Denote $Q : \mathcal{D} \to S^{-1}\mathcal{D}$
+and $Q' : \mathcal{D}' \to (S')^{-1}\mathcal{D}'$
+the localization functors. In this situation, by abuse of notation,
+one often denotes $RF$ the partially defined right derived functor
+corresponding to $Q' \circ F : \mathcal{D} \to (S')^{-1}\mathcal{D}'$
+and the multiplicative system $S$. Similarly one denotes
+$LG$ the partially defined left derived functor
+corresponding to $Q \circ G : \mathcal{D}' \to S^{-1}\mathcal{D}$
+and the multiplicative system $S'$. Picture
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram with rows: D, D'; S^-1D, (S')^-1D'}
+  ]
+    \node (n0_0) at (0.00, 1.75) {$\mathcal{D}$};
+    \node (n0_1) at (2.62, 1.75) {$\mathcal{D}'$};
+    \node (n1_0) at (0.00, 0.00) {$S^{-1}\mathcal{D}$};
+    \node (n1_1) at (2.62, 0.00) {$(S')^{-1}\mathcal{D}'$};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$F$} (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$Q$} (n1_0);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$Q'$} (n1_1);
+    \draw[->, densely dotted] (n1_0) -- node[auto, font=\scriptsize] {$RF$} (n1_1);
+  \end{tikzpicture}
+\end{diagramdisplay}
+
+\begin{lemma}[\StacksTag{0FND}]\label{lemma-pre-derived-adjoint-functors-general}
+In the situation above assume $F$ is right adjoint
+to $G$. Let $K \in \Ob(\mathcal{D})$ and
+$M \in \Ob(\mathcal{D}')$. If $RF$ is defined at $K$
+and $LG$ is defined at $M$, then there is a canonical isomorphism
+\[
+\Hom_{(S')^{-1}\mathcal{D}'}(M, RF(K)) =
+\Hom_{S^{-1}\mathcal{D}}(LG(M), K)
+\]
+This isomorphism is functorial in both variables on the triangulated
+subcategories of $S^{-1}\mathcal{D}$ and $(S')^{-1}\mathcal{D}'$
+where $RF$ and $LG$ are defined.
+\end{lemma}
+
+\begin{proof}
+Since $RF$ is defined at $K$, we see that the rule which assigns to an
+$s : K \to I$ in $S$ the object $F(I)$ is essentially
+constant as an ind-object of $(S')^{-1}\mathcal{D}'$ with value $RF(K)$.
+Similarly, the rule which assigns to a $t : P \to M$ in $S'$
+the object $G(P)$ is essentially constant as a pro-object of
+$S^{-1}\mathcal{D}$ with value $LG(M)$. Thus we have
+\begin{align*}
+\Hom_{(S')^{-1}\mathcal{D}'}(M, RF(K))
+& =
+\colim_{s : K \to I} \Hom_{(S')^{-1}\mathcal{D}'}(M, F(I)) \\
+& =
+\colim_{s : K \to I} \colim_{t : P \to M} \Hom_{\mathcal{D}'}(P, F(I)) \\
+& =
+\colim_{t : P \to M} \colim_{s : K \to I} \Hom_{\mathcal{D}'}(P, F(I)) \\
+& =
+\colim_{t : P \to M} \colim_{s : K \to I} \Hom_{\mathcal{D}}(G(P), I) \\
+& =
+\colim_{t : P \to M} \Hom_{S^{-1}\mathcal{D}}(G(P), K) \\
+& =
+\Hom_{S^{-1}\mathcal{D}}(LG(M), K)
+\end{align*}
+\StacksExtRef{05PY}{The first equality holds by
+Categories, Lemma~(Tag~\texttt{05PY})}.
+The second equality holds by the definition of morphisms in
+$D(\mathcal{B})$, see \StacksExtRef{05Q4}{Categories, Remark~(Tag~\texttt{05Q4})}.
+\StacksExtRef{002M}{The third equality holds by
+Categories, Lemma~(Tag~\texttt{002M})}.
+The fourth equality holds because $F$ and $G$ are adjoint.
+The fifth equality holds by definition of morphism
+in $D(\mathcal{A})$, see \StacksExtRef{05Q0}{Categories, Remark~(Tag~\texttt{05Q0})}.
+\StacksExtRef{05PZ}{The sixth equality holds by
+Categories, Lemma~(Tag~\texttt{05PZ})}.
+We omit the proof of functoriality.
+\end{proof}
+
+\begin{lemma}[\StacksTag{0DVC}]\label{lemma-pre-derived-adjoint-functors}
+Let $F : \mathcal{A} \to \mathcal{B}$ and $G : \mathcal{B} \to \mathcal{A}$
+be functors of abelian categories such that $F$ is a right adjoint to $G$.
+Let $K^{\bullet}$ be a complex of $\mathcal{A}$ and let $M^{\bullet}$ be
+a complex of $\mathcal{B}$. If $RF$ is defined at $K^{\bullet}$
+and $LG$ is defined at $M^{\bullet}$, then there is a canonical isomorphism
+\[
+\Hom_{D(\mathcal{B})}(M^{\bullet}, RF(K^{\bullet})) =
+\Hom_{D(\mathcal{A})}(LG(M^{\bullet}), K^{\bullet})
+\]
+This isomorphism is functorial in both variables on the triangulated
+subcategories of $D(\mathcal{A})$ and $D(\mathcal{B})$
+where $RF$ and $LG$ are defined.
+\end{lemma}
+
+\begin{proof}
+This is a special case of the very general
+\RefStmt{Lemma}{lemma-pre-derived-adjoint-functors-general}.
+\end{proof}
+
+\noindent
+The following lemma is an example of why it is easier to work
+with unbounded derived categories. Namely, without having the
+unbounded derived functors, the lemma could not even be stated.
+
+\begin{lemma}[\StacksTag{09T5}]\label{lemma-derived-adjoint-functors}
+Let $F : \mathcal{A} \to \mathcal{B}$ and $G : \mathcal{B} \to \mathcal{A}$
+be functors of abelian categories such that $F$ is a right adjoint to $G$.
+If the derived functors $RF : D(\mathcal{A}) \to D(\mathcal{B})$ and
+$LG : D(\mathcal{B}) \to D(\mathcal{A})$ exist, then
+$RF$ is a right adjoint to $LG$.
+\end{lemma}
+
+\begin{proof}
+Immediate from \RefStmt{Lemma}{lemma-pre-derived-adjoint-functors}.
+\end{proof}

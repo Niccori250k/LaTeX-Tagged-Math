@@ -2,16 +2,16 @@
 \label{section-localization}
 
 \noindent
-In order to construct the derived category starting from the homotopy
-category of complexes, we will use a localization process.
+In order to construct the \term[key=derived-category]{derived category} starting from the homotopy
+\term[key=category-of-complexes]{category of complexes}, we will use a localization process.
 
 \begin{definition}[\StacksTag{05R2}]\label{definition-localization}
-Let $\mathcal{D}$ be a pre-triangulated category. We say a multiplicative
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}. We say a multiplicative
 system $S$ is \emph{compatible with the triangulated structure} if
 the following two conditions hold:
 \begin{enumerate}
-\item[MS5] For a morphism $f$ of $\mathcal{D}$ we have
-$f \in S \Leftrightarrow f[1] \in S$\footnote{See \RefStmt{Remark}{remark-MS5}.}.
+\item[MS5] For a morphism $f$ of $\Cat{D}$ we have
+$f \in S \Leftrightarrow f\Shift{1} \in S$\footnote{See \RefStmt{Remark}{remark-MS5}.}.
 \item[MS6] Given a solid commutative square
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -21,26 +21,26 @@ $f \in S \Leftrightarrow f[1] \in S$\footnote{See \RefStmt{Remark}{remark-MS5}.}
     \node (n0_0) at (0.00, 1.75) {$X$};
     \node (n0_1) at (2.15, 1.75) {$Y$};
     \node (n0_2) at (4.30, 1.75) {$Z$};
-    \node (n0_3) at (6.54, 1.75) {$X[1]$};
+    \node (n0_3) at (6.54, 1.75) {$X\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$X'$};
     \node (n1_1) at (2.15, 0.00) {$Y'$};
     \node (n1_2) at (4.30, 0.00) {$Z'$};
-    \node (n1_3) at (6.54, 0.00) {$X'[1]$};
+    \node (n1_3) at (6.54, 0.00) {$X'\Shift{1}$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$s$} (n1_0);
     \draw[->] (n0_1) -- (n0_2);
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$s'$} (n1_1);
     \draw[->] (n0_2) -- (n0_3);
     \draw[->, dashed] (n0_2) -- (n1_2);
-    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$s[1]$} (n1_3);
+    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$s\Shift{1}$} (n1_3);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
     \draw[->] (n1_2) -- (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-whose rows are distinguished triangles with $s, s' \in S$
-there exists a morphism $s'' : Z \to Z'$ in $S$ such that
-$(s, s', s'')$ is a morphism of triangles.
+whose rows are \term[key=distinguished-triangle]{distinguished triangles} with $s, s' \in S$
+there exists a morphism $s'' \colon Z \to Z'$ in $S$ such that
+$(s, s', s'')$ is a \term[key=morphism-of-triangles]{morphism of triangles}.
 \end{enumerate}
 \end{definition}
 
@@ -49,20 +49,20 @@ It turns out that these axioms are not independent of the
 axioms defining multiplicative systems.
 
 \begin{lemma}[\StacksTag{05R3}]\label{lemma-localization-conditions}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Let $S \subset \Arrows(\mathcal{D})$.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $S \subset \Arrows(\Cat{D})$.
 \begin{enumerate}
 \item If $S$ contains all identities and MS6 holds
 (\RefStmt{Definition}{definition-localization}),
-then every isomorphism of $\mathcal{D}$ is in $S$.
-\item If MS1, MS5 (\StacksExtRef{04VC}{Categories, Definition~(Tag~\texttt{04VC})}) and MS6 hold,
+then every isomorphism of $\Cat{D}$ is in $S$.
+\item If MS1, MS5 (\StacksExtRef{04VC}{Categories, Definition (Tag~\texttt{04VC})}) and MS6 hold,
 then MS2 holds.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 Assume $S$ contains all identities and MS6 holds.
-Let $f : X \to Y$ be an isomorphism of $\mathcal{D}$.
+Let $f \colon X \to Y$ be an isomorphism of $\Cat{D}$.
 Consider the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -72,32 +72,32 @@ Consider the diagram
     \node (n0_0) at (0.00, 1.75) {$0$};
     \node (n0_1) at (2.15, 1.75) {$X$};
     \node (n0_2) at (4.30, 1.75) {$X$};
-    \node (n0_3) at (6.46, 1.75) {$0[1]$};
+    \node (n0_3) at (6.46, 1.75) {$0\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$0$};
     \node (n1_1) at (2.15, 0.00) {$X$};
     \node (n1_2) at (4.30, 0.00) {$Y$};
-    \node (n1_3) at (6.46, 0.00) {$0[1]$};
+    \node (n1_3) at (6.46, 0.00) {$0\Shift{1}$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$1$} (n1_0);
     \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {$1$} (n0_2);
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$1$} (n1_1);
     \draw[->] (n0_2) -- (n0_3);
     \draw[->, dashed] (n0_2) -- (n1_2);
-    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$1[1]$} (n1_3);
+    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$1\Shift{1}$} (n1_3);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- node[auto, font=\scriptsize] {$f$} (n1_2);
     \draw[->] (n1_2) -- (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-The rows are distinguished triangles by \RefStmt{Lemma}{lemma-third-object-zero}.
+The rows are \term[key=distinguished-triangle]{distinguished triangles} by \RefStmt{Lemma}{lemma-third-object-zero}.
 By MS6 we see that the dotted arrow exists and is in $S$, so $f$ is in $S$.
 
 \medskip\noindent
 Assume MS1, MS5, MS6.
-Suppose that $f : X \to Y$ is a morphism of $\mathcal{D}$ and
-$t : X \to X'$ an element of $S$. Choose a distinguished triangle
-$(X, Y, Z, f, g, h)$. Next, choose a distinguished triangle
-$(X', Y', Z, f', g', t[1] \circ h)$ (here we use TR1 and TR2).
+Suppose that $f \colon X \to Y$ is a morphism of $\Cat{D}$ and
+$t \colon X \to X'$ an element of $S$. Choose a \term[key=distinguished-triangle]{distinguished triangle}
+$(X, Y, Z, f, g, h)$. Next, choose a \term[key=distinguished-triangle]{distinguished triangle}
+$(X', Y', Z, f', g', t\Shift{1} \CompOp h)$ (here we use TR1 and TR2).
 By MS5, MS6 (and TR2 to rotate) we can find the dotted arrow
 in the commutative diagram
 \begin{diagramdisplay}
@@ -108,18 +108,18 @@ in the commutative diagram
     \node (n0_0) at (0.00, 1.75) {$X$};
     \node (n0_1) at (2.15, 1.75) {$Y$};
     \node (n0_2) at (4.30, 1.75) {$Z$};
-    \node (n0_3) at (6.54, 1.75) {$X[1]$};
+    \node (n0_3) at (6.54, 1.75) {$X\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$X'$};
     \node (n1_1) at (2.15, 0.00) {$Y'$};
     \node (n1_2) at (4.30, 0.00) {$Z$};
-    \node (n1_3) at (6.54, 0.00) {$X'[1]$};
+    \node (n1_3) at (6.54, 0.00) {$X'\Shift{1}$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$t$} (n1_0);
     \draw[->] (n0_1) -- (n0_2);
     \draw[->, densely dotted] (n0_1) -- node[auto, font=\scriptsize] {$s'$} (n1_1);
     \draw[->] (n0_2) -- (n0_3);
     \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$1$} (n1_2);
-    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$t[1]$} (n1_3);
+    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$t\Shift{1}$} (n1_3);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
     \draw[->] (n1_2) -- (n1_3);
@@ -130,32 +130,32 @@ with moreover $s' \in S$. This proves LMS2. The proof of RMS2 is dual.
 
 \begin{remark}[\StacksTag{0H30}]\label{remark-MS5}
 In the presence of MS1 and MS6, condition MS5 is equivalent to asking
-$s[n] \in S$ for all $s \in S$ and $n \in \Integer$. For example,
-suppose MS5 holds, we have $s \in S$, and we want to show $s[-1] \in S$.
-This isn't immediate because $s[-1][1]$ is not equal to $s$, only
-isomorphic to $s$ as an arrow of $\mathcal{D}$. Still, this does imply that
-$s[-1][1] = f \circ s \circ g$ for isomorphisms $f$, $g$. By
+$s\Shift{n} \in S$ for all $s \in S$ and $n \in \Integer$. For example,
+suppose MS5 holds, we have $s \in S$, and we want to show $s\Shift{-1} \in S$.
+This isn't immediate because $s\Shift{-1}\Shift{1}$ is not equal to $s$, only
+isomorphic to $s$ as an arrow of $\Cat{D}$. Still, this does imply that
+$s\Shift{-1}\Shift{1} = f \CompOp s \CompOp g$ for isomorphisms $f$, $g$. By
 \RefStmt{Lemma}{lemma-localization-conditions} (1) we find $f, g \in S$,
-hence $s[-1][1] \in S$ by MS1, hence $s[-1] \in S$ by MS5.
+hence $s\Shift{-1}\Shift{1} \in S$ by MS1, hence $s\Shift{-1} \in S$ by MS5.
 We leave a complete proof to the reader as an exercise.
 \end{remark}
 
 \begin{lemma}[\StacksTag{05R4}]\label{lemma-triangle-functor-localize}
-Let $F : \mathcal{D} \to \mathcal{D}'$ be an exact functor of
-pre-triangulated categories.  Let
+Let $F \colon \Cat{D} \to \Cat{D}'$ be an \term[key=exact-functor]{exact functor} of
+\term[key=pre-triangulated-category]{pre-triangulated categories}.  Let
 \[
-S = \{f \in \Arrows(\mathcal{D})
+S = \{f \in \Arrows(\Cat{D})
 \mid F(f)\text{ is an isomorphism}\}
 \]
-Then $S$ is a saturated (see
-\StacksExtRef{05Q8}{Categories, Definition~(Tag~\texttt{05Q8})})
+Then $S$ is a \term[key=saturated]{saturated} (see
+\StacksExtRef{05Q8}{Categories, Definition (Tag~\texttt{05Q8})})
 multiplicative system compatible with the
-triangulated structure on $\mathcal{D}$.
+triangulated structure on $\Cat{D}$.
 \end{lemma}
 
 \begin{proof}
 We have to prove axioms MS1 -- MS6, see
-\StacksExtRef{04VC}{Categories, Definition~(Tag~\texttt{04VC})} and
+\StacksExtRef{04VC}{Categories, Definition (Tag~\texttt{04VC})} and
 \StacksExtTag{05Q8}
 and
 \RefStmt{Definition}{definition-localization}.
@@ -164,14 +164,14 @@ MS1, MS4, and MS5 are direct from the definitions. MS6 follows from TR3 and
 By
 \RefStmt{Lemma}{lemma-localization-conditions}
 we conclude that MS2 holds. To finish the proof we have to show that
-MS3 holds. To do this let $f, g : X \to Y$ be morphisms of $\mathcal{D}$,
-and let $t : Z \to X$ be an element of $S$ such that $f \circ t = g \circ t$.
-As $\mathcal{D}$ is additive this simply means that $a \circ t = 0$ with
-$a = f - g$. Choose a distinguished triangle $(Z, X, Q, t, d, h)$ using TR1.
-Since $a \circ t = 0$ we see by
+MS3 holds. To do this let $f, g \colon X \to Y$ be morphisms of $\Cat{D}$,
+and let $t \colon Z \to X$ be an element of $S$ such that $f \CompOp t = g \CompOp t$.
+As $\Cat{D}$ is additive this simply means that $a \CompOp t = 0$ with
+$a = f - g$. Choose a \term[key=distinguished-triangle]{distinguished triangle} $(Z, X, Q, t, d, h)$ using TR1.
+Since $a \CompOp t = 0$ we see by
 \RefStmt{Lemma}{lemma-representable-homological}
-there exists a morphism $i : Q \to Y$ such that $i \circ d = a$.
-Finally, using TR1 again we can choose a triangle
+there exists a morphism $i \colon Q \to Y$ such that $i \CompOp d = a$.
+Finally, using TR1 again we can choose a \term[key=triangle]{triangle}
 $(Q, Y, W, i, j, k)$. Here is a picture
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -181,7 +181,7 @@ $(Q, Y, W, i, j, k)$. Here is a picture
     \node (n0_0) at (0.00, 3.50) {$Z$};
     \node (n0_1) at (2.15, 3.50) {$X$};
     \node (n0_2) at (4.30, 3.50) {$Q$};
-    \node (n0_3) at (6.46, 3.50) {$Z[1]$};
+    \node (n0_3) at (6.46, 3.50) {$Z\Shift{1}$};
     \node (n1_1) at (2.15, 1.75) {$X$};
     \node (n1_2) at (4.30, 1.75) {$Y$};
     \node (n2_2) at (4.30, 0.00) {$W$};
@@ -198,27 +198,27 @@ OK, and now we apply the functor $F$ to this diagram.
 Since $t \in S$ we see that $F(Q) = 0$, see
 \RefStmt{Lemma}{lemma-third-object-zero}.
 Hence $F(j)$ is an isomorphism by the same lemma, i.e., $j \in S$.
-Finally, $j \circ a = j \circ i \circ d = 0$ as $j \circ i = 0$.
-Thus $j \circ f = j \circ g$ and we see that LMS3 holds.
+Finally, $j \CompOp a = j \CompOp i \CompOp d = 0$ as $j \CompOp i = 0$.
+Thus $j \CompOp f = j \CompOp g$ and we see that LMS3 holds.
 The proof of RMS3 is dual.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05R5}]\label{lemma-homological-functor-localize}
-Let $H : \mathcal{D} \to \mathcal{A}$ be a homological functor between a
-pre-triangulated category and an abelian category. Let
+Let $H \colon \Cat{D} \to \Cat{A}$ be a \term[key=homological]{homological} functor between a
+\term[key=pre-triangulated-category]{pre-triangulated category} and an abelian category. Let
 \[
-S = \{f \in \Arrows(\mathcal{D})
+S = \{f \in \Arrows(\Cat{D})
 \mid H^i(f)\text{ is an isomorphism for all }i \in \Integer\}
 \]
-Then $S$ is a saturated (see
-\StacksExtRef{05Q8}{Categories, Definition~(Tag~\texttt{05Q8})})
+Then $S$ is a \term[key=saturated]{saturated} (see
+\StacksExtRef{05Q8}{Categories, Definition (Tag~\texttt{05Q8})})
 multiplicative system compatible with the
-triangulated structure on $\mathcal{D}$.
+triangulated structure on $\Cat{D}$.
 \end{lemma}
 
 \begin{proof}
 We have to prove axioms MS1 -- MS6, see
-\StacksExtRef{04VC}{Categories, Definition~(Tag~\texttt{04VC})} and
+\StacksExtRef{04VC}{Categories, Definition (Tag~\texttt{04VC})} and
 \StacksExtTag{05Q8}
 and
 \RefStmt{Definition}{definition-localization}.
@@ -228,14 +228,14 @@ MS6 follows from TR3 and the long exact cohomology sequence
 By
 \RefStmt{Lemma}{lemma-localization-conditions}
 we conclude that MS2 holds. To finish the proof we have to show that
-MS3 holds. To do this let $f, g : X \to Y$ be morphisms of $\mathcal{D}$,
-and let $t : Z \to X$ be an element of $S$ such that $f \circ t = g \circ t$.
-As $\mathcal{D}$ is additive this simply means that $a \circ t = 0$ with
-$a = f - g$. Choose a distinguished triangle $(Z, X, Q, t, u, v)$ using
-TR1 and TR2. Since $a \circ t = 0$ we see by
+MS3 holds. To do this let $f, g \colon X \to Y$ be morphisms of $\Cat{D}$,
+and let $t \colon Z \to X$ be an element of $S$ such that $f \CompOp t = g \CompOp t$.
+As $\Cat{D}$ is additive this simply means that $a \CompOp t = 0$ with
+$a = f - g$. Choose a \term[key=distinguished-triangle]{distinguished triangle} $(Z, X, Q, t, u, v)$ using
+TR1 and TR2. Since $a \CompOp t = 0$ we see by
 \RefStmt{Lemma}{lemma-representable-homological}
-there exists a morphism $i : Q \to Y$ such that $i \circ g = a$.
-Finally, using TR1 again we can choose a triangle
+there exists a morphism $i \colon Q \to Y$ such that $i \CompOp g = a$.
+Finally, using TR1 again we can choose a \term[key=triangle]{triangle}
 $(Q, Y, W, i, j, k)$. Here is a picture
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -245,7 +245,7 @@ $(Q, Y, W, i, j, k)$. Here is a picture
     \node (n0_0) at (0.00, 3.50) {$Z$};
     \node (n0_1) at (2.15, 3.50) {$X$};
     \node (n0_2) at (4.30, 3.50) {$Q$};
-    \node (n0_3) at (6.46, 3.50) {$Z[1]$};
+    \node (n0_3) at (6.46, 3.50) {$Z\Shift{1}$};
     \node (n1_1) at (2.15, 1.75) {$X$};
     \node (n1_2) at (4.30, 1.75) {$Y$};
     \node (n2_2) at (4.30, 0.00) {$W$};
@@ -262,50 +262,50 @@ OK, and now we apply the functors $H^i$ to this diagram.
 Since $t \in S$ we see that $H^i(Q) = 0$ by the long exact cohomology
 sequence \RefEq{equation-long-exact-cohomology-sequence}.
 Hence $H^i(j)$ is an isomorphism for all $i$ by the same argument,
-i.e., $j \in S$. Finally, $j \circ a = j \circ i \circ u = 0$ as
-$j \circ i = 0$. Thus $j \circ f = j \circ g$ and we see that LMS3 holds.
+i.e., $j \in S$. Finally, $j \CompOp a = j \CompOp i \CompOp u = 0$ as
+$j \CompOp i = 0$. Thus $j \CompOp f = j \CompOp g$ and we see that LMS3 holds.
 The proof of RMS3 is dual.
 \end{proof}
 
 \begin{proposition}[\StacksTag{05R6}]\label{proposition-construct-localization}
-Let $\mathcal{D}$ be a pre-triangulated category. Let $S$ be a multiplicative
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}. Let $S$ be a multiplicative
 system compatible with the triangulated structure.
-Then there exists a unique structure of a pre-triangulated category on
-$S^{-1}\mathcal{D}$ such that $[1] \circ Q = Q \circ [1]$ and
-the localization functor $Q : \mathcal{D} \to S^{-1}\mathcal{D}$ is exact.
-Moreover, if $\mathcal{D}$ is a triangulated category, so is
-$S^{-1}\mathcal{D}$.
+Then there exists a unique structure of a \term[key=pre-triangulated-category]{pre-triangulated category} on
+$S^{-1}\Cat{D}$ such that $\Shift{1} \CompOp Q = Q \CompOp \Shift{1}$ and
+the localization functor $Q \colon \Cat{D} \to S^{-1}\Cat{D}$ is exact.
+Moreover, if $\Cat{D}$ is a \term[key=triangulated-category]{triangulated category}, so is
+$S^{-1}\Cat{D}$.
 \end{proposition}
 
 \begin{proof}
-We have seen that $S^{-1}\mathcal{D}$ is an additive category
+We have seen that $S^{-1}\Cat{D}$ is an additive category
 and that the localization functor $Q$ is additive in
-\StacksExtRef{05QE}{Homology, Lemma~(Tag~\texttt{05QE})}.
+\StacksExtRef{05QE}{Homology, Lemma (Tag~\texttt{05QE})}.
 It follows from MS5 that there is a unique additive auto-equivalence
-$[1] : S^{-1}\mathcal{D} \to S^{-1}\mathcal{D}$
-such that $Q \circ [1] = [1] \circ Q$ (equality of functors);
-we omit the details. We say a triangle of $S^{-1}\mathcal{D}$
+$\Shift{1} \colon S^{-1}\Cat{D} \to S^{-1}\Cat{D}$
+such that $Q \CompOp \Shift{1} = \Shift{1} \CompOp Q$ (equality of functors);
+we omit the details. We say a \term[key=triangle]{triangle} of $S^{-1}\Cat{D}$
 is distinguished if it is isomorphic to the image of a
-distinguished triangle under the localization functor $Q$.
+\term[key=distinguished-triangle]{distinguished triangle} under the localization functor $Q$.
 
 \medskip\noindent
 Proof of TR1. The only thing to prove here is that if
-$a : Q(X) \to Q(Y)$ is a morphism of $S^{-1}\mathcal{D}$, then
-$a$ fits into a distinguished triangle. Write $a = Q(s)^{-1} \circ Q(f)$ for
-some $s : Y \to Y'$ in $S$ and $f : X \to Y'$. Choose a distinguished
-triangle $(X, Y', Z, f, g, h)$ in $\mathcal{D}$. Then we see that
-$(Q(X), Q(Y), Q(Z), a, Q(g) \circ Q(s), Q(h))$ is a distinguished triangle
-of $S^{-1}\mathcal{D}$.
+$a \colon Q(X) \to Q(Y)$ is a morphism of $S^{-1}\Cat{D}$, then
+$a$ fits into a \term[key=distinguished-triangle]{distinguished triangle}. Write $a = Q(s)^{-1} \CompOp Q(f)$ for
+some $s \colon Y \to Y'$ in $S$ and $f \colon X \to Y'$. Choose a distinguished
+\term[key=triangle]{triangle} $(X, Y', Z, f, g, h)$ in $\Cat{D}$. Then we see that
+$(Q(X), Q(Y), Q(Z), a, Q(g) \CompOp Q(s), Q(h))$ is a \term[key=distinguished-triangle]{distinguished triangle}
+of $S^{-1}\Cat{D}$.
 
 \medskip\noindent
 Proof of TR2. This is immediate from the definitions.
 
 \medskip\noindent
 Proof of TR3. Note that the existence of the dotted arrow which is
-required to exist may be proven after replacing the two triangles
-by isomorphic triangles. Hence we may assume given distinguished
-triangles $(X, Y, Z, f, g, h)$ and $(X', Y', Z', f', g', h')$ of
-$\mathcal{D}$ and a commutative diagram
+required to exist may be proven after replacing the two \term[key=triangle]{triangles}
+by isomorphic \term[key=triangle]{triangles}. Hence we may assume given distinguished
+\term[key=triangle]{triangles} $(X, Y, Z, f, g, h)$ and $(X', Y', Z', f', g', h')$ of
+$\Cat{D}$ and a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
@@ -321,9 +321,9 @@ $\mathcal{D}$ and a commutative diagram
     \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$Q(f')$} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-in $S^{-1}\mathcal{D}$. \StacksExtRef{05Q3}{Now we apply
-Categories, Lemma~(Tag~\texttt{05Q3})}
-to find a morphism $f'' : X'' \to Y''$ in $\mathcal{D}$ and a commutative
+in $S^{-1}\Cat{D}$. \StacksExtRef{05Q3}{Now we apply
+Categories, Lemma (Tag~\texttt{05Q3})}
+to find a morphism $f'' \colon X'' \to Y''$ in $\Cat{D}$ and a commutative
 diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -345,8 +345,8 @@ diagram
     \draw[->] (n1_2) -- node[auto, swap, font=\scriptsize] {$t$} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-in $\mathcal{D}$ with $s, t \in S$ and $a = s^{-1}k$, $b = t^{-1}l$.
-At this point we can use TR3 for $\mathcal{D}$ and MS6 to find
+in $\Cat{D}$ with $s, t \in S$ and $a = s^{-1}k$, $b = t^{-1}l$.
+At this point we can use TR3 for $\Cat{D}$ and MS6 to find
 a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -356,22 +356,22 @@ a commutative diagram
     \node (n0_0) at (0.00, 3.50) {$X$};
     \node (n0_1) at (2.15, 3.50) {$Y$};
     \node (n0_2) at (4.30, 3.50) {$Z$};
-    \node (n0_3) at (6.61, 3.50) {$X[1]$};
+    \node (n0_3) at (6.61, 3.50) {$X\Shift{1}$};
     \node (n1_0) at (0.00, 1.75) {$X''$};
     \node (n1_1) at (2.15, 1.75) {$Y''$};
     \node (n1_2) at (4.30, 1.75) {$Z''$};
-    \node (n1_3) at (6.61, 1.75) {$X''[1]$};
+    \node (n1_3) at (6.61, 1.75) {$X''\Shift{1}$};
     \node (n2_0) at (0.00, 0.00) {$X'$};
     \node (n2_1) at (2.15, 0.00) {$Y'$};
     \node (n2_2) at (4.30, 0.00) {$Z'$};
-    \node (n2_3) at (6.61, 0.00) {$X'[1]$};
+    \node (n2_3) at (6.61, 0.00) {$X'\Shift{1}$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$k$} (n1_0);
     \draw[->] (n0_1) -- (n0_2);
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$l$} (n1_1);
     \draw[->] (n0_2) -- (n0_3);
     \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$m$} (n1_2);
-    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$g[1]$} (n1_3);
+    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$g\Shift{1}$} (n1_3);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
     \draw[->] (n1_2) -- (n1_3);
@@ -381,11 +381,11 @@ a commutative diagram
     \draw[->] (n2_1) -- node[auto, swap, font=\scriptsize] {$t$} (n1_1);
     \draw[->] (n2_2) -- (n2_3);
     \draw[->] (n2_2) -- node[auto, swap, font=\scriptsize] {$r$} (n1_2);
-    \draw[->] (n2_3) -- node[auto, swap, font=\scriptsize] {$s[1]$} (n1_3);
+    \draw[->] (n2_3) -- node[auto, swap, font=\scriptsize] {$s\Shift{1}$} (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
 with $r \in S$. It follows that setting $c = Q(r)^{-1}Q(m)$ we obtain
-the desired morphism of triangles
+the desired \term[key=morphism-of-triangles]{morphism of triangles}
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
@@ -398,49 +398,49 @@ the desired morphism of triangles
 \end{diagramdisplay}
 
 \medskip\noindent
-This proves the first statement of the lemma. If $\mathcal{D}$ is also
-a triangulated category, then we still have to prove TR4 in order to show
-that $S^{-1}\mathcal{D}$ is triangulated as well. To do this we reduce by
+This proves the first statement of the lemma. If $\Cat{D}$ is also
+a \term[key=triangulated-category]{triangulated category}, then we still have to prove TR4 in order to show
+that $S^{-1}\Cat{D}$ is triangulated as well. To do this we reduce by
 \RefStmt{Lemma}{lemma-easier-axiom-four}
 to the following statement: Given composable morphisms
-$a : Q(X) \to Q(Y)$ and $b : Q(Y) \to Q(Z)$ we have to produce
+$a \colon Q(X) \to Q(Y)$ and $b \colon Q(Y) \to Q(Z)$ we have to produce
 an octahedron after possibly replacing $Q(X), Q(Y), Q(Z)$ by isomorphic
 objects. To do this we may first replace $Y$ by an object such that
-$a = Q(f)$ for some morphism $f : X \to Y$ in $\mathcal{D}$. (More precisely,
-write $a = s^{-1}f$ with $s : Y \to Y'$ in $S$ and $f : X \to Y'$. Then
+$a = Q(f)$ for some morphism $f \colon X \to Y$ in $\Cat{D}$. (More precisely,
+write $a = s^{-1}f$ with $s \colon Y \to Y'$ in $S$ and $f \colon X \to Y'$. Then
 replace $Y$ by $Y'$.) After this we similarly replace $Z$ by an object such
-that $b = Q(g)$ for some morphism $g : Y \to Z$. Now we can find
-distinguished triangles $(X, Y, Q_1, f, p_1, d_1)$,
-$(X, Z, Q_2, g \circ f, p_2, d_2)$, and
-$(Y, Z, Q_3, g, p_3, d_3)$ in $\mathcal{D}$ (by TR1), and
-morphisms $a : Q_1 \to Q_2$ and $b : Q_2 \to Q_3$ as in TR4.
+that $b = Q(g)$ for some morphism $g \colon Y \to Z$. Now we can find
+\term[key=distinguished-triangle]{distinguished triangles} $(X, Y, Q_1, f, p_1, d_1)$,
+$(X, Z, Q_2, g \CompOp f, p_2, d_2)$, and
+$(Y, Z, Q_3, g, p_3, d_3)$ in $\Cat{D}$ (by TR1), and
+morphisms $a \colon Q_1 \to Q_2$ and $b \colon Q_2 \to Q_3$ as in TR4.
 Then it is immediately verified that applying the functor $Q$ to
-all these data gives a corresponding structure in $S^{-1}\mathcal{D}$.
+all these data gives a corresponding structure in $S^{-1}\Cat{D}$.
 \end{proof}
 
 \noindent
-The universal property of the localization of a triangulated category
-is as follows (we formulate this for pre-triangulated categories, hence
-it holds a fortiori for triangulated categories).
+The universal property of the localization of a \term[key=triangulated-category]{triangulated category}
+is as follows (we formulate this for \term[key=pre-triangulated-category]{pre-triangulated categories}, hence
+it holds a fortiori for \term[key=triangulated-category]{triangulated categories}).
 
 \begin{lemma}[\StacksTag{05R7}]\label{lemma-universal-property-localization}
-Let $\mathcal{D}$ be a pre-triangulated category. Let $S$ be a multiplicative
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}. Let $S$ be a multiplicative
 system compatible with the triangulated structure. Let
-$Q : \mathcal{D} \to S^{-1}\mathcal{D}$ be the localization functor, see
+$Q \colon \Cat{D} \to S^{-1}\Cat{D}$ be the localization functor, see
 \RefStmt{Proposition}{proposition-construct-localization}.
 \begin{enumerate}
-\item If $H : \mathcal{D} \to \mathcal{A}$ is a homological functor into
-an abelian category $\mathcal{A}$ such that $H(s)$ is an isomorphism for
+\item If $H \colon \Cat{D} \to \Cat{A}$ is a \term[key=homological]{homological} functor into
+an abelian category $\Cat{A}$ such that $H(s)$ is an isomorphism for
 all $s \in S$, then the unique factorization
-$H' : S^{-1}\mathcal{D} \to \mathcal{A}$ such that $H = H' \circ Q$ (see
-\StacksExtRef{04VG}{Categories, Lemma~(Tag~\texttt{04VG})})
-is a homological functor too.
-\item If $F : \mathcal{D} \to \mathcal{D}'$ is an exact functor into
-a pre-triangulated category $\mathcal{D}'$ such that $F(s)$ is an isomorphism
+$H' \colon S^{-1}\Cat{D} \to \Cat{A}$ such that $H = H' \CompOp Q$ (see
+\StacksExtRef{04VG}{Categories, Lemma (Tag~\texttt{04VG})})
+is a \term[key=homological]{homological} functor too.
+\item If $F \colon \Cat{D} \to \Cat{D}'$ is an \term[key=exact-functor]{exact functor} into
+a \term[key=pre-triangulated-category]{pre-triangulated category} $\Cat{D}'$ such that $F(s)$ is an isomorphism
 for all $s \in S$, then the unique factorization
-$F' : S^{-1}\mathcal{D} \to \mathcal{D}'$ such that $F = F' \circ Q$ (see
-\StacksExtRef{04VG}{Categories, Lemma~(Tag~\texttt{04VG})})
-is an exact functor too.
+$F' \colon S^{-1}\Cat{D} \to \Cat{D}'$ such that $F = F' \CompOp Q$ (see
+\StacksExtRef{04VG}{Categories, Lemma (Tag~\texttt{04VG})})
+is an \term[key=exact-functor]{exact functor} too.
 \end{enumerate}
 \end{lemma}
 
@@ -449,46 +449,46 @@ This lemma proves itself. Details omitted.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0GSL}]\label{lemma-localization-subcategory}
-Let $\mathcal{D}$ be a pre-triangulated category and let
-$\mathcal{D}' \subset \mathcal{D}$ be a full, pre-triangulated subcategory.
-Let $S$ be a saturated multiplicative system of $\mathcal{D}$
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category} and let
+$\Cat{D}' \subset \Cat{D}$ be a full, \term[key=pre-triangulated-subcategory]{pre-triangulated subcategory}.
+Let $S$ be a \term[key=saturated]{saturated} multiplicative system of $\Cat{D}$
 compatible with the triangulated structure. Assume that for each $X$
-in $\mathcal{D}$ there exists an $s : X' \to X$ in $S$ such that $X'$ is
-an object of $\mathcal{D}'$. Then
-$S' = S \cap \Arrows(\mathcal{D}')$ is a saturated
+in $\Cat{D}$ there exists an $s \colon X' \to X$ in $S$ such that $X'$ is
+an object of $\Cat{D}'$. Then
+$S' = S \cap \Arrows(\Cat{D}')$ is a \term[key=saturated]{saturated}
 multiplicative system compatible with the triangulated structure and
 the functor
 \[
-(S')^{-1}\mathcal{D}' \longrightarrow S^{-1}\mathcal{D}
+(S')^{-1}\Cat{D}' \longrightarrow S^{-1}\Cat{D}
 \]
-is an equivalence of pre-triangulated categories.
+is an equivalence of \term[key=pre-triangulated-category]{pre-triangulated categories}.
 \end{lemma}
 
 \begin{proof}
-Consider the quotient functor $Q : \mathcal{D} \to S^{-1}\mathcal{D}$
+Consider the \term[key=quotient-functor]{quotient functor} $Q \colon \Cat{D} \to S^{-1}\Cat{D}$
 of \RefStmt{Proposition}{proposition-construct-localization}.
-Since $S$ is saturated we have that a morphism $f : X \to Y$ is in
+Since $S$ is \term[key=saturated]{saturated} we have that a morphism $f \colon X \to Y$ is in
 $S$ if and only if $Q(f)$ is invertible, see
-\StacksExtRef{05Q9}{Categories, Lemma~(Tag~\texttt{05Q9})}.
+\StacksExtRef{05Q9}{Categories, Lemma (Tag~\texttt{05Q9})}.
 Thus $S'$ is the collection of arrows which are turned into isomorphisms
-by the composition $\mathcal{D}' \to \mathcal{D} \to S^{-1}\mathcal{D}$.
-Hence $S'$ is is a saturated multiplicative system compatible with the
+by the composition $\Cat{D}' \to \Cat{D} \to S^{-1}\Cat{D}$.
+Hence $S'$ is is a \term[key=saturated]{saturated} multiplicative system compatible with the
 triangulated structure by \RefStmt{Lemma}{lemma-triangle-functor-localize}.
 By \RefStmt{Lemma}{lemma-universal-property-localization} we obtain the
-exact functor $(S')^{-1}\mathcal{D}' \to S^{-1}\mathcal{D}$ of pre-triangulated
+\term[key=exact-functor]{exact functor} $(S')^{-1}\Cat{D}' \to S^{-1}\Cat{D}$ of pre-triangulated
 categories. By assumption this functor is essentially surjective.
-Let $X', Y'$ be objects of $\mathcal{D}'$. \StacksExtRef{05Q4}{By Categories, Remark~(Tag~\texttt{05Q4})} we have
+Let $X', Y'$ be objects of $\Cat{D}'$. \StacksExtRef{05Q4}{By Categories, Remark (Tag~\texttt{05Q4})} we have
 \[
-\Mor_{S^{-1}\mathcal{D}}(X', Y') =
-\colim_{s : X \to X'\text{ in }S} \Mor_{\mathcal{D}}(X, Y')
+\Mor_{S^{-1}\Cat{D}}(X', Y') =
+\colim_{s \colon X \to X'\text{ in }S} \Mor_{\Cat{D}}(X, Y')
 \]
-Our assumption implies that for any $s : X \to X'$ in $S$ we can
-find a morphism $s' : X'' \to X$ in $S$ with $X''$ in $\mathcal{D}'$.
-Then $s \circ s' : X'' \to X'$ is in $S'$. Hence the colimit above is
+Our assumption implies that for any $s \colon X \to X'$ in $S$ we can
+find a morphism $s' \colon X'' \to X$ in $S$ with $X''$ in $\Cat{D}'$.
+Then $s \CompOp s' \colon X'' \to X'$ is in $S'$. Hence the colimit above is
 equal to
 \[
-\colim_{s'' : X'' \to X'\text{ in }S'} \Mor_{\mathcal{D}'}(X'', Y') =
-\Mor_{(S')^{-1}\mathcal{D}'}(X', Y')
+\colim_{s'' \colon X'' \to X'\text{ in }S'} \Mor_{\Cat{D}'}(X'', Y') =
+\Mor_{(S')^{-1}\Cat{D}'}(X', Y')
 \]
 This proves our functor is also fully faithful and the proof is complete.
 \end{proof}
@@ -499,64 +499,64 @@ The following lemma describes the kernel (see
 of the localization functor.
 
 \begin{lemma}[\StacksTag{05R8}]\label{lemma-kernel-localization}
-Let $\mathcal{D}$ be a pre-triangulated category. Let $S$ be a multiplicative
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}. Let $S$ be a multiplicative
 system compatible with the triangulated structure. Let $Z$ be an object
-of $\mathcal{D}$. The following are equivalent
+of $\Cat{D}$. The following are equivalent
 \begin{enumerate}
-\item $Q(Z) = 0$ in $S^{-1}\mathcal{D}$,
-\item there exists $Z' \in \Ob(\mathcal{D})$ such that
-$0 : Z \to Z'$ is an element of $S$,
-\item there exists $Z' \in \Ob(\mathcal{D})$ such that
-$0 : Z' \to Z$ is an element of $S$, and
-\item there exists an object $Z'$ and a distinguished triangle
-$(X, Y, Z \oplus Z', f, g, h)$ such that $f \in S$.
+\item $Q(Z) = 0$ in $S^{-1}\Cat{D}$,
+\item there exists $Z' \in \Ob(\Cat{D})$ such that
+$0 \colon Z \to Z'$ is an element of $S$,
+\item there exists $Z' \in \Ob(\Cat{D})$ such that
+$0 \colon Z' \to Z$ is an element of $S$, and
+\item there exists an object $Z'$ and a \term[key=distinguished-triangle]{distinguished triangle}
+$(X, Y, Z \DirectSum Z', f, g, h)$ such that $f \in S$.
 \end{enumerate}
-If $S$ is saturated, then these are also equivalent to
+If $S$ is \term[key=saturated]{saturated}, then these are also equivalent to
 \begin{enumerate}
 \item[(5)] the morphism $0 \to Z$ is an element of $S$,
 \item[(6)] the morphism $Z \to 0$ is an element of $S$,
-\item[(7)] there exists a distinguished triangle $(X, Y, Z, f, g, h)$
+\item[(7)] there exists a \term[key=distinguished-triangle]{distinguished triangle} $(X, Y, Z, f, g, h)$
 such that $f \in S$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 The equivalence of (1), (2), and (3) is
-\StacksExtRef{05QF}{Homology, Lemma~(Tag~\texttt{05QF})}.
-If (2) holds, then $(Z'[-1], Z'[-1] \oplus Z, Z, (1, 0), (0, 1), 0)$
-is a distinguished triangle (see
+\StacksExtRef{05QF}{Homology, Lemma (Tag~\texttt{05QF})}.
+If (2) holds, then $(Z'\Shift{-1}, Z'\Shift{-1} \DirectSum Z, Z, (1, 0), (0, 1), 0)$
+is a \term[key=distinguished-triangle]{distinguished triangle} (see
 \RefStmt{Lemma}{lemma-split})
 with ``$0 \in S$''. By rotating we conclude that (4) holds.
-If $(X, Y, Z \oplus Z', f, g, h)$ is a distinguished triangle with $f \in S$
-then $Q(f)$ is an isomorphism hence $Q(Z \oplus Z') = 0$ hence $Q(Z) = 0$.
+If $(X, Y, Z \DirectSum Z', f, g, h)$ is a \term[key=distinguished-triangle]{distinguished triangle} with $f \in S$
+then $Q(f)$ is an isomorphism hence $Q(Z \DirectSum Z') = 0$ hence $Q(Z) = 0$.
 Thus (1) -- (4) are all equivalent.
 
 \medskip\noindent
-Next, assume that $S$ is saturated. Note that each of (5), (6), (7)
+Next, assume that $S$ is \term[key=saturated]{saturated}. Note that each of (5), (6), (7)
 implies one of the equivalent conditions (1) -- (4). Suppose that
-$Q(Z) = 0$. Then $0 \to Z$ is a morphism of $\mathcal{D}$ which becomes
-an isomorphism in $S^{-1}\mathcal{D}$. \StacksExtRef{05Q9}{According to
-Categories, Lemma~(Tag~\texttt{05Q9})}
-the fact that $S$ is saturated implies that $0 \to Z$ is in $S$.
+$Q(Z) = 0$. Then $0 \to Z$ is a morphism of $\Cat{D}$ which becomes
+an isomorphism in $S^{-1}\Cat{D}$. \StacksExtRef{05Q9}{According to
+Categories, Lemma (Tag~\texttt{05Q9})}
+the fact that $S$ is \term[key=saturated]{saturated} implies that $0 \to Z$ is in $S$.
 Hence (1) $\Rightarrow$ (5). Dually (1) $\Rightarrow$ (6).
-Finally, if $0 \to Z$ is in $S$, then the triangle
+Finally, if $0 \to Z$ is in $S$, then the \term[key=triangle]{triangle}
 $(0, Z, Z, 0, \id_Z, 0)$ is distinguished by TR1 and TR2 and
-is a triangle as in (7).
+is a \term[key=triangle]{triangle} as in (7).
 \end{proof}
 
 \begin{lemma}[\StacksTag{05R9}]\label{lemma-limit-triangles}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Let $S$ be a saturated multiplicative system in $\mathcal{D}$
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $S$ be a \term[key=saturated]{saturated} multiplicative system in $\Cat{D}$
 that is compatible with the triangulated structure.
-Let $(X, Y, Z, f, g, h)$ be a distinguished triangle in $\mathcal{D}$.
-Consider the category of morphisms of triangles
+Let $(X, Y, Z, f, g, h)$ be a \term[key=distinguished-triangle]{distinguished triangle} in $\Cat{D}$.
+Consider the category of \term[key=morphism-of-triangles]{morphisms of triangles}
 \[
-\mathcal{I} =
-\{(s, s', s'') : (X, Y, Z, f, g, h) \to (X', Y', Z', f', g', h')
+\Cat{I} =
+\{(s, s', s'') \colon (X, Y, Z, f, g, h) \to (X', Y', Z', f', g', h')
 \mid s, s', s'' \in S\}
 \]
-Then $\mathcal{I}$ is a filtered category and the functors
-$\mathcal{I} \to X/S$, $\mathcal{I} \to Y/S$, and $\mathcal{I} \to Z/S$
+Then $\Cat{I}$ is a filtered category and the functors
+$\Cat{I} \to X/S$, $\Cat{I} \to Y/S$, and $\Cat{I} \to Z/S$
 are cofinal.
 \end{lemma}
 
@@ -565,121 +565,120 @@ We strongly suggest the reader skip the proof of this lemma and instead
 work it out on a napkin.
 
 \medskip\noindent
-The first remark is that using rotation of distinguished triangles (TR2)
-gives an equivalence of categories between $\mathcal{I}$ and the
-corresponding category for the distinguished triangle
-$(Y, Z, X[1], g, h, -f[1])$. Using this we see for example that if
-we prove the functor $\mathcal{I} \to X/S$ is cofinal, then
-the same thing is true for the functors $\mathcal{I} \to Y/S$ and
-$\mathcal{I} \to Z/S$.
+The first remark is that using rotation of \term[key=distinguished-triangle]{distinguished triangles} (TR2)
+gives an equivalence of categories between $\Cat{I}$ and the
+corresponding category for the \term[key=distinguished-triangle]{distinguished triangle}
+$(Y, Z, X\Shift{1}, g, h, -f\Shift{1})$. Using this we see for example that if
+we prove the functor $\Cat{I} \to X/S$ is cofinal, then
+the same thing is true for the functors $\Cat{I} \to Y/S$ and
+$\Cat{I} \to Z/S$.
 
 \medskip\noindent
-Note that if $s : X \to X'$ is a morphism of $S$, then using
-MS2 we can find $s' : Y \to Y'$ and $f' : X' \to Y'$ such that
-$f' \circ s = s' \circ f$, whereupon we can use MS6 to complete
-this into an object of $\mathcal{I}$. Hence the functor
-$\mathcal{I} \to X/S$ is surjective on objects. Using rotation as above
+Note that if $s \colon X \to X'$ is a morphism of $S$, then using
+MS2 we can find $s' \colon Y \to Y'$ and $f' \colon X' \to Y'$ such that
+$f' \CompOp s = s' \CompOp f$, whereupon we can use MS6 to complete
+this into an object of $\Cat{I}$. Hence the functor
+$\Cat{I} \to X/S$ is surjective on objects. Using rotation as above
 this implies the same thing is true for the functors
-$\mathcal{I} \to Y/S$ and $\mathcal{I} \to Z/S$.
+$\Cat{I} \to Y/S$ and $\Cat{I} \to Z/S$.
 
 \medskip\noindent
-Suppose given objects $s_1 : X \to X_1 $ and $s_2 : X \to X_2$ in
-$X/S$ and a morphism $a : X_1 \to X_2$ in $X/S$. Since $S$ is saturated,
+Suppose given objects $s_1 \colon X \to X_1 $ and $s_2 \colon X \to X_2$ in
+$X/S$ and a morphism $a \colon X_1 \to X_2$ in $X/S$. Since $S$ is \term[key=saturated]{saturated},
 we see that $a \in S$, see
-\StacksExtRef{05Q9}{Categories, Lemma~(Tag~\texttt{05Q9})}.
+\StacksExtRef{05Q9}{Categories, Lemma (Tag~\texttt{05Q9})}.
 By the argument of the previous paragraph we can complete
-$s_1 : X \to X_1$ to an object
-$(s_1, s'_1, s''_1) : (X, Y, Z, f, g, h) \to (X_1, Y_1, Z_1, f_1, g_1, h_1)$
-in $\mathcal{I}$. Then we can repeat and find
-$(a, b, c) : (X_1, Y_1, Z_1, f_1, g_1, h_1) \to (X_2, Y_2, Z_2, f_2, g_2, h_2)$
-with $a, b, c \in S$ completing the given $a : X_1 \to X_2$.
-But then $(a, b, c)$ is a morphism in $\mathcal{I}$.
-In this way we conclude that the functor $\mathcal{I} \to X/S$ is
+$s_1 \colon X \to X_1$ to an object
+$(s_1, s'_1, s''_1) \colon (X, Y, Z, f, g, h) \to (X_1, Y_1, Z_1, f_1, g_1, h_1)$
+in $\Cat{I}$. Then we can repeat and find
+$(a, b, c) \colon (X_1, Y_1, Z_1, f_1, g_1, h_1) \to (X_2, Y_2, Z_2, f_2, g_2, h_2)$
+with $a, b, c \in S$ completing the given $a \colon X_1 \to X_2$.
+But then $(a, b, c)$ is a morphism in $\Cat{I}$.
+In this way we conclude that the functor $\Cat{I} \to X/S$ is
 also surjective on arrows. Using rotation as above,
 this implies the same thing is true for the functors
-$\mathcal{I} \to Y/S$ and $\mathcal{I} \to Z/S$.
+$\Cat{I} \to Y/S$ and $\Cat{I} \to Z/S$.
 
 \medskip\noindent
-The category $\mathcal{I}$ is nonempty as the identity provides an object.
+The category $\Cat{I}$ is nonempty as the identity provides an object.
 This proves the condition (1) of the definition of a filtered category, see
-\StacksExtRef{002V}{Categories, Definition~(Tag~\texttt{002V})}.
+\StacksExtRef{002V}{Categories, Definition (Tag~\texttt{002V})}.
 
 \medskip\noindent
 We check condition (2) of
-\StacksExtRef{002V}{Categories, Definition~(Tag~\texttt{002V})}
-for the category $\mathcal{I}$. Suppose given objects
-$(s_1, s'_1, s''_1) : (X, Y, Z, f, g, h) \to (X_1, Y_1, Z_1, f_1, g_1, h_1)$
+\StacksExtRef{002V}{Categories, Definition (Tag~\texttt{002V})}
+for the category $\Cat{I}$. Suppose given objects
+$(s_1, s'_1, s''_1) \colon (X, Y, Z, f, g, h) \to (X_1, Y_1, Z_1, f_1, g_1, h_1)$
 and
-$(s_2, s'_2, s''_2) : (X, Y, Z, f, g, h) \to (X_2, Y_2, Z_2, f_2, g_2, h_2)$
-in $\mathcal{I}$. We want to find an object of $\mathcal{I}$
+$(s_2, s'_2, s''_2) \colon (X, Y, Z, f, g, h) \to (X_2, Y_2, Z_2, f_2, g_2, h_2)$
+in $\Cat{I}$. We want to find an object of $\Cat{I}$
 which is the target of an arrow from both
 $(X_1, Y_1, Z_1, f_1, g_1, h_1)$ and $(X_2, Y_2, Z_2, f_2, g_2, h_2)$.
-\StacksExtRef{05Q0}{By Categories, Remark~(Tag~\texttt{05Q0})}
+\StacksExtRef{05Q0}{By Categories, Remark (Tag~\texttt{05Q0})}
 the categories $X/S$, $Y/S$, $Z/S$ are filtered.
 Thus we can find $X \to X_3$ in $X/S$ and morphisms
-$s : X_2 \to X_3$ and $a : X_1 \to X_3$. By the above we can find a morphism
-$(s, s', s'') : (X_2, Y_2, Z_2, f_2, g_2, h_2) \to
+$s \colon X_2 \to X_3$ and $a \colon X_1 \to X_3$. By the above we can find a morphism
+$(s, s', s'') \colon (X_2, Y_2, Z_2, f_2, g_2, h_2) \to
 (X_3, Y_3, Z_3, f_3, g_3, h_3)$ with $s', s'' \in S$.
 After replacing $(X_2, Y_2, Z_2)$ by $(X_3, Y_3, Z_3)$ we may
-assume that there exists a morphism $a : X_1 \to X_2$ in $X/S$.
+assume that there exists a morphism $a \colon X_1 \to X_2$ in $X/S$.
 Repeating the argument for $Y$ and $Z$ (by rotating as above)
 we may assume there is a morphism
-$a : X_1 \to X_2$ in $X/S$,
-$b : Y_1 \to Y_2$ in $Y/S$, and
-$c : Z_1 \to Z_2$ in $Z/S$.
+$a \colon X_1 \to X_2$ in $X/S$,
+$b \colon Y_1 \to Y_2$ in $Y/S$, and
+$c \colon Z_1 \to Z_2$ in $Z/S$.
 However, these morphisms do not necessarily give rise to a morphism of
-distinguished triangles. On the other hand, the necessary diagrams
-do commute in $S^{-1}\mathcal{D}$. Hence we see (for example) that
-there exists a morphism $s'_2 : Y_2 \to Y_3$ in $S$ such that
-$s'_2 \circ f_2 \circ a = s'_2 \circ b \circ f_1$. Another replacement
+\term[key=distinguished-triangle]{distinguished triangles}. On the other hand, the necessary diagrams
+do commute in $S^{-1}\Cat{D}$. Hence we see (for example) that
+there exists a morphism $s'_2 \colon Y_2 \to Y_3$ in $S$ such that
+$s'_2 \CompOp f_2 \CompOp a = s'_2 \CompOp b \CompOp f_1$. Another replacement
 of $(X_2, Y_2, Z_2)$ as above then gets us to the situation where
-$f_2 \circ a = b \circ f_1$. Rotating and applying the same argument
+$f_2 \CompOp a = b \CompOp f_1$. Rotating and applying the same argument
 two more times we see that we may assume $(a, b, c)$ is a morphism
-of triangles. This proves condition (2).
+of \term[key=triangle]{triangles}. This proves condition (2).
 
 \medskip\noindent
 Next we check condition (3) of
-\StacksExtRef{002V}{Categories, Definition~(Tag~\texttt{002V})}.
-Suppose $(s_1, s_1', s_1'') : (X, Y, Z) \to (X_1, Y_1, Z_1)$ and
-$(s_2, s_2', s_2'') : (X, Y, Z) \to (X_2, Y_2, Z_2)$
-are objects of $\mathcal{I}$, and suppose $(a, b, c), (a', b', c')$
-are two morphisms between them. Since $a \circ s_1 = a' \circ s_1$
-there exists a morphism $s_3 : X_2 \to X_3$ such that
-$s_3 \circ a = s_3 \circ a'$. Using the surjectivity statement
-we can complete this to a morphism of triangles
-$(s_3, s_3', s_3'') : (X_2, Y_2, Z_2) \to (X_3, Y_3, Z_3)$
+\StacksExtRef{002V}{Categories, Definition (Tag~\texttt{002V})}.
+Suppose $(s_1, s_1', s_1'') \colon (X, Y, Z) \to (X_1, Y_1, Z_1)$ and
+$(s_2, s_2', s_2'') \colon (X, Y, Z) \to (X_2, Y_2, Z_2)$
+are objects of $\Cat{I}$, and suppose $(a, b, c), (a', b', c')$
+are two morphisms between them. Since $a \CompOp s_1 = a' \CompOp s_1$
+there exists a morphism $s_3 \colon X_2 \to X_3$ such that
+$s_3 \CompOp a = s_3 \CompOp a'$. Using the surjectivity statement
+we can complete this to a \term[key=morphism-of-triangles]{morphism of triangles}
+$(s_3, s_3', s_3'') \colon (X_2, Y_2, Z_2) \to (X_3, Y_3, Z_3)$
 with $s_3, s_3', s_3'' \in S$. Thus
-$(s_3 \circ s_2, s_3' \circ s_2', s_3'' \circ s_2'') :
-(X, Y, Z) \to (X_3, Y_3, Z_3)$ is also an object of $\mathcal{I}$
+$(s_3 \CompOp s_2, s_3' \CompOp s_2', s_3'' \CompOp s_2'') \colon (X, Y, Z) \to (X_3, Y_3, Z_3)$ is also an object of $\Cat{I}$
 and after composing the maps $(a, b, c), (a', b', c')$ with
 $(s_3, s_3', s_3'')$ we obtain $a = a'$. By rotating we may do the
 same to get $b = b'$ and $c = c'$.
 
 \medskip\noindent
-Finally, we check that $\mathcal{I} \to X/S$ is cofinal, see
-\StacksExtRef{04E6}{Categories, Definition~(Tag~\texttt{04E6})}.
+Finally, we check that $\Cat{I} \to X/S$ is cofinal, see
+\StacksExtRef{04E6}{Categories, Definition (Tag~\texttt{04E6})}.
 The first condition is true as the functor is surjective.
-Suppose that we have an object $s : X \to X'$ in $X/S$ and
+Suppose that we have an object $s \colon X \to X'$ in $X/S$ and
 two objects
-$(s_1, s'_1, s''_1) : (X, Y, Z, f, g, h) \to (X_1, Y_1, Z_1, f_1, g_1, h_1)$
+$(s_1, s'_1, s''_1) \colon (X, Y, Z, f, g, h) \to (X_1, Y_1, Z_1, f_1, g_1, h_1)$
 and
-$(s_2, s'_2, s''_2) : (X, Y, Z, f, g, h) \to (X_2, Y_2, Z_2, f_2, g_2, h_2)$
-in $\mathcal{I}$ as well as morphisms $t_1 : X' \to X_1$ and
-$t_2 : X' \to X_2$ in $X/S$. By property (2) of $\mathcal{I}$
+$(s_2, s'_2, s''_2) \colon (X, Y, Z, f, g, h) \to (X_2, Y_2, Z_2, f_2, g_2, h_2)$
+in $\Cat{I}$ as well as morphisms $t_1 \colon X' \to X_1$ and
+$t_2 \colon X' \to X_2$ in $X/S$. By property (2) of $\Cat{I}$
 proved above we can find morphisms
-$(s_3, s'_3, s''_3) : (X_1, Y_1, Z_1, f_1, g_1, h_1) \to
+$(s_3, s'_3, s''_3) \colon (X_1, Y_1, Z_1, f_1, g_1, h_1) \to
 (X_3, Y_3, Z_3, f_3, g_3, h_3)$
 and
-$(s_4, s'_4, s''_4) : (X_2, Y_2, Z_2, f_2, g_2, h_2) \to
-(X_3, Y_3, Z_3, f_3, g_3, h_3)$ in $\mathcal{I}$.
+$(s_4, s'_4, s''_4) \colon (X_2, Y_2, Z_2, f_2, g_2, h_2) \to
+(X_3, Y_3, Z_3, f_3, g_3, h_3)$ in $\Cat{I}$.
 We would be done if the compositions
 $X' \to X_1 \to X_3$ and $X' \to X_2 \to X_3$ were equal
 (see displayed equation in 
-\StacksExtRef{04E6}{Categories, Definition~(Tag~\texttt{04E6})}).
+\StacksExtRef{04E6}{Categories, Definition (Tag~\texttt{04E6})}).
 If not, then, because $X/S$ is filtered, we can choose
 a morphism $X_3 \to X_4$ in $X/S$ such that the compositions
 $X' \to X_1 \to X_3 \to X_4$ and $X' \to X_2 \to X_3 \to X_4$ are equal.
 Then we finally complete $X_3 \to X_4$ to a morphism
-$(X_3, Y_3, Z_3) \to (X_4, Y_4, Z_4)$ in $\mathcal{I}$
+$(X_3, Y_3, Z_3) \to (X_4, Y_4, Z_4)$ in $\Cat{I}$
 and compose with that morphism to see that the result is true.
 \end{proof}

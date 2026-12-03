@@ -2,115 +2,115 @@
 \label{section-triangulated-sub}
 
 \noindent
-Let $\mathcal{A}$ be an abelian category. In this section we look at
-certain strictly full saturated triangulated subcategories
-$\mathcal{D}' \subset D(\mathcal{A})$.
+Let $\Cat{A}$ be an abelian category. In this section we look at
+certain strictly full \term[key=saturated]{saturated} \term[key=triangulated-subcategory]{triangulated subcategories}
+$\Cat{D}' \subset \DerCat{\Cat{A}}$.
 
 \medskip\noindent
-Let $\mathcal{B} \subset \mathcal{A}$ be a weak Serre subcategory, see
-\StacksExtRef{02MO}{Homology, Definition~(Tag~\texttt{02MO})} and
-\StacksExtRef{0754}{Lemma~(Tag~\texttt{0754})}.
-We let $D_{\mathcal{B}}(\mathcal{A})$ the full subcategory of
-$D(\mathcal{A})$ whose objects are
+Let $\Cat{B} \subset \Cat{A}$ be a weak Serre subcategory, see
+\StacksExtRef{02MO}{Homology, Definition (Tag~\texttt{02MO})} and
+\StacksExtRef{0754}{Lemma (Tag~\texttt{0754})}.
+We let $\DerCatSub{\Cat{B}}{\Cat{A}}$ the full subcategory of
+$\DerCat{\Cat{A}}$ whose objects are
 \[
-\Ob(D_{\mathcal{B}}(\mathcal{A}))
+\Ob(\DerCatSub{\Cat{B}}{\Cat{A}})
 =
-\{X \in \Ob(D(\mathcal{A})) \mid
-H^n(X) \text{ is an object of }\mathcal{B}\text{ for all }n\}
+\{X \in \Ob(\DerCat{\Cat{A}}) \mid
+H^n(X) \text{ is an object of }\Cat{B}\text{ for all }n\}
 \]
 We also define
-$D^{+}_{\mathcal{B}}(\mathcal{A}) =
-D^{+}(\mathcal{A}) \cap D_{\mathcal{B}}(\mathcal{A})$
+$\DerCatSub[+]{\Cat{B}}{\Cat{A}} =
+\DerCat[+]{\Cat{A}} \cap \DerCatSub{\Cat{B}}{\Cat{A}}$
 and similarly for the other bounded versions.
 
 \begin{lemma}[\StacksTag{06UQ}]\label{lemma-cohomology-in-serre-subcategory}
-Let $\mathcal{A}$ be an abelian category.
-Let $\mathcal{B} \subset \mathcal{A}$ be a weak Serre subcategory.
-The category $D_{\mathcal{B}}(\mathcal{A})$ is a strictly full
-saturated triangulated subcategory of $D(\mathcal{A})$.
+Let $\Cat{A}$ be an abelian category.
+Let $\Cat{B} \subset \Cat{A}$ be a weak Serre subcategory.
+The category $\DerCatSub{\Cat{B}}{\Cat{A}}$ is a strictly full
+\term[key=saturated]{saturated} \term[key=triangulated-subcategory]{triangulated subcategory} of $\DerCat{\Cat{A}}$.
 Similarly for the bounded versions.
 \end{lemma}
 
 \begin{proof}
-It is clear that $D_{\mathcal{B}}(\mathcal{A})$ is an additive subcategory
+It is clear that $\DerCatSub{\Cat{B}}{\Cat{A}}$ is an additive subcategory
 preserved under the translation functors.
-If $X \oplus Y$ is in $D_{\mathcal{B}}(\mathcal{A})$, then
+If $X \DirectSum Y$ is in $\DerCatSub{\Cat{B}}{\Cat{A}}$, then
 both $H^n(X)$ and $H^n(Y)$ are kernels of maps between maps of objects
-of $\mathcal{B}$ as $H^n(X \oplus Y) = H^n(X) \oplus H^n(Y)$.
-Hence both $X$ and $Y$ are in $D_{\mathcal{B}}(\mathcal{A})$. By
+of $\Cat{B}$ as $H^n(X \DirectSum Y) = H^n(X) \DirectSum H^n(Y)$.
+Hence both $X$ and $Y$ are in $\DerCatSub{\Cat{B}}{\Cat{A}}$. By
 \RefStmt{Lemma}{lemma-triangulated-subcategory}
-it therefore suffices to show that given a distinguished triangle
-$(X, Y, Z, f, g, h)$ such that $X$ and $Y$ are in $D_{\mathcal{B}}(\mathcal{A})$
-then $Z$ is an object of $D_{\mathcal{B}}(\mathcal{A})$. The long exact
+it therefore suffices to show that given a \term[key=distinguished-triangle]{distinguished triangle}
+$(X, Y, Z, f, g, h)$ such that $X$ and $Y$ are in $\DerCatSub{\Cat{B}}{\Cat{A}}$
+then $Z$ is an object of $\DerCatSub{\Cat{B}}{\Cat{A}}$. The long exact
 cohomology sequence \RefEq{equation-long-exact-cohomology-sequence-D}
 and the definition of a weak Serre subcategory (see
-\StacksExtRef{02MO}{Homology, Definition~(Tag~\texttt{02MO})})
-show that $H^n(Z)$ is an object of $\mathcal{B}$ for all $n$.
-Thus $Z$ is an object of $D_{\mathcal{B}}(\mathcal{A})$.
+\StacksExtRef{02MO}{Homology, Definition (Tag~\texttt{02MO})})
+show that $H^n(Z)$ is an object of $\Cat{B}$ for all $n$.
+Thus $Z$ is an object of $\DerCatSub{\Cat{B}}{\Cat{A}}$.
 \end{proof}
 
 \noindent
-We continue to assume that $\mathcal{B}$ is a weak Serre subcategory
-of the abelian category $\mathcal{A}$. Then $\mathcal{B}$ is an abelian
-category and the inclusion functor $\mathcal{B} \to \mathcal{A}$ is exact.
-Hence we obtain a derived functor $D(\mathcal{B}) \to D(\mathcal{A})$, see
+We continue to assume that $\Cat{B}$ is a weak Serre subcategory
+of the abelian category $\Cat{A}$. Then $\Cat{B}$ is an abelian
+category and the inclusion functor $\Cat{B} \to \Cat{A}$ is exact.
+Hence we obtain a derived functor $\DerCat{\Cat{B}} \to \DerCat{\Cat{A}}$, see
 \RefStmt{Lemma}{lemma-right-derived-exact-functor}. Clearly the
-functor $D(\mathcal{B}) \to D(\mathcal{A})$ factors through a canonical
-exact functor
+functor $\DerCat{\Cat{B}} \to \DerCat{\Cat{A}}$ factors through a canonical
+\term[key=exact-functor]{exact functor}
 \begin{equation}
 \label{equation-compare}
-D(\mathcal{B}) \longrightarrow D_{\mathcal{B}}(\mathcal{A})
+\DerCat{\Cat{B}} \longrightarrow \DerCatSub{\Cat{B}}{\Cat{A}}
 \end{equation}
-After all a complex made from objects of $\mathcal{B}$ certainly
-gives rise to an object of $D_{\mathcal{B}}(\mathcal{A})$ and as
-distinguished triangles in $D_{\mathcal{B}}(\mathcal{A})$ are exactly the
-distinguished triangles of $D(\mathcal{A})$ whose vertices are in
-$D_{\mathcal{B}}(\mathcal{A})$ we see that the functor is exact since
-$D(\mathcal{B}) \to D(\mathcal{A})$ is exact. Similarly we obtain functors
-$D^+(\mathcal{B}) \to D^+_{\mathcal{B}}(\mathcal{A})$,
-$D^-(\mathcal{B}) \to D^-_{\mathcal{B}}(\mathcal{A})$, and
-$D^b(\mathcal{B}) \to D^b_{\mathcal{B}}(\mathcal{A})$
+After all a complex made from objects of $\Cat{B}$ certainly
+gives rise to an object of $\DerCatSub{\Cat{B}}{\Cat{A}}$ and as
+\term[key=distinguished-triangle]{distinguished triangles} in $\DerCatSub{\Cat{B}}{\Cat{A}}$ are exactly the
+\term[key=distinguished-triangle]{distinguished triangles} of $\DerCat{\Cat{A}}$ whose vertices are in
+$\DerCatSub{\Cat{B}}{\Cat{A}}$ we see that the functor is exact since
+$\DerCat{\Cat{B}} \to \DerCat{\Cat{A}}$ is exact. Similarly we obtain functors
+$\DerCat[+]{\Cat{B}} \to \DerCatSub[+]{\Cat{B}}{\Cat{A}}$,
+$\DerCat[-]{\Cat{B}} \to \DerCatSub[-]{\Cat{B}}{\Cat{A}}$, and
+$\DerCat[b]{\Cat{B}} \to \DerCatSub[b]{\Cat{B}}{\Cat{A}}$
 for the bounded versions. A key question in many cases is whether the
 displayed functor is an equivalence.
 
 \medskip\noindent
-Now, suppose that $\mathcal{B}$ is a Serre subcategory of $\mathcal{A}$.
-In this case we have the quotient functor
-$\mathcal{A} \to \mathcal{A}/\mathcal{B}$, see
-\StacksExtRef{02MS}{Homology, Lemma~(Tag~\texttt{02MS})}.
-In this case $D_{\mathcal{B}}(\mathcal{A})$ is the kernel of the functor
-$D(\mathcal{A}) \to D(\mathcal{A}/\mathcal{B})$.
+Now, suppose that $\Cat{B}$ is a Serre subcategory of $\Cat{A}$.
+In this case we have the \term[key=quotient-functor]{quotient functor}
+$\Cat{A} \to \Cat{A}/\Cat{B}$, see
+\StacksExtRef{02MS}{Homology, Lemma (Tag~\texttt{02MS})}.
+In this case $\DerCatSub{\Cat{B}}{\Cat{A}}$ is the kernel of the functor
+$\DerCat{\Cat{A}} \to \DerCat{\Cat{A}/\Cat{B}}$.
 Thus we obtain a canonical functor
 \[
-D(\mathcal{A})/D_{\mathcal{B}}(\mathcal{A})
+\DerCat{\Cat{A}}/\DerCatSub{\Cat{B}}{\Cat{A}}
 \longrightarrow
-D(\mathcal{A}/\mathcal{B})
+\DerCat{\Cat{A}/\Cat{B}}
 \]
 by
 \RefStmt{Lemma}{lemma-universal-property-quotient}.
 Similarly for the bounded versions.
 
 \begin{lemma}[\StacksTag{06XL}]\label{lemma-derived-of-quotient}
-Let $\mathcal{A}$ be an abelian category.
-Let $\mathcal{B} \subset \mathcal{A}$ be a Serre subcategory.
-Then $D(\mathcal{A}) \to D(\mathcal{A}/\mathcal{B})$
+Let $\Cat{A}$ be an abelian category.
+Let $\Cat{B} \subset \Cat{A}$ be a Serre subcategory.
+Then $\DerCat{\Cat{A}} \to \DerCat{\Cat{A}/\Cat{B}}$
 is essentially surjective.
 \end{lemma}
 
 \begin{proof}
-We will use the description of the category $\mathcal{A}/\mathcal{B}$
+We will use the description of the category $\Cat{A}/\Cat{B}$
 in the proof of
-\StacksExtRef{02MS}{Homology, Lemma~(Tag~\texttt{02MS})}.
-Let $(X^{\bullet}, d^{\bullet})$ be a complex of $\mathcal{A}/\mathcal{B}$.
-This means that $X^i$ is an object of $\mathcal{A}$ and
-$d^i : X^i \to X^{i + 1}$ is a morphism in $\mathcal{A}/\mathcal{B}$
-such that $d^i \circ d^{i - 1} = 0$ in $\mathcal{A}/\mathcal{B}$.
+\StacksExtRef{02MS}{Homology, Lemma (Tag~\texttt{02MS})}.
+Let $(\Cplx{X}, \Cplx{d})$ be a complex of $\Cat{A}/\Cat{B}$.
+This means that $X^i$ is an object of $\Cat{A}$ and
+$d^i \colon X^i \to X^{i + 1}$ is a morphism in $\Cat{A}/\Cat{B}$
+such that $d^i \CompOp d^{i - 1} = 0$ in $\Cat{A}/\Cat{B}$.
 
 \medskip\noindent
-For $i \geq 0$ we may write $d^i = (s^i, f^i)$ where $s^i : Y^i \to X^i$
-is a morphism of $\mathcal{A}$ whose kernel and cokernel are in $\mathcal{B}$
-(equivalently $s^i$ becomes an isomorphism in the quotient category)
-and $f^i : Y^i \to X^{i + 1}$ is a morphism of $\mathcal{A}$.
+For $i \geq 0$ we may write $d^i = (s^i, f^i)$ where $s^i \colon Y^i \to X^i$
+is a morphism of $\Cat{A}$ whose kernel and cokernel are in $\Cat{B}$
+(equivalently $s^i$ becomes an isomorphism in the \term[key=quotient-category]{quotient category})
+and $f^i \colon Y^i \to X^{i + 1}$ is a morphism of $\Cat{A}$.
 By induction we will construct a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -142,21 +142,21 @@ By induction we will construct a commutative diagram
   \end{tikzpicture}
 \end{diagramdisplay}
 where the vertical arrows $X^i \to (X')^i$ become isomorphisms
-in the quotient category. Namely, we first let
-$(X')^1 = \Coker(Y^0 \to X^0 \oplus X^1)$ (or rather the
+in the \term[key=quotient-category]{quotient category}. Namely, we first let
+$(X')^1 = \Coker(Y^0 \to X^0 \DirectSum X^1)$ (or rather the
 pushout of the diagram with arrows $s^0$ and $f^0$) which gives the
 first commutative diagram. Next, we take
-$(X')^2 = \Coker(Y^1 \to (X')^1 \oplus X^2)$. And so on.
+$(X')^2 = \Coker(Y^1 \to (X')^1 \DirectSum X^2)$. And so on.
 Setting additionally $(X')^n = X^n$ for $n \leq 0$ we see that the map
-$(X^{\bullet}, d^{\bullet}) \to ((X')^{\bullet}, (d')^{\bullet})$
-is an isomorphism of complexes in $\mathcal{A}/\mathcal{B}$.
-Hence we may assume $d^n : X^n \to X^{n + 1}$ is given
-by a map $X^n \to X^{n + 1}$ in $\mathcal{A}$ for $n \geq 0$.
+$(\Cplx{X}, \Cplx{d}) \to (\Cplx{(X')}, \Cplx{(d')})$
+is an isomorphism of complexes in $\Cat{A}/\Cat{B}$.
+Hence we may assume $d^n \colon X^n \to X^{n + 1}$ is given
+by a map $X^n \to X^{n + 1}$ in $\Cat{A}$ for $n \geq 0$.
 
 \medskip\noindent
 Dually, for $i < 0$ we may write $d^i = (g^i, t^{i + 1})$ where
-$t^{i + 1} : X^{i + 1} \to Z^{i + 1}$ is an isomorphism in the
-quotient category and $g^i : X^i \to Z^{i + 1}$ is a morphism.
+$t^{i + 1} \colon X^{i + 1} \to Z^{i + 1}$ is an isomorphism in the
+\term[key=quotient-category]{quotient category} and $g^i \colon X^i \to Z^{i + 1}$ is a morphism.
 By induction we will construct a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -186,106 +186,106 @@ By induction we will construct a commutative diagram
   \end{tikzpicture}
 \end{diagramdisplay}
 where the vertical arrows $(X')^i \to X^i$ become isomorphisms
-in the quotient category. Namely, we take
-$(X')^{-1} = X^{-1} \times_{Z^0} X^0$. Then we take
+in the \term[key=quotient-category]{quotient category}. Namely, we take
+$(X')^{-1} = X^{-1} \FibreProd{Z^0} X^0$. Then we take
 $(X')^{-2} = X^{-2} \times_{Z^{-1}} (X')^{-1}$. And so on.
 Setting additionally $(X')^n = X^n$ for $n \geq 0$ we see that the map
-$((X')^{\bullet}, (d')^{\bullet}) \to (X^{\bullet}, d^{\bullet})$
-is an isomorphism of complexes in $\mathcal{A}/\mathcal{B}$.
-Hence we may assume $d^n : X^n \to X^{n + 1}$ is given
-by a map $d^n : X^n \to X^{n + 1}$ in $\mathcal{A}$
+$(\Cplx{(X')}, \Cplx{(d')}) \to (\Cplx{X}, \Cplx{d})$
+is an isomorphism of complexes in $\Cat{A}/\Cat{B}$.
+Hence we may assume $d^n \colon X^n \to X^{n + 1}$ is given
+by a map $d^n \colon X^n \to X^{n + 1}$ in $\Cat{A}$
 for all $n \in \Integer$.
 
 \medskip\noindent
-In this case we know the compositions $d^n \circ d^{n - 1}$
-are zero in $\mathcal{A}/\mathcal{B}$. If for $n > 0$ we replace
+In this case we know the compositions $d^n \CompOp d^{n - 1}$
+are zero in $\Cat{A}/\Cat{B}$. If for $n > 0$ we replace
 $X^n$ by
 \[
 (X')^n = X^n/\sum\nolimits_{0 < k \leq n} \ImOp(\ImOp(X^{k - 2} \to X^k) \to X^n)
 \]
-then the compositions $d^n \circ d^{n - 1}$ are zero for $n \geq 0$.
+then the compositions $d^n \CompOp d^{n - 1}$ are zero for $n \geq 0$.
 (Similarly to the second paragraph above we obtain an isomorphism of
 complexes
-$(X^{\bullet}, d^{\bullet}) \to ((X')^{\bullet}, (d')^{\bullet})$.)
+$(\Cplx{X}, \Cplx{d}) \to (\Cplx{(X')}, \Cplx{(d')})$.)
 Finally, for $n < 0$ we replace $X^n$ by
 \[
 (X')^n = \bigcap\nolimits_{n \leq k < 0}
 (X^n \to X^k)^{-1}\Ker(X^k \to X^{k + 2})
 \]
-and we argue in the same manner to get a complex in $\mathcal{A}$
-whose image in $\mathcal{A}/\mathcal{B}$ is isomorphic to the given one.
+and we argue in the same manner to get a complex in $\Cat{A}$
+whose image in $\Cat{A}/\Cat{B}$ is isomorphic to the given one.
 \end{proof}
 
 \begin{lemma}[\StacksTag{06XM}]\label{lemma-quotient-by-serre-easy}
-Let $\mathcal{A}$ be an abelian category.
-Let $\mathcal{B} \subset \mathcal{A}$ be a Serre subcategory.
-Suppose that the functor $v : \mathcal{A} \to \mathcal{A}/\mathcal{B}$
-has a left adjoint $u : \mathcal{A}/\mathcal{B} \to \mathcal{A}$
-such that $vu \cong \id$. Then
+Let $\Cat{A}$ be an abelian category.
+Let $\Cat{B} \subset \Cat{A}$ be a Serre subcategory.
+Suppose that the functor $v \colon \Cat{A} \to \Cat{A}/\Cat{B}$
+has a left adjoint $u \colon \Cat{A}/\Cat{B} \to \Cat{A}$
+such that $vu \Iso \id$. Then
 \[
-D(\mathcal{A})/D_{\mathcal{B}}(\mathcal{A}) = D(\mathcal{A}/\mathcal{B})
+\DerCat{\Cat{A}}/\DerCatSub{\Cat{B}}{\Cat{A}} = \DerCat{\Cat{A}/\Cat{B}}
 \]
 and similarly for the bounded versions.
 \end{lemma}
 
 \begin{proof}
-The functor $D(v) : D(\mathcal{A}) \to D(\mathcal{A}/\mathcal{B})$
+The functor $D(v) \colon \DerCat{\Cat{A}} \to \DerCat{\Cat{A}/\Cat{B}}$
 is essentially surjective by
 \RefStmt{Lemma}{lemma-derived-of-quotient}.
-For an object $X$ of $D(\mathcal{A})$ the adjunction mapping
-$c_X : uvX \to X$ maps to an isomorphism in $D(\mathcal{A}/\mathcal{B})$
-because $vuv \cong v$ by the assumption that $vu \cong \id$.
-Thus in a distinguished triangle $(uvX, X, Z, c_X, g, h)$ the object
-$Z$ is an object of $D_{\mathcal{B}}(\mathcal{A})$ as we see by looking
+For an object $X$ of $\DerCat{\Cat{A}}$ the adjunction mapping
+$c_X \colon uvX \to X$ maps to an isomorphism in $\DerCat{\Cat{A}/\Cat{B}}$
+because $vuv \Iso v$ by the assumption that $vu \Iso \id$.
+Thus in a \term[key=distinguished-triangle]{distinguished triangle} $(uvX, X, Z, c_X, g, h)$ the object
+$Z$ is an object of $\DerCatSub{\Cat{B}}{\Cat{A}}$ as we see by looking
 at the long exact cohomology sequence.
 Hence $c_X$ is an element of the multiplicative system used to define
-the quotient category $D(\mathcal{A})/D_{\mathcal{B}}(\mathcal{A})$.
-Thus $uvX \cong X$ in $D(\mathcal{A})/D_{\mathcal{B}}(\mathcal{A})$.
-For $X, Y \in \Ob(\mathcal{A}))$ the map
+the \term[key=quotient-category]{quotient category} $\DerCat{\Cat{A}}/\DerCatSub{\Cat{B}}{\Cat{A}}$.
+Thus $uvX \Iso X$ in $\DerCat{\Cat{A}}/\DerCatSub{\Cat{B}}{\Cat{A}}$.
+For $X, Y \in \Ob(\Cat{A}))$ the map
 \[
-\Hom_{D(\mathcal{A})/D_{\mathcal{B}}(\mathcal{A})}(X, Y)
+\Hom_{\DerCat{\Cat{A}}/\DerCatSub{\Cat{B}}{\Cat{A}}}(X, Y)
 \longrightarrow
-\Hom_{D(\mathcal{A}/\mathcal{B})}(vX, vY)
+\Hom_{\DerCat{\Cat{A}/\Cat{B}}}(vX, vY)
 \]
 is bijective because $u$ gives an inverse (by the remarks above).
 \end{proof}
 
 \noindent
-For certain Serre subcategories $\mathcal{B} \subset \mathcal{A}$
+For certain Serre subcategories $\Cat{B} \subset \Cat{A}$
 we can prove that the functor
-$D(\mathcal{B}) \to D_{\mathcal{B}}(\mathcal{A})$
+$\DerCat{\Cat{B}} \to \DerCatSub{\Cat{B}}{\Cat{A}}$
 is fully faithful.
 
 \begin{lemma}[\StacksTag{0FCL}]\label{lemma-fully-faithful-embedding}
-Let $\mathcal{A}$ be an abelian category. Let $\mathcal{B} \subset \mathcal{A}$
+Let $\Cat{A}$ be an abelian category. Let $\Cat{B} \subset \Cat{A}$
 be a Serre subcategory. Assume that for every surjection $X \to Y$
-with $X \in \Ob(\mathcal{A})$ and $Y \in \Ob(\mathcal{B})$ there exists
-$X' \subset X$, $X' \in \Ob(\mathcal{B})$ which surjects onto $Y$.
-Then the functor $D^-(\mathcal{B}) \to D^-_{\mathcal{B}}(\mathcal{A})$ of
+with $X \in \Ob(\Cat{A})$ and $Y \in \Ob(\Cat{B})$ there exists
+$X' \subset X$, $X' \in \Ob(\Cat{B})$ which surjects onto $Y$.
+Then the functor $\DerCat[-]{\Cat{B}} \to \DerCatSub[-]{\Cat{B}}{\Cat{A}}$ of
 \RefEq{equation-compare} is an equivalence.
 \end{lemma}
 
 \begin{proof}
-Let $X^{\bullet}$ be a bounded above complex of $\mathcal{A}$ such that
-$H^i(X^{\bullet}) \in \Ob(\mathcal{B})$ for all $i \in \Integer$.
-Moreover, suppose we are given $B^i \subset X^i$, $B^i \in \Ob(\mathcal{B})$
+Let $\Cplx{X}$ be a \term[key=bounded-above]{bounded above} complex of $\Cat{A}$ such that
+$H^i(\Cplx{X}) \in \Ob(\Cat{B})$ for all $i \in \Integer$.
+Moreover, suppose we are given $B^i \subset X^i$, $B^i \in \Ob(\Cat{B})$
 for all $i \in \Integer$. Claim: there exists a subcomplex
-$Y^{\bullet} \subset X^{\bullet}$ such that
+$\Cplx{Y} \subset \Cplx{X}$ such that
 \begin{enumerate}
-\item $Y^{\bullet} \to X^{\bullet}$ is a quasi-isomorphism,
-\item $Y^i \in \Ob(\mathcal{B})$ for all $i \in \Integer$, and
+\item $\Cplx{Y} \to \Cplx{X}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism},
+\item $Y^i \in \Ob(\Cat{B})$ for all $i \in \Integer$, and
 \item $B^i \subset Y^i$ for all $i \in \Integer$.
 \end{enumerate}
 To prove the claim, using the assumption of the lemma we first choose
-$C^i \subset \Ker(d^i : X^i \to X^{i + 1})$, $C^i \in \Ob(\mathcal{B})$
-surjecting onto $H^i(X^{\bullet})$. Setting
+$C^i \subset \Ker(d^i \colon X^i \to X^{i + 1})$, $C^i \in \Ob(\Cat{B})$
+surjecting onto $H^i(\Cplx{X})$. Setting
 $D^i = C^i + d^{i - 1}(B^{i - 1}) + B^i$ we find a subcomplex
-$D^{\bullet}$ satisfying (2) and (3) such that
-$H^i(D^{\bullet}) \to H^i(X^{\bullet})$ is surjective for all $i \in \Integer$.
-For any choice of $E^i \subset X^i$ with $E^i \in \Ob(\mathcal{B})$ and
+$\Cplx{D}$ satisfying (2) and (3) such that
+$H^i(\Cplx{D}) \to H^i(\Cplx{X})$ is surjective for all $i \in \Integer$.
+For any choice of $E^i \subset X^i$ with $E^i \in \Ob(\Cat{B})$ and
 $d^i(E^i) \subset D^{i + 1} + E^{i + 1}$ we see that setting
-$Y^i = D^i + E^i$ gives a subcomplex whose terms are in $\mathcal{B}$ and
-whose cohomology surjects onto the cohomology of $X^{\bullet}$. Clearly, if
+$Y^i = D^i + E^i$ gives a subcomplex whose terms are in $\Cat{B}$ and
+whose cohomology surjects onto the cohomology of $\Cplx{X}$. Clearly, if
 $d^i(E^i) = (D^{i + 1} + E^{i + 1}) \cap \ImOp(d^i)$ then we see that
 the map on cohomology is also injective. For $n \gg 0$ we can
 take $E^n$ equal to $0$. By descending induction
@@ -294,20 +294,20 @@ Namely, given $E^{i + 1}, E^{i + 2}, \ldots$ we choose $E^i \subset X^i$
 such that $d^i(E^i) = (D^{i + 1} + E^{i + 1}) \cap \ImOp(d^i)$.
 This is possible by our assumption in the lemma combined with
 the fact that $(D^{i + 1} + E^{i + 1}) \cap \ImOp(d^i)$ is
-in $\mathcal{B}$ as $\mathcal{B}$ is a Serre subcategory of $\mathcal{A}$.
+in $\Cat{B}$ as $\Cat{B}$ is a Serre subcategory of $\Cat{A}$.
 
 \medskip\noindent
 The claim above implies the lemma. Essential surjectivity is immediate
 from the claim. Let us prove faithfulness. Namely, suppose we have
-a morphism $f : U^{\bullet} \to V^{\bullet}$ of bounded above complexes
-of $\mathcal{B}$ whose image in $D(\mathcal{A})$ is zero. Then
-there exists a quasi-isomorphism $s : V^{\bullet} \to X^{\bullet}$
-into a bounded above complex of $\mathcal{A}$ such that
-$s \circ f$ is homotopic to zero. Choose a homotopy
-$h^i : U^i \to X^{i - 1}$ between $0$ and $s \circ f$.
+a morphism $f \colon \Cplx{U} \to \Cplx{V}$ of \term[key=bounded-above]{bounded above} complexes
+of $\Cat{B}$ whose image in $\DerCat{\Cat{A}}$ is zero. Then
+there exists a \term[key=quasi-isomorphism]{quasi-isomorphism} $s \colon \Cplx{V} \to \Cplx{X}$
+into a \term[key=bounded-above]{bounded above} complex of $\Cat{A}$ such that
+$s \CompOp f$ is homotopic to zero. Choose a homotopy
+$h^i \colon U^i \to X^{i - 1}$ between $0$ and $s \CompOp f$.
 Apply the claim with $B^i = h^{i + 1}(U^{i + 1}) + s^i(V^i)$.
-The resulting map $s' : V^{\bullet} \to Y^{\bullet}$
-is a quasi-isomorphism as well and $s' \circ f$ is homotopic
+The resulting map $s' \colon \Cplx{V} \to \Cplx{Y}$
+is a \term[key=quasi-isomorphism]{quasi-isomorphism} as well and $s' \CompOp f$ is homotopic
 to zero as is clear from the fact that $h^i$ factors through $Y^{i - 1}$.
 This proves faithfulness. Fully faithfulness is proved in the
 exact same manner.

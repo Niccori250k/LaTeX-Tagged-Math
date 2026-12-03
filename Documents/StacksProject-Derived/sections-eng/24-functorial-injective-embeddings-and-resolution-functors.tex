@@ -2,75 +2,75 @@
 \label{section-functorial-injective-resolutions}
 
 \noindent
-In this section we redo the construction of a resolution functor
-$K^{+}(\mathcal{A}) \to K^{+}(\mathcal{I})$ in case the
-category $\mathcal{A}$ has functorial injective embeddings.
+In this section we redo the construction of a \term[key=resolution-functor]{resolution functor}
+$\HomotCat[+]{\Cat{A}} \to \HomotCat[+]{\Cat{I}}$ in case the
+category $\Cat{A}$ has functorial injective embeddings.
 There are two reasons for this: (1) the proof is easier and (2)
-the construction also works if $\mathcal{A}$ is a ``big'' abelian
+the construction also works if $\Cat{A}$ is a ``big'' abelian
 category. See
 \RefStmt{Remark}{remark-big-abelian-category}
 below.
 
 \medskip\noindent
-Let $\mathcal{A}$ be an abelian category. As before denote $\mathcal{I}$
-the additive full subcategory of $\mathcal{A}$ consisting of injective
-objects. Consider the category $\text{InjRes}(\mathcal{A})$
-of arrows $\alpha : K^{\bullet} \to I^{\bullet}$
-where $K^{\bullet}$ is a bounded below complex of $\mathcal{A}$,
-$I^{\bullet}$ is a bounded below complex of injectives of $\mathcal{A}$
-and $\alpha$ is a quasi-isomorphism. In other words, $\alpha$ is
-an injective resolution and $K^{\bullet}$ is bounded below.
+Let $\Cat{A}$ be an abelian category. As before denote $\Cat{I}$
+the additive full subcategory of $\Cat{A}$ consisting of injective
+objects. Consider the category $\InjRes(\Cat{A})$
+of arrows $\alpha \colon \Cplx{K} \to \Cplx{I}$
+where $\Cplx{K}$ is a \term[key=bounded-below]{bounded below} complex of $\Cat{A}$,
+$\Cplx{I}$ is a \term[key=bounded-below]{bounded below} complex of injectives of $\Cat{A}$
+and $\alpha$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}. In other words, $\alpha$ is
+an \term[key=injective-resolution]{injective resolution} and $\Cplx{K}$ is \term[key=bounded-below]{bounded below}.
 There is an obvious functor
 \[
-s : \text{InjRes}(\mathcal{A}) \longrightarrow \Comp^{+}(\mathcal{A})
+s \colon \InjRes(\Cat{A}) \longrightarrow \Comp^{+}(\Cat{A})
 \]
-defined by $(\alpha : K^{\bullet} \to I^{\bullet}) \mapsto K^{\bullet}$.
+defined by $(\alpha \colon \Cplx{K} \to \Cplx{I}) \mapsto \Cplx{K}$.
 There is also a functor
 \[
-t : \text{InjRes}(\mathcal{A}) \longrightarrow K^{+}(\mathcal{I})
+t \colon \InjRes(\Cat{A}) \longrightarrow \HomotCat[+]{\Cat{I}}
 \]
-defined by $(\alpha : K^{\bullet} \to I^{\bullet}) \mapsto I^{\bullet}$.
+defined by $(\alpha \colon \Cplx{K} \to \Cplx{I}) \mapsto \Cplx{I}$.
 
 \begin{lemma}[\StacksTag{0141}]\label{lemma-functorial-injective-resolutions}
-Let $\mathcal{A}$ be an abelian category.
-Assume $\mathcal{A}$ has functorial injective embeddings, see
-\StacksExtRef{0139}{Homology, Definition~(Tag~\texttt{0139})}.
+Let $\Cat{A}$ be an abelian category.
+Assume $\Cat{A}$ has functorial injective embeddings, see
+\StacksExtRef{0139}{Homology, Definition (Tag~\texttt{0139})}.
 \begin{enumerate}
 \item There exists a functor
-$inj : \Comp^{+}(\mathcal{A}) \to \text{InjRes}(\mathcal{A})$
-such that $s \circ inj = \id$.
+$inj \colon \Comp^{+}(\Cat{A}) \to \InjRes(\Cat{A})$
+such that $s \CompOp inj = \id$.
 \item For any functor
-$inj : \Comp^{+}(\mathcal{A}) \to \text{InjRes}(\mathcal{A})$
-such that $s \circ inj = \id$ we obtain a resolution functor, see
+$inj \colon \Comp^{+}(\Cat{A}) \to \InjRes(\Cat{A})$
+such that $s \CompOp inj = \id$ we obtain a \term[key=resolution-functor]{resolution functor}, see
 \RefStmt{Definition}{definition-localization-functor}.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 Let $A \mapsto (A \to J(A))$ be a functorial injective embedding, see
-\StacksExtRef{0139}{Homology, Definition~(Tag~\texttt{0139})}.
+\StacksExtRef{0139}{Homology, Definition (Tag~\texttt{0139})}.
 We first note that we may assume $J(0) = 0$. Namely, if not then
 for any object $A$ we have $0 \to A \to 0$ which gives
-a direct sum decomposition $J(A) = J(0) \oplus \Ker(J(A) \to J(0))$.
+a direct sum decomposition $J(A) = J(0) \DirectSum \Ker(J(A) \to J(0))$.
 Note that the functorial morphism $A \to J(A)$ has to map
 into the second summand. Hence we can replace our functor
 by $J'(A) = \Ker(J(A) \to J(0))$ if needed.
 
 \medskip\noindent
-Let $K^{\bullet}$ be a bounded below complex of $\mathcal{A}$.
+Let $\Cplx{K}$ be a \term[key=bounded-below]{bounded below} complex of $\Cat{A}$.
 Say $K^p = 0$ if $p < B$.
-We are going to construct a double complex $I^{\bullet, \bullet}$
-of injectives, together with a map $\alpha : K^{\bullet} \to I^{\bullet, 0}$
-such that $\alpha$ induces a quasi-isomorphism of $K^{\bullet}$
-with the associated total complex of $I^{\bullet, \bullet}$.
+We are going to construct a double complex $\DblCplx{I}$
+of injectives, together with a map $\alpha \colon \Cplx{K} \to \SliceCplx*{I}{0}$
+such that $\alpha$ induces a \term[key=quasi-isomorphism]{quasi-isomorphism} of $\Cplx{K}$
+with the associated total complex of $\DblCplx{I}$.
 First we set $I^{p, q} = 0$ whenever $q < 0$.
-Next, we set $I^{p, 0} = J(K^p)$ and $\alpha^p : K^p \to I^{p, 0}$
+Next, we set $I^{p, 0} = J(K^p)$ and $\alpha^p \colon K^p \to I^{p, 0}$
 the functorial embedding. Since $J$ is a functor we see that
-$I^{\bullet, 0}$ is a complex and that $\alpha$ is a
+$\SliceCplx*{I}{0}$ is a complex and that $\alpha$ is a
 morphism of complexes. Each $\alpha^p$ is injective. And
 $I^{p, 0} = 0$ for $p < B$ because $J(0) = 0$. Next, we set
 $I^{p, 1} = J(\Coker(K^p \to I^{p, 0}))$. Again by functoriality
-we see that $I^{\bullet, 1}$ is a complex. And again we get
+we see that $\SliceCplx*{I}{1}$ is a complex. And again we get
 that $I^{p, 1} = 0$ for $p < B$. It is also clear that
 $K^p$ maps isomorphically onto $\Ker(I^{p, 0} \to I^{p, 1})$.
 As our third step we take $I^{p, 2} = J(\Coker(I^{p, 0} \to I^{p, 1}))$.
@@ -78,47 +78,47 @@ And so on and so forth.
 
 \medskip\noindent
 \StacksExtRef{0133}{At this point we can apply
-Homology, Lemma~(Tag~\texttt{0133})}
+Homology, Lemma (Tag~\texttt{0133})}
 to get that the map
 \[
-\alpha : K^{\bullet} \longrightarrow \text{Tot}(I^{\bullet, \bullet})
+\alpha \colon \Cplx{K} \longrightarrow \Tot(\DblCplx{I})
 \]
-is a quasi-isomorphism. To prove we get a functor $inj$ it
+is a \term[key=quasi-isomorphism]{quasi-isomorphism}. To prove we get a functor $inj$ it
 rests to show that the construction above
 is functorial. This verification is omitted.
 
 \medskip\noindent
-Suppose we have a functor $inj$ such that $s \circ inj = \id$.
-For every object $K^{\bullet}$ of $\Comp^{+}(\mathcal{A})$
+Suppose we have a functor $inj$ such that $s \CompOp inj = \id$.
+For every object $\Cplx{K}$ of $\Comp^{+}(\Cat{A})$
 we can write
 \[
-inj(K^{\bullet}) = (i_{K^{\bullet}} : K^{\bullet} \to j(K^{\bullet}))
+inj(\Cplx{K}) = (i_{\Cplx{K}} \colon \Cplx{K} \to j(\Cplx{K}))
 \]
-This provides us with a resolution functor as in
+This provides us with a \term[key=resolution-functor]{resolution functor} as in
 \RefStmt{Definition}{definition-localization-functor}.
 \end{proof}
 
 \begin{remark}[\StacksTag{05TL}]\label{remark-match}
-Suppose $inj$ is a functor such that $s \circ inj = \id$
+Suppose $inj$ is a functor such that $s \CompOp inj = \id$
 as in part (2) of
 \RefStmt{Lemma}{lemma-functorial-injective-resolutions}.
-Write $inj(K^{\bullet}) = (i_{K^{\bullet}} : K^{\bullet} \to j(K^{\bullet}))$
+Write $inj(\Cplx{K}) = (i_{\Cplx{K}} \colon \Cplx{K} \to j(\Cplx{K}))$
 as in the proof of that lemma.
-Suppose $\alpha : K^{\bullet} \to L^{\bullet}$ is a map
-of bounded below complexes. Consider the map
-$inj(\alpha)$ in the category $\text{InjRes}(\mathcal{A})$.
+Suppose $\alpha \colon \Cplx{K} \to \Cplx{L}$ is a map
+of \term[key=bounded-below]{bounded below} complexes. Consider the map
+$inj(\alpha)$ in the category $\InjRes(\Cat{A})$.
 It induces a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K^* alpha, L^*; j(K)^* inj(alpha), j(L)^*}
   ]
-    \node (n0_0) at (0.00, 1.75) {$K^{\bullet}
+    \node (n0_0) at (0.00, 1.75) {$\Cplx{K}
 {\alpha}$};
-    \node (n0_2) at (5.42, 1.75) {$L^{\bullet}$};
-    \node (n1_0) at (0.00, 0.00) {$j(K)^{\bullet}
+    \node (n0_2) at (5.42, 1.75) {$\Cplx{L}$};
+    \node (n1_0) at (0.00, 0.00) {$j\Cplx{(K)}
 {inj(\alpha)}$};
-    \node (n1_2) at (5.42, 0.00) {$j(L)^{\bullet}$};
+    \node (n1_2) at (5.42, 0.00) {$j\Cplx{(L)}$};
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$-$} (n0_2);
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$i_K$} (n1_0);
     \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$i_L$} (n1_2);
@@ -128,23 +128,23 @@ It induces a commutative diagram
 of morphisms of complexes.
 Hence, looking at the proof of
 \RefStmt{Lemma}{lemma-resolution-functor}
-we see that the functor $j : K^{+}(\mathcal{A}) \to K^{+}(\mathcal{I})$
+we see that the functor $j \colon \HomotCat[+]{\Cat{A}} \to \HomotCat[+]{\Cat{I}}$
 is given by the rule
 \[
 j(\alpha\text{ up to homotopy}) = inj(\alpha)\text{ up to homotopy}\in
-\Hom_{K^{+}(\mathcal{I})}(j(K^{\bullet}), j(L^{\bullet}))
+\Hom_{\HomotCat[+]{\Cat{I}}}(j(\Cplx{K}), j(\Cplx{L}))
 \]
-Hence we see that $j$ matches $t \circ inj$ in this case, i.e., the
+Hence we see that $j$ matches $t \CompOp inj$ in this case, i.e., the
 diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: Comp^+(A), K^+(I); K^+(A)}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\Comp^{+}(\mathcal{A})$};
-    \node (n0_2) at (5.16, 1.75) {$K^{+}(\mathcal{I})$};
-    \node (n1_1) at (2.69, 0.00) {$K^{+}(\mathcal{A})$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$t \circ inj$} (n0_2);
+    \node (n0_0) at (0.00, 1.75) {$\Comp^{+}(\Cat{A})$};
+    \node (n0_2) at (5.16, 1.75) {$\HomotCat[+]{\Cat{I}}$};
+    \node (n1_1) at (2.69, 0.00) {$\HomotCat[+]{\Cat{A}}$};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$t \CompOp inj$} (n0_2);
     \draw[->] (n0_0) -- (n1_1);
     \draw[->] (n1_1) -- node[auto, swap, font=\scriptsize] {$j$} (n0_2);
   \end{tikzpicture}
@@ -153,29 +153,29 @@ is commutative.
 \end{remark}
 
 \begin{remark}[\StacksTag{0142}]\label{remark-big-abelian-category}
-Let $\textit{Mod}(\mathcal{O}_X)$ be the category of $\mathcal{O}_X$-modules
-on a ringed space $(X, \mathcal{O}_X)$ (or more generally on a
-ringed site). We will see later that $\textit{Mod}(\mathcal{O}_X)$ has enough
+Let $\textit{Mod}(\Cat{O}_X)$ be the category of $\Cat{O}_X$-modules
+on a ringed space $(X, \Cat{O}_X)$ (or more generally on a
+ringed site). We will see later that $\textit{Mod}(\Cat{O}_X)$ has enough
 injectives and in fact functorial injective embeddings, see
-\StacksExtRef{01DU}{Injectives, Theorem~(Tag~\texttt{01DU})}.
+\StacksExtRef{01DU}{Injectives, Theorem (Tag~\texttt{01DU})}.
 Note that the proof of \RefStmt{Lemma}{lemma-into-derived-category} does
-not apply to $\textit{Mod}(\mathcal{O}_X)$. But the proof of
+not apply to $\textit{Mod}(\Cat{O}_X)$. But the proof of
 \RefStmt{Lemma}{lemma-functorial-injective-resolutions} does apply
-to $\textit{Mod}(\mathcal{O}_X)$. Thus we obtain
+to $\textit{Mod}(\Cat{O}_X)$. Thus we obtain
 \[
-j : K^{+}(\textit{Mod}(\mathcal{O}_X))
+j \colon \HomotCat[+]{\textit{Mod}(\Cat{O}_X)}
 \longrightarrow
-K^{+}(\mathcal{I})
+\HomotCat[+]{\Cat{I}}
 \]
-which is a resolution functor where $\mathcal{I}$ is the additive
-category of injective $\mathcal{O}_X$-modules. This argument also
+which is a \term[key=resolution-functor]{resolution functor} where $\Cat{I}$ is the additive
+category of injective $\Cat{O}_X$-modules. This argument also
 works in the following cases:
 \begin{enumerate}
 \item The category $\text{Mod}_R$ of $R$-modules over a ring $R$.
-\item The category $\textit{PMod}(\mathcal{O})$ of presheaves of
-$\mathcal{O}$-modules on a site endowed with a presheaf of rings.
-\item The category $\textit{Mod}(\mathcal{O})$ of sheaves of
-$\mathcal{O}$-modules on a ringed site.
+\item The category $\textit{PMod}(\Cat{O})$ of presheaves of
+$\Cat{O}$-modules on a site endowed with a presheaf of rings.
+\item The category $\textit{Mod}(\Cat{O})$ of sheaves of
+$\Cat{O}$-modules on a ringed site.
 \item Add more here as needed.
 \end{enumerate}
 \end{remark}

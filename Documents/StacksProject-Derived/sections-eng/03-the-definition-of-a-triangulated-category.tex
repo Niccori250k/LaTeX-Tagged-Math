@@ -3,28 +3,28 @@
 
 \noindent
 In this section we collect most of the definitions concerning triangulated
-and pre-triangulated categories.
+and \term[key=pre-triangulated-category]{pre-triangulated categories}.
 
 \begin{definition}[\StacksTag{0144}]\label{definition-triangle}
-Let $\mathcal{D}$ be an additive category. Let
-$[1] : \mathcal{D} \to \mathcal{D}$, $E \mapsto E[1]$
-be an additive functor which is an auto-equivalence of $\mathcal{D}$.
+Let $\Cat{D}$ be an additive category. Let
+$\Shift{1} \colon \Cat{D} \to \Cat{D}$, $E \mapsto E\Shift{1}$
+be an additive functor which is an auto-equivalence of $\Cat{D}$.
 \begin{enumerate}
-\item A \emph{triangle} is a sextuple
-$(X, Y, Z, f, g, h)$ where $X, Y, Z \in \Ob(\mathcal{D})$ and
-$f : X \to Y$, $g : Y \to Z$ and $h : Z \to X[1]$ are morphisms
-of $\mathcal{D}$.
-\item A \emph{morphism of triangles}
+\item A \term[def, key=triangle]{triangle} is a sextuple
+$(X, Y, Z, f, g, h)$ where $X, Y, Z \in \Ob(\Cat{D})$ and
+$f \colon X \to Y$, $g \colon Y \to Z$ and $h \colon Z \to X\Shift{1}$ are morphisms
+of $\Cat{D}$.
+\item A \term[def, key=morphism-of-triangles]{morphism of triangles}
 $(X, Y, Z, f, g, h) \to (X', Y', Z', f', g', h')$
-is given by morphisms $a : X \to X'$, $b : Y \to Y'$ and $c : Z \to Z'$
-of $\mathcal{D}$ such that
-$b \circ f = f' \circ a$, $c  \circ g = g' \circ b$ and
-$a[1] \circ h = h' \circ c$.
+is given by morphisms $a \colon X \to X'$, $b \colon Y \to Y'$ and $c \colon Z \to Z'$
+of $\Cat{D}$ such that
+$b \CompOp f = f' \CompOp a$, $c  \CompOp g = g' \CompOp b$ and
+$a\Shift{1} \CompOp h = h' \CompOp c$.
 \end{enumerate}
 \end{definition}
 
 \noindent
-A morphism of triangles is visualized by the following
+A \term[key=morphism-of-triangles]{morphism of triangles} is visualized by the following
 commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -34,56 +34,56 @@ commutative diagram
     \node (n0_0) at (0.00, 1.75) {$X$};
     \node (n0_1) at (2.15, 1.75) {$Y$};
     \node (n0_2) at (4.30, 1.75) {$Z$};
-    \node (n0_3) at (6.54, 1.75) {$X[1]$};
+    \node (n0_3) at (6.54, 1.75) {$X\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$X'$};
     \node (n1_1) at (2.15, 0.00) {$Y'$};
     \node (n1_2) at (4.30, 0.00) {$Z'$};
-    \node (n1_3) at (6.54, 0.00) {$X'[1]$};
+    \node (n1_3) at (6.54, 0.00) {$X'\Shift{1}$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$a$} (n1_0);
     \draw[->] (n0_1) -- (n0_2);
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$b$} (n1_1);
     \draw[->] (n0_2) -- (n0_3);
     \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$c$} (n1_2);
-    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$a[1]$} (n1_3);
+    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$a\Shift{1}$} (n1_3);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
     \draw[->] (n1_2) -- (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
 In the setting of \RefStmt{Definition}{definition-triangle}, we
-write $[0] = \id$, for $n > 0$ we denote $[n]$ the $n$-fold
-composition of $[1]$, we choose a quasi-inverse $[-1]$ of $[1]$, and
-we set $[-n]$ equal to the $n$-fold composition of $[-1]$. Then
-$\{[n]\}_{n \in \Integer}$ is a collection of additive auto-equivalences
-of $\mathcal{D}$ indexed by $n \in \Integer$ such that we are given
-isomorphisms of functors $[n] \circ [m] \cong [n + m]$.
+write $\Shift{0} = \id$, for $n > 0$ we denote $\Shift{n}$ the $n$-fold
+composition of $\Shift{1}$, we choose a quasi-inverse $\Shift{-1}$ of $\Shift{1}$, and
+we set $\Shift{-n}$ equal to the $n$-fold composition of $\Shift{-1}$. Then
+$\{\Shift{n}\}_{n \in \Integer}$ is a collection of additive auto-equivalences
+of $\Cat{D}$ indexed by $n \in \Integer$ such that we are given
+isomorphisms of functors $\Shift{n} \CompOp \Shift{m} \Iso \Shift{n + m}$.
 
 \medskip\noindent
-Here is the definition of a triangulated category as given in
+Here is the definition of a \term[key=triangulated-category]{triangulated category} as given in
 Verdier's thesis.
 
 \begin{definition}[\StacksTag{0145}]\label{definition-triangulated-category}
-A \emph{triangulated category} consists of a triple
-$(\mathcal{D}, \{[n]\}_{n\in \Integer}, \mathcal{T})$
+A \term[def, key=triangulated-category]{triangulated category} consists of a triple
+$(\Cat{D}, \{\Shift{n}\}_{n\in \Integer}, \Cat{T})$
 where
 \begin{enumerate}
-\item $\mathcal{D}$ is an additive category,
-\item $[1] : \mathcal{D} \to \mathcal{D}$, $E \mapsto E[1]$
-is an additive auto-equivalence and $[n]$ for $n \in \Integer$ is
+\item $\Cat{D}$ is an additive category,
+\item $\Shift{1} \colon \Cat{D} \to \Cat{D}$, $E \mapsto E\Shift{1}$
+is an additive auto-equivalence and $\Shift{n}$ for $n \in \Integer$ is
 as discussed above, and
-\item $\mathcal{T}$ is a set of triangles (\RefStmt{Definition}{definition-triangle})
-called the \emph{distinguished triangles}
+\item $\Cat{T}$ is a set of \term[key=triangle]{triangles} (\RefStmt{Definition}{definition-triangle})
+called the \term[def, key=distinguished-triangle]{distinguished triangles}
 \end{enumerate}
 subject to the following conditions
 \begin{enumerate}
-\item[TR1] Any triangle isomorphic to a distinguished triangle is
-a distinguished triangle. Any triangle of the form
+\item[TR1] Any \term[key=triangle]{triangle} isomorphic to a \term[key=distinguished-triangle]{distinguished triangle} is
+a \term[key=distinguished-triangle]{distinguished triangle}. Any \term[key=triangle]{triangle} of the form
 $(X, X, 0, \id, 0, 0)$ is distinguished.
-For any morphism $f : X \to Y$ of $\mathcal{D}$ there exists a
-distinguished triangle of the form $(X, Y, Z, f, g, h)$.
-\item[TR2] The triangle $(X, Y, Z, f, g, h)$ is distinguished
-if and only if the triangle $(Y, Z, X[1], g, h, -f[1])$ is.
+For any morphism $f \colon X \to Y$ of $\Cat{D}$ there exists a
+\term[key=distinguished-triangle]{distinguished triangle} of the form $(X, Y, Z, f, g, h)$.
+\item[TR2] The \term[key=triangle]{triangle} $(X, Y, Z, f, g, h)$ is distinguished
+if and only if the \term[key=triangle]{triangle} $(Y, Z, X\Shift{1}, g, h, -f\Shift{1})$ is.
 \item[TR3] Given a solid diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -93,113 +93,113 @@ if and only if the triangle $(Y, Z, X[1], g, h, -f[1])$ is.
     \node (n0_0) at (0.00, 1.75) {$X$};
     \node (n0_1) at (2.15, 1.75) {$Y$};
     \node (n0_2) at (4.30, 1.75) {$Z$};
-    \node (n0_3) at (6.54, 1.75) {$X[1]$};
+    \node (n0_3) at (6.54, 1.75) {$X\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$X'$};
     \node (n1_1) at (2.15, 0.00) {$Y'$};
     \node (n1_2) at (4.30, 0.00) {$Z'$};
-    \node (n1_3) at (6.54, 0.00) {$X'[1]$};
+    \node (n1_3) at (6.54, 0.00) {$X'\Shift{1}$};
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$f$} (n0_1);
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$a$} (n1_0);
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$g$} (n0_2);
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$b$} (n1_1);
     \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$h$} (n0_3);
     \draw[->, dashed] (n0_2) -- (n1_2);
-    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$a[1]$} (n1_3);
+    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$a\Shift{1}$} (n1_3);
     \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$f'$} (n1_1);
     \draw[->] (n1_1) -- node[auto, font=\scriptsize] {$g'$} (n1_2);
     \draw[->] (n1_2) -- node[auto, font=\scriptsize] {$h'$} (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-whose rows are distinguished triangles and which satisfies
-$b \circ f = f' \circ a$, there exists a morphism
-$c : Z \to Z'$ such that $(a, b, c)$ is a morphism of triangles.
-\item[TR4] Given objects $X$, $Y$, $Z$ of $\mathcal{D}$, and morphisms
-$f : X \to Y$, $g : Y \to Z$, and distinguished triangles
+whose rows are \term[key=distinguished-triangle]{distinguished triangles} and which satisfies
+$b \CompOp f = f' \CompOp a$, there exists a morphism
+$c \colon Z \to Z'$ such that $(a, b, c)$ is a \term[key=morphism-of-triangles]{morphism of triangles}.
+\item[TR4] Given objects $X$, $Y$, $Z$ of $\Cat{D}$, and morphisms
+$f \colon X \to Y$, $g \colon Y \to Z$, and \term[key=distinguished-triangle]{distinguished triangles}
 $(X, Y, Q_1, f, p_1, d_1)$,
-$(X, Z, Q_2, g \circ f, p_2, d_2)$,
+$(X, Z, Q_2, g \CompOp f, p_2, d_2)$,
 and
 $(Y, Z, Q_3, g, p_3, d_3)$,
 there exist
-morphisms $a : Q_1 \to Q_2$ and $b : Q_2 \to Q_3$ such
+morphisms $a \colon Q_1 \to Q_2$ and $b \colon Q_2 \to Q_3$ such
 that
 \begin{enumerate}
-\item $(Q_1, Q_2, Q_3, a, b, p_1[1] \circ d_3)$ is a
-distinguished triangle,
+\item $(Q_1, Q_2, Q_3, a, b, p_1\Shift{1} \CompOp d_3)$ is a
+\term[key=distinguished-triangle]{distinguished triangle},
 \item the triple $(\id_X, g, a)$ is
-a morphism of triangles
-$(X, Y, Q_1, f, p_1, d_1) \to (X, Z, Q_2, g \circ f, p_2, d_2)$, and
-\item the triple $(f, \id_Z, b)$ is a morphism of triangles
-$(X, Z, Q_2, g \circ f, p_2, d_2) \to (Y, Z, Q_3, g, p_3, d_3)$.
+a \term[key=morphism-of-triangles]{morphism of triangles}
+$(X, Y, Q_1, f, p_1, d_1) \to (X, Z, Q_2, g \CompOp f, p_2, d_2)$, and
+\item the triple $(f, \id_Z, b)$ is a \term[key=morphism-of-triangles]{morphism of triangles}
+$(X, Z, Q_2, g \CompOp f, p_2, d_2) \to (Y, Z, Q_3, g, p_3, d_3)$.
 \end{enumerate}
 \end{enumerate}
-We will call $(\mathcal{D}, [\ ], \mathcal{T})$ a
-\emph{pre-triangulated category} if TR1, TR2 and TR3
-hold.\footnote{We use $[\ ]$ as an abbreviation for the
-family $\{[n]\}_{n\in \Integer}$.}
+We will call $(\Cat{D}, \ShiftOp, \Cat{T})$ a
+\term[def, key=pre-triangulated-category]{pre-triangulated category} if TR1, TR2 and TR3
+hold.\footnote{We use $\ShiftOp$ as an abbreviation for the
+family $\{\Shift{n}\}_{n\in \Integer}$.}
 \end{definition}
 
 \noindent
 The explanation of TR4 is that if you think of $Q_1$ as
 $Y/X$, $Q_2$ as $Z/X$ and $Q_3$ as $Z/Y$, then TR4(a) expresses
-the isomorphism $(Z/X)/(Y/X) \cong Z/Y$ and TR4(b) and TR4(c)
-express that we can compare the triangles $X \to Y \to Q_1 \to X[1]$
-etc with morphisms of triangles. For a more precise reformulation
+the isomorphism $(Z/X)/(Y/X) \Iso Z/Y$ and TR4(b) and TR4(c)
+express that we can compare the \term[key=triangle]{triangles} $X \to Y \to Q_1 \to X\Shift{1}$
+etc with \term[key=morphism-of-triangles]{morphisms of triangles}. For a more precise reformulation
 of this idea see the proof of \RefStmt{Lemma}{lemma-two-split-injections}.
 
 \medskip\noindent
-The sign in TR2 means that if $(X, Y, Z, f, g, h)$ is a distinguished triangle
+The sign in TR2 means that if $(X, Y, Z, f, g, h)$ is a \term[key=distinguished-triangle]{distinguished triangle}
 then in the long sequence
 \begin{equation}
 \label{equation-rotate}
 \ldots \to
-Z[-1] \overto{-h[-1]}
+Z\Shift{-1} \overto{-h\Shift{-1}}
 X \overto{f}
 Y \overto{g}
 Z \overto{h}
-X[1] \overto{-f[1]}
-Y[1] \overto{-g[1]}
-Z[1] \to \ldots
+X\Shift{1} \overto{-f\Shift{1}}
+Y\Shift{1} \overto{-g\Shift{1}}
+Z\Shift{1} \to \ldots
 \end{equation}
-each four term sequence gives a distinguished triangle.
+each four term sequence gives a \term[key=distinguished-triangle]{distinguished triangle}.
 
 \medskip\noindent
 As usual we abuse notation and we simply speak of a (pre-)triangulated
-category $\mathcal{D}$ without explicitly introducing notation for the
-additional data. The notion of a pre-triangulated category is
+category $\Cat{D}$ without explicitly introducing notation for the
+additional data. The notion of a \term[key=pre-triangulated-category]{pre-triangulated category} is
 useful in finding statements equivalent to TR4.
 
 \medskip\noindent
-We have the following definition of a triangulated functor.
+We have the following definition of a \term[key=triangulated-functor]{triangulated functor}.
 
 \begin{definition}[\StacksTag{014V}]\label{definition-exact-functor-triangulated-categories}
-Let $\mathcal{D}$, $\mathcal{D}'$ be pre-triangulated
-categories. An \emph{exact functor}, or a \emph{triangulated functor}
-from $\mathcal{D}$ to $\mathcal{D}'$ is a functor
-$F : \mathcal{D} \to \mathcal{D}'$ together
-with given functorial isomorphisms $\xi_X : F(X[1]) \to F(X)[1]$
-such that for every distinguished triangle
-$(X, Y, Z, f, g, h)$ of $\mathcal{D}$ the triangle
-$(F(X), F(Y), F(Z), F(f), F(g), \xi_X \circ F(h))$
-is a distinguished triangle of $\mathcal{D}'$.
+Let $\Cat{D}$, $\Cat{D}'$ be pre-triangulated
+categories. An \term[def, key=exact-functor]{exact functor}, or a \term[def, key=triangulated-functor]{triangulated functor}
+from $\Cat{D}$ to $\Cat{D}'$ is a functor
+$F \colon \Cat{D} \to \Cat{D}'$ together
+with given functorial isomorphisms $\xi_X \colon F(X\Shift{1}) \to F(X)\Shift{1}$
+such that for every \term[key=distinguished-triangle]{distinguished triangle}
+$(X, Y, Z, f, g, h)$ of $\Cat{D}$ the \term[key=triangle]{triangle}
+$(F(X), F(Y), F(Z), F(f), F(g), \xi_X \CompOp F(h))$
+is a \term[key=distinguished-triangle]{distinguished triangle} of $\Cat{D}'$.
 \end{definition}
 
 \noindent
-An exact functor is additive, see
+An \term[key=exact-functor]{exact functor} is additive, see
 \RefStmt{Lemma}{lemma-exact-functor-additive}.
-When we say two triangulated categories are equivalent we mean that
-they are equivalent in the $2$-category of triangulated categories.
-A $2$-morphism $a : (F, \xi) \to (F', \xi')$ in this $2$-category is
-simply a transformation of functors $a : F \to F'$ which is compatible
+When we say two \term[key=triangulated-category]{triangulated categories} are equivalent we mean that
+they are equivalent in the $2$-category of \term[key=triangulated-category]{triangulated categories}.
+A $2$-morphism $a \colon (F, \xi) \to (F', \xi')$ in this $2$-category is
+simply a transformation of functors $a \colon F \to F'$ which is compatible
 with $\xi$ and $\xi'$, i.e.,
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: F o [1], [1] o F; F' o [1], [1] o F'}
   ]
-    \node (n0_0) at (0.00, 1.75) {$F \circ [1]$};
-    \node (n0_1) at (2.86, 1.75) {$[1] \circ F$};
-    \node (n1_0) at (0.00, 0.00) {$F' \circ [1]$};
-    \node (n1_1) at (2.86, 0.00) {$[1] \circ F'$};
+    \node (n0_0) at (0.00, 1.75) {$F \CompOp \Shift{1}$};
+    \node (n0_1) at (2.86, 1.75) {$\Shift{1} \CompOp F$};
+    \node (n1_0) at (0.00, 0.00) {$F' \CompOp \Shift{1}$};
+    \node (n1_1) at (2.86, 0.00) {$\Shift{1} \CompOp F'$};
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$\xi$} (n0_1);
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$a \star 1$} (n1_0);
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$1 \star a$} (n1_1);
@@ -209,91 +209,91 @@ with $\xi$ and $\xi'$, i.e.,
 commutes.
 
 \begin{definition}[\StacksTag{05QM}]\label{definition-triangulated-subcategory}
-Let $(\mathcal{D}, [\ ], \mathcal{T})$ be a pre-triangulated category.
-A \emph{pre-triangulated subcategory}\footnote{This definition may be
-nonstandard. If $\mathcal{D}'$ is a full subcategory then $\mathcal{T}'$
-is the intersection of the set of triangles in $\mathcal{D}'$ with
-$\mathcal{T}$, see
+Let $(\Cat{D}, \ShiftOp, \Cat{T})$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+A \term[def, key=pre-triangulated-subcategory]{pre-triangulated subcategory}\footnote{This definition may be
+nonstandard. If $\Cat{D}'$ is a full subcategory then $\Cat{T}'$
+is the intersection of the set of \term[key=triangle]{triangles} in $\Cat{D}'$ with
+$\Cat{T}$, see
 \RefStmt{Lemma}{lemma-triangulated-subcategory}.
-In this case we drop $\mathcal{T}'$ from the notation.}
-is a pair $(\mathcal{D}', \mathcal{T}')$ such that
+In this case we drop $\Cat{T}'$ from the notation.}
+is a pair $(\Cat{D}', \Cat{T}')$ such that
 \begin{enumerate}
-\item $\mathcal{D}'$ is an additive subcategory of $\mathcal{D}$
-which is preserved under $[1]$ and such that
-$[1] : \mathcal{D}' \to \mathcal{D}'$ is an auto-equivalence,
-\item $\mathcal{T}' \subset \mathcal{T}$ is a subset such that for every
-$(X, Y, Z, f, g, h) \in \mathcal{T}'$ we have
-$X, Y, Z \in \Ob(\mathcal{D}')$ and
-$f, g, h \in \Arrows(\mathcal{D}')$, and
-\item $(\mathcal{D}', [\ ], \mathcal{T}')$ is a pre-triangulated
+\item $\Cat{D}'$ is an additive subcategory of $\Cat{D}$
+which is preserved under $\Shift{1}$ and such that
+$\Shift{1} \colon \Cat{D}' \to \Cat{D}'$ is an auto-equivalence,
+\item $\Cat{T}' \subset \Cat{T}$ is a subset such that for every
+$(X, Y, Z, f, g, h) \in \Cat{T}'$ we have
+$X, Y, Z \in \Ob(\Cat{D}')$ and
+$f, g, h \in \Arrows(\Cat{D}')$, and
+\item $(\Cat{D}', \ShiftOp, \Cat{T}')$ is a pre-triangulated
 category.
 \end{enumerate}
-If $\mathcal{D}$ is a triangulated category, then we say
-$(\mathcal{D}', \mathcal{T}')$ is a \emph{triangulated subcategory} if
-it is a pre-triangulated subcategory and
-$(\mathcal{D}', [\ ], \mathcal{T}')$ is a triangulated category.
+If $\Cat{D}$ is a \term[key=triangulated-category]{triangulated category}, then we say
+$(\Cat{D}', \Cat{T}')$ is a \term[def, key=triangulated-subcategory]{triangulated subcategory} if
+it is a \term[key=pre-triangulated-subcategory]{pre-triangulated subcategory} and
+$(\Cat{D}', \ShiftOp, \Cat{T}')$ is a \term[key=triangulated-category]{triangulated category}.
 \end{definition}
 
 \noindent
 In this situation the inclusion functor
-$\mathcal{D}' \to \mathcal{D}$ is an exact functor
-with $\xi_X : X[1] \to X[1]$ given by the identity on $X[1]$.
+$\Cat{D}' \to \Cat{D}$ is an \term[key=exact-functor]{exact functor}
+with $\xi_X \colon X\Shift{1} \to X\Shift{1}$ given by the identity on $X\Shift{1}$.
 
 \medskip\noindent
 We will see in
 \RefStmt{Lemma}{lemma-composition-zero}
-that for a distinguished triangle $(X, Y, Z, f, g, h)$
-in a pre-triangulated category the composition $g \circ f : X \to Z$ is zero.
+that for a \term[key=distinguished-triangle]{distinguished triangle} $(X, Y, Z, f, g, h)$
+in a \term[key=pre-triangulated-category]{pre-triangulated category} the composition $g \CompOp f \colon X \to Z$ is zero.
 Thus the sequence \RefEq{equation-rotate} is a complex.
-A homological functor is one that turns this complex into a long
+A \term[key=homological]{homological} functor is one that turns this complex into a long
 exact sequence.
 
 \begin{definition}[\StacksTag{0147}]\label{definition-homological}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Let $\mathcal{A}$ be an abelian category.
-An additive functor $H : \mathcal{D} \to \mathcal{A}$ is called
-\emph{homological} if for every distinguished triangle
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $\Cat{A}$ be an abelian category.
+An additive functor $H \colon \Cat{D} \to \Cat{A}$ is called
+\term[def, key=homological]{homological} if for every \term[key=distinguished-triangle]{distinguished triangle}
 $(X, Y, Z, f, g, h)$ the sequence
 \[
 H(X) \to H(Y) \to H(Z)
 \]
-is exact in the abelian category $\mathcal{A}$. An additive functor
-$H : \OppCat{\mathcal{D}} \to \mathcal{A}$ is called \emph{cohomological}
-if the corresponding functor $\mathcal{D} \to \OppCat{\mathcal{A}}$ is
-homological.
+is exact in the abelian category $\Cat{A}$. An additive functor
+$H \colon \OppCat{\Cat{D}} \to \Cat{A}$ is called \term[def, key=cohomological]{cohomological}
+if the corresponding functor $\Cat{D} \to \OppCat{\Cat{A}}$ is
+\term[key=homological]{homological}.
 \end{definition}
 
 \noindent
-If $H : \mathcal{D} \to \mathcal{A}$ is a homological functor
-we often write $H^n(X) = H(X[n])$ so that $H(X) = H^0(X)$.
-Our discussion of TR2 above implies that a distinguished triangle
-$(X, Y, Z, f, g, h)$ determines a long exact sequence
+If $H \colon \Cat{D} \to \Cat{A}$ is a \term[key=homological]{homological} functor
+we often write $H^n(X) = H(X\Shift{n})$ so that $H(X) = H^0(X)$.
+Our discussion of TR2 above implies that a \term[key=distinguished-triangle]{distinguished triangle}
+$(X, Y, Z, f, g, h)$ determines a \term[key=long-exact-sequence]{long exact sequence}
 \begin{equation}
 \label{equation-long-exact-cohomology-sequence}
-H^{-1}(Z) \overto{H(h[-1])} H^0(X) \overto{H(f)} H^0(Y) \overto{H(g)} H^0(Z) \overto{H(h)} H^1(X)
+H^{-1}(Z) \overto{H(h\Shift{-1})} H^0(X) \overto{H(f)} H^0(Y) \overto{H(g)} H^0(Z) \overto{H(h)} H^1(X)
 \end{equation}
-This will be called the \emph{long exact sequence} associated to the
-distinguished triangle and the homological functor. As indicated
+This will be called the \term[def, key=long-exact-sequence]{long exact sequence} associated to the
+\term[key=distinguished-triangle]{distinguished triangle} and the \term[key=homological]{homological} functor. As indicated
 we will not use any signs for the morphisms in the long exact
-sequence. This has the side effect that maps in the long exact sequence
-associated to the rotation (TR2) of a distinguished triangle differ
+sequence. This has the side effect that maps in the \term[key=long-exact-sequence]{long exact sequence}
+associated to the rotation (TR2) of a \term[key=distinguished-triangle]{distinguished triangle} differ
 from the maps in the sequence above by some signs.
 
 \begin{definition}[\StacksTag{0150}]\label{definition-delta-functor}
-Let $\mathcal{A}$ be an abelian category.
-Let $\mathcal{D}$ be a triangulated category.
-A \emph{$\delta$-functor from $\mathcal{A}$ to $\mathcal{D}$} is
-given by a functor $G : \mathcal{A} \to \mathcal{D}$ and
+Let $\Cat{A}$ be an abelian category.
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}.
+A \term[def, key=delta-functor]{$\delta$-functor} from $\Cat{A}$ to $\Cat{D}$ is
+given by a functor $G \colon \Cat{A} \to \Cat{D}$ and
 a rule which assigns to every short exact sequence
 \[
 0 \to A \overto{a} B \overto{b} C \to 0
 \]
-a morphism $\delta = \delta_{A \to B \to C} : G(C) \to G(A)[1]$
+a morphism $\delta = \delta_{A \to B \to C} \colon G(C) \to G(A)\Shift{1}$
 such that
 \begin{enumerate}
-\item the triangle
+\item the \term[key=triangle]{triangle}
 $(G(A), G(B), G(C), G(a), G(b), \delta_{A \to B \to C})$
-is a distinguished triangle of $\mathcal{D}$
+is a \term[key=distinguished-triangle]{distinguished triangle} of $\Cat{D}$
 for any short exact sequence as above, and
 \item for every morphism $(A \to B \to C) \to (A' \to B' \to C')$
 of short exact sequences the diagram
@@ -303,9 +303,9 @@ of short exact sequences the diagram
     alt={Commutative diagram with rows: G(C), G(A)[1]; G(C'), G(A')[1]}
   ]
     \node (n0_0) at (0.00, 1.55) {$G(C)$};
-    \node (n0_2) at (4.69, 1.55) {$G(A)[1]$};
+    \node (n0_2) at (4.69, 1.55) {$G(A)\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$G(C')$};
-    \node (n1_2) at (4.69, 0.00) {$G(A')[1]$};
+    \node (n1_2) at (4.69, 0.00) {$G(A')\Shift{1}$};
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$\delta_{A \to B \to C}$} (n0_2);
     \draw[->] (n0_2) -- (n1_2);
@@ -317,11 +317,11 @@ is commutative.
 In this situation we call
 $(G(A), G(B), G(C), G(a), G(b), \delta_{A \to B \to C})$
 the \emph{image of the short exact sequence under the
-given $\delta$-functor}.
+given \term[key=delta-functor]{$\delta$-functor}}.
 \end{definition}
 
 \noindent
-Note how a $\delta$-functor comes equipped with additional structure.
+Note how a \term[key=delta-functor]{$\delta$-functor} comes equipped with additional structure.
 Strictly speaking it does not make sense to say that a given
-functor $\mathcal{A} \to \mathcal{D}$ is a $\delta$-functor, but we
+functor $\Cat{A} \to \Cat{D}$ is a \term[key=delta-functor]{$\delta$-functor}, but we
 will often do so anyway.

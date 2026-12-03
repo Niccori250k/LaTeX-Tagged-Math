@@ -215,6 +215,76 @@
 \newcommand{\trdeg}{\mp@intent{transcendence-degree}{\operatorname{trdeg}}}  % Transcendence degree
 
 % ============================================================================
+% 4b. Category Theory & Homological Algebra
+% ============================================================================
+\NewDocumentCommand{\Cat}{m}{%                                               % Category \mathcal{C}
+  \mp@intent{category}{\symcal{#1}}%
+}
+\NewDocumentCommand{\OppCat}{m}{%                                            % Opposite category C^{opp}
+  \mp@intentgroup{opposite-category($c)}{{\mp@arg{c}{#1}}^{\mathrm{opp}}}%
+}
+\newcommand{\Ob}{\mp@intent{objects}{\operatorname{Ob}}}                     % Class of objects
+\newcommand{\Mor}{\mp@intent{morphisms}{\operatorname{Mor}}}                 % Class of morphisms
+\newcommand{\Arrows}{\mp@intent{arrows}{\operatorname{Arrows}}}              % Arrows of a category
+\newcommand{\Coim}{\mp@intent{coimage}{\operatorname{Coim}}}                 % Coimage
+\newcommand{\colim}{\mp@intent{colimit}{\operatorname{colim}}}               % Colimit
+
+\newcommand{\DirectSum}{\mathbin{\mp@intent{direct-sum}{\oplus}}}            % Binary direct sum
+\newcommand{\BigDirectSum}{\mathop{\mp@intent{direct-sum}{\bigoplus}}}       % Indexed direct sum
+\newcommand{\Prod}{\mathop{\mp@intent{product}{\prod}}}                      % Indexed product
+\newcommand{\CompOp}{\mathbin{\mp@intent{composition}{\circ}}}               % Morphism composition
+\newcommand{\Iso}{\mathrel{\mp@intent{isomorphic-to}{\cong}}}                % Isomorphism relation
+
+\NewDocumentCommand{\Cplx}{m}{%                                              % Cochain/chain complex K^\bullet
+  \mp@intentgroup{chain-complex($x)}{{\mp@arg{x}{#1}}^{\bullet}}%
+}
+\NewDocumentCommand{\DblCplx}{m}{%                                           % Double complex I^{\bullet,\bullet}
+  \mp@intentgroup{double-complex($x)}{{\mp@arg{x}{#1}}^{\bullet,\bullet}}%
+}
+\NewDocumentCommand{\Shift}{m}{%                                             % Shift/translation functor [n]
+  \mp@intent{shift($n)}{[\mp@arg{n}{#1}]}%
+}
+\newcommand{\ShiftOp}{\mp@intent{shift-functor}{[\ ]}}                       % Bare shift functor [ ]
+\newcommand{\Cone}{\mp@intent{mapping-cone}{\operatorname{Cone}}}            % Mapping cone
+\newcommand{\Comp}{\mp@intent{category-of-complexes}{\operatorname{Comp}}}   % Category of complexes
+\newcommand{\Qis}{\mp@intent{quasi-isomorphisms}{\operatorname{Qis}}}        % Quasi-isomorphisms
+\newcommand{\Ext}{\mp@intent{ext-functor}{\operatorname{Ext}}}               % Ext functor
+\newcommand{\HoColim}{\mp@intent{homotopy-colimit}{\operatorname{hocolim}}}  % Homotopy colimit
+\newcommand{\Rlim}{\mp@intent{derived-limit}{R\lim}}                         % Derived inverse limit
+
+\NewDocumentCommand{\HomotCat}{o m}{%                                        % Homotopy category K(A), K^+(A), ...
+  \IfValueTF{#1}%
+    {\mp@intent{homotopy-category($b,$c)}{K^{\mp@arg{b}{#1}}(\mp@arg{c}{#2})}}%
+    {\mp@intent{homotopy-category($c)}{K(\mp@arg{c}{#2})}}%
+}
+\NewDocumentCommand{\DerCat}{o m}{%                                          % Derived category D(A), D^+(A), ...
+  \IfValueTF{#1}%
+    {\mp@intent{derived-category($b,$c)}{D^{\mp@arg{b}{#1}}(\mp@arg{c}{#2})}}%
+    {\mp@intent{derived-category($c)}{D(\mp@arg{c}{#2})}}%
+}
+\NewDocumentCommand{\DerCatSub}{o m m}{%                                     % Subscripted derived category D_B(A), D^b_B(A)
+  \IfValueTF{#1}%
+    {\mp@intent{derived-category($b,$s,$c)}{D^{\mp@arg{b}{#1}}_{\mp@arg{s}{#2}}(\mp@arg{c}{#3})}}%
+    {\mp@intent{derived-category($s,$c)}{D_{\mp@arg{s}{#2}}(\mp@arg{c}{#3})}}%
+}
+\NewDocumentCommand{\RDer}{o m}{%                                            % Right derived functor RF or R^i F
+  \IfValueTF{#1}%
+    {\mp@intent{right-derived-functor($i,$f)}{R^{\mp@arg{i}{#1}}\mp@arg{f}{#2}}}%
+    {\mp@intent{right-derived-functor($f)}{R\mp@arg{f}{#2}}}%
+}
+\NewDocumentCommand{\LDer}{o m}{%                                            % Left derived functor LF or L_i F
+  \IfValueTF{#1}%
+    {\mp@intent{left-derived-functor($i,$f)}{L_{\mp@arg{i}{#1}}\mp@arg{f}{#2}}}%
+    {\mp@intent{left-derived-functor($f)}{L\mp@arg{f}{#2}}}%
+}
+\NewDocumentCommand{\OrthLeft}{m}{%                                          % Left orthogonal {}^\perp B
+  \mp@intentgroup{left-orthogonal($x)}{{}^{\perp}\mp@arg{x}{#1}}%
+}
+\NewDocumentCommand{\OrthRight}{m}{%                                         % Right orthogonal A^\perp
+  \mp@intentgroup{right-orthogonal($x)}{{\mp@arg{x}{#1}}^{\perp}}%
+}
+
+% ============================================================================
 % 5. Differential Calculus & Linear / Geometric Invariants
 % ============================================================================
 \NewDocumentCommand{\Tang}{s o m}{%                  % Tangent space / bundle TX, T_p X
@@ -290,8 +360,37 @@
         \def\Integer{ℤ}
         \def\Rational{ℚ}
         \def\Real{ℝ}
-        \def\Proj{ℙ}
-        \def\sigma{σ}
+        \def\Proj{ℙ}%
+        \def\sigma{σ}%
+        \def\Cat#1{#1}%
+        \def\OppCat#1{#1^opp}%
+        \def\Ob{Ob}%
+        \def\Mor{Mor}%
+        \def\Arrows{Arrows}%
+        \def\Coim{Coim}%
+        \def\colim{colim}%
+        \def\DirectSum{⊕}%
+        \def\BigDirectSum{⊕}%
+        \def\Prod{∏}%
+        \def\CompOp{∘}%
+        \def\Iso{≅}%
+        \def\Cplx#1{#1^•}%
+        \def\DblCplx#1{#1^{•,•}}%
+        \def\Shift#1{[#1]}%
+        \def\ShiftOp{[ ]}%
+        \def\Cone{Cone}%
+        \def\Comp{Comp}%
+        \def\Qis{Qis}%
+        \def\Ext{Ext}%
+        \def\HoColim{hocolim}%
+        \def\Rlim{Rlim}%
+        \def\OrthLeft#1{⊥#1}%
+        \def\OrthRight#1{#1⊥}%
+        \def\Hom{Hom}%
+        \def\Ker{Ker}%
+        \def\Coker{Coker}%
+        \def\ImOp{Im}%
+        \def\id{id}%
       }
   }
 \ExplSyntaxOff

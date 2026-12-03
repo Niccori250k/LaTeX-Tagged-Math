@@ -2,28 +2,28 @@
 \label{section-derived-category}
 
 \noindent
-Let $\mathcal{A}$ be an abelian category with enough injectives.
-Denote $\mathcal{I}$ the full additive subcategory of $\mathcal{A}$ whose
-objects are the injective objects of $\mathcal{A}$.
-It turns out that $K^{+}(\mathcal{I})$ and $D^{+}(\mathcal{A})$
+Let $\Cat{A}$ be an abelian category with enough injectives.
+Denote $\Cat{I}$ the full additive subcategory of $\Cat{A}$ whose
+objects are the injective objects of $\Cat{A}$.
+It turns out that $\HomotCat[+]{\Cat{I}}$ and $\DerCat[+]{\Cat{A}}$
 are equivalent in this case (see
 \RefStmt{Proposition}{proposition-derived-category}).
 For many purposes it therefore makes sense to think of
-$D^{+}(\mathcal{A})$ as the (easier to grok) category $K^{+}(\mathcal{I})$
+$\DerCat[+]{\Cat{A}}$ as the (easier to grok) category $\HomotCat[+]{\Cat{I}}$
 in this case.
 
 \begin{proposition}[\StacksTag{013V}]\label{proposition-derived-category}
-Let $\mathcal{A}$ be an abelian category.
-Assume $\mathcal{A}$ has enough injectives.
-Denote $\mathcal{I} \subset \mathcal{A}$ the strictly full
+Let $\Cat{A}$ be an abelian category.
+Assume $\Cat{A}$ has enough injectives.
+Denote $\Cat{I} \subset \Cat{A}$ the strictly full
 additive subcategory whose objects are the injective objects of
-$\mathcal{A}$.
+$\Cat{A}$.
 The functor
 \[
-K^{+}(\mathcal{I}) \longrightarrow D^{+}(\mathcal{A})
+\HomotCat[+]{\Cat{I}} \longrightarrow \DerCat[+]{\Cat{A}}
 \]
 is exact, fully faithful and essentially surjective, i.e.,
-an equivalence of triangulated categories.
+an equivalence of \term[key=triangulated-category]{triangulated categories}.
 \end{proposition}
 
 \begin{proof}
@@ -36,26 +36,26 @@ Fully faithfulness is a consequence of
 
 \noindent
 \RefStmt{Proposition}{proposition-derived-category}
-implies that we can find resolution functors.
-It turns out that we can prove resolution functors exist
-even in some cases where the abelian category $\mathcal{A}$ is
+implies that we can find \term[key=resolution-functor]{resolution functors}.
+It turns out that we can prove \term[key=resolution-functor]{resolution functors} exist
+even in some cases where the abelian category $\Cat{A}$ is
 a ``big'' category, i.e., has a class of objects.
 
 \begin{definition}[\StacksTag{013W}]\label{definition-localization-functor}
-Let $\mathcal{A}$ be an abelian category with enough injectives.
-A \emph{resolution functor}\footnote{This is likely nonstandard terminology.}
-for $\mathcal{A}$ is given by the following data:
+Let $\Cat{A}$ be an abelian category with enough injectives.
+A \term[def, key=resolution-functor]{resolution functor}\footnote{This is likely nonstandard terminology.}
+for $\Cat{A}$ is given by the following data:
 \begin{enumerate}
-\item for all $K^{\bullet} \in \Ob(K^{+}(\mathcal{A}))$ a
-bounded below complex of injectives $j(K^{\bullet})$, and
-\item for all $K^{\bullet} \in \Ob(K^{+}(\mathcal{A}))$ a
-quasi-isomorphism $i_{K^{\bullet}} : K^{\bullet} \to j(K^{\bullet})$.
+\item for all $\Cplx{K} \in \Ob(\HomotCat[+]{\Cat{A}})$ a
+\term[key=bounded-below]{bounded below} complex of injectives $j(\Cplx{K})$, and
+\item for all $\Cplx{K} \in \Ob(\HomotCat[+]{\Cat{A}})$ a
+\term[key=quasi-isomorphism]{quasi-isomorphism} $i_{\Cplx{K}} \colon \Cplx{K} \to j(\Cplx{K})$.
 \end{enumerate}
 \end{definition}
 
 \begin{lemma}[\StacksTag{05TJ}]\label{lemma-resolution-functor}
-Let $\mathcal{A}$ be an abelian category with enough injectives.
-Given a resolution functor $(j, i)$ there is a unique way to
+Let $\Cat{A}$ be an abelian category with enough injectives.
+Given a \term[key=resolution-functor]{resolution functor} $(j, i)$ there is a unique way to
 turn $j$ into a functor and $i$ into a $2$-isomorphism
 producing a $2$-commutative diagram
 \begin{diagramdisplay}
@@ -63,39 +63,39 @@ producing a $2$-commutative diagram
     mathdiagram,
     alt={Commutative diagram with rows: K^+(A), K^+(I); D^+(A)}
   ]
-    \node (n0_0) at (0.00, 1.55) {$K^{+}(\mathcal{A})$};
-    \node (n0_2) at (4.94, 1.55) {$K^{+}(\mathcal{I})$};
-    \node (n1_1) at (2.47, 0.00) {$D^{+}(\mathcal{A})$};
+    \node (n0_0) at (0.00, 1.55) {$\HomotCat[+]{\Cat{A}}$};
+    \node (n0_2) at (4.94, 1.55) {$\HomotCat[+]{\Cat{I}}$};
+    \node (n1_1) at (2.47, 0.00) {$\DerCat[+]{\Cat{A}}$};
     \draw[->] (n0_0) -- (n1_1);
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$j$} (n0_2);
     \draw[->] (n0_2) -- (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-where $\mathcal{I}$ is the full additive subcategory of $\mathcal{A}$
+where $\Cat{I}$ is the full additive subcategory of $\Cat{A}$
 consisting of injective objects.
 \end{lemma}
 
 \begin{proof}
-For every morphism $\alpha : K^{\bullet} \to L^{\bullet}$ of $K^{+}(\mathcal{A})$
+For every morphism $\alpha \colon \Cplx{K} \to \Cplx{L}$ of $\HomotCat[+]{\Cat{A}}$
 there is a unique morphism
-$j(\alpha) : j(K^{\bullet}) \to j(L^{\bullet})$ in $K^{+}(\mathcal{I})$
+$j(\alpha) \colon j(\Cplx{K}) \to j(\Cplx{L})$ in $\HomotCat[+]{\Cat{I}}$
 such that
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K^*, L^*; j(K^*), j(L^*)}
   ]
-    \node (n0_0) at (0.00, 1.75) {$K^{\bullet}$};
-    \node (n0_1) at (3.07, 1.75) {$L^{\bullet}$};
-    \node (n1_0) at (0.00, 0.00) {$j(K^{\bullet})$};
-    \node (n1_1) at (3.07, 0.00) {$j(L^{\bullet})$};
+    \node (n0_0) at (0.00, 1.75) {$\Cplx{K}$};
+    \node (n0_1) at (3.07, 1.75) {$\Cplx{L}$};
+    \node (n1_0) at (0.00, 0.00) {$j(\Cplx{K})$};
+    \node (n1_1) at (3.07, 0.00) {$j(\Cplx{L})$};
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$\alpha$} (n0_1);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$i_{K^{\bullet}}$} (n1_0);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$i_{L^{\bullet}}$} (n1_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$i_{\Cplx{K}}$} (n1_0);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$i_{\Cplx{L}}$} (n1_1);
     \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$j(\alpha)$} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-is commutative in $K^{+}(\mathcal{A})$. To see this either use
+is commutative in $\HomotCat[+]{\Cat{A}}$. To see this either use
 \RefStmt{Lemma}{lemma-morphisms-lift} and
 \RefStmt{Lemma}{lemma-morphisms-equal-up-to-homotopy}
 or the equivalent
@@ -107,78 +107,78 @@ the lemma.
 \end{proof}
 
 \begin{lemma}[\StacksTag{013X}]\label{lemma-into-derived-category}
-Let $\mathcal{A}$ be an abelian category.
-Assume $\mathcal{A}$ has enough injectives.
-Then a resolution functor $j$ exists and is
+Let $\Cat{A}$ be an abelian category.
+Assume $\Cat{A}$ has enough injectives.
+Then a \term[key=resolution-functor]{resolution functor} $j$ exists and is
 unique up to unique isomorphism of functors.
 \end{lemma}
 
 \begin{proof}
-Consider the set of all objects $K^{\bullet}$ of $K^{+}(\mathcal{A})$.
+Consider the set of all objects $\Cplx{K}$ of $\HomotCat[+]{\Cat{A}}$.
 (Recall that by our conventions any category has a set of
 objects unless mentioned otherwise.)
 By \RefStmt{Lemma}{lemma-injective-resolutions-exist} every object
-has an injective resolution.
-By the axiom of choice we can choose for each $K^{\bullet}$
-an injective resolution $i_{K^{\bullet}} : K^{\bullet} \to j(K^{\bullet})$.
+has an \term[key=injective-resolution]{injective resolution}.
+By the axiom of choice we can choose for each $\Cplx{K}$
+an \term[key=injective-resolution]{injective resolution} $i_{\Cplx{K}} \colon \Cplx{K} \to j(\Cplx{K})$.
 \end{proof}
 
 \begin{lemma}[\StacksTag{014W}]\label{lemma-j-is-exact}
-Let $\mathcal{A}$ be an abelian category with enough injectives.
-Any resolution functor
-$j : K^{+}(\mathcal{A}) \to K^{+}(\mathcal{I})$
+Let $\Cat{A}$ be an abelian category with enough injectives.
+Any \term[key=resolution-functor]{resolution functor}
+$j \colon \HomotCat[+]{\Cat{A}} \to \HomotCat[+]{\Cat{I}}$
 is exact.
 \end{lemma}
 
 \begin{proof}
-Denote $i_{K^{\bullet}} : K^{\bullet} \to j(K^{\bullet})$ the
+Denote $i_{\Cplx{K}} \colon \Cplx{K} \to j(\Cplx{K})$ the
 canonical maps of \RefStmt{Definition}{definition-localization-functor}.
 First we discuss the existence of the functorial isomorphism
-$j(K^{\bullet}[1]) \to j(K^{\bullet})[1]$.
+$j(\Cplx{K}\Shift{1}) \to j(\Cplx{K})\Shift{1}$.
 Consider the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K^*[1], K^*[1]; j(K^*[1]), j(K^*)[1]}
   ]
-    \node (n0_0) at (0.00, 1.75) {$K^{\bullet}[1]$};
-    \node (n0_2) at (5.05, 1.75) {$K^{\bullet}[1]$};
-    \node (n1_0) at (0.00, 0.00) {$j(K^{\bullet}[1])$};
-    \node (n1_2) at (5.05, 0.00) {$j(K^{\bullet})[1]$};
-    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$i_{K^{\bullet}[1]}$} (n1_0);
+    \node (n0_0) at (0.00, 1.75) {$\Cplx{K}\Shift{1}$};
+    \node (n0_2) at (5.05, 1.75) {$\Cplx{K}\Shift{1}$};
+    \node (n1_0) at (0.00, 0.00) {$j(\Cplx{K}\Shift{1})$};
+    \node (n1_2) at (5.05, 0.00) {$j(\Cplx{K})\Shift{1}$};
+    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$i_{\Cplx{K}\Shift{1}}$} (n1_0);
     \draw[equal] (n0_0) -- (n0_2);
-    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$i_{K^{\bullet}}[1]$} (n1_2);
-    \draw[->, densely dotted] (n1_0) -- node[auto, font=\scriptsize] {$\xi_{K^{\bullet}}$} (n1_2);
+    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$i_{\Cplx{K}}\Shift{1}$} (n1_2);
+    \draw[->, densely dotted] (n1_0) -- node[auto, font=\scriptsize] {$\xi_{\Cplx{K}}$} (n1_2);
   \end{tikzpicture}
 \end{diagramdisplay}
 By \RefStmt{Lemma}{lemma-morphisms-lift}
 and \RefStmt{Lemma}{lemma-morphisms-equal-up-to-homotopy}
-there exists a unique dotted arrow $\xi_{K^{\bullet}}$ in $K^{+}(\mathcal{I})$
-making the diagram commute in $K^{+}(\mathcal{A})$.
+there exists a unique dotted arrow $\xi_{\Cplx{K}}$ in $\HomotCat[+]{\Cat{I}}$
+making the diagram commute in $\HomotCat[+]{\Cat{A}}$.
 We omit the verification that this gives a functorial isomorphism.
 (Hint: use \RefStmt{Lemma}{lemma-morphisms-equal-up-to-homotopy} again.)
 
 \medskip\noindent
-Let $(K^{\bullet}, L^{\bullet}, M^{\bullet}, f, g, h)$
-be a distinguished triangle of $K^{+}(\mathcal{A})$.
+Let $(\Cplx{K}, \Cplx{L}, \Cplx{M}, f, g, h)$
+be a \term[key=distinguished-triangle]{distinguished triangle} of $\HomotCat[+]{\Cat{A}}$.
 We have to show that
-$(j(K^{\bullet}), j(L^{\bullet}), j(M^{\bullet}), j(f), j(g),
-\xi_{K^{\bullet}} \circ j(h))$ is
-a distinguished triangle of $K^{+}(\mathcal{I})$.
+$(j(\Cplx{K}), j(\Cplx{L}), j(\Cplx{M}), j(f), j(g),
+\xi_{\Cplx{K}} \CompOp j(h))$ is
+a \term[key=distinguished-triangle]{distinguished triangle} of $\HomotCat[+]{\Cat{I}}$.
 Note that we have a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K^*, L^*, M^*, K^*[1]; j(K^*), j(L^*), j(M^*), j(K^*)[1]}
   ]
-    \node (n0_0) at (0.00, 1.55) {$K^{\bullet}$};
-    \node (n0_1) at (2.67, 1.55) {$L^{\bullet}$};
-    \node (n0_2) at (5.34, 1.55) {$M^{\bullet}$};
-    \node (n0_4) at (10.18, 1.55) {$K^{\bullet}[1]$};
-    \node (n1_0) at (0.00, 0.00) {$j(K^{\bullet})$};
-    \node (n1_1) at (2.67, 0.00) {$j(L^{\bullet})$};
-    \node (n1_2) at (5.34, 0.00) {$j(M^{\bullet})$};
-    \node (n1_4) at (10.18, 0.00) {$j(K^{\bullet})[1]$};
+    \node (n0_0) at (0.00, 1.55) {$\Cplx{K}$};
+    \node (n0_1) at (2.67, 1.55) {$\Cplx{L}$};
+    \node (n0_2) at (5.34, 1.55) {$\Cplx{M}$};
+    \node (n0_4) at (10.18, 1.55) {$\Cplx{K}\Shift{1}$};
+    \node (n1_0) at (0.00, 0.00) {$j(\Cplx{K})$};
+    \node (n1_1) at (2.67, 0.00) {$j(\Cplx{L})$};
+    \node (n1_2) at (5.34, 0.00) {$j(\Cplx{M})$};
+    \node (n1_4) at (10.18, 0.00) {$j(\Cplx{K})\Shift{1}$};
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f$} (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {$g$} (n0_2);
@@ -188,58 +188,58 @@ Note that we have a commutative diagram
     \draw[->] (n0_4) -- (n1_4);
     \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$j(f)$} (n1_1);
     \draw[->] (n1_1) -- node[auto, font=\scriptsize] {$j(g)$} (n1_2);
-    \draw[->] (n1_2) -- node[auto, font=\scriptsize] {$\xi_{K^{\bullet}} \circ j(h)$} (n1_4);
+    \draw[->] (n1_2) -- node[auto, font=\scriptsize] {$\xi_{\Cplx{K}} \CompOp j(h)$} (n1_4);
   \end{tikzpicture}
 \end{diagramdisplay}
-in $K^{+}(\mathcal{A})$ whose vertical arrows are the quasi-isomorphisms
+in $\HomotCat[+]{\Cat{A}}$ whose vertical arrows are the \term[key=quasi-isomorphism]{quasi-isomorphisms}
 $i_K, i_L, i_M$. Hence we see that the image of
-$(j(K^{\bullet}), j(L^{\bullet}), j(M^{\bullet}), j(f), j(g),
-\xi_{K^{\bullet}} \circ j(h))$
-in $D^{+}(\mathcal{A})$ is isomorphic to a distinguished triangle
-and hence a distinguished triangle by TR1. Thus we see from
+$(j(\Cplx{K}), j(\Cplx{L}), j(\Cplx{M}), j(f), j(g),
+\xi_{\Cplx{K}} \CompOp j(h))$
+in $\DerCat[+]{\Cat{A}}$ is isomorphic to a \term[key=distinguished-triangle]{distinguished triangle}
+and hence a \term[key=distinguished-triangle]{distinguished triangle} by TR1. Thus we see from
 \RefStmt{Lemma}{lemma-exact-equivalence}
-that $(j(K^{\bullet}), j(L^{\bullet}), j(M^{\bullet}), j(f), j(g),
-\xi_{K^{\bullet}} \circ j(h))$ is a distinguished triangle in
-$K^{+}(\mathcal{I})$.
+that $(j(\Cplx{K}), j(\Cplx{L}), j(\Cplx{M}), j(f), j(g),
+\xi_{\Cplx{K}} \CompOp j(h))$ is a \term[key=distinguished-triangle]{distinguished triangle} in
+$\HomotCat[+]{\Cat{I}}$.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05TK}]\label{lemma-resolution-functor-quasi-inverse}
-Let $\mathcal{A}$ be an abelian category which has enough injectives.
-Let $j$ be a resolution functor. Write
-$Q : K^{+}(\mathcal{A}) \to D^{+}(\mathcal{A})$ for the natural functor.
-Then $j = j' \circ Q$ for a unique
-functor $j' : D^{+}(\mathcal{A}) \to K^{+}(\mathcal{I})$ which
+Let $\Cat{A}$ be an abelian category which has enough injectives.
+Let $j$ be a \term[key=resolution-functor]{resolution functor}. Write
+$Q \colon \HomotCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{A}}$ for the natural functor.
+Then $j = j' \CompOp Q$ for a unique
+functor $j' \colon \DerCat[+]{\Cat{A}} \to \HomotCat[+]{\Cat{I}}$ which
 is quasi-inverse to the canonical functor
-$K^{+}(\mathcal{I}) \to D^{+}(\mathcal{A})$.
+$\HomotCat[+]{\Cat{I}} \to \DerCat[+]{\Cat{A}}$.
 \end{lemma}
 
 \begin{proof}
 The functor $Q$ is a localization by
 \RefStmt{Lemma}{lemma-bounded-derived}.
 To prove the existence of $j'$ it suffices to show that any element of
-$\Qis^{+}(\mathcal{A})$ is mapped to an isomorphism under
+$\Qis^{+}(\Cat{A})$ is mapped to an isomorphism under
 the functor $j$, see \RefStmt{Lemma}{lemma-universal-property-localization}.
 Consider the commutative square in proof of
 \RefStmt{Lemma}{lemma-j-is-exact}. In this square, if $\alpha$ is a
-quasi-isomorphism, then $i_{L^{\bullet}}\circ\alpha=j(\alpha)\circ i_{K^{\bullet}}$
-is a quasi-isomorphism too, hence so is $j(\alpha)$. Thus by
+\term[key=quasi-isomorphism]{quasi-isomorphism}, then $i_{\Cplx{L}}\CompOp\alpha=j(\alpha)\CompOp i_{\Cplx{K}}$
+is a \term[key=quasi-isomorphism]{quasi-isomorphism} too, hence so is $j(\alpha)$. Thus by
 \RefStmt{Proposition}{proposition-derived-category} the morphism
-$j(\alpha)$ is an isomorphism in $K^+(\mathcal{I})$. We omit the
+$j(\alpha)$ is an isomorphism in $\HomotCat[+]{\Cat{I}}$. We omit the
 verification that $j'$ is quasi-inverse to
-$K^{+}(\mathcal{I}) \to D^{+}(\mathcal{A})$.
+$\HomotCat[+]{\Cat{I}} \to \DerCat[+]{\Cat{A}}$.
 \end{proof}
 
 \begin{remark}[\StacksTag{013Y}]\label{remark-big-localization}
-Suppose that $\mathcal{A}$ is a ``big'' abelian category with enough injectives
+Suppose that $\Cat{A}$ is a ``big'' abelian category with enough injectives
 such as the category of abelian groups. In this case we have to be slightly
-more careful in constructing our resolution functor since we cannot use
+more careful in constructing our \term[key=resolution-functor]{resolution functor} since we cannot use
 the axiom of choice with a quantifier ranging over a class. But note that
 the proof of the lemma does show that any two localization functors are
-canonically isomorphic. Namely, given quasi-isomorphisms
-$i : K^{\bullet} \to I^{\bullet}$ and $i' : K^{\bullet} \to J^{\bullet}$ of
-a bounded below complex $K^{\bullet}$ into bounded below complexes of injectives
-there exists a unique(!) morphism $a : I^{\bullet} \to J^{\bullet}$
-in $K^{+}(\mathcal{I})$ such that $i' = i \circ a$ as morphisms in
-$K^{+}(\mathcal{I})$. Hence the only issue is existence, and we will see how
+canonically isomorphic. Namely, given \term[key=quasi-isomorphism]{quasi-isomorphisms}
+$i \colon \Cplx{K} \to \Cplx{I}$ and $i' \colon \Cplx{K} \to \Cplx{J}$ of
+a \term[key=bounded-below]{bounded below} complex $\Cplx{K}$ into \term[key=bounded-below]{bounded below} complexes of injectives
+there exists a unique(!) morphism $a \colon \Cplx{I} \to \Cplx{J}$
+in $\HomotCat[+]{\Cat{I}}$ such that $i' = i \CompOp a$ as morphisms in
+$\HomotCat[+]{\Cat{I}}$. Hence the only issue is existence, and we will see how
 to deal with this in the next section.
 \end{remark}

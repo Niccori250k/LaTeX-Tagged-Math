@@ -39,7 +39,7 @@
 \RequirePackage[french,english]{babel}
 \RequirePackage[autostyle=true]{csquotes}
 \PassOptionsToPackage{style=alphabetic,sorting=nyt}{biblatex}
-\RequirePackage[biblatex,typearea,div=9,theorems=none,termlinks=off,diagrams=true]{mathpaper}
+\RequirePackage[biblatex,typearea,div=9,theorems=none,termlinks=norm,diagrams=true]{mathpaper}
 \emergencystretch=3em
 
 % ============================================================================
@@ -58,6 +58,8 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{remarks}[theorem]{Remarks}
+
+\RegisterTermScopeEnv{situation, remarks, slogan, reference}
 
 \renewcommand{\theHtheorem}{\arabic{section}.\arabic{theorem}}
 
@@ -124,40 +126,60 @@
     \def\StacksTag#1{#1}%
     \def\StacksExtRef#1#2{#2}%
     \def\StacksExtTag#1{Tag #1}%
-    \def\Ob{Ob}%
-    \def\Mor{Mor}%
-    \def\Arrows{Arrows}%
-    \def\Ext{Ext}%
-    \def\Coim{Coim}%
-    \def\colim{colim}%
-    \def\Qis{Qis}%
-    \def\Cone{Cone}%
-    \def\Comp{Comp}%
-    \def\OppCat#1{#1^opp}%
-    \def\Rlim{Rlim}%
-    \def\Hom{Hom}%
-    \def\Ker{Ker}%
-    \def\Coker{Coker}%
-    \def\ImOp{Im}%
-    \def\id{id}%
+    \def\SliceCplx#1#2{#1^{#2,•}}%
+    \def\DoubleComp{DoubleComp}%
+    \def\Fil{Fil}%
+    \def\gr{gr}%
+    \def\Gr{Gr}%
+    \def\Tot{Tot}%
+    \def\Ac{Ac}%
+    \def\FAc{FAc}%
+    \def\FQis{FQis}%
+    \def\InjRes{InjRes}%
+    \def\Forget{forget}%
+    \def\PrOp{pr}%
+    \def\TruncLe#1{τ_{≤#1}}%
+    \def\TruncGe#1{τ_{≥#1}}%
+    \def\StupidLe#1{σ_{≤#1}}%
+    \def\StupidGe#1{σ_{≥#1}}%
   }%
 }
 
 % ============================================================================
-% 8. Derived-Category Semantic MathML 4 Intent Macros (outside \ExplSyntaxOn)
+% 8. Derived-Category Chapter-Specific Semantic MathML 4 Intent Macros
 % ============================================================================
-\NewDocumentCommand{\Ob}{}{\MmlIntent{objects}{\operatorname{Ob}}}
-\NewDocumentCommand{\Mor}{}{\MmlIntent{morphisms}{\operatorname{Mor}}}
-\NewDocumentCommand{\Arrows}{}{\MmlIntent{arrows}{\operatorname{Arrows}}}
-\NewDocumentCommand{\Ext}{}{\MmlIntent{ext-functor}{\operatorname{Ext}}}
-\NewDocumentCommand{\Coim}{}{\MmlIntent{coimage}{\operatorname{Coim}}}
-\NewDocumentCommand{\colim}{}{\MmlIntent{colimit}{\operatorname{colim}}}
-\NewDocumentCommand{\Qis}{}{\MmlIntent{quasi-isomorphisms}{\operatorname{Qis}}}
-\NewDocumentCommand{\Cone}{}{\MmlIntent{mapping-cone}{\operatorname{Cone}}}
-\NewDocumentCommand{\Comp}{}{\MmlIntent{category-of-complexes}{\operatorname{Comp}}}
-\NewDocumentCommand{\OppCat}{m}{%
-  \MmlIntentGroup{opposite-category($c)}{\MmlArg{c}{#1}^{\mathrm{opp}}}%
+\NewDocumentCommand{\SliceCplx}{s m m}{%
+  \IfBooleanTF{#1}%
+    {\MmlIntentGroup{chain-complex-column-slice($x,$q)}{{\MmlArg{x}{#2}}^{\bullet,\MmlArg{q}{#3}}}}%
+    {\MmlIntentGroup{chain-complex-slice($x,$p)}{{\MmlArg{x}{#2}}^{\MmlArg{p}{#3},\bullet}}}%
 }
-\NewDocumentCommand{\Rlim}{}{\MmlIntent{derived-limit}{\operatorname{Rlim}}}
+\NewDocumentCommand{\FiltDerCat}{o m}{%
+  \IfValueTF{#1}%
+    {\MmlIntent{filtered-derived-category($b,$c)}{DF^{\MmlArg{b}{#1}}(\MmlArg{c}{#2})}}%
+    {\MmlIntent{filtered-derived-category($c)}{DF(\MmlArg{c}{#2})}}%
+}
+\NewDocumentCommand{\DoubleComp}{}{\MmlIntent{category-of-double-complexes}{\operatorname{DoubleComp}}}
+\NewDocumentCommand{\Fil}{}{\MmlIntent{filtered-objects}{\operatorname{Fil}}}
+\NewDocumentCommand{\gr}{}{\MmlIntent{associated-graded}{\operatorname{gr}}}
+\NewDocumentCommand{\Gr}{}{\MmlIntent{graded-objects}{\operatorname{Gr}}}
+\NewDocumentCommand{\Tot}{}{\MmlIntent{total-complex}{\operatorname{Tot}}}
+\NewDocumentCommand{\Ac}{}{\MmlIntent{acyclic-complexes}{\operatorname{Ac}}}
+\NewDocumentCommand{\FAc}{}{\MmlIntent{filtered-acyclic-complexes}{\operatorname{FAc}}}
+\NewDocumentCommand{\FQis}{}{\MmlIntent{filtered-quasi-isomorphisms}{\operatorname{FQis}}}
+\NewDocumentCommand{\InjRes}{}{\MmlIntent{injective-resolutions}{\operatorname{InjRes}}}
+\NewDocumentCommand{\Forget}{}{\MmlIntent{forgetful-functor}{\operatorname{forget}}}
+\NewDocumentCommand{\PrOp}{}{\MmlIntent{projection}{\operatorname{pr}}}
+\NewDocumentCommand{\TruncLe}{m}{%
+  \MmlIntentGroup{canonical-truncation-le($n)}{\tau_{\leq \MmlArg{n}{#1}}}%
+}
+\NewDocumentCommand{\TruncGe}{m}{%
+  \MmlIntentGroup{canonical-truncation-ge($n)}{\tau_{\geq \MmlArg{n}{#1}}}%
+}
+\NewDocumentCommand{\StupidLe}{m}{%
+  \MmlIntentGroup{stupid-truncation-le($n)}{\sigma_{\leq \MmlArg{n}{#1}}}%
+}
+\NewDocumentCommand{\StupidGe}{m}{%
+  \MmlIntentGroup{stupid-truncation-ge($n)}{\sigma_{\geq \MmlArg{n}{#1}}}%
+}
 
 \endinput

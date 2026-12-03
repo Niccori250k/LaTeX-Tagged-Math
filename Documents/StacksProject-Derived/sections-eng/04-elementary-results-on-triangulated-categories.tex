@@ -2,18 +2,18 @@
 \label{section-elementary-results}
 
 \noindent
-Most of the results in this section are proved for pre-triangulated categories
-and a fortiori hold in any triangulated category.
+Most of the results in this section are proved for \term[key=pre-triangulated-category]{pre-triangulated categories}
+and a fortiori hold in any \term[key=triangulated-category]{triangulated category}.
 
 \begin{lemma}[\StacksTag{0146}]\label{lemma-composition-zero}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Let $(X, Y, Z, f, g, h)$ be a distinguished triangle.
-Then $g \circ f = 0$,
-$h \circ g = 0$ and $f[1] \circ h = 0$.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $(X, Y, Z, f, g, h)$ be a \term[key=distinguished-triangle]{distinguished triangle}.
+Then $g \CompOp f = 0$,
+$h \CompOp g = 0$ and $f\Shift{1} \CompOp h = 0$.
 \end{lemma}
 
 \begin{proof}
-By TR1 we know $(X, X, 0, 1, 0, 0)$ is a distinguished triangle.
+By TR1 we know $(X, X, 0, 1, 0, 0)$ is a \term[key=distinguished-triangle]{distinguished triangle}.
 Apply TR3 to
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -23,40 +23,40 @@ Apply TR3 to
     \node (n0_0) at (0.00, 1.75) {$X$};
     \node (n0_1) at (2.15, 1.75) {$X$};
     \node (n0_2) at (4.30, 1.75) {$0$};
-    \node (n0_3) at (6.46, 1.75) {$X[1]$};
+    \node (n0_3) at (6.46, 1.75) {$X\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$X$};
     \node (n1_1) at (2.15, 0.00) {$Y$};
     \node (n1_2) at (4.30, 0.00) {$Z$};
-    \node (n1_3) at (6.46, 0.00) {$X[1]$};
+    \node (n1_3) at (6.46, 0.00) {$X\Shift{1}$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$1$} (n1_0);
     \draw[->] (n0_1) -- (n0_2);
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$f$} (n1_1);
     \draw[->] (n0_2) -- (n0_3);
     \draw[->, dashed] (n0_2) -- (n1_2);
-    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$1[1]$} (n1_3);
+    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$1\Shift{1}$} (n1_3);
     \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$f$} (n1_1);
     \draw[->] (n1_1) -- node[auto, font=\scriptsize] {$g$} (n1_2);
     \draw[->] (n1_2) -- node[auto, font=\scriptsize] {$h$} (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
 Of course the dotted arrow is the zero map. Hence the commutativity of
-the diagram implies that $g \circ f = 0$. For the other cases
-rotate the triangle, i.e., apply TR2.
+the diagram implies that $g \CompOp f = 0$. For the other cases
+rotate the \term[key=triangle]{triangle}, i.e., apply TR2.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0149}]\label{lemma-representable-homological}
-Let $\mathcal{D}$ be a pre-triangulated category.
-For any object $W$ of $\mathcal{D}$ the functor
-$\Hom_{\mathcal{D}}(W, -)$ is homological, and the functor
-$\Hom_{\mathcal{D}}(-, W)$ is cohomological.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+For any object $W$ of $\Cat{D}$ the functor
+$\Hom_{\Cat{D}}(W, -)$ is \term[key=homological]{homological}, and the functor
+$\Hom_{\Cat{D}}(-, W)$ is \term[key=cohomological]{cohomological}.
 \end{lemma}
 
 \begin{proof}
-Consider a distinguished triangle $(X, Y, Z, f, g, h)$.
-We have already seen that $g \circ f = 0$, see
+Consider a \term[key=distinguished-triangle]{distinguished triangle} $(X, Y, Z, f, g, h)$.
+We have already seen that $g \CompOp f = 0$, see
 \RefStmt{Lemma}{lemma-composition-zero}.
-Suppose $a : W \to Y$ is a morphism such that $g \circ a = 0$.
+Suppose $a \colon W \to Y$ is a morphism such that $g \CompOp a = 0$.
 Then we get a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -66,42 +66,42 @@ Then we get a commutative diagram
     \node (n0_0) at (0.00, 1.75) {$W$};
     \node (n0_1) at (2.15, 1.75) {$W$};
     \node (n0_2) at (4.30, 1.75) {$0$};
-    \node (n0_3) at (6.46, 1.75) {$W[1]$};
+    \node (n0_3) at (6.46, 1.75) {$W\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$X$};
     \node (n1_1) at (2.15, 0.00) {$Y$};
     \node (n1_2) at (4.30, 0.00) {$Z$};
-    \node (n1_3) at (6.46, 0.00) {$X[1]$};
+    \node (n1_3) at (6.46, 0.00) {$X\Shift{1}$};
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$1$} (n0_1);
     \draw[->, densely dotted] (n0_0) -- node[auto, font=\scriptsize] {$b$} (n1_0);
     \draw[->] (n0_1) -- (n0_2);
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$a$} (n1_1);
     \draw[->] (n0_2) -- (n0_3);
     \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$0$} (n1_2);
-    \draw[->, densely dotted] (n0_3) -- node[auto, font=\scriptsize] {$b[1]$} (n1_3);
+    \draw[->, densely dotted] (n0_3) -- node[auto, font=\scriptsize] {$b\Shift{1}$} (n1_3);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
     \draw[->] (n1_2) -- (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-Both rows are distinguished triangles (use TR1 for the top row).
+Both rows are \term[key=distinguished-triangle]{distinguished triangles} (use TR1 for the top row).
 Hence we can fill the dotted arrow $b$ (first rotate using TR2,
 then apply TR3, and then rotate back). This proves the lemma.
 \end{proof}
 
 \begin{lemma}[\StacksTag{014A}]\label{lemma-third-isomorphism-triangle}
-Let $\mathcal{D}$ be a pre-triangulated category.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
 Let
 \[
-(a, b, c) : (X, Y, Z, f, g, h) \to (X', Y', Z', f', g', h')
+(a, b, c) \colon (X, Y, Z, f, g, h) \to (X', Y', Z', f', g', h')
 \]
-be a morphism of distinguished triangles. If two among $a, b, c$
+be a morphism of \term[key=distinguished-triangle]{distinguished triangles}. If two among $a, b, c$
 are isomorphisms so is the third.
 \end{lemma}
 
 \begin{proof}
 Assume that $a$ and $c$ are isomorphisms.
-For any object $W$ of $\mathcal{D}$ write
-$H_W( - ) = \Hom_{\mathcal{D}}(W, -)$.
+For any object $W$ of $\Cat{D}$ write
+$H_W( - ) = \Hom_{\Cat{D}}(W, -)$.
 Then we get a commutative diagram of abelian groups
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -109,16 +109,16 @@ Then we get a commutative diagram of abelian groups
     every node/.append style={font=\small, inner xsep=0.45ex, inner ysep=0.6ex},
     alt={Commutative diagram with rows: H_W(Z[-1]), H_W(X), H_W(Y), H_W(Z), H_W(X[1]); H_W(Z'[-1]), H_W(X'), H_W(Y'), H_W(Z'), H_W(X'[1])}
   ]
-    \node (n0_0) at (0.00, 1.55) {$H_W(Z[-1])$};
+    \node (n0_0) at (0.00, 1.55) {$H_W(Z\Shift{-1})$};
     \node (n0_1) at (2.77, 1.55) {$H_W(X)$};
     \node (n0_2) at (5.25, 1.55) {$H_W(Y)$};
     \node (n0_3) at (7.74, 1.55) {$H_W(Z)$};
-    \node (n0_4) at (10.44, 1.55) {$H_W(X[1])$};
-    \node (n1_0) at (0.00, 0.00) {$H_W(Z'[-1])$};
+    \node (n0_4) at (10.44, 1.55) {$H_W(X\Shift{1})$};
+    \node (n1_0) at (0.00, 0.00) {$H_W(Z'\Shift{-1})$};
     \node (n1_1) at (2.77, 0.00) {$H_W(X')$};
     \node (n1_2) at (5.25, 0.00) {$H_W(Y')$};
     \node (n1_3) at (7.74, 0.00) {$H_W(Z')$};
-    \node (n1_4) at (10.44, 0.00) {$H_W(X'[1])$};
+    \node (n1_4) at (10.44, 0.00) {$H_W(X'\Shift{1})$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n0_2);
@@ -135,51 +135,51 @@ Then we get a commutative diagram of abelian groups
   \end{tikzpicture}
 \end{diagramdisplay}
 By assumption the right two and left two vertical arrows are bijective.
-As $H_W$ is homological by
+As $H_W$ is \term[key=homological]{homological} by
 \RefStmt{Lemma}{lemma-representable-homological}
 and the five lemma
-(\StacksExtRef{05QB}{Homology, Lemma~(Tag~\texttt{05QB})})
+(\StacksExtRef{05QB}{Homology, Lemma (Tag~\texttt{05QB})})
 it follows that the middle vertical arrow is an isomorphism.
 Hence by Yoneda's lemma, see
-\StacksExtRef{001P}{Categories, Lemma~(Tag~\texttt{001P})}
+\StacksExtRef{001P}{Categories, Lemma (Tag~\texttt{001P})}
 we see that $b$ is an isomorphism.
 This implies the other cases by rotating (using TR2).
 \end{proof}
 
 \begin{remark}[\StacksTag{09WA}]\label{remark-special-triangles}
-Let $\mathcal{D}$ be an additive category with translation functors $[n]$
-as in \RefStmt{Definition}{definition-triangle}. Let us call a triangle
+Let $\Cat{D}$ be an additive category with translation functors $\Shift{n}$
+as in \RefStmt{Definition}{definition-triangle}. Let us call a \term[key=triangle]{triangle}
 $(X, Y, Z, f, g, h)$ \emph{special}\footnote{This is nonstandard notation.}
-if for every object $W$ of $\mathcal{D}$
+if for every object $W$ of $\Cat{D}$
 the long sequence of abelian groups
 \[
 \ldots \to
-\Hom_{\mathcal{D}}(W, X) \to
-\Hom_{\mathcal{D}}(W, Y) \to
-\Hom_{\mathcal{D}}(W, Z) \to
-\Hom_{\mathcal{D}}(W, X[1]) \to \ldots
+\Hom_{\Cat{D}}(W, X) \to
+\Hom_{\Cat{D}}(W, Y) \to
+\Hom_{\Cat{D}}(W, Z) \to
+\Hom_{\Cat{D}}(W, X\Shift{1}) \to \ldots
 \]
 is exact.  The proof of \RefStmt{Lemma}{lemma-third-isomorphism-triangle}
 shows that if
 \[
-(a, b, c) : (X, Y, Z, f, g, h) \to (X', Y', Z', f', g', h')
+(a, b, c) \colon (X, Y, Z, f, g, h) \to (X', Y', Z', f', g', h')
 \]
-is a morphism of special triangles and if two among $a, b, c$
+is a morphism of special \term[key=triangle]{triangles} and if two among $a, b, c$
 are isomorphisms so is the third. There is a dual statement for
-\emph{co-special} triangles, i.e., triangles which turn into long
-exact sequences on applying the functor $\Hom_{\mathcal{D}}(-, W)$.
-Thus distinguished triangles are special and co-special, but in
-general there are many more (co-)special triangles, than there are
-distinguished triangles.
+\term[def, key=co-special]{co-special} \term[key=triangle]{triangles}, i.e., \term[key=triangle]{triangles} which turn into long
+exact sequences on applying the functor $\Hom_{\Cat{D}}(-, W)$.
+Thus \term[key=distinguished-triangle]{distinguished triangles} are special and \term[key=co-special]{co-special}, but in
+general there are many more (co-)special \term[key=triangle]{triangles}, than there are
+\term[key=distinguished-triangle]{distinguished triangles}.
 \end{remark}
 
 \begin{lemma}[\StacksTag{05QP}]\label{lemma-third-map-square-zero}
-Let $\mathcal{D}$ be a pre-triangulated category.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
 Let
 \[
-(0, b, 0), (0, b', 0) : (X, Y, Z, f, g, h) \to (X, Y, Z, f, g, h)
+(0, b, 0), (0, b', 0) \colon (X, Y, Z, f, g, h) \to (X, Y, Z, f, g, h)
 \]
-be endomorphisms of a distinguished triangle. Then $bb' = 0$.
+be endomorphisms of a \term[key=distinguished-triangle]{distinguished triangle}. Then $bb' = 0$.
 \end{lemma}
 
 \begin{proof}
@@ -192,11 +192,11 @@ Picture
     \node (n0_0) at (0.00, 1.75) {$X$};
     \node (n0_1) at (2.15, 1.75) {$Y$};
     \node (n0_2) at (4.30, 1.75) {$Z$};
-    \node (n0_3) at (6.46, 1.75) {$X[1]$};
+    \node (n0_3) at (6.46, 1.75) {$X\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$X$};
     \node (n1_1) at (2.15, 0.00) {$Y$};
     \node (n1_2) at (4.30, 0.00) {$Z$};
-    \node (n1_3) at (6.46, 0.00) {$X[1]$};
+    \node (n1_3) at (6.46, 0.00) {$X\Shift{1}$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$0$} (n1_0);
     \draw[->] (n0_1) -- (n0_2);
@@ -214,15 +214,15 @@ Picture
 Applying
 \RefStmt{Lemma}{lemma-representable-homological}
 we find dotted arrows $\alpha$ and $\beta$ such that
-$b' = f \circ \alpha$ and $b = \beta \circ g$. Then
-$bb' = \beta \circ g \circ f \circ \alpha = 0$
-as $g \circ f = 0$ by
+$b' = f \CompOp \alpha$ and $b = \beta \CompOp g$. Then
+$bb' = \beta \CompOp g \CompOp f \CompOp \alpha = 0$
+as $g \CompOp f = 0$ by
 \RefStmt{Lemma}{lemma-composition-zero}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05QQ}]\label{lemma-third-map-idempotent}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Let $(X, Y, Z, f, g, h)$ be a distinguished triangle.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $(X, Y, Z, f, g, h)$ be a \term[key=distinguished-triangle]{distinguished triangle}.
 If
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -230,18 +230,18 @@ If
     alt={Commutative diagram with rows: Z, X[1]; Z, X[1]}
   ]
     \node (n0_0) at (0.00, 1.75) {$Z$};
-    \node (n0_1) at (2.17, 1.75) {$X[1]$};
+    \node (n0_1) at (2.17, 1.75) {$X\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$Z$};
-    \node (n1_1) at (2.17, 0.00) {$X[1]$};
+    \node (n1_1) at (2.17, 0.00) {$X\Shift{1}$};
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$h$} (n0_1);
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$c$} (n1_0);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$a[1]$} (n1_1);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$a\Shift{1}$} (n1_1);
     \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$h$} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
 is commutative and $a^2 = a$, $c^2 = c$, then there exists a
-morphism $b : Y \to Y$ with $b^2 = b$ such that
-$(a, b, c)$ is an endomorphism of the triangle $(X, Y, Z, f, g, h)$.
+morphism $b \colon Y \to Y$ with $b^2 = b$ such that
+$(a, b, c)$ is an endomorphism of the \term[key=triangle]{triangle} $(X, Y, Z, f, g, h)$.
 \end{lemma}
 
 \begin{proof}
@@ -256,14 +256,14 @@ that $b^2 - b = (4(b')^2 - 4b' - 3)((b')^2 - b')^2 = 0$.
 \end{proof}
 
 \begin{lemma}[\StacksTag{014B}]\label{lemma-cone-triangle-unique-isomorphism}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Let $f : X \to Y$ be a morphism of $\mathcal{D}$.
-There exists a distinguished triangle $(X, Y, Z, f, g, h)$ which
-is unique up to (nonunique) isomorphism of triangles.
-More precisely, given a second such distinguished triangle
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $f \colon X \to Y$ be a morphism of $\Cat{D}$.
+There exists a \term[key=distinguished-triangle]{distinguished triangle} $(X, Y, Z, f, g, h)$ which
+is unique up to (nonunique) isomorphism of \term[key=triangle]{triangles}.
+More precisely, given a second such \term[key=distinguished-triangle]{distinguished triangle}
 $(X, Y, Z', f, g', h')$ there exists an isomorphism
 \[
-(1, 1, c) : (X, Y, Z, f, g, h) \longrightarrow (X, Y, Z', f, g', h')
+(1, 1, c) \colon (X, Y, Z, f, g, h) \longrightarrow (X, Y, Z', f, g', h')
 \]
 \end{lemma}
 
@@ -273,31 +273,31 @@ Existence by TR1. Uniqueness up to isomorphism by TR3 and
 \end{proof}
 
 \begin{lemma}[\StacksTag{0FWZ}]\label{lemma-uniqueness-third-arrow}
-Let $\mathcal{D}$ be a pre-triangulated category. Let
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}. Let
 \[
-(a, b, c) : (X, Y, Z, f, g, h) \to (X', Y', Z', f', g', h')
+(a, b, c) \colon (X, Y, Z, f, g, h) \to (X', Y', Z', f', g', h')
 \]
-be a morphism of distinguished triangles. If one of the following
+be a morphism of \term[key=distinguished-triangle]{distinguished triangles}. If one of the following
 conditions holds
 \begin{enumerate}
 \item $\Hom(Y, X') = 0$,
 \item $\Hom(Z, Y') = 0$,
 \item $\Hom(X, X') = \Hom(Z, X') = 0$,
 \item $\Hom(Z, X') = \Hom(Z, Z') = 0$, or
-\item $\Hom(X[1], Z') = \Hom(Z, X') = 0$
+\item $\Hom(X\Shift{1}, Z') = \Hom(Z, X') = 0$
 \end{enumerate}
 then $b$ is the unique morphism from $Y \to Y'$ such that
-$(a, b, c)$ is a morphism of triangles.
+$(a, b, c)$ is a \term[key=morphism-of-triangles]{morphism of triangles}.
 \end{lemma}
 
 \begin{proof}
-If we have a second morphism of triangles $(a, b', c)$
-then $(0, b - b', 0)$ is a morphism of triangles. Hence we
-have to show: the only morphism $b : Y \to Y'$ such that
+If we have a second \term[key=morphism-of-triangles]{morphism of triangles} $(a, b', c)$
+then $(0, b - b', 0)$ is a \term[key=morphism-of-triangles]{morphism of triangles}. Hence we
+have to show: the only morphism $b \colon Y \to Y'$ such that
 $X \to Y \to Y'$ and $Y \to Y' \to Z'$ are zero is $0$.
 We will use \RefStmt{Lemma}{lemma-representable-homological}
 without further mention. In particular, condition (3) implies (1).
-Given condition (1) if the composition $g' \circ b : Y \to Y' \to Z'$
+Given condition (1) if the composition $g' \CompOp b \colon Y \to Y' \to Z'$
 is zero, then $b$ lifts to a morphism $Y \to X'$ which has to be zero.
 This proves (1).
 
@@ -314,11 +314,11 @@ Assume (5). Consider the diagram
     \node (n0_0) at (0.00, 1.75) {$X$};
     \node (n0_1) at (2.15, 1.75) {$Y$};
     \node (n0_2) at (4.30, 1.75) {$Z$};
-    \node (n0_3) at (6.54, 1.75) {$X[1]$};
+    \node (n0_3) at (6.54, 1.75) {$X\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$X'$};
     \node (n1_1) at (2.15, 0.00) {$Y'$};
     \node (n1_2) at (4.30, 0.00) {$Z'$};
-    \node (n1_3) at (6.54, 0.00) {$X'[1]$};
+    \node (n1_3) at (6.54, 0.00) {$X'\Shift{1}$};
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f$} (n0_1);
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$0$} (n1_0);
     \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {$g$} (n0_2);
@@ -332,93 +332,92 @@ Assume (5). Consider the diagram
     \draw[->] (n1_2) -- node[auto, font=\scriptsize] {$h'$} (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-We may choose $\epsilon$ such that $b = \epsilon \circ g$.
-Then $g' \circ \epsilon \circ g = 0$ which implies that
-$g' \circ \epsilon = \delta \circ h$ for some
-$\delta \in \Hom(X[1], Z')$. Since $\Hom(X[1], Z') = 0$
-we conclude that $g' \circ \epsilon = 0$. Hence
-$\epsilon = f' \circ \gamma$ for some $\gamma \in \Hom(Z, X')$.
+We may choose $\epsilon$ such that $b = \epsilon \CompOp g$.
+Then $g' \CompOp \epsilon \CompOp g = 0$ which implies that
+$g' \CompOp \epsilon = \delta \CompOp h$ for some
+$\delta \in \Hom(X\Shift{1}, Z')$. Since $\Hom(X\Shift{1}, Z') = 0$
+we conclude that $g' \CompOp \epsilon = 0$. Hence
+$\epsilon = f' \CompOp \gamma$ for some $\gamma \in \Hom(Z, X')$.
 Since $\Hom(Z, X') = 0$ we conclude that $\epsilon = 0$
 and hence $b = 0$ as desired.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05QR}]\label{lemma-third-object-zero}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Let $f : X \to Y$ be a morphism of $\mathcal{D}$.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $f \colon X \to Y$ be a morphism of $\Cat{D}$.
 The following are equivalent
 \begin{enumerate}
 \item $f$ is an isomorphism,
-\item $(X, Y, 0, f, 0, 0)$ is a distinguished triangle, and
-\item for any distinguished triangle $(X, Y, Z, f, g, h)$ we have $Z = 0$.
+\item $(X, Y, 0, f, 0, 0)$ is a \term[key=distinguished-triangle]{distinguished triangle}, and
+\item for any \term[key=distinguished-triangle]{distinguished triangle} $(X, Y, Z, f, g, h)$ we have $Z = 0$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-By TR1 the triangle $(X, X, 0, 1, 0, 0)$ is distinguished.
-Let $(X, Y, Z, f, g, h)$ be a distinguished triangle.
-By TR3 there is a map of distinguished triangles
-$(1, f, 0) : (X, X, 0) \to (X, Y, Z)$.
+By TR1 the \term[key=triangle]{triangle} $(X, X, 0, 1, 0, 0)$ is distinguished.
+Let $(X, Y, Z, f, g, h)$ be a \term[key=distinguished-triangle]{distinguished triangle}.
+By TR3 there is a map of \term[key=distinguished-triangle]{distinguished triangles}
+$(1, f, 0) \colon (X, X, 0) \to (X, Y, Z)$.
 If $f$ is an isomorphism, then $(1, f, 0)$ is an isomorphism
-of triangles by \RefStmt{Lemma}{lemma-third-isomorphism-triangle}
+of \term[key=triangle]{triangles} by \RefStmt{Lemma}{lemma-third-isomorphism-triangle}
 and $Z = 0$. Conversely, if $Z = 0$, then $(1, f, 0)$ is an
-isomorphism of triangles as well, hence $f$ is an isomorphism.
+isomorphism of \term[key=triangle]{triangles} as well, hence $f$ is an isomorphism.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05QS}]\label{lemma-direct-sum-triangles}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Let $(X, Y, Z, f, g, h)$ and $(X', Y', Z', f', g', h')$ be triangles.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $(X, Y, Z, f, g, h)$ and $(X', Y', Z', f', g', h')$ be \term[key=triangle]{triangles}.
 The following are equivalent
 \begin{enumerate}
-\item $(X \oplus X', Y \oplus Y', Z \oplus Z',
-f \oplus f', g \oplus g', h \oplus h')$
-is a distinguished triangle,
+\item $(X \DirectSum X', Y \DirectSum Y', Z \DirectSum Z',
+f \DirectSum f', g \DirectSum g', h \DirectSum h')$
+is a \term[key=distinguished-triangle]{distinguished triangle},
 \item both $(X, Y, Z, f, g, h)$ and $(X', Y', Z', f', g', h')$ are
-distinguished triangles.
+\term[key=distinguished-triangle]{distinguished triangles}.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Assume (2). By TR1 we may choose a distinguished triangle
-$(X \oplus X', Y \oplus Y', Q, f \oplus f', g'', h'')$.
-By TR3 we can find morphisms of distinguished triangles
+Assume (2). By TR1 we may choose a \term[key=distinguished-triangle]{distinguished triangle}
+$(X \DirectSum X', Y \DirectSum Y', Q, f \DirectSum f', g'', h'')$.
+By TR3 we can find morphisms of \term[key=distinguished-triangle]{distinguished triangles}
 $(X, Y, Z, f, g, h) \to
-(X \oplus X', Y \oplus Y', Q, f \oplus f', g'', h'')$
+(X \DirectSum X', Y \DirectSum Y', Q, f \DirectSum f', g'', h'')$
 and
 $(X', Y', Z', f', g', h') \to
-(X \oplus X', Y \oplus Y', Q, f \oplus f', g'', h'')$.
+(X \DirectSum X', Y \DirectSum Y', Q, f \DirectSum f', g'', h'')$.
 Taking the direct sum of these morphisms
-we obtain a morphism of triangles
+we obtain a \term[key=morphism-of-triangles]{morphism of triangles}
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: (X + X', Y + Y', Z + Z', f + f', g + g', h + h'); (X + X', Y + Y', Q, f + f', g'', h'').}
   ]
-    \node (n0_0) at (0.00, 1.75) {$(X \oplus X', Y \oplus Y', Z \oplus Z',
-f \oplus f', g \oplus g', h \oplus h')$};
-    \node (n1_0) at (0.00, 0.00) {$(X \oplus X', Y \oplus Y', Q, f \oplus f', g'', h'').$};
+    \node (n0_0) at (0.00, 1.75) {$(X \DirectSum X', Y \DirectSum Y', Z \DirectSum Z',
+f \DirectSum f', g \DirectSum g', h \DirectSum h')$};
+    \node (n1_0) at (0.00, 0.00) {$(X \DirectSum X', Y \DirectSum Y', Q, f \DirectSum f', g'', h'').$};
     \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$(1, 1, c)$} (n1_0);
   \end{tikzpicture}
 \end{diagramdisplay}
 In the terminology of \RefStmt{Remark}{remark-special-triangles}
-this is a map of special triangles (because a direct sum of special
-triangles is special) and we conclude
+this is a map of special \term[key=triangle]{triangles} (because a direct sum of special
+\term[key=triangle]{triangles} is special) and we conclude
 that $c$ is an isomorphism. Thus (1) holds.
 
 \medskip\noindent
 Assume (1). We will show that $(X, Y, Z, f, g, h)$ is a distinguished
-triangle. First observe that $(X, Y, Z, f, g, h)$ is a special triangle
+\term[key=triangle]{triangle}. First observe that $(X, Y, Z, f, g, h)$ is a special \term[key=triangle]{triangle}
 (terminology from \RefStmt{Remark}{remark-special-triangles})
 as a direct summand of the distinguished hence special
-triangle $(X \oplus X', Y \oplus Y', Z \oplus Z',
-f \oplus f', g \oplus g', h \oplus h')$. Using TR1 let
-$(X, Y, Q, f, g'', h'')$ be a distinguished triangle. By TR3 there exists
-a morphism of distinguished triangles
- $(X \oplus X', Y \oplus Y', Z \oplus Z',
-f \oplus f', g \oplus g', h \oplus h') \to (X, Y, Q, f, g'', h'')$.
-Composing this with the inclusion map we get a morphism of triangles
+\term[key=triangle]{triangle} $(X \DirectSum X', Y \DirectSum Y', Z \DirectSum Z',
+f \DirectSum f', g \DirectSum g', h \DirectSum h')$. Using TR1 let
+$(X, Y, Q, f, g'', h'')$ be a \term[key=distinguished-triangle]{distinguished triangle}. By TR3 there exists
+a morphism of \term[key=distinguished-triangle]{distinguished triangles}
+ $(X \DirectSum X', Y \DirectSum Y', Z \DirectSum Z',
+f \DirectSum f', g \DirectSum g', h \DirectSum h') \to (X, Y, Q, f, g'', h'')$.
+Composing this with the inclusion map we get a \term[key=morphism-of-triangles]{morphism of triangles}
 \[
-(1, 1, c) :
-(X, Y, Z, f, g, h)
+(1, 1, c) \colon (X, Y, Z, f, g, h)
 \longrightarrow
 (X, Y, Q, f, g'', h'')
 \]
@@ -428,119 +427,119 @@ that (2) holds.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05QT}]\label{lemma-split}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Let $(X, Y, Z, f, g, h)$ be a distinguished triangle.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $(X, Y, Z, f, g, h)$ be a \term[key=distinguished-triangle]{distinguished triangle}.
 \begin{enumerate}
-\item If $h = 0$, then there exists a right inverse $s : Z \to Y$ to $g$.
-\item For any right inverse $s : Z \to Y$ of $g$ the map
-$f \oplus s : X \oplus Z \to Y$ is an isomorphism.
-\item For any objects $X', Z'$ of $\mathcal{D}$ the triangle
-$(X', X' \oplus Z', Z', (1, 0), (0, 1), 0)$ is distinguished.
+\item If $h = 0$, then there exists a right inverse $s \colon Z \to Y$ to $g$.
+\item For any right inverse $s \colon Z \to Y$ of $g$ the map
+$f \DirectSum s \colon X \DirectSum Z \to Y$ is an isomorphism.
+\item For any objects $X', Z'$ of $\Cat{D}$ the \term[key=triangle]{triangle}
+$(X', X' \DirectSum Z', Z', (1, 0), (0, 1), 0)$ is distinguished.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 To see (1) use that
-$\Hom_{\mathcal{D}}(Z, Y) \to \Hom_{\mathcal{D}}(Z, Z) \to
-\Hom_{\mathcal{D}}(Z, X[1])$
+$\Hom_{\Cat{D}}(Z, Y) \to \Hom_{\Cat{D}}(Z, Z) \to
+\Hom_{\Cat{D}}(Z, X\Shift{1})$
 is exact by
 \RefStmt{Lemma}{lemma-representable-homological}.
 By the same token, if $s$ is as in (2), then $h = 0$ and the sequence
 \[
-0 \to \Hom_{\mathcal{D}}(W, X) \to \Hom_{\mathcal{D}}(W, Y)
-\to \Hom_{\mathcal{D}}(W, Z) \to 0
+0 \to \Hom_{\Cat{D}}(W, X) \to \Hom_{\Cat{D}}(W, Y)
+\to \Hom_{\Cat{D}}(W, Z) \to 0
 \]
-is split exact (split by $s : Z \to Y$). Hence by Yoneda's lemma we
-see that $X \oplus Z \to Y$ is an isomorphism. The last assertion follows
+is split exact (split by $s \colon Z \to Y$). Hence by Yoneda's lemma we
+see that $X \DirectSum Z \to Y$ is an isomorphism. The last assertion follows
 from TR1 and
 \RefStmt{Lemma}{lemma-direct-sum-triangles}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05QU}]\label{lemma-when-split}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Let $f : X \to Y$ be a morphism of $\mathcal{D}$.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $f \colon X \to Y$ be a morphism of $\Cat{D}$.
 The following are equivalent
 \begin{enumerate}
 \item $f$ has a kernel,
 \item $f$ has a cokernel,
 \item $f$ is the isomorphic to a composition
-$K \oplus Z \to Z \to Z \oplus Q$ of a projection and coprojection
-for some objects $K, Z, Q$ of $\mathcal{D}$.
+$K \DirectSum Z \to Z \to Z \DirectSum Q$ of a projection and coprojection
+for some objects $K, Z, Q$ of $\Cat{D}$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 Any morphism isomorphic to a map of the form
-$X' \oplus Z \to Z \oplus Y'$ has both a kernel and a cokernel.
+$X' \DirectSum Z \to Z \DirectSum Y'$ has both a kernel and a cokernel.
 Hence (3) $\Rightarrow$ (1), (2).
 Next we prove (1) $\Rightarrow$ (3).
-Suppose first that $f : X \to Y$ is a monomorphism, i.e., its kernel is zero.
-By TR1 there exists a distinguished triangle $(X, Y, Z, f, g, h)$.
+Suppose first that $f \colon X \to Y$ is a monomorphism, i.e., its kernel is zero.
+By TR1 there exists a \term[key=distinguished-triangle]{distinguished triangle} $(X, Y, Z, f, g, h)$.
 By \RefStmt{Lemma}{lemma-composition-zero} the composition
-$f \circ h[-1] = 0$. As $f$ is a monomorphism we see that $h[-1] = 0$
+$f \CompOp h\Shift{-1} = 0$. As $f$ is a monomorphism we see that $h\Shift{-1} = 0$
 and hence $h = 0$. Then
 \RefStmt{Lemma}{lemma-split}
-implies that $Y = X \oplus Z$, i.e., we see that (3) holds.
+implies that $Y = X \DirectSum Z$, i.e., we see that (3) holds.
 Next, assume $f$ has a kernel $K$. As $K \to X$ is a monomorphism we
-conclude $X = K \oplus X'$ and $f|_{X'} : X' \to Y$ is a monomorphism.
-Hence $Y = X' \oplus Y'$ and we win.
+conclude $X = K \DirectSum X'$ and $f|_{X'} \colon X' \to Y$ is a monomorphism.
+Hence $Y = X' \DirectSum Y'$ and we win.
 The implication (2) $\Rightarrow$ (3) is dual to this.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0CRG}]\label{lemma-products-sums-shifts-triangles}
-Let $\mathcal{D}$ be a pre-triangulated category.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
 Let $I$ be a set.
 \begin{enumerate}
-\item Let $X_i$, $i \in I$ be a family of objects of $\mathcal{D}$.
+\item Let $X_i$, $i \in I$ be a family of objects of $\Cat{D}$.
 \begin{enumerate}
-\item If $\prod X_i$ exists, then $(\prod X_i)[1] = \prod X_i[1]$.
-\item If $\bigoplus X_i$ exists, then $(\bigoplus X_i)[1] = \bigoplus X_i[1]$.
+\item If $\Prod X_i$ exists, then $(\Prod X_i)\Shift{1} = \Prod X_i\Shift{1}$.
+\item If $\BigDirectSum X_i$ exists, then $(\BigDirectSum X_i)\Shift{1} = \BigDirectSum X_i\Shift{1}$.
 \end{enumerate}
-\item Let $X_i \to Y_i \to Z_i \to X_i[1]$ be a family of distinguished
-triangles of $\mathcal{D}$.
+\item Let $X_i \to Y_i \to Z_i \to X_i\Shift{1}$ be a family of distinguished
+\term[key=triangle]{triangles} of $\Cat{D}$.
 \begin{enumerate}
-\item If $\prod X_i$, $\prod Y_i$, $\prod Z_i$ exist, then
-$\prod X_i \to \prod Y_i \to \prod Z_i \to \prod X_i[1]$
-is a distinguished triangle.
-\item If $\bigoplus X_i$, $\bigoplus Y_i$,
-$\bigoplus Z_i$ exist, then
-$\bigoplus X_i \to \bigoplus Y_i \to \bigoplus Z_i \to \bigoplus X_i[1]$
-is a distinguished triangle.
+\item If $\Prod X_i$, $\Prod Y_i$, $\Prod Z_i$ exist, then
+$\Prod X_i \to \Prod Y_i \to \Prod Z_i \to \Prod X_i\Shift{1}$
+is a \term[key=distinguished-triangle]{distinguished triangle}.
+\item If $\BigDirectSum X_i$, $\BigDirectSum Y_i$,
+$\BigDirectSum Z_i$ exist, then
+$\BigDirectSum X_i \to \BigDirectSum Y_i \to \BigDirectSum Z_i \to \BigDirectSum X_i\Shift{1}$
+is a \term[key=distinguished-triangle]{distinguished triangle}.
 \end{enumerate}
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Part (1) is true because $[1]$ is an autoequivalence of $\mathcal{D}$
+Part (1) is true because $\Shift{1}$ is an autoequivalence of $\Cat{D}$
 and because direct sums and products are defined in terms of the
-category structure. Let us prove (2)(a). Choose a distinguished triangle
-$\prod X_i \to \prod Y_i \to Z \to \prod X_i[1]$. For each $j$ we can
-use TR3 to choose a morphism $p_j : Z \to Z_j$
+category structure. Let us prove (2)(a). Choose a \term[key=distinguished-triangle]{distinguished triangle}
+$\Prod X_i \to \Prod Y_i \to Z \to \Prod X_i\Shift{1}$. For each $j$ we can
+use TR3 to choose a morphism $p_j \colon Z \to Z_j$
 fitting into a morphism of distinguished
-triangles with the projection maps $\prod X_i \to X_j$ and $\prod Y_i \to Y_j$.
+\term[key=triangle]{triangles} with the projection maps $\Prod X_i \to X_j$ and $\Prod Y_i \to Y_j$.
 Using the definition of products we obtain a map
-$\prod p_i : Z \to \prod Z_i$ fitting into a morphism
-of triangles from the distinguished triangle to the triangle
-made out of the products. Observe that the ``product'' triangle
-$\prod X_i \to \prod Y_i \to \prod Z_i \to \prod X_i[1]$
+$\Prod p_i \colon Z \to \Prod Z_i$ fitting into a morphism
+of \term[key=triangle]{triangles} from the \term[key=distinguished-triangle]{distinguished triangle} to the \term[key=triangle]{triangle}
+made out of the products. Observe that the ``product'' \term[key=triangle]{triangle}
+$\Prod X_i \to \Prod Y_i \to \Prod Z_i \to \Prod X_i\Shift{1}$
 is special in the terminology of \RefStmt{Remark}{remark-special-triangles}
 because products of exact sequences of abelian groups are exact.
 Hence \RefStmt{Remark}{remark-special-triangles} shows that
-the morphism of triangles is an isomorphism and we conclude by TR1.
+the \term[key=morphism-of-triangles]{morphism of triangles} is an isomorphism and we conclude by TR1.
 The proof of (2)(b) is dual.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05QW}]\label{lemma-projectors-have-images-triangulated}
-Let $\mathcal{D}$ be a pre-triangulated category.
-If $\mathcal{D}$ has countable products, then $\mathcal{D}$
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+If $\Cat{D}$ has countable products, then $\Cat{D}$
 is Karoubian.
-If $\mathcal{D}$ has countable coproducts, then $\mathcal{D}$
+If $\Cat{D}$ has countable coproducts, then $\Cat{D}$
 is Karoubian.
 \end{lemma}
 
 \begin{proof}
-Assume $\mathcal{D}$ has countable products. \StacksExtRef{05QV}{By
-Homology, Lemma~(Tag~\texttt{05QV})}
+Assume $\Cat{D}$ has countable products. \StacksExtRef{05QV}{By
+Homology, Lemma (Tag~\texttt{05QV})}
 it suffices to check that morphisms which have a right inverse have kernels.
 Any morphism which has a right inverse is an epimorphism, hence
 has a kernel by
@@ -550,20 +549,20 @@ The second statement is dual to the first.
 
 \noindent
 The following lemma makes it slightly easier to prove that a
-pre-triangulated category is triangulated.
+\term[key=pre-triangulated-category]{pre-triangulated category} is triangulated.
 
 \begin{lemma}[\StacksTag{014C}]\label{lemma-easier-axiom-four}
-Let $\mathcal{D}$ be a pre-triangulated category.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
 In order to prove TR4 it suffices to show that given
 any pair of composable morphisms
-$f : X \to Y$ and $g : Y \to Z$ there exist
+$f \colon X \to Y$ and $g \colon Y \to Z$ there exist
 \begin{enumerate}
-\item isomorphisms $i : X' \to X$, $j : Y' \to Y$ and
-$k : Z' \to Z$, and then setting $f' = j^{-1}fi : X' \to Y'$ and
-$g' = k^{-1}gj : Y' \to Z'$ there exist
-\item distinguished triangles
+\item isomorphisms $i \colon X' \to X$, $j \colon Y' \to Y$ and
+$k \colon Z' \to Z$, and then setting $f' = j^{-1}fi \colon X' \to Y'$ and
+$g' = k^{-1}gj \colon Y' \to Z'$ there exist
+\item \term[key=distinguished-triangle]{distinguished triangles}
 $(X', Y', Q_1, f', p_1, d_1)$,
-$(X', Z', Q_2, g' \circ f', p_2, d_2)$
+$(X', Z', Q_2, g' \CompOp f', p_2, d_2)$
 and
 $(Y', Z', Q_3, g', p_3, d_3)$,
 such that the assertion of TR4 holds.
@@ -572,10 +571,10 @@ such that the assertion of TR4 holds.
 
 \begin{proof}
 The replacement of $X, Y, Z$ by $X', Y', Z'$ is harmless by our
-definition of distinguished triangles and their isomorphisms.
-The lemma follows from the fact that the distinguished triangles
+definition of \term[key=distinguished-triangle]{distinguished triangles} and their isomorphisms.
+The lemma follows from the fact that the \term[key=distinguished-triangle]{distinguished triangles}
 $(X', Y', Q_1, f', p_1, d_1)$,
-$(X', Z', Q_2, g' \circ f', p_2, d_2)$
+$(X', Z', Q_2, g' \CompOp f', p_2, d_2)$
 and
 $(Y', Z', Q_3, g', p_3, d_3)$
 are unique up to isomorphism by
@@ -583,25 +582,25 @@ are unique up to isomorphism by
 \end{proof}
 
 \begin{lemma}[\StacksTag{05QX}]\label{lemma-triangulated-subcategory}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Assume that $\mathcal{D}'$ is an additive full subcategory of $\mathcal{D}$.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Assume that $\Cat{D}'$ is an additive full subcategory of $\Cat{D}$.
 The following are equivalent
 \begin{enumerate}
-\item there exists a set of triangles $\mathcal{T}'$ such that
-$(\mathcal{D}', \mathcal{T}')$ is a pre-triangulated subcategory
-of $\mathcal{D}$,
-\item $\mathcal{D}'$ is preserved under $[1]$ and
-$[1] : \mathcal{D}' \to \mathcal{D}'$ is an auto-equivalence and
-given any morphism $f : X \to Y$ in $\mathcal{D}'$ there exists
-a distinguished triangle $(X, Y, Z, f, g, h)$ in $\mathcal{D}$
-such that $Z$ is isomorphic to an object of $\mathcal{D}'$.
+\item there exists a set of \term[key=triangle]{triangles} $\Cat{T}'$ such that
+$(\Cat{D}', \Cat{T}')$ is a \term[key=pre-triangulated-subcategory]{pre-triangulated subcategory}
+of $\Cat{D}$,
+\item $\Cat{D}'$ is preserved under $\Shift{1}$ and
+$\Shift{1} \colon \Cat{D}' \to \Cat{D}'$ is an auto-equivalence and
+given any morphism $f \colon X \to Y$ in $\Cat{D}'$ there exists
+a \term[key=distinguished-triangle]{distinguished triangle} $(X, Y, Z, f, g, h)$ in $\Cat{D}$
+such that $Z$ is isomorphic to an object of $\Cat{D}'$.
 \end{enumerate}
-In this case $\mathcal{T}'$ as in (1) is the set of distinguished triangles
-$(X, Y, Z, f, g, h)$ of $\mathcal{D}$ such that
-$X, Y, Z \in \Ob(\mathcal{D}')$. Finally, if $\mathcal{D}$
-is a triangulated category, then (1) and (2) are also equivalent to
+In this case $\Cat{T}'$ as in (1) is the set of \term[key=distinguished-triangle]{distinguished triangles}
+$(X, Y, Z, f, g, h)$ of $\Cat{D}$ such that
+$X, Y, Z \in \Ob(\Cat{D}')$. Finally, if $\Cat{D}$
+is a \term[key=triangulated-category]{triangulated category}, then (1) and (2) are also equivalent to
 \begin{enumerate}
-\item[(3)] $\mathcal{D}'$ is a triangulated subcategory.
+\item[(3)] $\Cat{D}'$ is a \term[key=triangulated-subcategory]{triangulated subcategory}.
 \end{enumerate}
 \end{lemma}
 
@@ -610,59 +609,59 @@ Omitted.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05QY}]\label{lemma-exact-functor-additive}
-An exact functor of pre-triangulated categories is additive.
+An \term[key=exact-functor]{exact functor} of \term[key=pre-triangulated-category]{pre-triangulated categories} is additive.
 \end{lemma}
 
 \begin{proof}
-Let $F : \mathcal{D} \to \mathcal{D}'$ be an exact functor of
-pre-triangulated categories. Since
-$(0, 0, 0, 1_0, 1_0, 0)$ is a distinguished triangle of $\mathcal{D}$
-the triangle
+Let $F \colon \Cat{D} \to \Cat{D}'$ be an \term[key=exact-functor]{exact functor} of
+\term[key=pre-triangulated-category]{pre-triangulated categories}. Since
+$(0, 0, 0, 1_0, 1_0, 0)$ is a \term[key=distinguished-triangle]{distinguished triangle} of $\Cat{D}$
+the \term[key=triangle]{triangle}
 \[
 (F(0), F(0), F(0), 1_{F(0)}, 1_{F(0)}, F(0))
 \]
-is distinguished in $\mathcal{D}'$.
-This implies that $1_{F(0)} \circ 1_{F(0)}$ is zero, see
+is distinguished in $\Cat{D}'$.
+This implies that $1_{F(0)} \CompOp 1_{F(0)}$ is zero, see
 \RefStmt{Lemma}{lemma-composition-zero}.
-Hence $F(0)$ is the zero object of $\mathcal{D}'$. This also implies
+Hence $F(0)$ is the zero object of $\Cat{D}'$. This also implies
 that $F$ applied to any zero morphism is zero (since a morphism in
 an additive category is zero if and only if it factors through the
 zero object). Next, using that
-$(X, X \oplus Y, Y, (1, 0), (0, 1), 0)$ is a distinguished triangle by
+$(X, X \DirectSum Y, Y, (1, 0), (0, 1), 0)$ is a \term[key=distinguished-triangle]{distinguished triangle} by
 \RefStmt{Lemma}{lemma-split} part (3), we see that
-$(F(X), F(X \oplus Y), F(Y), F(1, 0), F(0, 1), 0)$ is
-one too. This implies that the map $F(X) \oplus F(Y) \to F(X \oplus Y)$
+$(F(X), F(X \DirectSum Y), F(Y), F(1, 0), F(0, 1), 0)$ is
+one too. This implies that the map $F(X) \DirectSum F(Y) \to F(X \DirectSum Y)$
 is an isomorphism by \RefStmt{Lemma}{lemma-split} part (2). \StacksExtRef{0DLP}{To finish we apply
-Homology, Lemma~(Tag~\texttt{0DLP})}.
+Homology, Lemma (Tag~\texttt{0DLP})}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05SQ}]\label{lemma-exact-equivalence}
-Let $F : \mathcal{D} \to \mathcal{D}'$ be a fully faithful exact functor
-of pre-triangulated categories. Then a triangle $(X, Y, Z, f, g, h)$
-of $\mathcal{D}$ is distinguished if and only if
-$(F(X), F(Y), F(Z), F(f), F(g), F(h))$ is distinguished in $\mathcal{D}'$.
+Let $F \colon \Cat{D} \to \Cat{D}'$ be a fully faithful \term[key=exact-functor]{exact functor}
+of \term[key=pre-triangulated-category]{pre-triangulated categories}. Then a \term[key=triangle]{triangle} $(X, Y, Z, f, g, h)$
+of $\Cat{D}$ is distinguished if and only if
+$(F(X), F(Y), F(Z), F(f), F(g), F(h))$ is distinguished in $\Cat{D}'$.
 \end{lemma}
 
 \begin{proof}
 The ``only if'' part is clear. Assume $(F(X), F(Y), F(Z))$ is
-distinguished in $\mathcal{D}'$. Pick a distinguished triangle
-$(X, Y, Z', f, g', h')$ in $\mathcal{D}$. By
+distinguished in $\Cat{D}'$. Pick a \term[key=distinguished-triangle]{distinguished triangle}
+$(X, Y, Z', f, g', h')$ in $\Cat{D}$. By
 \RefStmt{Lemma}{lemma-cone-triangle-unique-isomorphism}
-there exists an isomorphism of triangles
+there exists an isomorphism of \term[key=triangle]{triangles}
 \[
-(1, 1, c') : (F(X), F(Y), F(Z)) \longrightarrow (F(X), F(Y), F(Z')).
+(1, 1, c') \colon (F(X), F(Y), F(Z)) \longrightarrow (F(X), F(Y), F(Z')).
 \]
-Since $F$ is fully faithful, there exists a morphism $c : Z \to Z'$
+Since $F$ is fully faithful, there exists a morphism $c \colon Z \to Z'$
 such that $F(c) = c'$. Then $(1, 1, c)$ is an isomorphism between
 $(X, Y, Z)$ and $(X, Y, Z')$. Hence $(X, Y, Z)$ is distinguished
 by TR1.
 \end{proof}
 
 \begin{lemma}[\StacksTag{014Y}]\label{lemma-composition-exact}
-Let $\mathcal{D}, \mathcal{D}', \mathcal{D}''$ be pre-triangulated categories.
-Let $F : \mathcal{D} \to \mathcal{D}'$ and
-$F' : \mathcal{D}' \to \mathcal{D}''$ be exact functors.
-Then $F' \circ F$ is an exact functor.
+Let $\Cat{D}, \Cat{D}', \Cat{D}''$ be \term[key=pre-triangulated-category]{pre-triangulated categories}.
+Let $F \colon \Cat{D} \to \Cat{D}'$ and
+$F' \colon \Cat{D}' \to \Cat{D}''$ be \term[key=exact-functor]{exact functors}.
+Then $F' \CompOp F$ is an \term[key=exact-functor]{exact functor}.
 \end{lemma}
 
 \begin{proof}
@@ -670,16 +669,16 @@ Omitted.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05QZ}]\label{lemma-exact-compose-homological-functor}
-Let $\mathcal{D}$ be a pre-triangulated category.
-Let $\mathcal{A}$ be an abelian category.
-Let $H : \mathcal{D} \to \mathcal{A}$ be a homological functor.
+Let $\Cat{D}$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $\Cat{A}$ be an abelian category.
+Let $H \colon \Cat{D} \to \Cat{A}$ be a \term[key=homological]{homological} functor.
 \begin{enumerate}
-\item Let $\mathcal{D}'$ be a pre-triangulated category.
-Let $F : \mathcal{D}' \to \mathcal{D}$ be an exact functor.
-Then the composition $H \circ F$ is a homological functor as well.
-\item Let $\mathcal{A}'$ be an abelian category. Let
-$G : \mathcal{A} \to \mathcal{A}'$ be an exact functor.
-Then $G \circ H$ is a homological functor as well.
+\item Let $\Cat{D}'$ be a \term[key=pre-triangulated-category]{pre-triangulated category}.
+Let $F \colon \Cat{D}' \to \Cat{D}$ be an \term[key=exact-functor]{exact functor}.
+Then the composition $H \CompOp F$ is a \term[key=homological]{homological} functor as well.
+\item Let $\Cat{A}'$ be an abelian category. Let
+$G \colon \Cat{A} \to \Cat{A}'$ be an \term[key=exact-functor]{exact functor}.
+Then $G \CompOp H$ is a \term[key=homological]{homological} functor as well.
 \end{enumerate}
 \end{lemma}
 
@@ -688,16 +687,16 @@ Omitted.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0151}]\label{lemma-exact-compose-delta-functor}
-Let $\mathcal{D}$ be a triangulated category.
-Let $\mathcal{A}$ be an abelian category.
-Let $G : \mathcal{A} \to \mathcal{D}$ be a $\delta$-functor.
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}.
+Let $\Cat{A}$ be an abelian category.
+Let $G \colon \Cat{A} \to \Cat{D}$ be a \term[key=delta-functor]{$\delta$-functor}.
 \begin{enumerate}
-\item Let $\mathcal{D}'$ be a triangulated category.
-Let $F : \mathcal{D} \to \mathcal{D}'$ be an exact functor.
-Then the composition $F \circ G$ is a $\delta$-functor as well.
-\item Let $\mathcal{A}'$ be an abelian category. Let
-$H : \mathcal{A}' \to \mathcal{A}$ be an exact functor.
-Then $G \circ H$ is a $\delta$-functor as well.
+\item Let $\Cat{D}'$ be a \term[key=triangulated-category]{triangulated category}.
+Let $F \colon \Cat{D} \to \Cat{D}'$ be an \term[key=exact-functor]{exact functor}.
+Then the composition $F \CompOp G$ is a \term[key=delta-functor]{$\delta$-functor} as well.
+\item Let $\Cat{A}'$ be an abelian category. Let
+$H \colon \Cat{A}' \to \Cat{A}$ be an \term[key=exact-functor]{exact functor}.
+Then $G \CompOp H$ is a \term[key=delta-functor]{$\delta$-functor} as well.
 \end{enumerate}
 \end{lemma}
 
@@ -706,48 +705,48 @@ Omitted.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05SR}]\label{lemma-compose-delta-functor-homological}
-Let $\mathcal{D}$ be a triangulated category.
-Let $\mathcal{A}$ and $\mathcal{B}$ be abelian categories.
-Let $G : \mathcal{A} \to \mathcal{D}$ be a $\delta$-functor.
-Let $H : \mathcal{D} \to \mathcal{B}$ be a homological functor.
-Assume that $H^{-1}(G(A)) = 0$ for all $A$ in $\mathcal{A}$.
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}.
+Let $\Cat{A}$ and $\Cat{B}$ be abelian categories.
+Let $G \colon \Cat{A} \to \Cat{D}$ be a \term[key=delta-functor]{$\delta$-functor}.
+Let $H \colon \Cat{D} \to \Cat{B}$ be a \term[key=homological]{homological} functor.
+Assume that $H^{-1}(G(A)) = 0$ for all $A$ in $\Cat{A}$.
 Then the collection
 \[
-\{H^n \circ G, H^n(\delta_{A \to B \to C})\}_{n \geq 0}
+\{H^n \CompOp G, H^n(\delta_{A \to B \to C})\}_{n \geq 0}
 \]
-is a $\delta$-functor from $\mathcal{A} \to \mathcal{B}$, see
-\StacksExtRef{010Q}{Homology, Definition~(Tag~\texttt{010Q})}.
+is a \term[key=delta-functor]{$\delta$-functor} from $\Cat{A} \to \Cat{B}$, see
+\StacksExtRef{010Q}{Homology, Definition (Tag~\texttt{010Q})}.
 \end{lemma}
 
 \begin{proof}
 The notation signifies the following. If
 $0 \to A \overto{a} B \overto{b} C \to 0$ is
-a short exact sequence in $\mathcal{A}$, then
+a short exact sequence in $\Cat{A}$, then
 \[
-\delta = \delta_{A \to B \to C} : G(C) \to G(A)[1]
+\delta = \delta_{A \to B \to C} \colon G(C) \to G(A)\Shift{1}
 \]
-is a morphism in $\mathcal{D}$ such that
+is a morphism in $\Cat{D}$ such that
 $(G(A), G(B), G(C), a, b, \delta)$ is
-a distinguished triangle, see
+a \term[key=distinguished-triangle]{distinguished triangle}, see
 \RefStmt{Definition}{definition-delta-functor}.
-Then $H^n(\delta) : H^n(G(C)) \to H^n(G(A)[1]) = H^{n + 1}(G(A))$
+Then $H^n(\delta) \colon H^n(G(C)) \to H^n(G(A)\Shift{1}) = H^{n + 1}(G(A))$
 is clearly functorial in the short exact sequence.
 Finally, the long exact cohomology sequence
 \RefEq{equation-long-exact-cohomology-sequence}
 combined with the vanishing of $H^{-1}(G(C))$
-gives a long exact sequence
+gives a \term[key=long-exact-sequence]{long exact sequence}
 \[
 0 \to H^0(G(A)) \to H^0(G(B)) \to H^0(G(C))
 \overto{H^0(\delta)} H^1(G(A)) \to \ldots
 \]
-in $\mathcal{B}$ as desired.
+in $\Cat{B}$ as desired.
 \end{proof}
 
 \noindent
 The proof of the following result uses TR4.
 
 \begin{proposition}[\StacksTag{05R0}]\label{proposition-9}
-Let $\mathcal{D}$ be a triangulated category. Any commutative diagram
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Any commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
@@ -772,19 +771,19 @@ can be extended to a diagram
     \node (n0_0) at (0.00, 4.65) {$X$};
     \node (n0_1) at (2.18, 4.65) {$Y$};
     \node (n0_2) at (4.36, 4.65) {$Z$};
-    \node (n0_3) at (6.68, 4.65) {$X[1]$};
+    \node (n0_3) at (6.68, 4.65) {$X\Shift{1}$};
     \node (n1_0) at (0.00, 3.10) {$X'$};
     \node (n1_1) at (2.18, 3.10) {$Y'$};
     \node (n1_2) at (4.36, 3.10) {$Z'$};
-    \node (n1_3) at (6.68, 3.10) {$X'[1]$};
+    \node (n1_3) at (6.68, 3.10) {$X'\Shift{1}$};
     \node (n2_0) at (0.00, 1.55) {$X''$};
     \node (n2_1) at (2.18, 1.55) {$Y''$};
     \node (n2_2) at (4.36, 1.55) {$Z''$};
-    \node (n2_3) at (6.68, 1.55) {$X''[1]$};
-    \node (n3_0) at (0.00, 0.00) {$X[1]$};
-    \node (n3_1) at (2.18, 0.00) {$Y[1]$};
-    \node (n3_2) at (4.36, 0.00) {$Z[1]$};
-    \node (n3_3) at (6.68, 0.00) {$X[2]$};
+    \node (n2_3) at (6.68, 1.55) {$X''\Shift{1}$};
+    \node (n3_0) at (0.00, 0.00) {$X\Shift{1}$};
+    \node (n3_1) at (2.18, 0.00) {$Y\Shift{1}$};
+    \node (n3_2) at (4.36, 0.00) {$Z\Shift{1}$};
+    \node (n3_3) at (6.68, 0.00) {$X\Shift{2}$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n0_2);
@@ -813,38 +812,38 @@ can be extended to a diagram
 \end{diagramdisplay}
 where all the squares are commutative, except for the lower right square
 which is anticommutative. Moreover, each of the rows and columns are
-distinguished triangles. Finally, the morphisms on the bottom row
+\term[key=distinguished-triangle]{distinguished triangles}. Finally, the morphisms on the bottom row
 (resp.\ right column) are obtained from the morphisms of the top row
-(resp.\ left column) by applying $[1]$.
+(resp.\ left column) by applying $\Shift{1}$.
 \end{proposition}
 
 \begin{proof}
 During this proof we avoid writing the arrows in order to make the proof
-legible. Choose distinguished triangles
+legible. Choose \term[key=distinguished-triangle]{distinguished triangles}
 $(X, Y, Z)$, $(X', Y', Z')$, $(X, X', X'')$, $(Y, Y', Y'')$, and
 $(X, Y', A)$. Note that the morphism $X \to Y'$ is both equal
 to the composition $X \to Y \to Y'$ and equal to the composition
 $X \to X' \to Y'$. Hence, we can find morphisms
 \begin{enumerate}
-\item $a : Z \to A$ and $b : A \to Y''$, and
-\item $a' : X'' \to A$ and $b' : A \to Z'$
+\item $a \colon Z \to A$ and $b \colon A \to Y''$, and
+\item $a' \colon X'' \to A$ and $b' \colon A \to Z'$
 \end{enumerate}
-as in TR4. Denote $c : Y'' \to Z[1]$ the composition
-$Y'' \to Y[1] \to Z[1]$ and denote $c' : Z' \to X''[1]$ the composition
-$Z' \to X'[1] \to X''[1]$. The conclusion of our application TR4
+as in TR4. Denote $c \colon Y'' \to Z\Shift{1}$ the composition
+$Y'' \to Y\Shift{1} \to Z\Shift{1}$ and denote $c' \colon Z' \to X''\Shift{1}$ the composition
+$Z' \to X'\Shift{1} \to X''\Shift{1}$. The conclusion of our application TR4
 are that
 \begin{enumerate}
 \item $(Z, A, Y'', a, b, c)$, $(X'', A, Z', a', b', c')$
-are distinguished triangles,
+are \term[key=distinguished-triangle]{distinguished triangles},
 \item $(X, Y, Z) \to (X, Y', A)$,
 $(X, Y', A) \to (Y, Y', Y'')$,
 $(X, X', X'') \to (X, Y', A)$,
 $(X, Y', A) \to (X', Y', Z')$
-are morphisms of triangles.
+are \term[key=morphism-of-triangles]{morphisms of triangles}.
 \end{enumerate}
 First using that
 $(X, X', X'') \to (X, Y', A)$ and $(X, Y', A) \to (Y, Y', Y'')$.
-are morphisms of triangles we see the first of the diagrams
+are \term[key=morphism-of-triangles]{morphisms of triangles} we see the first of the diagrams
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
@@ -854,12 +853,12 @@ are morphisms of triangles we see the first of the diagrams
     \node (n0_1) at (2.58, 3.10) {$Y'$};
     \node (n1_0) at (0.00, 1.55) {$X''$};
     \node (n1_1) at (2.58, 1.55) {$Y''$};
-    \node (n2_0) at (0.00, 0.00) {$X[1]$};
-    \node (n2_1) at (2.58, 0.00) {$Y[1]$};
+    \node (n2_0) at (0.00, 0.00) {$X\Shift{1}$};
+    \node (n2_1) at (2.58, 0.00) {$Y\Shift{1}$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n1_1);
-    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$b \circ a'$} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$b \CompOp a'$} (n1_1);
     \draw[->] (n1_0) -- (n2_0);
     \draw[->] (n1_1) -- (n2_1);
     \draw[->] (n2_0) -- (n2_1);
@@ -867,44 +866,44 @@ are morphisms of triangles we see the first of the diagrams
 \end{diagramdisplay}
 is commutative. The second is commutative too using that
 $(X, Y, Z) \to (X, Y', A)$ and $(X, Y', A) \to (X', Y', Z')$ are morphisms
-of triangles. At this point we choose a distinguished triangle
-$(X'', Y'' , Z'')$ starting with the map $b \circ a' : X'' \to Y''$.
+of \term[key=triangle]{triangles}. At this point we choose a \term[key=distinguished-triangle]{distinguished triangle}
+$(X'', Y'' , Z'')$ starting with the map $b \CompOp a' \colon X'' \to Y''$.
 
 \medskip\noindent
 Next we apply TR4 one more time to the morphisms
-$X'' \to A \to Y''$ and the triangles
+$X'' \to A \to Y''$ and the \term[key=triangle]{triangles}
 $(X'', A, Z', a', b', c')$,
 $(X'', Y'', Z'')$, and
-$(A, Y'', Z[1], b, c , -a[1])$ to get morphisms
-$a'' : Z' \to Z''$ and $b'' : Z'' \to Z[1]$.
-Then $(Z', Z'', Z[1], a'', b'', - b'[1] \circ a[1])$ is a distinguished
-triangle, hence also $(Z, Z', Z'', -b' \circ a, a'', -b'')$
-and hence also $(Z, Z', Z'', b' \circ a, a'', b'')$.
+$(A, Y'', Z\Shift{1}, b, c , -a\Shift{1})$ to get morphisms
+$a'' \colon Z' \to Z''$ and $b'' \colon Z'' \to Z\Shift{1}$.
+Then $(Z', Z'', Z\Shift{1}, a'', b'', - b'\Shift{1} \CompOp a\Shift{1})$ is a distinguished
+\term[key=triangle]{triangle}, hence also $(Z, Z', Z'', -b' \CompOp a, a'', -b'')$
+and hence also $(Z, Z', Z'', b' \CompOp a, a'', b'')$.
 Moreover, $(X'', A, Z') \to (X'', Y'', Z'')$ and
-$(X'', Y'', Z'') \to (A, Y'', Z[1], b, c , -a[1])$
-are morphisms of triangles.
-At this point we have defined all the distinguished triangles
+$(X'', Y'', Z'') \to (A, Y'', Z\Shift{1}, b, c , -a\Shift{1})$
+are \term[key=morphism-of-triangles]{morphisms of triangles}.
+At this point we have defined all the \term[key=distinguished-triangle]{distinguished triangles}
 and all the morphisms, and all that's left is to verify some
 commutativity relations.
 
 \medskip\noindent
 To see that the middle square in the diagram commutes, note
 that the arrow $Y' \to Z'$ factors as $Y' \to A \to Z'$
-because $(X, Y', A) \to (X', Y', Z')$ is a morphism of triangles.
+because $(X, Y', A) \to (X', Y', Z')$ is a \term[key=morphism-of-triangles]{morphism of triangles}.
 Similarly, the morphism $Y' \to Y''$ factors as
 $Y' \to A \to Y''$ because $(X, Y', A) \to (Y, Y', Y'')$ is a
-morphism of triangles. Hence the middle square commutes because
+\term[key=morphism-of-triangles]{morphism of triangles}. Hence the middle square commutes because
 the square with sides $(A, Z', Z'', Y'')$ commutes as
-$(X'', A, Z') \to (X'', Y'', Z'')$ is a morphism of triangles (by TR4).
-The square with sides $(Y'', Z'', Y[1], Z[1])$ commutes
-because $(X'', Y'', Z'') \to (A, Y'', Z[1], b, c , -a[1])$
-is a morphism of triangles and $c : Y'' \to Z[1]$ is the composition
-$Y'' \to Y[1] \to Z[1]$.
-The square with sides $(Z', X'[1], X''[1], Z'')$ is commutative
-because $(X'', A, Z') \to (X'', Y'', Z'')$ is a morphism of triangles
-and $c' : Z' \to X''[1]$ is the composition $Z' \to X'[1] \to X''[1]$.
+$(X'', A, Z') \to (X'', Y'', Z'')$ is a \term[key=morphism-of-triangles]{morphism of triangles} (by TR4).
+The square with sides $(Y'', Z'', Y\Shift{1}, Z\Shift{1})$ commutes
+because $(X'', Y'', Z'') \to (A, Y'', Z\Shift{1}, b, c , -a\Shift{1})$
+is a \term[key=morphism-of-triangles]{morphism of triangles} and $c \colon Y'' \to Z\Shift{1}$ is the composition
+$Y'' \to Y\Shift{1} \to Z\Shift{1}$.
+The square with sides $(Z', X'\Shift{1}, X''\Shift{1}, Z'')$ is commutative
+because $(X'', A, Z') \to (X'', Y'', Z'')$ is a \term[key=morphism-of-triangles]{morphism of triangles}
+and $c' \colon Z' \to X''\Shift{1}$ is the composition $Z' \to X'\Shift{1} \to X''\Shift{1}$.
 Finally, we have to show that the square with sides
-$(Z'', X''[1], Z[1], X[2])$ anticommutes. This holds because
-$(X'', Y'', Z'') \to (A, Y'', Z[1], b, c , -a[1])$
-is a morphism of triangles and we're done.
+$(Z'', X''\Shift{1}, Z\Shift{1}, X\Shift{2})$ anticommutes. This holds because
+$(X'', Y'', Z'') \to (A, Y'', Z\Shift{1}, b, c , -a\Shift{1})$
+is a \term[key=morphism-of-triangles]{morphism of triangles} and we're done.
 \end{proof}

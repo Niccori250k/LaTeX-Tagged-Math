@@ -8,7 +8,7 @@ Semantically tagged, PDF/UA-2 compliant LuaLaTeX showcase edition of the *Derive
 - **Author**: The Stacks Project Authors
 - **Upstream repository**: <https://github.com/stacks/stacks-project>
 - **`derived.tex` blob commit hash**: `c4fe5c4a3db63dab0f8c7b65f828662ef952ab2a`
-- **Repository `HEAD` commit hash**: `a04446e57ec1fbc252a871afcec7752fb2807b14`
+- **Upstream repository commit hash**: `a04446e57ec1fbc252a871afcec7752fb2807b14`
 
 ## Licensing
 
@@ -20,7 +20,7 @@ Semantically tagged, PDF/UA-2 compliant LuaLaTeX showcase edition of the *Derive
 - **PDF/UA-2 + MathML 4 (`mathml-SE`)**: Built with LuaLaTeX, `tagpdf`, `latex-lab`, and `luamml` via [`../../sty/mathpaper.sty`](../../sty/mathpaper.sty).
 - **Accessible commutative diagrams**: All 123 `\xymatrix` diagrams are converted either to native inline/display MathML sequences (for 1-row exact sequences) or to explicitly positioned `tikzpicture[mathdiagram, alt={...}]` diagrams inside `diagramdisplay` (keeping `<Figure>` out of `<Formula>`).
 - **Clickable Stacks tags & cross-references**: Every labeled theorem-like environment displays its clickable Stacks tag (`https://stacks.math.columbia.edu/tag/<TAG>`), internal `\ref`s render as full-text local hyperlinks (`Lemma 4.1`, `Section 3`, `(3.1)`), and all 84 external Stacks Project cross-references link directly to `https://stacks.math.columbia.edu/tag/<TAG>`.
-- **Semantic MathML `intent`**: Category-theoretic and homological operators (`\Ob`, `\Mor`, `\Arrows`, `\Hom`, `\Ext`, `\Ker`, `\Coker`, `\ImOp`, `\Coim`, `\colim`, `\Qis`, `\Cone`, `\Comp`, `\OppCat`, `\overto`, `\Integer`, `\id`) carry MathML 4 `intent` annotations.
+- **Semantic MathML `intent` & terminology links**: Category-theoretic, homological, and derived notation uses semantic macros (`\Cat`, `\OppCat`, `\Cplx`, `\DblCplx`, `\SliceCplx`, `\Shift`, `\DirectSum`, `\BigDirectSum`, `\Prod`, `\CompOp`, `\Iso`, `\HomotCat`, `\DerCat`, `\DerCatSub`, `\FiltDerCat`, `\RDer`, `\LDer`, `\TruncLe`/`\TruncGe`, `\StupidLe`/`\StupidGe`, `\OrthLeft`/`\OrthRight`, `\Fil`, `\gr`, `\Tot`, `\Ac`, `\Qis`, `\Cone`, `\Comp`, etc.) alongside `\colon` for maps and `\term` semantic definition links (`termlinks=norm`).
 
 ## Building
 

@@ -6,32 +6,32 @@ In practice derived functors come about most often when given an
 additive functor between abelian categories.
 
 \begin{situation}[\StacksTag{05T4}]\label{situation-classical}
-Here $F : \mathcal{A} \to \mathcal{B}$ is an additive functor between
-abelian categories. This induces exact functors
+Here $F \colon \Cat{A} \to \Cat{B}$ is an additive functor between
+abelian categories. This induces \term[key=exact-functor]{exact functors}
 \[
-F : K(\mathcal{A}) \to K(\mathcal{B}), \quad
-K^{+}(\mathcal{A}) \to K^{+}(\mathcal{B}), \quad
-K^{-}(\mathcal{A}) \to K^{-}(\mathcal{B}).
+F \colon \HomotCat{\Cat{A}} \to \HomotCat{\Cat{B}}, \quad
+\HomotCat[+]{\Cat{A}} \to \HomotCat[+]{\Cat{B}}, \quad
+\HomotCat[-]{\Cat{A}} \to \HomotCat[-]{\Cat{B}}.
 \]
 See \RefStmt{Lemma}{lemma-additive-exact-homotopy-category}.
-We also denote $F$ the composition $K(\mathcal{A}) \to D(\mathcal{B})$,
-$K^{+}(\mathcal{A}) \to D^{+}(\mathcal{B})$, and
-$K^{-}(\mathcal{A}) \to D^-(\mathcal{B})$ of $F$ with the localization
-functor $K(\mathcal{B}) \to D(\mathcal{B})$, etc. This situation leads
+We also denote $F$ the composition $\HomotCat{\Cat{A}} \to \DerCat{\Cat{B}}$,
+$\HomotCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$, and
+$\HomotCat[-]{\Cat{A}} \to \DerCat[-]{\Cat{B}}$ of $F$ with the localization
+functor $\HomotCat{\Cat{B}} \to \DerCat{\Cat{B}}$, etc. This situation leads
 to four derived functors we will consider in the following.
 \begin{enumerate}
-\item The right derived functor of
-$F : K(\mathcal{A}) \to D(\mathcal{B})$
-relative to the multiplicative system $\Qis(\mathcal{A})$.
-\item The right derived functor of
-$F : K^{+}(\mathcal{A}) \to D^{+}(\mathcal{B})$
-relative to the multiplicative system $\Qis^{+}(\mathcal{A})$.
-\item The left derived functor of
-$F : K(\mathcal{A}) \to D(\mathcal{B})$
-relative to the multiplicative system $\Qis(\mathcal{A})$.
-\item The left derived functor of
-$F : K^{-}(\mathcal{A}) \to D^{-}(\mathcal{B})$
-relative to the multiplicative system $\Qis^-(\mathcal{A})$.
+\item The \term[key=right-derived-functor]{right derived functor} of
+$F \colon \HomotCat{\Cat{A}} \to \DerCat{\Cat{B}}$
+relative to the multiplicative system $\Qis(\Cat{A})$.
+\item The \term[key=right-derived-functor]{right derived functor} of
+$F \colon \HomotCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$
+relative to the multiplicative system $\Qis^{+}(\Cat{A})$.
+\item The \term[key=left-derived-functor]{left derived functor} of
+$F \colon \HomotCat{\Cat{A}} \to \DerCat{\Cat{B}}$
+relative to the multiplicative system $\Qis(\Cat{A})$.
+\item The \term[key=left-derived-functor]{left derived functor} of
+$F \colon \HomotCat[-]{\Cat{A}} \to \DerCat[-]{\Cat{B}}$
+relative to the multiplicative system $\Qis^-(\Cat{A})$.
 \end{enumerate}
 Each of these cases is an example of
 \RefStmt{Situation}{situation-derived-functor}.
@@ -44,47 +44,47 @@ Some of the ambiguity that may arise is alleviated by the following.
 In
 \RefStmt{Situation}{situation-classical}.
 \begin{enumerate}
-\item Let $X$ be an object of $K^{+}(\mathcal{A})$.
-The right derived functor of $K(\mathcal{A}) \to D(\mathcal{B})$
-is defined at $X$ if and only if the right derived functor of
-$K^{+}(\mathcal{A}) \to D^{+}(\mathcal{B})$ is defined at $X$.
+\item Let $X$ be an object of $\HomotCat[+]{\Cat{A}}$.
+The \term[key=right-derived-functor]{right derived functor} of $\HomotCat{\Cat{A}} \to \DerCat{\Cat{B}}$
+is defined at $X$ if and only if the \term[key=right-derived-functor]{right derived functor} of
+$\HomotCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$ is defined at $X$.
 Moreover, the values are canonically isomorphic.
-\item Let $X$ be an object of $K^{+}(\mathcal{A})$.
-Then $X$ computes the right derived functor of
-$K(\mathcal{A}) \to D(\mathcal{B})$
-if and only if $X$ computes the right derived functor of
-$K^{+}(\mathcal{A}) \to D^{+}(\mathcal{B})$.
-\item Let $X$ be an object of $K^{-}(\mathcal{A})$.
-The left derived functor of $K(\mathcal{A}) \to D(\mathcal{B})$
-is defined at $X$ if and only if the left derived functor of
-$K^{-}(\mathcal{A}) \to D^{-}(\mathcal{B})$ is defined at $X$.
+\item Let $X$ be an object of $\HomotCat[+]{\Cat{A}}$.
+Then $X$ computes the \term[key=right-derived-functor]{right derived functor} of
+$\HomotCat{\Cat{A}} \to \DerCat{\Cat{B}}$
+if and only if $X$ computes the \term[key=right-derived-functor]{right derived functor} of
+$\HomotCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$.
+\item Let $X$ be an object of $\HomotCat[-]{\Cat{A}}$.
+The \term[key=left-derived-functor]{left derived functor} of $\HomotCat{\Cat{A}} \to \DerCat{\Cat{B}}$
+is defined at $X$ if and only if the \term[key=left-derived-functor]{left derived functor} of
+$\HomotCat[-]{\Cat{A}} \to \DerCat[-]{\Cat{B}}$ is defined at $X$.
 Moreover, the values are canonically isomorphic.
-\item Let $X$ be an object of $K^{-}(\mathcal{A})$.
-Then $X$ computes the left derived functor of
-$K(\mathcal{A}) \to D(\mathcal{B})$ if and only if $X$ computes
-the left derived functor of $K^{-}(\mathcal{A}) \to D^{-}(\mathcal{B})$.
+\item Let $X$ be an object of $\HomotCat[-]{\Cat{A}}$.
+Then $X$ computes the \term[key=left-derived-functor]{left derived functor} of
+$\HomotCat{\Cat{A}} \to \DerCat{\Cat{B}}$ if and only if $X$ computes
+the \term[key=left-derived-functor]{left derived functor} of $\HomotCat[-]{\Cat{A}} \to \DerCat[-]{\Cat{B}}$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Let $X$ be an object of $K^{+}(\mathcal{A})$.
-Consider a quasi-isomorphism $s : X \to X'$ in $K(\mathcal{A})$.
+Let $X$ be an object of $\HomotCat[+]{\Cat{A}}$.
+Consider a \term[key=quasi-isomorphism]{quasi-isomorphism} $s \colon X \to X'$ in $\HomotCat{\Cat{A}}$.
 By
 \RefStmt{Lemma}{lemma-complex-cohomology-bounded}
-there exists quasi-isomorphism $X' \to X''$ with $X''$ bounded below.
-Hence we see that $X/\Qis^+(\mathcal{A})$ is cofinal
-in $X/\Qis(\mathcal{A})$. Thus it is clear that (1) holds.
+there exists \term[key=quasi-isomorphism]{quasi-isomorphism} $X' \to X''$ with $X''$ \term[key=bounded-below]{bounded below}.
+Hence we see that $X/\Qis^+(\Cat{A})$ is cofinal
+in $X/\Qis(\Cat{A})$. Thus it is clear that (1) holds.
 Part (2) follows directly from part (1).
 Parts (3) and (4) are dual to parts (1) and (2).
 \end{proof}
 
 \noindent
-Given an object $A$ of an abelian category $\mathcal{A}$ we get a complex
+Given an object $A$ of an abelian category $\Cat{A}$ we get a complex
 \[
-A[0] = ( \ldots \to 0 \to A \to 0 \to \ldots )
+A\Shift{0} = ( \ldots \to 0 \to A \to 0 \to \ldots )
 \]
 where $A$ is placed in degree zero. Hence a functor
-$\mathcal{A} \to K(\mathcal{A})$, $A \mapsto A[0]$.
+$\Cat{A} \to \HomotCat{\Cat{A}}$, $A \mapsto A\Shift{0}$.
 Let us temporarily say that a partial functor is one that is
 defined on a subcategory.
 
@@ -92,18 +92,18 @@ defined on a subcategory.
 In
 \RefStmt{Situation}{situation-classical}.
 \begin{enumerate}
-\item The \emph{right derived functors of $F$} are the partial functors
-$RF$ associated to cases (1) and (2) of
+\item The \term[key=right-derived-functor]{right derived functors} of $F$ are the partial functors
+$\RDer{F}$ associated to cases (1) and (2) of
 \RefStmt{Situation}{situation-classical}.
-\item The \emph{left derived functors of $F$} are the partial functors
-$LF$ associated to cases (3) and (4) of
+\item The \term[key=left-derived-functor]{left derived functors} of $F$ are the partial functors
+$\LDer{F}$ associated to cases (3) and (4) of
 \RefStmt{Situation}{situation-classical}.
-\item An object $A$ of $\mathcal{A}$ is said to be
-\emph{right acyclic for $F$}, or \emph{acyclic for $RF$}
-if $A[0]$ computes $RF$.
-\item An object $A$ of $\mathcal{A}$ is said to be
-\emph{left acyclic for $F$}, or \emph{acyclic for $LF$}
-if $A[0]$ computes $LF$.
+\item An object $A$ of $\Cat{A}$ is said to be
+\term[def, key=right-acyclic]{right acyclic} for $F$, or \emph{\term[key=acyclic]{acyclic} for $\RDer{F}$}
+if $A\Shift{0}$ computes $\RDer{F}$.
+\item An object $A$ of $\Cat{A}$ is said to be
+\term[def, key=left-acyclic]{left acyclic} for $F$, or \emph{\term[key=acyclic]{acyclic} for $\LDer{F}$}
+if $A\Shift{0}$ computes $\LDer{F}$.
 \end{enumerate}
 \end{definition}
 
@@ -112,26 +112,26 @@ The following few lemmas give some criteria for the existence of
 enough acyclics.
 
 \begin{lemma}[\StacksTag{05T7}]\label{lemma-subcategory-left-resolution}
-Let $\mathcal{A}$ be an abelian category. Let
-$\mathcal{P} \subset \Ob(\mathcal{A})$ be a subset containing $0$
-such that every object of $\mathcal{A}$ is a quotient of an element of
-$\mathcal{P}$. Let $a \in \Integer$.
+Let $\Cat{A}$ be an abelian category. Let
+$\Cat{P} \subset \Ob(\Cat{A})$ be a subset containing $0$
+such that every object of $\Cat{A}$ is a quotient of an element of
+$\Cat{P}$. Let $a \in \Integer$.
 \begin{enumerate}
-\item Given $K^{\bullet}$ with $K^n = 0$ for $n > a$
-there exists a quasi-isomorphism $P^{\bullet} \to K^{\bullet}$
-with $P^n \in \mathcal{P}$ and $P^n \to K^n$ surjective
+\item Given $\Cplx{K}$ with $K^n = 0$ for $n > a$
+there exists a \term[key=quasi-isomorphism]{quasi-isomorphism} $\Cplx{P} \to \Cplx{K}$
+with $P^n \in \Cat{P}$ and $P^n \to K^n$ surjective
 for all $n$ and $P^n = 0$ for $n > a$.
-\item Given $K^{\bullet}$ with $H^n(K^{\bullet}) = 0$ for $n > a$
-there exists a quasi-isomorphism $P^{\bullet} \to K^{\bullet}$
-with $P^n \in \mathcal{P}$ for all $n$ and $P^n = 0$ for $n > a$.
+\item Given $\Cplx{K}$ with $H^n(\Cplx{K}) = 0$ for $n > a$
+there exists a \term[key=quasi-isomorphism]{quasi-isomorphism} $\Cplx{P} \to \Cplx{K}$
+with $P^n \in \Cat{P}$ for all $n$ and $P^n = 0$ for $n > a$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 Proof of part (1). Consider the following induction hypothesis $IH_n$:
-There are $P^j \in \mathcal{P}$, $j \geq n$, with $P^j = 0$ for $j > a$,
-maps $d^j : P^j \to P^{j + 1}$ for $j \geq n$, and surjective maps
-$\alpha^j : P^j \to K^j$ for $j \geq n$ such that the diagram
+There are $P^j \in \Cat{P}$, $j \geq n$, with $P^j = 0$ for $j > a$,
+maps $d^j \colon P^j \to P^{j + 1}$ for $j \geq n$, and surjective maps
+$\alpha^j \colon P^j \to K^j$ for $j \geq n$ such that the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
@@ -161,18 +161,18 @@ $\alpha^j : P^j \to K^j$ for $j \geq n$ such that the diagram
     \draw[->] (n1_4) -- (n1_5);
   \end{tikzpicture}
 \end{diagramdisplay}
-is commutative, such that $d^{j + 1} \circ d^j = 0$ for $j \geq n$,
+is commutative, such that $d^{j + 1} \CompOp d^j = 0$ for $j \geq n$,
 such that $\alpha$ induces isomorphisms
-$\Ker(d^j)/\ImOp(d^{j - 1}) \to H^j(K^{\bullet})$
-for $j > n$, and such that $\alpha : \Ker(d^n) \to \Ker(d_K^n)$
+$\Ker(d^j)/\ImOp(d^{j - 1}) \to H^j(\Cplx{K})$
+for $j > n$, and such that $\alpha \colon \Ker(d^n) \to \Ker(d_K^n)$
 is surjective. Then we choose a surjection
 \[
 P^{n - 1}
 \longrightarrow
-K^{n - 1} \times_{K^n} \Ker(d^n) =
-K^{n - 1} \times_{\Ker(d_K^n)} \Ker(d^n)
+K^{n - 1} \FibreProd{K^n} \Ker(d^n) =
+K^{n - 1} \FibreProd{\Ker(d_K^n)} \Ker(d^n)
 \]
-with $P^{n - 1}$ in $\mathcal{P}$. This allows us to extend the diagram
+with $P^{n - 1}$ in $\Cat{P}$. This allows us to extend the diagram
 above to
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -212,33 +212,33 @@ The reader easily checks that $IH_{n - 1}$ holds with this choice.
 We finish the proof of (1) as follows.
 First we note that $IH_n$ is true for $n = a + 1$ since
 we can just take $P^j = 0$ for $j > a$. Hence we see that
-proceeding by descending induction we produce a complex $P^{\bullet}$
+proceeding by descending induction we produce a complex $\Cplx{P}$
 with $P^n = 0$ for $n > a$
-consisting of objects from $\mathcal{P}$, and a termwise
-surjective quasi-isomorphism $\alpha : P^{\bullet} \to K^{\bullet}$ as desired.
+consisting of objects from $\Cat{P}$, and a termwise
+surjective \term[key=quasi-isomorphism]{quasi-isomorphism} $\alpha \colon \Cplx{P} \to \Cplx{K}$ as desired.
 
 \medskip\noindent
 Proof of part (2). The assumption implies that the morphism
-$\tau_{\leq a}K^{\bullet} \to K^{\bullet}$
-(\StacksExtRef{0118}{Homology, Section~(Tag~\texttt{0118})})
-is a quasi-isomorphism.
-Apply part (1) to find $P^{\bullet} \to \tau_{\leq a}K^{\bullet}$.
-The composition $P^{\bullet} \to K^{\bullet}$ is the desired quasi-isomorphism.
+$\TruncLe{a}\Cplx{K} \to \Cplx{K}$
+(\StacksExtRef{0118}{Homology, Section (Tag~\texttt{0118})})
+is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
+Apply part (1) to find $\Cplx{P} \to \TruncLe{a}\Cplx{K}$.
+The composition $\Cplx{P} \to \Cplx{K}$ is the desired \term[key=quasi-isomorphism]{quasi-isomorphism}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05T6}]\label{lemma-subcategory-right-resolution}
-Let $\mathcal{A}$ be an abelian category. Let
-$\mathcal{I} \subset \Ob(\mathcal{A})$ be a subset containing $0$
-such that every object of $\mathcal{A}$ is a subobject of an element of
-$\mathcal{I}$. Let $a \in \Integer$.
+Let $\Cat{A}$ be an abelian category. Let
+$\Cat{I} \subset \Ob(\Cat{A})$ be a subset containing $0$
+such that every object of $\Cat{A}$ is a subobject of an element of
+$\Cat{I}$. Let $a \in \Integer$.
 \begin{enumerate}
-\item Given $K^{\bullet}$ with $K^n = 0$ for $n < a$
-there exists a quasi-isomorphism $K^{\bullet} \to I^{\bullet}$
-with $K^n \to I^n$ injective and $I^n \in \mathcal{I}$ for all $n$
+\item Given $\Cplx{K}$ with $K^n = 0$ for $n < a$
+there exists a \term[key=quasi-isomorphism]{quasi-isomorphism} $\Cplx{K} \to \Cplx{I}$
+with $K^n \to I^n$ injective and $I^n \in \Cat{I}$ for all $n$
 and $I^n = 0$ for $n < a$,
-\item Given $K^{\bullet}$ with $H^n(K^{\bullet}) = 0$
-for $n < a$ there exists a quasi-isomorphism $K^{\bullet} \to I^{\bullet}$
-with $I^n \in \mathcal{I}$ and $I^n = 0$ for $n < a$.
+\item Given $\Cplx{K}$ with $H^n(\Cplx{K}) = 0$
+for $n < a$ there exists a \term[key=quasi-isomorphism]{quasi-isomorphism} $\Cplx{K} \to \Cplx{I}$
+with $I^n \in \Cat{I}$ and $I^n = 0$ for $n < a$.
 \end{enumerate}
 \end{lemma}
 
@@ -249,37 +249,37 @@ This lemma is dual to \RefStmt{Lemma}{lemma-subcategory-left-resolution}.
 \begin{lemma}[\StacksTag{05T8}]\label{lemma-subcategory-right-acyclics}
 In
 \RefStmt{Situation}{situation-classical}.
-Let $\mathcal{I} \subset \Ob(\mathcal{A})$ be a subset with the
+Let $\Cat{I} \subset \Ob(\Cat{A})$ be a subset with the
 following properties:
 \begin{enumerate}
-\item every object of $\mathcal{A}$ is a subobject of an element of
-$\mathcal{I}$,
+\item every object of $\Cat{A}$ is a subobject of an element of
+$\Cat{I}$,
 \item for any short exact sequence $0 \to P \to Q \to R \to 0$ of
-$\mathcal{A}$ with $P, Q \in \mathcal{I}$, then $R \in \mathcal{I}$,
+$\Cat{A}$ with $P, Q \in \Cat{I}$, then $R \in \Cat{I}$,
 and $0 \to F(P) \to F(Q) \to F(R) \to 0$ is exact.
 \end{enumerate}
-Then every object of $\mathcal{I}$ is acyclic for $RF$.
+Then every object of $\Cat{I}$ is \term[key=acyclic]{acyclic} for $\RDer{F}$.
 \end{lemma}
 
 \begin{proof}
-Pick $A \in \mathcal{I}$. Let $A[0] \to K^{\bullet}$
-be a quasi-isomorphism with $K^{\bullet}$
-bounded below. Then we can find a quasi-isomorphism
-$K^{\bullet} \to I^{\bullet}$ with $I^{\bullet}$ bounded below and
-each $I^n \in \mathcal{I}$, see
+Pick $A \in \Cat{I}$. Let $A\Shift{0} \to \Cplx{K}$
+be a \term[key=quasi-isomorphism]{quasi-isomorphism} with $\Cplx{K}$
+\term[key=bounded-below]{bounded below}. Then we can find a \term[key=quasi-isomorphism]{quasi-isomorphism}
+$\Cplx{K} \to \Cplx{I}$ with $\Cplx{I}$ \term[key=bounded-below]{bounded below} and
+each $I^n \in \Cat{I}$, see
 \RefStmt{Lemma}{lemma-subcategory-right-resolution}\footnote{By (1)
-we see that $\mathcal{I}$ is nonempty. Pick $P$ in $\mathcal{I}$.
+we see that $\Cat{I}$ is nonempty. Pick $P$ in $\Cat{I}$.
 Then the short exact sequence $0 \to P \to P \to 0 \to 0$ and assumption (2)
-shows that $0$ is in $\mathcal{I}$. Thus the lemma applies.}.
+shows that $0$ is in $\Cat{I}$. Thus the lemma applies.}.
 Hence we see that these resolutions are cofinal in the category
-$A[0]/\Qis^{+}(\mathcal{A})$. To finish the proof it therefore
-suffices to show that for any quasi-isomorphism
-$A[0] \to I^{\bullet}$ with $I^{\bullet}$ bounded below and $I^n \in \mathcal{I}$
-we have $F(A)[0] \to F(I^{\bullet})$ is a quasi-isomorphism.
+$A\Shift{0}/\Qis^{+}(\Cat{A})$. To finish the proof it therefore
+suffices to show that for any \term[key=quasi-isomorphism]{quasi-isomorphism}
+$A\Shift{0} \to \Cplx{I}$ with $\Cplx{I}$ \term[key=bounded-below]{bounded below} and $I^n \in \Cat{I}$
+we have $F(A)\Shift{0} \to F(\Cplx{I})$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
 To see this suppose that $I^n = 0$ for $n < n_0$. Of course we may assume
 that $n_0 < 0$. Starting with $n = n_0$ we prove inductively that
 $\ImOp(d^{n - 1}) = \Ker(d^n)$ and $\ImOp(d^{-1})$
-are elements of $\mathcal{I}$ using property (2) and the exact sequences
+are elements of $\Cat{I}$ using property (2) and the exact sequences
 \[
 0 \to \Ker(d^n) \to I^n \to \ImOp(d^n) \to 0.
 \]
@@ -290,29 +290,29 @@ F(\ImOp(d^{-1})) \to 0
 \]
 is exact. The exact sequence
 $0 \to \ImOp(d^{-1}) \to I^0 \to I^0/\ImOp(d^{-1}) \to 0$
-implies that $I^0/\ImOp(d^{-1})$ is an element of $\mathcal{I}$.
+implies that $I^0/\ImOp(d^{-1})$ is an element of $\Cat{I}$.
 The exact sequence $0 \to A \to I^0/\ImOp(d^{-1}) \to \ImOp(d^0) \to 0$
 then implies that $\ImOp(d^0) = \Ker(d^1)$ is an elements of
-$\mathcal{I}$ and from then on one continues as before to show that
-$\ImOp(d^{n - 1}) = \Ker(d^n)$ is an element of $\mathcal{I}$
+$\Cat{I}$ and from then on one continues as before to show that
+$\ImOp(d^{n - 1}) = \Ker(d^n)$ is an element of $\Cat{I}$
 for all $n > 0$. Applying $F$ to each of the short exact sequences
-mentioned above and using (2) we observe that $F(A)[0] \to F(I^{\bullet})$
+mentioned above and using (2) we observe that $F(A)\Shift{0} \to F(\Cplx{I})$
 is an isomorphism as desired.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05T9}]\label{lemma-subcategory-left-acyclics}
 In
 \RefStmt{Situation}{situation-classical}.
-Let $\mathcal{P} \subset \Ob(\mathcal{A})$ be a subset with the
+Let $\Cat{P} \subset \Ob(\Cat{A})$ be a subset with the
 following properties:
 \begin{enumerate}
-\item every object of $\mathcal{A}$ is a quotient of an element of
-$\mathcal{P}$,
+\item every object of $\Cat{A}$ is a quotient of an element of
+$\Cat{P}$,
 \item for any short exact sequence $0 \to P \to Q \to R \to 0$ of
-$\mathcal{A}$ with $Q, R \in \mathcal{P}$, then $P \in \mathcal{P}$,
+$\Cat{A}$ with $Q, R \in \Cat{P}$, then $P \in \Cat{P}$,
 and $0 \to F(P) \to F(Q) \to F(R) \to 0$ is exact.
 \end{enumerate}
-Then every object of $\mathcal{P}$ is acyclic for $LF$.
+Then every object of $\Cat{P}$ is \term[key=acyclic]{acyclic} for $\LDer{F}$.
 \end{lemma}
 
 \begin{proof}

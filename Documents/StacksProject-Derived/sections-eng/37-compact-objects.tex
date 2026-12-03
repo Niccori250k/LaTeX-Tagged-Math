@@ -5,16 +5,16 @@
 Here is the definition.
 
 \begin{definition}[\StacksTag{07LS}]\label{definition-compact-object}
-Let $\mathcal{D}$ be an additive category with arbitrary direct
-sums. A \emph{compact object} of $\mathcal{D}$ is an object $K$
+Let $\Cat{D}$ be an additive category with arbitrary direct
+sums. A \term[def, key=compact-object]{compact object} of $\Cat{D}$ is an object $K$
 such that the map
 \[
-\bigoplus\nolimits_{i \in I} \Hom_{\mathcal{D}}(K, E_i)
+\BigDirectSum\nolimits_{i \in I} \Hom_{\Cat{D}}(K, E_i)
 \longrightarrow
-\Hom_{\mathcal{D}}(K, \bigoplus\nolimits_{i \in I} E_i)
+\Hom_{\Cat{D}}(K, \BigDirectSum\nolimits_{i \in I} E_i)
 \]
 is bijective for any set $I$ and objects
-$E_i \in \Ob(\mathcal{D})$ parametrized by $i \in I$.
+$E_i \in \Ob(\Cat{D})$ parametrized by $i \in I$.
 \end{definition}
 
 \noindent
@@ -23,83 +23,83 @@ It is an intrinsic condition on objects that forces the objects
 to be, well, compact.
 
 \begin{lemma}[\StacksTag{09QH}]\label{lemma-compact-objects-subcategory}
-Let $\mathcal{D}$ be a (pre-)triangulated category with direct sums.
-Then the compact objects of $\mathcal{D}$ form the objects of a
-Karoubian, saturated, strictly full, (pre-)triangulated subcategory
-$\mathcal{D}_c$ of $\mathcal{D}$.
+Let $\Cat{D}$ be a (pre-)\term[key=triangulated-category]{triangulated category} with direct sums.
+Then the \term[key=compact-object]{compact objects} of $\Cat{D}$ form the objects of a
+Karoubian, \term[key=saturated]{saturated}, strictly full, (pre-)\term[key=triangulated-subcategory]{triangulated subcategory}
+$\Cat{D}_c$ of $\Cat{D}$.
 \end{lemma}
 
 \begin{proof}
-Let $(X, Y, Z, f, g, h)$ be a distinguished triangle of $\mathcal{D}$
+Let $(X, Y, Z, f, g, h)$ be a \term[key=distinguished-triangle]{distinguished triangle} of $\Cat{D}$
 with $X$ and $Y$ compact. Then it follows from
 \RefStmt{Lemma}{lemma-representable-homological}
 and the five lemma
-(\StacksExtRef{05QB}{Homology, Lemma~(Tag~\texttt{05QB})})
-that $Z$ is a compact object too. It is clear that if $X \oplus Y$
-is compact, then $X$, $Y$ are compact objects too. Hence
-$\mathcal{D}_c$ is a saturated triangulated subcategory.
-Since $\mathcal{D}$ is Karoubian by
+(\StacksExtRef{05QB}{Homology, Lemma (Tag~\texttt{05QB})})
+that $Z$ is a \term[key=compact-object]{compact object} too. It is clear that if $X \DirectSum Y$
+is compact, then $X$, $Y$ are \term[key=compact-object]{compact objects} too. Hence
+$\Cat{D}_c$ is a \term[key=saturated]{saturated} \term[key=triangulated-subcategory]{triangulated subcategory}.
+Since $\Cat{D}$ is Karoubian by
 \RefStmt{Lemma}{lemma-projectors-have-images-triangulated}
-we conclude that the same is true for $\mathcal{D}_c$.
+we conclude that the same is true for $\Cat{D}_c$.
 \end{proof}
 
 \begin{lemma}[\StacksTag{09SN}]\label{lemma-write-as-colimit}
-Let $\mathcal{D}$ be a triangulated category with direct sums.
-Let $E_i$, $i \in I$ be a family of compact objects of $\mathcal{D}$
-such that $\bigoplus E_i$ generates $\mathcal{D}$.
-Then every object $X$ of $\mathcal{D}$ can be written as
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category} with direct sums.
+Let $E_i$, $i \in I$ be a family of \term[key=compact-object]{compact objects} of $\Cat{D}$
+such that $\BigDirectSum E_i$ generates $\Cat{D}$.
+Then every object $X$ of $\Cat{D}$ can be written as
 \[
-X = \text{hocolim} X_n
+X = \HoColim X_n
 \]
 where $X_1$ is a direct sum of shifts of the $E_i$ and each transition
-morphism fits into a distinguished triangle
-$Y_n \to X_n \to X_{n + 1} \to Y_n[1]$
+morphism fits into a \term[key=distinguished-triangle]{distinguished triangle}
+$Y_n \to X_n \to X_{n + 1} \to Y_n\Shift{1}$
 where $Y_n$ is a direct sum of shifts of the $E_i$.
 \end{lemma}
 
 \begin{proof}
-Set $X_1 = \bigoplus_{(i, m, \varphi)} E_i[m]$ where the direct sum is over
+Set $X_1 = \BigDirectSum_{(i, m, \varphi)} E_i\Shift{m}$ where the direct sum is over
 all triples $(i, m, \varphi)$ such that $i \in I$, $m \in \Integer$
-and $\varphi : E_i[m] \to X$. Then $X_1$ comes equipped with a canonical
+and $\varphi \colon E_i\Shift{m} \to X$. Then $X_1$ comes equipped with a canonical
 morphism $X_1 \to X$. Given $X_n \to X$ we set
-$Y_n = \bigoplus_{(i, m, \varphi)} E_i[m]$ where the direct sum is over
+$Y_n = \BigDirectSum_{(i, m, \varphi)} E_i\Shift{m}$ where the direct sum is over
 all triples $(i, m, \varphi)$ such that $i \in I$, $m \in \Integer$, and
-$\varphi : E_i[m] \to X_n$ is a morphism such that $E_i[m] \to X_n \to X$
-is zero. Choose a distinguished triangle
-$Y_n \to X_n \to X_{n + 1} \to Y_n[1]$
+$\varphi \colon E_i\Shift{m} \to X_n$ is a morphism such that $E_i\Shift{m} \to X_n \to X$
+is zero. Choose a \term[key=distinguished-triangle]{distinguished triangle}
+$Y_n \to X_n \to X_{n + 1} \to Y_n\Shift{1}$
 and let $X_{n + 1} \to X$ be any morphism such that $X_n \to X_{n + 1} \to X$
 is the given one; such a morphism exists by our choice of $Y_n$.
-We obtain a morphism $\text{hocolim} X_n \to X$ by the construction
-of our maps $X_n \to X$. Choose a distinguished triangle
+We obtain a morphism $\HoColim X_n \to X$ by the construction
+of our maps $X_n \to X$. Choose a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-C \to \text{hocolim} X_n \to X \to C[1]
+C \to \HoColim X_n \to X \to C\Shift{1}
 \]
-Let $E_i[m] \to C$ be a morphism. Since $E_i$ is compact,
+Let $E_i\Shift{m} \to C$ be a morphism. Since $E_i$ is compact,
 \RefStmt{Lemma}{lemma-commutes-with-countable-sums}
-implies the composition $E_i[m] \to C \to \text{hocolim} X_n$ factors through
-$X_n$ for some $n$, say by $E_i[m] \to X_n$. Then the
+implies the composition $E_i\Shift{m} \to C \to \HoColim X_n$ factors through
+$X_n$ for some $n$, say by $E_i\Shift{m} \to X_n$. Then the
 construction of $Y_n$ shows that the composition
-$E_i[m] \to X_n \to X_{n + 1}$ is zero. In other words, the composition
-$E_i[m] \to C \to \text{hocolim} X_n$ is zero. This means that our
-morphism $E_i[m] \to C$ comes from a morphism $E_i[m] \to X[-1]$.
+$E_i\Shift{m} \to X_n \to X_{n + 1}$ is zero. In other words, the composition
+$E_i\Shift{m} \to C \to \HoColim X_n$ is zero. This means that our
+morphism $E_i\Shift{m} \to C$ comes from a morphism $E_i\Shift{m} \to X\Shift{-1}$.
 The construction of $X_1$ then shows that such morphism lifts to
-$\text{hocolim} X_n$ and we conclude that our morphism $E_i[m] \to C$
-is zero. The assumption that $\bigoplus E_i$ generates $\mathcal{D}$
+$\HoColim X_n$ and we conclude that our morphism $E_i\Shift{m} \to C$
+is zero. The assumption that $\BigDirectSum E_i$ generates $\Cat{D}$
 implies that $C$ is zero and the proof is done.
 \end{proof}
 
 \begin{lemma}[\StacksTag{09SP}]\label{lemma-factor-through}
 With assumptions and notation as in \RefStmt{Lemma}{lemma-write-as-colimit}.
-If $C$ is a compact object and $C \to X_n$ is a morphism, then
+If $C$ is a \term[key=compact-object]{compact object} and $C \to X_n$ is a morphism, then
 there is a factorization $C \to E \to X_n$ where
-$E$ is an object of $\langle E_{i_1} \oplus \ldots \oplus E_{i_t} \rangle$
+$E$ is an object of $\langle E_{i_1} \DirectSum \ldots \DirectSum E_{i_t} \rangle$
 for some $i_1, \ldots, i_t \in I$.
 \end{lemma}
 
 \begin{proof}
 We prove this by induction on $n$. The base case $n = 1$ is clear.
-If $n > 1$ consider the composition $C \to X_n \to Y_{n - 1}[1]$.
-This can be factored through some $E'[1] \to Y_{n - 1}[1]$ where
+If $n > 1$ consider the composition $C \to X_n \to Y_{n - 1}\Shift{1}$.
+This can be factored through some $E'\Shift{1} \to Y_{n - 1}\Shift{1}$ where
 $E'$ is a finite direct sum of shifts of the $E_i$. Let $I' \subset I$
 be the finite set of indices that occur in this direct sum. Thus we obtain
 \begin{diagramdisplay}
@@ -110,11 +110,11 @@ be the finite set of indices that occur in this direct sum. Thus we obtain
     \node (n0_0) at (0.00, 1.55) {$E'$};
     \node (n0_1) at (2.62, 1.55) {$C'$};
     \node (n0_2) at (5.00, 1.55) {$C$};
-    \node (n0_3) at (7.60, 1.55) {$E'[1]$};
+    \node (n0_3) at (7.60, 1.55) {$E'\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$Y_{n - 1}$};
     \node (n1_1) at (2.62, 0.00) {$X_{n - 1}$};
     \node (n1_2) at (5.00, 0.00) {$X_n$};
-    \node (n1_3) at (7.60, 0.00) {$Y_{n - 1}[1]$};
+    \node (n1_3) at (7.60, 0.00) {$Y_{n - 1}\Shift{1}$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n0_2);
@@ -129,67 +129,67 @@ be the finite set of indices that occur in this direct sum. Thus we obtain
 \end{diagramdisplay}
 By induction the morphism $C' \to X_{n - 1}$ factors through
 $E'' \to X_{n - 1}$ with $E''$ an object of
-$\langle \bigoplus_{i \in I''} E_i \rangle$
+$\langle \BigDirectSum_{i \in I''} E_i \rangle$
 for some finite subset $I'' \subset I$. Choose a distinguished
-triangle
+\term[key=triangle]{triangle}
 \[
-E' \to E'' \to E \to E'[1]
+E' \to E'' \to E \to E'\Shift{1}
 \]
-then $E$ is an object of $\langle \bigoplus_{i \in I' \cup I''} E_i \rangle$.
-By construction and the axioms of a triangulated category we can choose
+then $E$ is an object of $\langle \BigDirectSum_{i \in I' \cup I''} E_i \rangle$.
+By construction and the axioms of a \term[key=triangulated-category]{triangulated category} we can choose
 morphisms $C \to E$ and a morphism $E \to X_n$ fitting into morphisms
-of triangles $(E', C', C) \to (E', E'', E)$ and
+of \term[key=triangle]{triangles} $(E', C', C) \to (E', E'', E)$ and
 $(E', E'', E) \to (Y_{n - 1}, X_{n - 1}, X_n)$. The composition
 $C \to E \to X_n$ may not equal the given morphism $C \to X_n$, but
 the compositions into $Y_{n - 1}$ are equal. Let $C \to X_{n - 1}$
 be a morphism that lifts the difference. By induction assumption we
 can factor this through a morphism $E''' \to X_{n - 1}$ with
-$E''$ an object of $\langle \bigoplus_{i \in I'''} E_i \rangle$
+$E''$ an object of $\langle \BigDirectSum_{i \in I'''} E_i \rangle$
 for some finite subset $I' \subset I$. Thus we see that we get
-a solution on considering $E \oplus E''' \to X_n$ because
-$E \oplus E'''$ is an object of
-$\langle \bigoplus_{i \in I' \cup I'' \cup I'''} E_i \rangle$.
+a solution on considering $E \DirectSum E''' \to X_n$ because
+$E \DirectSum E'''$ is an object of
+$\langle \BigDirectSum_{i \in I' \cup I'' \cup I'''} E_i \rangle$.
 \end{proof}
 
 \begin{definition}[\StacksTag{09SQ}]\label{definition-compactly-generated}
-Let $\mathcal{D}$ be a triangulated category with arbitrary direct
-sums. We say $\mathcal{D}$ is \emph{compactly generated} if
-there exists a set $E_i$, $i \in I$ of compact objects such that
-$\bigoplus E_i$ generates $\mathcal{D}$.
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category} with arbitrary direct
+sums. We say $\Cat{D}$ is \term[def, key=compactly-generated]{compactly generated} if
+there exists a set $E_i$, $i \in I$ of \term[key=compact-object]{compact objects} such that
+$\BigDirectSum E_i$ generates $\Cat{D}$.
 \end{definition}
 
 \noindent
 The following proposition clarifies the relationship between
-classical generators and weak generators.
+\term[key=classical-generator]{classical generators} and \term[key=weak-generator]{weak generators}.
 
 \begin{proposition}[\StacksTag{09SR}]\label{proposition-generator-versus-classical-generator}
-Let $\mathcal{D}$ be a triangulated category with direct sums.
-Let $E$ be a compact object of $\mathcal{D}$.
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category} with direct sums.
+Let $E$ be a \term[key=compact-object]{compact object} of $\Cat{D}$.
 The following are equivalent
 \begin{enumerate}
-\item $E$ is a classical generator for $\mathcal{D}_c$ and
-$\mathcal{D}$ is compactly generated, and
-\item $E$ is a generator for $\mathcal{D}$.
+\item $E$ is a \term[key=classical-generator]{classical generator} for $\Cat{D}_c$ and
+$\Cat{D}$ is \term[key=compactly-generated]{compactly generated}, and
+\item $E$ is a generator for $\Cat{D}$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-If $E$ is a classical generator for $\mathcal{D}_c$, then
-$\mathcal{D}_c = \langle E \rangle$. It follows formally
-from the assumption that $\mathcal{D}$ is compactly generated
+If $E$ is a \term[key=classical-generator]{classical generator} for $\Cat{D}_c$, then
+$\Cat{D}_c = \langle E \rangle$. It follows formally
+from the assumption that $\Cat{D}$ is \term[key=compactly-generated]{compactly generated}
 and \RefStmt{Lemma}{lemma-right-orthogonal} that $E$ is a generator
-for $\mathcal{D}$.
+for $\Cat{D}$.
 
 \medskip\noindent
 The converse is more interesting. Assume that $E$ is a generator
-for $\mathcal{D}$. Let $X$ be a compact object of $\mathcal{D}$.
+for $\Cat{D}$. Let $X$ be a \term[key=compact-object]{compact object} of $\Cat{D}$.
 Apply \RefStmt{Lemma}{lemma-write-as-colimit} with $I = \{1\}$ and
 $E_1 = E$ to write
 \[
-X = \text{hocolim} X_n
+X = \HoColim X_n
 \]
 as in the lemma. Since $X$ is compact we
-find that $X \to \text{hocolim} X_n$ factors through $X_n$ for
+find that $X \to \HoColim X_n$ factors through $X_n$ for
 some $n$ (\RefStmt{Lemma}{lemma-commutes-with-countable-sums}).
 Thus $X$ is a direct summand of $X_n$.
 By \RefStmt{Lemma}{lemma-factor-through} we see that $X$ is an

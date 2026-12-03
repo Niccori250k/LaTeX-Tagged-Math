@@ -6,11 +6,11 @@ Some preliminary lemmas on essentially constant systems in triangulated
 categories.
 
 \begin{lemma}[\StacksTag{0G39}]\label{lemma-essentially-constant}
-Let $\mathcal{D}$ be a triangulated category. Let $(A_i)$ be an inverse system
-in $\mathcal{D}$. Then $(A_i)$ is essentially constant (see
-\StacksExtRef{05PU}{Categories, Definition~(Tag~\texttt{05PU})})
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Let $(A_i)$ be an inverse system
+in $\Cat{D}$. Then $(A_i)$ is essentially constant (see
+\StacksExtRef{05PU}{Categories, Definition (Tag~\texttt{05PU})})
 if and only if there exists an $i$ and for all $j \geq i$ a direct sum
-decomposition $A_j = A \oplus Z_j$ such that
+decomposition $A_j = A \DirectSum Z_j$ such that
 (a) the maps $A_{j'} \to A_j$ are compatible with the direct sum
 decompositions and identity on $A$, (b) for all $j \geq i$ there exists some
 $j' \geq j$ such that $Z_{j'} \to Z_j$ is zero.
@@ -24,7 +24,7 @@ $j \geq i$ there exists a $j' \geq j$ such that $A_{j'} \to A_j$ factors as
 $A_{j'} \to A_i \to A \to A_j$. From (1) we conclude that for $j \geq i$
 the maps $A \to A_j$ and $A_j \to A_i \to A$ compose to the identity on $A$.
 It follows that $A_j \to A$ has a kernel $Z_j$ and that
-the map $A \oplus Z_j \to A_j$ is an isomorphism, see
+the map $A \DirectSum Z_j \to A_j$ is an isomorphism, see
 \RefStmt{Lemma}{lemma-when-split} and \RefStmt{Lemma}{lemma-split}.
 These direct sum decompositions clearly satisfy (a).
 From (2) we conclude that for all $j$ there is a $j' \geq j$ such that
@@ -32,14 +32,14 @@ $Z_{j'} \to Z_j$ is zero, so (b) holds. Proof of the converse is omitted.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0G3A}]\label{lemma-essentially-constant-2-out-of-3}
-Let $\mathcal{D}$ be a triangulated category. Let
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Let
 \[
-A_n \to B_n \to C_n \to A_n[1]
+A_n \to B_n \to C_n \to A_n\Shift{1}
 \]
-be an inverse system of distinguished triangles in $\mathcal{D}$.
+be an inverse system of \term[key=distinguished-triangle]{distinguished triangles} in $\Cat{D}$.
 If $(A_n)$ and $(C_n)$ are essentially constant, then
 $(B_n)$ is essentially constant and their values fit into
-a distinguished triangle $A \to B \to C \to A[1]$ such that for
+a \term[key=distinguished-triangle]{distinguished triangle} $A \to B \to C \to A\Shift{1}$ such that for
 some $n \geq 1$ there is a map
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -49,11 +49,11 @@ some $n \geq 1$ there is a map
     \node (n0_0) at (0.00, 1.55) {$A_n$};
     \node (n0_1) at (2.15, 1.55) {$B_n$};
     \node (n0_2) at (4.30, 1.55) {$C_n$};
-    \node (n0_3) at (6.61, 1.55) {$A_n[1]$};
+    \node (n0_3) at (6.61, 1.55) {$A_n\Shift{1}$};
     \node (n1_0) at (0.00, 0.00) {$A$};
     \node (n1_1) at (2.15, 0.00) {$B$};
     \node (n1_2) at (4.30, 0.00) {$C$};
-    \node (n1_3) at (6.61, 0.00) {$A[1]$};
+    \node (n1_3) at (6.61, 0.00) {$A\Shift{1}$};
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n1_1);
@@ -66,30 +66,30 @@ some $n \geq 1$ there is a map
     \draw[->] (n1_2) -- (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-of distinguished triangles which induces an isomorphism
+of \term[key=distinguished-triangle]{distinguished triangles} which induces an isomorphism
 $\lim_{n' \geq n} A_{n'} \to A$ and similarly for $B$ and $C$.
 \end{lemma}
 
 \begin{proof}
-After renumbering we may assume that $A_n = A \oplus A'_n$ and
-$C_n = C \oplus C'_n$ for inverse systems $(A'_n)$ and $(C'_n)$
+After renumbering we may assume that $A_n = A \DirectSum A'_n$ and
+$C_n = C \DirectSum C'_n$ for inverse systems $(A'_n)$ and $(C'_n)$
 which are essentially zero, see \RefStmt{Lemma}{lemma-essentially-constant}.
 In particular, the morphism
 \[
-C \oplus C'_n \to (A \oplus A'_n)[1]
+C \DirectSum C'_n \to (A \DirectSum A'_n)\Shift{1}
 \]
-maps the summand $C$ into the summand $A[1]$ for all $n$ by a map
-$\delta : C \to A[1]$ which is independent of $n$. Choose a distinguished
-triangle
+maps the summand $C$ into the summand $A\Shift{1}$ for all $n$ by a map
+$\delta \colon C \to A\Shift{1}$ which is independent of $n$. Choose a distinguished
+\term[key=triangle]{triangle}
 \[
-A \to B \to C \overto{\delta} A[1]
+A \to B \to C \overto{\delta} A\Shift{1}
 \]
-Next, choose a morphism of distinguished triangles
+Next, choose a morphism of \term[key=distinguished-triangle]{distinguished triangles}
 \[
-(A_1 \to B_1 \to C_1 \to A_1[1]) \to
-(A \to B \to C \to A[1])
+(A_1 \to B_1 \to C_1 \to A_1\Shift{1}) \to
+(A \to B \to C \to A\Shift{1})
 \]
-which is possible by TR3. For any object $D$ of $\mathcal{D}$ this induces
+which is possible by TR3. For any object $D$ of $\Cat{D}$ this induces
 a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -98,14 +98,14 @@ a commutative diagram
     alt={Commutative diagram with rows: ..., Hom_D(C, D), Hom_D(B, D), Hom_D(A, D), ...; ..., colim Hom_D(C_n, D), colim Hom_D(B_n, D), colim Hom_D(A_n, D), ...}
   ]
     \node (n0_0) at (0.00, 1.55) {$\ldots$};
-    \node (n0_1) at (2.41, 1.55) {$\Hom_{\mathcal{D}}(C, D)$};
-    \node (n0_2) at (5.63, 1.55) {$\Hom_{\mathcal{D}}(B, D)$};
-    \node (n0_3) at (8.85, 1.55) {$\Hom_{\mathcal{D}}(A, D)$};
+    \node (n0_1) at (2.41, 1.55) {$\Hom_{\Cat{D}}(C, D)$};
+    \node (n0_2) at (5.63, 1.55) {$\Hom_{\Cat{D}}(B, D)$};
+    \node (n0_3) at (8.85, 1.55) {$\Hom_{\Cat{D}}(A, D)$};
     \node (n0_4) at (11.26, 1.55) {$\ldots$};
     \node (n1_0) at (0.00, 0.00) {$\ldots$};
-    \node (n1_1) at (2.41, 0.00) {$\colim \Hom_{\mathcal{D}}(C_n, D)$};
-    \node (n1_2) at (5.63, 0.00) {$\colim \Hom_{\mathcal{D}}(B_n, D)$};
-    \node (n1_3) at (8.85, 0.00) {$\colim \Hom_{\mathcal{D}}(A_n, D)$};
+    \node (n1_1) at (2.41, 0.00) {$\colim \Hom_{\Cat{D}}(C_n, D)$};
+    \node (n1_2) at (5.63, 0.00) {$\colim \Hom_{\Cat{D}}(B_n, D)$};
+    \node (n1_3) at (8.85, 0.00) {$\colim \Hom_{\Cat{D}}(A_n, D)$};
     \node (n1_4) at (11.26, 0.00) {$\ldots$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n0_2);
@@ -125,37 +125,37 @@ to the left and right of those. Thus by the 5-lemma we conclude that
 the middle arrow is an isomorphism. It follows that
 $(B_n)$ is isomorphic to the constant inverse system with value $B$
 by the discussion in
-\StacksExtRef{0G2X}{Categories, Remark~(Tag~\texttt{0G2X})}.
+\StacksExtRef{0G2X}{Categories, Remark (Tag~\texttt{0G2X})}.
 Since this is equivalent to $(B_n)$ being essentially constant
 with value $B$ by
-\StacksExtRef{05PX}{Categories, Remark~(Tag~\texttt{05PX})}
+\StacksExtRef{05PX}{Categories, Remark (Tag~\texttt{05PX})}
 the proof is complete.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0G3B}]\label{lemma-essentially-constant-cohomology}
-Let $\mathcal{A}$ be an abelian category. Let $A_n$ be an inverse
-system of objects of $D(\mathcal{A})$. Assume
+Let $\Cat{A}$ be an abelian category. Let $A_n$ be an inverse
+system of objects of $\DerCat{\Cat{A}}$. Assume
 \begin{enumerate}
 \item there exist integers $a \leq b$ such that $H^i(A_n) = 0$
 for $i \not \in [a, b]$, and
-\item the inverse systems $H^i(A_n)$ of $\mathcal{A}$ are essentially constant
+\item the inverse systems $H^i(A_n)$ of $\Cat{A}$ are essentially constant
 for all $i \in \Integer$.
 \end{enumerate}
-Then $A_n$ is an essentially constant system of $D(\mathcal{A})$ whose
+Then $A_n$ is an essentially constant system of $\DerCat{\Cat{A}}$ whose
 value $A$ satisfies that $H^i(A)$ is the value of the constant system
 $H^i(A_n)$ for each $i \in \Integer$.
 \end{lemma}
 
 \begin{proof}
 By \RefStmt{Remark}{remark-truncation-distinguished-triangle} we obtain
-an inverse system of distinguished triangles
+an inverse system of \term[key=distinguished-triangle]{distinguished triangles}
 \[
-\tau_{\leq a}A_n \to A_n \to \tau_{\geq a + 1}A_n \to (\tau_{\leq a}A_n)[1]
+\TruncLe{a}A_n \to A_n \to \TruncGe{a + 1}A_n \to (\TruncLe{a}A_n)\Shift{1}
 \]
-Of course we have $\tau_{\leq a}A_n = H^a(A_n)[-a]$ in $D(\mathcal{A})$.
+Of course we have $\TruncLe{a}A_n = H^a(A_n)\Shift{-a}$ in $\DerCat{\Cat{A}}$.
 Thus by assumption these form an essentially constant system.
 By induction on $b - a$ we find that the inverse system
-$\tau_{\geq a + 1}A_n$ is essentially constant, say with value $A'$.
+$\TruncGe{a + 1}A_n$ is essentially constant, say with value $A'$.
 By \RefStmt{Lemma}{lemma-essentially-constant-2-out-of-3} we find that
 $A_n$ is an essentially constant system. We omit the proof of
 the statement on cohomologies (hint: use the final part of
@@ -163,44 +163,44 @@ the statement on cohomologies (hint: use the final part of
 \end{proof}
 
 \begin{lemma}[\StacksTag{0G3C}]\label{lemma-pro-isomorphism}
-Let $\mathcal{D}$ be a triangulated category. Let
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Let
 \[
-A_n \to B_n \to C_n \to A_n[1]
+A_n \to B_n \to C_n \to A_n\Shift{1}
 \]
-be an inverse system of distinguished triangles. If the system $C_n$
+be an inverse system of \term[key=distinguished-triangle]{distinguished triangles}. If the system $C_n$
 is pro-zero (essentially constant with value $0$), then the maps
 $A_n \to B_n$ determine a pro-isomorphism between the pro-object $(A_n)$
 and the pro-object $(B_n)$.
 \end{lemma}
 
 \begin{proof}
-For any object $X$ of $\mathcal{D}$ consider the exact sequence
+For any object $X$ of $\Cat{D}$ consider the exact sequence
 \[
 \colim \Hom(C_n, X) \to
 \colim \Hom(B_n, X) \to
 \colim \Hom(A_n, X) \to
-\colim \Hom(C_n[-1], X) \to
+\colim \Hom(C_n\Shift{-1}, X) \to
 \]
 Exactness follows from \RefStmt{Lemma}{lemma-representable-homological}
 combined with
-\StacksExtRef{00DB}{Algebra, Lemma~(Tag~\texttt{00DB})}.
+\StacksExtRef{00DB}{Algebra, Lemma (Tag~\texttt{00DB})}.
 By assumption the first and last term are zero. Hence the map
 $\colim \Hom(B_n, X) \to \colim \Hom(A_n, X)$ is an isomorphism
 for all $X$. \StacksExtRef{0G2X}{The lemma follows from this and
-Categories, Remark~(Tag~\texttt{0G2X})}.
+Categories, Remark (Tag~\texttt{0G2X})}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0G3D}]\label{lemma-pro-isomorphism-bis}
-Let $\mathcal{A}$ be an abelian category.
+Let $\Cat{A}$ be an abelian category.
 \[
 A_n \to B_n
 \]
-be an inverse system of maps of $D(\mathcal{A})$. Assume
+be an inverse system of maps of $\DerCat{\Cat{A}}$. Assume
 \begin{enumerate}
 \item there exist integers $a \leq b$ such that $H^i(A_n) = 0$
 and $H^i(B_n) = 0$ for $i \not \in [a, b]$, and
-\item the inverse system of maps $H^i(A_n) \to H^i(B_n)$ of $\mathcal{A}$
-define an isomorphism of pro-objects of $\mathcal{A}$
+\item the inverse system of maps $H^i(A_n) \to H^i(B_n)$ of $\Cat{A}$
+define an isomorphism of pro-objects of $\Cat{A}$
 for all $i \in \Integer$.
 \end{enumerate}
 Then the maps $A_n \to B_n$
@@ -210,11 +210,11 @@ and the pro-object $(B_n)$.
 
 \begin{proof}
 We can inductively extend the maps $A_n \to B_n$ to an inverse system of
-distinguished triangles $A_n \to B_n \to C_n \to A_n[1]$ by
+\term[key=distinguished-triangle]{distinguished triangles} $A_n \to B_n \to C_n \to A_n\Shift{1}$ by
 axiom TR3. By \RefStmt{Lemma}{lemma-pro-isomorphism} it suffices to prove
 that $C_n$ is pro-zero. By \RefStmt{Lemma}{lemma-essentially-constant-cohomology}
 it suffices to show that $H^p(C_n)$ is pro-zero for each $p$.
-This follows from assumption (2) and the long exact sequences
+This follows from assumption (2) and the \term[key=long-exact-sequence]{long exact sequences}
 \[
 H^p(A_n) \overto{\alpha_n} H^p(B_n)
 \overto{\beta_n}
@@ -225,7 +225,7 @@ H^{p + 1}(B_n)
 Namely, for every $n$ we can find an $m > n$ such that
 $\ImOp(\beta_m)$ maps to zero in $H^p(C_n)$ because we may choose
 $m$ such that $H^p(B_m) \to H^p(B_n)$ factors through
-$\alpha_n : H^p(A_n) \to H^p(B_n)$. For a similar reason we may
+$\alpha_n \colon H^p(A_n) \to H^p(B_n)$. For a similar reason we may
 then choose $k > m$ such that $\ImOp(\delta_k)$ maps to zero
 in $H^{p + 1}(A_m)$. Then $H^p(C_k) \to H^p(C_n)$ is zero because
 $H^p(C_k) \to H^p(C_m)$ maps into $\Ker(\delta_m)$ and $H^p(C_m) \to H^p(C_n)$

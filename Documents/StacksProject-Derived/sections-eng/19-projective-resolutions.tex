@@ -7,43 +7,43 @@ This section is dual to
 We give definitions and state results, but we do not reprove the lemmas.
 
 \begin{definition}[\StacksTag{0644}]\label{definition-projective-resolution}
-Let $\mathcal{A}$ be an abelian category.
-Let $A \in \Ob(\mathcal{A})$.
-A \emph{projective resolution of $A$} is a complex
-$P^{\bullet}$ together with a map $P^0 \to A$ such
+Let $\Cat{A}$ be an abelian category.
+Let $A \in \Ob(\Cat{A})$.
+A \term[def, key=projective-resolution]{projective resolution} of $A$ is a complex
+$\Cplx{P}$ together with a map $P^0 \to A$ such
 that:
 \begin{enumerate}
 \item We have $P^n = 0$ for $n > 0$.
-\item Each $P^n$ is a projective object of $\mathcal{A}$.
+\item Each $P^n$ is a projective object of $\Cat{A}$.
 \item The map $P^0 \to A$ induces an isomorphism $\Coker(d^{-1}) \to A$.
-\item We have $H^i(P^{\bullet}) = 0$ for $i < 0$.
+\item We have $H^i(\Cplx{P}) = 0$ for $i < 0$.
 \end{enumerate}
-Hence $P^{\bullet} \to A[0]$ is a quasi-isomorphism.
+Hence $\Cplx{P} \to A\Shift{0}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
 In other words the complex
 \[
 \ldots \to P^{-1} \to P^0 \to A \to 0 \to \ldots
 \]
-is acyclic. Let $K^{\bullet}$ be a complex in $\mathcal{A}$.
-A \emph{projective resolution of $K^{\bullet}$} is a complex
-$P^{\bullet}$ together with a map $\alpha : P^{\bullet} \to K^{\bullet}$
+is \term[key=acyclic]{acyclic}. Let $\Cplx{K}$ be a complex in $\Cat{A}$.
+A \term[key=projective-resolution]{projective resolution} of $\Cplx{K}$ is a complex
+$\Cplx{P}$ together with a map $\alpha \colon \Cplx{P} \to \Cplx{K}$
 of complexes such that
 \begin{enumerate}
-\item We have $P^n = 0$ for $n \gg 0$, i.e., $P^{\bullet}$ is bounded above.
-\item Each $P^n$ is a projective object of $\mathcal{A}$.
-\item The map $\alpha : P^{\bullet} \to K^{\bullet}$ is a
-quasi-isomorphism.
+\item We have $P^n = 0$ for $n \gg 0$, i.e., $\Cplx{P}$ is \term[key=bounded-above]{bounded above}.
+\item Each $P^n$ is a projective object of $\Cat{A}$.
+\item The map $\alpha \colon \Cplx{P} \to \Cplx{K}$ is a
+\term[key=quasi-isomorphism]{quasi-isomorphism}.
 \end{enumerate}
 \end{definition}
 
 \begin{lemma}[\StacksTag{0645}]\label{lemma-cohomology-bounded-above}
-Let $\mathcal{A}$ be an abelian category.
-Let $K^{\bullet}$ be a complex of $\mathcal{A}$.
+Let $\Cat{A}$ be an abelian category.
+Let $\Cplx{K}$ be a complex of $\Cat{A}$.
 \begin{enumerate}
-\item If $K^{\bullet}$ has a projective resolution then
-$H^n(K^{\bullet}) = 0$ for $n \gg 0$.
-\item If $H^n(K^{\bullet}) = 0$ for $n \gg 0$ then there
-exists a quasi-isomorphism $L^{\bullet} \to K^{\bullet}$
-with $L^{\bullet}$ bounded above.
+\item If $\Cplx{K}$ has a \term[key=projective-resolution]{projective resolution} then
+$H^n(\Cplx{K}) = 0$ for $n \gg 0$.
+\item If $H^n(\Cplx{K}) = 0$ for $n \gg 0$ then there
+exists a \term[key=quasi-isomorphism]{quasi-isomorphism} $\Cplx{L} \to \Cplx{K}$
+with $\Cplx{L}$ \term[key=bounded-above]{bounded above}.
 \end{enumerate}
 \end{lemma}
 
@@ -53,15 +53,15 @@ Dual to
 \end{proof}
 
 \begin{lemma}[\StacksTag{0646}]\label{lemma-projective-resolutions-exist}
-Let $\mathcal{A}$ be an abelian category.
-Assume $\mathcal{A}$ has enough projectives.
+Let $\Cat{A}$ be an abelian category.
+Assume $\Cat{A}$ has enough projectives.
 \begin{enumerate}
-\item Any object of $\mathcal{A}$ has a projective resolution.
-\item If $H^n(K^{\bullet}) = 0$ for all $n \gg 0$ then
-$K^{\bullet}$ has a projective resolution.
-\item If $K^{\bullet}$ is a complex with $K^n = 0$ for $n > a$, then
-there exists a projective resolution $\alpha : P^{\bullet} \to K^{\bullet}$
-with $P^n = 0$ for $n > a$ such that each $\alpha^n : P^n \to K^n$ is
+\item Any object of $\Cat{A}$ has a \term[key=projective-resolution]{projective resolution}.
+\item If $H^n(\Cplx{K}) = 0$ for all $n \gg 0$ then
+$\Cplx{K}$ has a \term[key=projective-resolution]{projective resolution}.
+\item If $\Cplx{K}$ is a complex with $K^n = 0$ for $n > a$, then
+there exists a \term[key=projective-resolution]{projective resolution} $\alpha \colon \Cplx{P} \to \Cplx{K}$
+with $P^n = 0$ for $n > a$ such that each $\alpha^n \colon P^n \to K^n$ is
 surjective.
 \end{enumerate}
 \end{lemma}
@@ -72,10 +72,10 @@ Dual to
 \end{proof}
 
 \begin{lemma}[\StacksTag{0647}]\label{lemma-projective-into-acyclic-is-zero}
-Let $\mathcal{A}$ be an abelian category.
-Let $K^{\bullet}$ be an acyclic complex.
-Let $P^{\bullet}$ be bounded above and consisting of projective objects.
-Any morphism $P^{\bullet} \to K^{\bullet}$ is homotopic to zero.
+Let $\Cat{A}$ be an abelian category.
+Let $\Cplx{K}$ be an \term[key=acyclic]{acyclic} complex.
+Let $\Cplx{P}$ be \term[key=bounded-above]{bounded above} and consisting of projective objects.
+Any morphism $\Cplx{P} \to \Cplx{K}$ is homotopic to zero.
 \end{lemma}
 
 \begin{proof}
@@ -84,37 +84,37 @@ Dual to
 \end{proof}
 
 \begin{remark}[\StacksTag{0648}]\label{remark-easier-projective}
-Let $\mathcal{A}$ be an abelian category.
-Suppose that $\alpha : K^{\bullet} \to L^{\bullet}$ is a quasi-isomorphism
-of complexes. Let $P^{\bullet}$ be a bounded above complex of projectives.
+Let $\Cat{A}$ be an abelian category.
+Suppose that $\alpha \colon \Cplx{K} \to \Cplx{L}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}
+of complexes. Let $\Cplx{P}$ be a \term[key=bounded-above]{bounded above} complex of projectives.
 Then
 \[
-\Hom_{K(\mathcal{A})}(P^{\bullet}, K^{\bullet})
+\Hom_{\HomotCat{\Cat{A}}}(\Cplx{P}, \Cplx{K})
 \longrightarrow
-\Hom_{K(\mathcal{A})}(P^{\bullet}, L^{\bullet})
+\Hom_{\HomotCat{\Cat{A}}}(\Cplx{P}, \Cplx{L})
 \]
 is an isomorphism. This is dual to
 \RefStmt{Remark}{remark-easier-proofs}.
 \end{remark}
 
 \begin{lemma}[\StacksTag{0649}]\label{lemma-morphisms-lift-projective}
-Let $\mathcal{A}$ be an abelian category.
+Let $\Cat{A}$ be an abelian category.
 Consider a solid diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K^*, L^*; P^*}
   ]
-    \node (n0_0) at (0.00, 1.75) {$K^{\bullet}$};
-    \node (n0_1) at (2.45, 1.75) {$L^{\bullet}$};
-    \node (n1_0) at (0.00, 0.00) {$P^{\bullet}$};
+    \node (n0_0) at (0.00, 1.75) {$\Cplx{K}$};
+    \node (n0_1) at (2.45, 1.75) {$\Cplx{L}$};
+    \node (n1_0) at (0.00, 0.00) {$\Cplx{P}$};
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$\alpha$} (n0_0);
     \draw[->] (n1_0) -- (n0_0);
     \draw[->, dashed] (n1_0) -- node[auto, swap, font=\scriptsize] {$\beta$} (n0_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-where $P^{\bullet}$ is bounded above and consists of projective
-objects, and $\alpha$ is a quasi-isomorphism.
+where $\Cplx{P}$ is \term[key=bounded-above]{bounded above} and consists of projective
+objects, and $\alpha$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
 \begin{enumerate}
 \item There exists a map of complexes $\beta$ making the diagram
 commute up to homotopy.
@@ -129,22 +129,22 @@ Dual to
 \end{proof}
 
 \begin{lemma}[\StacksTag{064A}]\label{lemma-morphisms-equal-up-to-homotopy-projective}
-Let $\mathcal{A}$ be an abelian category. Consider a solid diagram
+Let $\Cat{A}$ be an abelian category. Consider a solid diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K^*, L^*; P^*}
   ]
-    \node (n0_0) at (0.00, 1.75) {$K^{\bullet}$};
-    \node (n0_1) at (2.45, 1.75) {$L^{\bullet}$};
-    \node (n1_0) at (0.00, 0.00) {$P^{\bullet}$};
+    \node (n0_0) at (0.00, 1.75) {$\Cplx{K}$};
+    \node (n0_1) at (2.45, 1.75) {$\Cplx{L}$};
+    \node (n1_0) at (0.00, 0.00) {$\Cplx{P}$};
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$\alpha$} (n0_0);
     \draw[->] (n1_0) -- (n0_0);
     \draw[->, dashed] (n1_0) -- node[auto, swap, font=\scriptsize] {$\beta_i$} (n0_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-where $P^{\bullet}$ is bounded above and consists of projective
-objects, and $\alpha$ is a quasi-isomorphism.
+where $\Cplx{P}$ is \term[key=bounded-above]{bounded above} and consists of projective
+objects, and $\alpha$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
 Any two morphisms $\beta_1, \beta_2$ making the diagram commute
 up to homotopy are homotopic.
 \end{lemma}
@@ -155,13 +155,13 @@ Dual to
 \end{proof}
 
 \begin{lemma}[\StacksTag{064B}]\label{lemma-morphisms-from-projective-complex}
-Let $\mathcal{A}$ be an abelian category.
-Let $P^{\bullet}$ be bounded above complex consisting of projective
-objects. Let $L^{\bullet} \in K(\mathcal{A})$. Then
+Let $\Cat{A}$ be an abelian category.
+Let $\Cplx{P}$ be \term[key=bounded-above]{bounded above} complex consisting of projective
+objects. Let $\Cplx{L} \in \HomotCat{\Cat{A}}$. Then
 \[
-\Mor_{K(\mathcal{A})}(P^{\bullet}, L^{\bullet})
+\Mor_{\HomotCat{\Cat{A}}}(\Cplx{P}, \Cplx{L})
 =
-\Mor_{D(\mathcal{A})}(P^{\bullet}, L^{\bullet}).
+\Mor_{\DerCat{\Cat{A}}}(\Cplx{P}, \Cplx{L}).
 \]
 \end{lemma}
 
@@ -171,27 +171,27 @@ Dual to
 \end{proof}
 
 \begin{lemma}[\StacksTag{064C}]\label{lemma-projective-resolution-ses}
-Let $\mathcal{A}$ be an abelian category.
-Assume $\mathcal{A}$ has enough projectives.
+Let $\Cat{A}$ be an abelian category.
+Assume $\Cat{A}$ has enough projectives.
 For any short exact sequence
-$0 \to A^{\bullet} \to B^{\bullet} \to C^{\bullet} \to 0$
-of $\Comp^{+}(\mathcal{A})$ there exists a
-commutative diagram in $\Comp^{+}(\mathcal{A})$
+$0 \to \Cplx{A} \to \Cplx{B} \to \Cplx{C} \to 0$
+of $\Comp^{+}(\Cat{A})$ there exists a
+commutative diagram in $\Comp^{+}(\Cat{A})$
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
-    alt={Commutative diagram with rows: 0, P_1^*, P_2^*, P_3^*, 0; 0, A^*, B^*, C^*, 0}
+    alt={Commutative diagram with rows: 0, P_1, P_2, P_3, 0; 0, A^*, B^*, C^*, 0}
   ]
     \node (n0_0) at (0.00, 1.55) {$0$};
-    \node (n0_1) at (2.24, 1.55) {$P_1^{\bullet}$};
-    \node (n0_2) at (4.56, 1.55) {$P_2^{\bullet}$};
-    \node (n0_3) at (6.89, 1.55) {$P_3^{\bullet}$};
-    \node (n0_4) at (9.13, 1.55) {$0$};
+    \node (n0_1) at (2.15, 1.55) {$\Cplx{P_{1}}$};
+    \node (n0_2) at (4.30, 1.55) {$\Cplx{P_{2}}$};
+    \node (n0_3) at (6.45, 1.55) {$\Cplx{P_{3}}$};
+    \node (n0_4) at (8.60, 1.55) {$0$};
     \node (n1_0) at (0.00, 0.00) {$0$};
-    \node (n1_1) at (2.24, 0.00) {$A^{\bullet}$};
-    \node (n1_2) at (4.56, 0.00) {$B^{\bullet}$};
-    \node (n1_3) at (6.89, 0.00) {$C^{\bullet}$};
-    \node (n1_4) at (9.13, 0.00) {$0$};
+    \node (n1_1) at (2.15, 0.00) {$\Cplx{A}$};
+    \node (n1_2) at (4.30, 0.00) {$\Cplx{B}$};
+    \node (n1_3) at (6.45, 0.00) {$\Cplx{C}$};
+    \node (n1_4) at (8.60, 0.00) {$0$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n0_2);
     \draw[->] (n0_1) -- (n1_1);
@@ -205,10 +205,10 @@ commutative diagram in $\Comp^{+}(\mathcal{A})$
     \draw[->] (n1_3) -- (n1_4);
   \end{tikzpicture}
 \end{diagramdisplay}
-where the vertical arrows are projective resolutions and
+where the vertical arrows are \term[key=projective-resolution]{projective resolutions} and
 the rows are short exact sequences of complexes.
-In fact, given any projective resolution $P^{\bullet} \to C^{\bullet}$
-we may assume $P_3^{\bullet} = P^{\bullet}$.
+In fact, given any \term[key=projective-resolution]{projective resolution} $\Cplx{P} \to \Cplx{C}$
+we may assume $\Cplx{P_{3}} = \Cplx{P}$.
 \end{lemma}
 
 \begin{proof}
@@ -217,56 +217,56 @@ Dual to
 \end{proof}
 
 \begin{lemma}[\StacksTag{064D}]\label{lemma-precise-vanishing}
-Let $\mathcal{A}$ be an abelian category.
-Let $P^{\bullet}$, $K^{\bullet}$ be complexes.
+Let $\Cat{A}$ be an abelian category.
+Let $\Cplx{P}$, $\Cplx{K}$ be complexes.
 Let $n \in \Integer$. Assume that
 \begin{enumerate}
-\item $P^{\bullet}$ is a bounded complex consisting of projective
+\item $\Cplx{P}$ is a bounded complex consisting of projective
 objects,
 \item $P^i = 0$ for $i < n$, and
-\item $H^i(K^{\bullet}) = 0$ for $i \geq n$.
+\item $H^i(\Cplx{K}) = 0$ for $i \geq n$.
 \end{enumerate}
 Then
-$\Hom_{K(\mathcal{A})}(P^{\bullet}, K^{\bullet}) =
-\Hom_{D(\mathcal{A})}(P^{\bullet}, K^{\bullet}) = 0$.
+$\Hom_{\HomotCat{\Cat{A}}}(\Cplx{P}, \Cplx{K}) =
+\Hom_{\DerCat{\Cat{A}}}(\Cplx{P}, \Cplx{K}) = 0$.
 \end{lemma}
 
 \begin{proof}
 The first equality follows from
 \RefStmt{Lemma}{lemma-morphisms-from-projective-complex}.
-Note that there is a distinguished triangle
+Note that there is a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-(\tau_{\leq n - 1}K^{\bullet}, K^{\bullet}, \tau_{\geq n}K^{\bullet}, f, g, h)
+(\TruncLe{n - 1}\Cplx{K}, \Cplx{K}, \TruncGe{n}\Cplx{K}, f, g, h)
 \]
 by \RefStmt{Remark}{remark-truncation-distinguished-triangle}. Hence, by
 \RefStmt{Lemma}{lemma-representable-homological}
 it suffices to prove
-$\Hom_{K(\mathcal{A})}(P^{\bullet}, \tau_{\leq n - 1}K^{\bullet}) = 0$ and
-$\Hom_{K(\mathcal{A})}(P^{\bullet}, \tau_{\geq n} K^{\bullet}) = 0$.
+$\Hom_{\HomotCat{\Cat{A}}}(\Cplx{P}, \TruncLe{n - 1}\Cplx{K}) = 0$ and
+$\Hom_{\HomotCat{\Cat{A}}}(\Cplx{P}, \TruncGe{n} \Cplx{K}) = 0$.
 The first vanishing is trivial and the second is
 \RefStmt{Lemma}{lemma-projective-into-acyclic-is-zero}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{064E}]\label{lemma-lift-map}
-Let $\mathcal{A}$ be an abelian category.
-Let $\beta : P^{\bullet} \to L^{\bullet}$ and
-$\alpha : E^{\bullet} \to L^{\bullet}$ be
+Let $\Cat{A}$ be an abelian category.
+Let $\beta \colon \Cplx{P} \to \Cplx{L}$ and
+$\alpha \colon \Cplx{E} \to \Cplx{L}$ be
 maps of complexes. Let $n \in \Integer$. Assume
 \begin{enumerate}
-\item $P^{\bullet}$ is a bounded complex of projectives and
+\item $\Cplx{P}$ is a bounded complex of projectives and
 $P^i = 0$ for $i < n$,
 \item $H^i(\alpha)$ is an isomorphism for $i > n$ and surjective
 for $i = n$.
 \end{enumerate}
-Then there exists a map of complexes $\gamma : P^{\bullet} \to E^{\bullet}$
-such that $\alpha \circ \gamma$ and $\beta$ are homotopic.
+Then there exists a map of complexes $\gamma \colon \Cplx{P} \to \Cplx{E}$
+such that $\alpha \CompOp \gamma$ and $\beta$ are homotopic.
 \end{lemma}
 
 \begin{proof}
-Consider the cone $C^{\bullet} = C(\alpha)^{\bullet}$ with map
-$i : L^{\bullet} \to C^{\bullet}$.
-Note that $i \circ \beta$ is zero by
+Consider the \term[key=cone]{cone} $\Cplx{C} = \Cplx{C(\alpha)}$ with map
+$i \colon \Cplx{L} \to \Cplx{C}$.
+Note that $i \CompOp \beta$ is zero by
 \RefStmt{Lemma}{lemma-precise-vanishing}.
-Hence we can lift $\beta$ to $E^{\bullet}$ by
+Hence we can lift $\beta$ to $\Cplx{E}$ by
 \RefStmt{Lemma}{lemma-representable-homological}.
 \end{proof}

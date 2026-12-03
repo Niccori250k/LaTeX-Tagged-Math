@@ -5,61 +5,61 @@
 A reference for this section is \cite[Section 1]{Bondal-Kapranov}.
 
 \begin{definition}[\StacksTag{0FXB}]\label{definition-orthogonal}
-Let $\mathcal{D}$ be an additive category. Let $\mathcal{A} \subset \mathcal{D}$
-be a full subcategory. The \emph{right orthogonal} $\mathcal{A}^{\perp}$ of
-$\mathcal{A}$ is the full subcategory consisting of the objects $X$ of
-$\mathcal{D}$ such that $\Hom(A, X) = 0$ for all $A \in \Ob(\mathcal{A})$.
-The \emph{left orthogonal} ${}^{\perp}\mathcal{A}$ of
-$\mathcal{A}$ is the full subcategory consisting of the objects $X$ of
-$\mathcal{D}$ such that $\Hom(X, A) = 0$ for all $A \in \Ob(\mathcal{A})$.
+Let $\Cat{D}$ be an additive category. Let $\Cat{A} \subset \Cat{D}$
+be a full subcategory. The \term[def, key=right-orthogonal]{right orthogonal} $\OrthRight{\Cat{A}}$ of
+$\Cat{A}$ is the full subcategory consisting of the objects $X$ of
+$\Cat{D}$ such that $\Hom(A, X) = 0$ for all $A \in \Ob(\Cat{A})$.
+The \term[def, key=left-orthogonal]{left orthogonal} $\OrthLeft{\Cat{A}}$ of
+$\Cat{A}$ is the full subcategory consisting of the objects $X$ of
+$\Cat{D}$ such that $\Hom(X, A) = 0$ for all $A \in \Ob(\Cat{A})$.
 \end{definition}
 
 \begin{lemma}[\StacksTag{0CQQ}]\label{lemma-pre-prepare-adjoint}
-Let $\mathcal{D}$ be a triangulated category.
-Let $\mathcal{A} \subset \mathcal{D}$
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}.
+Let $\Cat{A} \subset \Cat{D}$
 be a full subcategory invariant under all shifts.
-Consider a distinguished triangle
+Consider a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-X \to Y \to Z \to X[1]
+X \to Y \to Z \to X\Shift{1}
 \]
-of $\mathcal{D}$. The following are equivalent
+of $\Cat{D}$. The following are equivalent
 \begin{enumerate}
-\item $Z$ is in $\mathcal{A}^{\perp}$, and
-\item $\Hom(A, X) = \Hom(A, Y)$ for all $A \in \Ob(\mathcal{A})$.
+\item $Z$ is in $\OrthRight{\Cat{A}}$, and
+\item $\Hom(A, X) = \Hom(A, Y)$ for all $A \in \Ob(\Cat{A})$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 By \RefStmt{Lemma}{lemma-representable-homological} the functor
-$\Hom(A, -)$ is homological and hence we get a long exact sequence
+$\Hom(A, -)$ is \term[key=homological]{homological} and hence we get a \term[key=long-exact-sequence]{long exact sequence}
 as in \RefEq{equation-long-exact-cohomology-sequence}.
-Assume (1) and let $A \in \Ob(\mathcal{A})$.
+Assume (1) and let $A \in \Ob(\Cat{A})$.
 Then we consider the exact sequence
 \[
-\Hom(A[1], Z) \to \Hom(A, X) \to \Hom(A, Y) \to \Hom(A, Z)
+\Hom(A\Shift{1}, Z) \to \Hom(A, X) \to \Hom(A, Y) \to \Hom(A, Z)
 \]
-Since $A[1] \in \Ob(\mathcal{A})$
+Since $A\Shift{1} \in \Ob(\Cat{A})$
 we see that the first and last groups are zero.
-Thus we get (2). Assume (2) and let $A \in \Ob(\mathcal{A})$.
+Thus we get (2). Assume (2) and let $A \in \Ob(\Cat{A})$.
 Then we consider the exact sequence
 \[
-\Hom(A, X) \to \Hom(A, Y) \to \Hom(A, Z) \to \Hom(A[-1], X) \to \Hom(A[-1], Y)
+\Hom(A, X) \to \Hom(A, Y) \to \Hom(A, Z) \to \Hom(A\Shift{-1}, X) \to \Hom(A\Shift{-1}, Y)
 \]
 and we conclude that $\Hom(A, Z) = 0$ as desired.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0H0M}]\label{lemma-pre-prepare-adjoint-dual}
-Let $\mathcal{D}$ be a triangulated category.
-Let $\mathcal{B} \subset \mathcal{D}$
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}.
+Let $\Cat{B} \subset \Cat{D}$
 be a full subcategory invariant under all shifts.
-Consider a distinguished triangle
+Consider a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-X \to Y \to Z \to X[1]
+X \to Y \to Z \to X\Shift{1}
 \]
-of $\mathcal{D}$. The following are equivalent
+of $\Cat{D}$. The following are equivalent
 \begin{enumerate}
-\item $X$ is in ${}^{\perp}\mathcal{B}$, and
-\item $\Hom(Y, B) = \Hom(Z, B)$ for all $B \in \Ob(\mathcal{B})$.
+\item $X$ is in $\OrthLeft{\Cat{B}}$, and
+\item $\Hom(Y, B) = \Hom(Z, B)$ for all $B \in \Ob(\Cat{B})$.
 \end{enumerate}
 \end{lemma}
 
@@ -68,47 +68,47 @@ Dual to \RefStmt{Lemma}{lemma-pre-prepare-adjoint}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0FXC}]\label{lemma-orthogonal-triangulated}
-Let $\mathcal{D}$ be a triangulated category. Let
-$\mathcal{A} \subset \mathcal{D}$ be a full subcategory invariant
-under all shifts. Then both the right orthogonal $\mathcal{A}^{\perp}$ and
-the left orthogonal ${}^{\perp}\mathcal{A}$ of $\mathcal{A}$
-are strictly full, saturated\footnote{\RefStmt{Definition}{definition-saturated}.},
-triangulated subcagories of $\mathcal{D}$.
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Let
+$\Cat{A} \subset \Cat{D}$ be a full subcategory invariant
+under all shifts. Then both the \term[key=right-orthogonal]{right orthogonal} $\OrthRight{\Cat{A}}$ and
+the \term[key=left-orthogonal]{left orthogonal} $\OrthLeft{\Cat{A}}$ of $\Cat{A}$
+are strictly full, \term[key=saturated]{saturated}\footnote{\RefStmt{Definition}{definition-saturated}.},
+triangulated subcagories of $\Cat{D}$.
 \end{lemma}
 
 \begin{proof}
 It is immediate from the definitions that the orthogonals are preserved
 under taking shifts, direct sums, and direct summands.
-Consider a distinguished triangle
+Consider a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-X \to Y \to Z \to X[1]
+X \to Y \to Z \to X\Shift{1}
 \]
-of $\mathcal{D}$. By \RefStmt{Lemma}{lemma-triangulated-subcategory} it
-suffices to show that if $X$ and $Y$ are in $\mathcal{A}^{\perp}$, then
-$Z$ is in $\mathcal{A}^{\perp}$. This is immediate from
+of $\Cat{D}$. By \RefStmt{Lemma}{lemma-triangulated-subcategory} it
+suffices to show that if $X$ and $Y$ are in $\OrthRight{\Cat{A}}$, then
+$Z$ is in $\OrthRight{\Cat{A}}$. This is immediate from
 \RefStmt{Lemma}{lemma-pre-prepare-adjoint}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0CQR}]\label{lemma-prepare-adjoint}
-Let $\mathcal{D}$ be a triangulated category. Let $\mathcal{A}$
-be a full triangulated subcategory of $\mathcal{D}$. For an object $X$
-of $\mathcal{D}$ consider the property $P(X)$: there exists a
-distinguished triangle $A \to X \to B \to A[1]$
-in $\mathcal{D}$ with $A$ in $\mathcal{A}$ and $B$ in $\mathcal{A}^{\perp}$.
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Let $\Cat{A}$
+be a full \term[key=triangulated-subcategory]{triangulated subcategory} of $\Cat{D}$. For an object $X$
+of $\Cat{D}$ consider the property $P(X)$: there exists a
+\term[key=distinguished-triangle]{distinguished triangle} $A \to X \to B \to A\Shift{1}$
+in $\Cat{D}$ with $A$ in $\Cat{A}$ and $B$ in $\OrthRight{\Cat{A}}$.
 \begin{enumerate}
-\item If $X_1 \to X_2 \to X_3 \to X_1[1]$ is a distinguished triangle
+\item If $X_1 \to X_2 \to X_3 \to X_1\Shift{1}$ is a \term[key=distinguished-triangle]{distinguished triangle}
 and $P$ holds for two out of three, then it holds for the third.
-\item If $P$ holds for $X_1$ and $X_2$, then it holds for $X_1 \oplus X_2$.
+\item If $P$ holds for $X_1$ and $X_2$, then it holds for $X_1 \DirectSum X_2$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Let $X_1 \to X_2 \to X_3 \to X_1[1]$ be a distinguished triangle
-and assume $P$ holds for $X_1$ and $X_2$. Choose distinguished triangles
+Let $X_1 \to X_2 \to X_3 \to X_1\Shift{1}$ be a \term[key=distinguished-triangle]{distinguished triangle}
+and assume $P$ holds for $X_1$ and $X_2$. Choose \term[key=distinguished-triangle]{distinguished triangles}
 \[
-A_1 \to X_1 \to B_1 \to A_1[1]
+A_1 \to X_1 \to B_1 \to A_1\Shift{1}
 \quad\text{and}\quad
-A_2 \to X_2 \to B_2 \to A_2[1]
+A_2 \to X_2 \to B_2 \to A_2\Shift{1}
 \]
 as in condition $P$. Since
 $\Hom(A_1, A_2) = \Hom(A_1, X_2)$ by \RefStmt{Lemma}{lemma-pre-prepare-adjoint}
@@ -137,19 +137,19 @@ commutes. Choose an extension of this to a diagram
     \node (n0_0) at (0.00, 4.65) {$A_1$};
     \node (n0_1) at (2.47, 4.65) {$X_1$};
     \node (n0_2) at (4.94, 4.65) {$Q_1$};
-    \node (n0_3) at (7.41, 4.65) {$A_1[1]$};
+    \node (n0_3) at (7.41, 4.65) {$A_1\Shift{1}$};
     \node (n1_0) at (0.00, 3.10) {$A_2$};
     \node (n1_1) at (2.47, 3.10) {$X_2$};
     \node (n1_2) at (4.94, 3.10) {$Q_2$};
-    \node (n1_3) at (7.41, 3.10) {$A_2[1]$};
+    \node (n1_3) at (7.41, 3.10) {$A_2\Shift{1}$};
     \node (n2_0) at (0.00, 1.55) {$A_3$};
     \node (n2_1) at (2.47, 1.55) {$X_3$};
     \node (n2_2) at (4.94, 1.55) {$Q_3$};
-    \node (n2_3) at (7.41, 1.55) {$A_3[1]$};
-    \node (n3_0) at (0.00, 0.00) {$A_1[1]$};
-    \node (n3_1) at (2.47, 0.00) {$X_1[1]$};
-    \node (n3_2) at (4.94, 0.00) {$Q_1[1]$};
-    \node (n3_3) at (7.41, 0.00) {$A_1[2]$};
+    \node (n2_3) at (7.41, 1.55) {$A_3\Shift{1}$};
+    \node (n3_0) at (0.00, 0.00) {$A_1\Shift{1}$};
+    \node (n3_1) at (2.47, 0.00) {$X_1\Shift{1}$};
+    \node (n3_2) at (4.94, 0.00) {$Q_1\Shift{1}$};
+    \node (n3_3) at (7.41, 0.00) {$A_1\Shift{2}$};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n0_2);
@@ -177,28 +177,28 @@ commutes. Choose an extension of this to a diagram
   \end{tikzpicture}
 \end{diagramdisplay}
 as in \RefStmt{Proposition}{proposition-9}. By TR3 we see that
-$Q_1 \cong B_1$ and $Q_2 \cong B_2$ and hence
-$Q_1, Q_2 \in \Ob(\mathcal{A}^{\perp})$.
-As $Q_1 \to Q_2 \to Q_3 \to Q_1[1]$
-is a distinguished triangle we see that $Q_3 \in \Ob(\mathcal{A}^{\perp})$
+$Q_1 \Iso B_1$ and $Q_2 \Iso B_2$ and hence
+$Q_1, Q_2 \in \Ob(\OrthRight{\Cat{A}})$.
+As $Q_1 \to Q_2 \to Q_3 \to Q_1\Shift{1}$
+is a \term[key=distinguished-triangle]{distinguished triangle} we see that $Q_3 \in \Ob(\OrthRight{\Cat{A}})$
 by \RefStmt{Lemma}{lemma-orthogonal-triangulated}.
-Since $\mathcal{A}$ is a full triangulated subcategory, we see that
-$A_3$ is isomorphic to an object of $\mathcal{A}$.
+Since $\Cat{A}$ is a full \term[key=triangulated-subcategory]{triangulated subcategory}, we see that
+$A_3$ is isomorphic to an object of $\Cat{A}$.
 Thus $X_3$ satisfies $P$. The other cases of (1) follow from this
 case by translation. Part (2) is a special case of (1)
 via \RefStmt{Lemma}{lemma-split}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0H0N}]\label{lemma-prepare-adjoint-dual}
-Let $\mathcal{D}$ be a triangulated category. Let $\mathcal{B}$
-be a full triangulated subcategory of $\mathcal{D}$. For an object $X$
-of $\mathcal{D}$ consider the property $P(X)$: there exists a
-distinguished triangle $A \to X \to B \to A[1]$
-in $\mathcal{D}$ with $B$ in $\mathcal{B}$ and $A$ in ${}^{\perp}\mathcal{B}$.
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Let $\Cat{B}$
+be a full \term[key=triangulated-subcategory]{triangulated subcategory} of $\Cat{D}$. For an object $X$
+of $\Cat{D}$ consider the property $P(X)$: there exists a
+\term[key=distinguished-triangle]{distinguished triangle} $A \to X \to B \to A\Shift{1}$
+in $\Cat{D}$ with $B$ in $\Cat{B}$ and $A$ in $\OrthLeft{\Cat{B}}$.
 \begin{enumerate}
-\item If $X_1 \to X_2 \to X_3 \to X_1[1]$ is a distinguished triangle
+\item If $X_1 \to X_2 \to X_3 \to X_1\Shift{1}$ is a \term[key=distinguished-triangle]{distinguished triangle}
 and $P$ holds for two out of three, then it holds for the third.
-\item If $P$ holds for $X_1$ and $X_2$, then it holds for $X_1 \oplus X_2$.
+\item If $P$ holds for $X_1$ and $X_2$, then it holds for $X_1 \DirectSum X_2$.
 \end{enumerate}
 \end{lemma}
 
@@ -207,46 +207,46 @@ Dual to \RefStmt{Lemma}{lemma-prepare-adjoint}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0CQS}]\label{lemma-right-adjoint}
-Let $\mathcal{D}$ be a triangulated category. Let
-$\mathcal{A} \subset \mathcal{D}$ be a full triangulated subcategory.
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Let
+$\Cat{A} \subset \Cat{D}$ be a full \term[key=triangulated-subcategory]{triangulated subcategory}.
 The following are equivalent
 \begin{enumerate}
-\item the inclusion functor $\mathcal{A} \to \mathcal{D}$
+\item the inclusion functor $\Cat{A} \to \Cat{D}$
 has a right adjoint, and
-\item for every $X$ in $\mathcal{D}$ there exists a distinguished
-triangle
+\item for every $X$ in $\Cat{D}$ there exists a distinguished
+\term[key=triangle]{triangle}
 \[
-A \to X \to B \to A[1]
+A \to X \to B \to A\Shift{1}
 \]
-in $\mathcal{D}$ with $A \in \Ob(\mathcal{A})$ and
-$B \in \Ob(\mathcal{A}^{\perp})$.
+in $\Cat{D}$ with $A \in \Ob(\Cat{A})$ and
+$B \in \Ob(\OrthRight{\Cat{A}})$.
 \end{enumerate}
-If this holds, then $\mathcal{A}$ is saturated
-(\RefStmt{Definition}{definition-saturated}) and if $\mathcal{A}$
-is strictly full in $\mathcal{D}$, then
-$\mathcal{A} = {}^{\perp}(\mathcal{A}^{\perp})$.
+If this holds, then $\Cat{A}$ is \term[key=saturated]{saturated}
+(\RefStmt{Definition}{definition-saturated}) and if $\Cat{A}$
+is strictly full in $\Cat{D}$, then
+$\Cat{A} = \OrthLeft{(\OrthRight{\Cat{A}})}$.
 \end{lemma}
 
 \begin{proof}
-Assume (1) and denote $v : \mathcal{D} \to \mathcal{A}$ the right adjoint.
-Let $X \in \Ob(\mathcal{D})$. Set $A = v(X)$. We may extend the
-adjunction mapping $A \to X$ to a distinguished triangle
-$A \to X \to B \to A[1]$. Since
+Assume (1) and denote $v \colon \Cat{D} \to \Cat{A}$ the right adjoint.
+Let $X \in \Ob(\Cat{D})$. Set $A = v(X)$. We may extend the
+adjunction mapping $A \to X$ to a \term[key=distinguished-triangle]{distinguished triangle}
+$A \to X \to B \to A\Shift{1}$. Since
 \[
-\Hom_{\mathcal{A}}(A', A) =
-\Hom_{\mathcal{A}}(A', v(X)) =
-\Hom_{\mathcal{D}}(A', X)
+\Hom_{\Cat{A}}(A', A) =
+\Hom_{\Cat{A}}(A', v(X)) =
+\Hom_{\Cat{D}}(A', X)
 \]
-for $A' \in \Ob(\mathcal{A})$, we conclude that $B \in \Ob(\mathcal{A}^{\perp})$
+for $A' \in \Ob(\Cat{A})$, we conclude that $B \in \Ob(\OrthRight{\Cat{A}})$
 by \RefStmt{Lemma}{lemma-pre-prepare-adjoint}.
 
 \medskip\noindent
 Assume (2). We will construct the adjoint $v$ explicitly.
-Let $X \in \Ob(\mathcal{D})$. Choose $A \to X \to B \to A[1]$ as in (2).
-Set $v(X) = A$. Let $f : X \to Y$ be a morphism in $\mathcal{D}$.
-Choose $A' \to Y \to B' \to A'[1]$ as in (2). Since
+Let $X \in \Ob(\Cat{D})$. Choose $A \to X \to B \to A\Shift{1}$ as in (2).
+Set $v(X) = A$. Let $f \colon X \to Y$ be a morphism in $\Cat{D}$.
+Choose $A' \to Y \to B' \to A'\Shift{1}$ as in (2). Since
 $\Hom(A, A') = \Hom(A, Y)$ by \RefStmt{Lemma}{lemma-pre-prepare-adjoint}
-there is a unique morphism $f' : A \to A'$ such that the diagram
+there is a unique morphism $f' \colon A \to A'$ such that the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
@@ -267,41 +267,41 @@ To see that $v$ is adjoint to the inclusion morphism use
 \RefStmt{Lemma}{lemma-pre-prepare-adjoint} again.
 
 \medskip\noindent
-Proof of the final statement. In order to prove that $\mathcal{A}$
-is saturated we may replace $\mathcal{A}$ by the strictly full
-subcategory having the same isomorphism classes as $\mathcal{A}$;
-details omitted. Assume $\mathcal{A}$ is strictly full. If we show that
-$\mathcal{A} = {}^{\perp}(\mathcal{A}^{\perp})$, then
-$\mathcal{A}$ will be saturated by \RefStmt{Lemma}{lemma-orthogonal-triangulated}.
-Since the incusion $\mathcal{A} \subset {}^{\perp}(\mathcal{A}^{\perp})$
+Proof of the final statement. In order to prove that $\Cat{A}$
+is \term[key=saturated]{saturated} we may replace $\Cat{A}$ by the strictly full
+subcategory having the same isomorphism classes as $\Cat{A}$;
+details omitted. Assume $\Cat{A}$ is strictly full. If we show that
+$\Cat{A} = \OrthLeft{(\OrthRight{\Cat{A}})}$, then
+$\Cat{A}$ will be \term[key=saturated]{saturated} by \RefStmt{Lemma}{lemma-orthogonal-triangulated}.
+Since the incusion $\Cat{A} \subset \OrthLeft{(\OrthRight{\Cat{A}})}$
 is clear it suffices to prove the other inclusion.
-Let $X$ be an object of ${}^{\perp}(\mathcal{A}^{\perp})$.
-Choose a distinguished triangle $A \to X \to B \to A[1]$
+Let $X$ be an object of $\OrthLeft{(\OrthRight{\Cat{A}})}$.
+Choose a \term[key=distinguished-triangle]{distinguished triangle} $A \to X \to B \to A\Shift{1}$
 as in (2). As $\Hom(X, B) = 0$ by assumption we see that
-$A \cong X \oplus B[-1]$ by \RefStmt{Lemma}{lemma-split}.
-Since $\Hom(A, B[-1]) = 0$ as $B \in \mathcal{A}^{\perp}$
-this implies $B[-1] = 0$ and $A \cong X$ as desired.
+$A \Iso X \DirectSum B\Shift{-1}$ by \RefStmt{Lemma}{lemma-split}.
+Since $\Hom(A, B\Shift{-1}) = 0$ as $B \in \OrthRight{\Cat{A}}$
+this implies $B\Shift{-1} = 0$ and $A \Iso X$ as desired.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0CQT}]\label{lemma-left-adjoint}
-Let $\mathcal{D}$ be a triangulated category. Let
-$\mathcal{B} \subset \mathcal{D}$ be a full triangulated subcategory.
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Let
+$\Cat{B} \subset \Cat{D}$ be a full \term[key=triangulated-subcategory]{triangulated subcategory}.
 The following are equivalent
 \begin{enumerate}
-\item the inclusion functor $\mathcal{B} \to \mathcal{D}$
+\item the inclusion functor $\Cat{B} \to \Cat{D}$
 has a left adjoint, and
-\item for every $X$ in $\mathcal{D}$ there exists a distinguished
-triangle
+\item for every $X$ in $\Cat{D}$ there exists a distinguished
+\term[key=triangle]{triangle}
 \[
-A \to X \to B \to A[1]
+A \to X \to B \to A\Shift{1}
 \]
-in $\mathcal{D}$ with $B \in \Ob(\mathcal{B})$ and
-$A \in \Ob({}^{\perp}\mathcal{B})$.
+in $\Cat{D}$ with $B \in \Ob(\Cat{B})$ and
+$A \in \Ob(\OrthLeft{\Cat{B}})$.
 \end{enumerate}
-If this holds, then $\mathcal{B}$ is saturated
-(\RefStmt{Definition}{definition-saturated}) and if $\mathcal{B}$
-is strictly full in $\mathcal{D}$, then
-$\mathcal{B} = ({}^{\perp}\mathcal{B})^{\perp}$.
+If this holds, then $\Cat{B}$ is \term[key=saturated]{saturated}
+(\RefStmt{Definition}{definition-saturated}) and if $\Cat{B}$
+is strictly full in $\Cat{D}$, then
+$\Cat{B} = (\OrthLeft{\Cat{B}})^{\perp}$.
 \end{lemma}
 
 \begin{proof}
@@ -309,78 +309,78 @@ Dual to \RefStmt{Lemma}{lemma-right-adjoint}.
 \end{proof}
 
 \begin{definition}[\StacksTag{0FXD}]\label{definition-admissible}
-Let $\mathcal{D}$ be a triangulated category. A \emph{right admissible}
-subcategory of $\mathcal{D}$ is a strictly full triangulated subcategory
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. A \term[def, key=right-admissible]{right admissible}
+subcategory of $\Cat{D}$ is a strictly full \term[key=triangulated-subcategory]{triangulated subcategory}
 satisfying the equivalent conditions of \RefStmt{Lemma}{lemma-right-adjoint}.
-A \emph{left admissible}
-subcategory of $\mathcal{D}$ is a strictly full triangulated subcategory
+A \term[def, key=left-admissible]{left admissible}
+subcategory of $\Cat{D}$ is a strictly full \term[key=triangulated-subcategory]{triangulated subcategory}
 satisfying the equivalent conditions of \RefStmt{Lemma}{lemma-left-adjoint}.
-A \emph{two-sided admissible} subcategory is one which is both
-right and left admissible.
+A \term[def, key=two-sided-admissible]{two-sided admissible} subcategory is one which is both
+right and \term[key=left-admissible]{left admissible}.
 \end{definition}
 
 \noindent
-Let $\mathcal{A}$ be a right admissible subcategory of the triangulated
-category $\mathcal{D}$. Then we observe that for $X \in \mathcal{D}$
-the distinguished triangle
+Let $\Cat{A}$ be a \term[key=right-admissible]{right admissible} subcategory of the triangulated
+category $\Cat{D}$. Then we observe that for $X \in \Cat{D}$
+the \term[key=distinguished-triangle]{distinguished triangle}
 \[
-A \to X \to B \to A[1]
+A \to X \to B \to A\Shift{1}
 \]
-with $A \in \mathcal{A}$ and $B \in \mathcal{A}^{\perp}$
-is canonical in the following sense: for any other distinguished triangle
-$A' \to X \to B' \to A'[1]$ with $A' \in \mathcal{A}$ and
-$B' \in \mathcal{A}^{\perp}$ there is an isomorphism
-$(\alpha, \id_X, \beta) : (A, X, B) \to (A', X, B')$
-of triangles. The following proposition summarizes what was said above.
+with $A \in \Cat{A}$ and $B \in \OrthRight{\Cat{A}}$
+is canonical in the following sense: for any other \term[key=distinguished-triangle]{distinguished triangle}
+$A' \to X \to B' \to A'\Shift{1}$ with $A' \in \Cat{A}$ and
+$B' \in \OrthRight{\Cat{A}}$ there is an isomorphism
+$(\alpha, \id_X, \beta) \colon (A, X, B) \to (A', X, B')$
+of \term[key=triangle]{triangles}. The following proposition summarizes what was said above.
 
 \begin{proposition}[\StacksTag{0H0P}]\label{proposition-summarize-admissible}
-Let $\mathcal{D}$ be a triangulated category. Let
-$\mathcal{A} \subset \mathcal{D}$ and $\mathcal{B} \subset \mathcal{D}$
+Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Let
+$\Cat{A} \subset \Cat{D}$ and $\Cat{B} \subset \Cat{D}$
 be subcategories. The following are equivalent
 \begin{enumerate}
-\item $\mathcal{A}$ is right admissible and $\mathcal{B} = \mathcal{A}^{\perp}$,
-\item $\mathcal{B}$ is left admissible and $\mathcal{A} = {}^{\perp}\mathcal{B}$,
-\item $\Hom(A, B) = 0$ for all $A \in \mathcal{A}$ and $B \in \mathcal{B}$
-and for every $X$ in $\mathcal{D}$ there exists a distinguished triangle
-$A \to X \to B \to A[1]$ in $\mathcal{D}$ with $A \in \mathcal{A}$ and
-$B \in \mathcal{B}$.
+\item $\Cat{A}$ is \term[key=right-admissible]{right admissible} and $\Cat{B} = \OrthRight{\Cat{A}}$,
+\item $\Cat{B}$ is \term[key=left-admissible]{left admissible} and $\Cat{A} = \OrthLeft{\Cat{B}}$,
+\item $\Hom(A, B) = 0$ for all $A \in \Cat{A}$ and $B \in \Cat{B}$
+and for every $X$ in $\Cat{D}$ there exists a \term[key=distinguished-triangle]{distinguished triangle}
+$A \to X \to B \to A\Shift{1}$ in $\Cat{D}$ with $A \in \Cat{A}$ and
+$B \in \Cat{B}$.
 \end{enumerate}
 If this is true, then
-$\mathcal{A} \to \mathcal{D}/\mathcal{B}$ and
-$\mathcal{B} \to \mathcal{D}/\mathcal{A}$ are equivalences
-of triangulated categories,
-the right adjoint to the inclusion functor $\mathcal{A} \to \mathcal{D}$
-is $\mathcal{D} \to \mathcal{D}/\mathcal{B} \to \mathcal{A}$, and
-the left adjoint to the inclusion functor $\mathcal{B} \to \mathcal{D}$
-is $\mathcal{D} \to \mathcal{D}/\mathcal{A} \to \mathcal{B}$.
+$\Cat{A} \to \Cat{D}/\Cat{B}$ and
+$\Cat{B} \to \Cat{D}/\Cat{A}$ are equivalences
+of \term[key=triangulated-category]{triangulated categories},
+the right adjoint to the inclusion functor $\Cat{A} \to \Cat{D}$
+is $\Cat{D} \to \Cat{D}/\Cat{B} \to \Cat{A}$, and
+the left adjoint to the inclusion functor $\Cat{B} \to \Cat{D}$
+is $\Cat{D} \to \Cat{D}/\Cat{A} \to \Cat{B}$.
 \end{proposition}
 
 \begin{proof}
 The equivalence between (1), (2), and (3) follows in a straightforward manner
 from \RefStmt{Lemma}{lemma-right-adjoint} and \RefStmt{Lemma}{lemma-left-adjoint} (small
-detail omitted). Denote $v : \mathcal{D} \to \mathcal{A}$ the right
-adjoint of the inclusion functor $i : \mathcal{A} \to \mathcal{D}$.
-It is immediate that $\Ker(v) = \mathcal{A}^{\perp} = \mathcal{B}$.
+detail omitted). Denote $v \colon \Cat{D} \to \Cat{A}$ the right
+adjoint of the inclusion functor $i \colon \Cat{A} \to \Cat{D}$.
+It is immediate that $\Ker(v) = \OrthRight{\Cat{A}} = \Cat{B}$.
 Thus $v$ factors over a functor
-$\overline{v} : \mathcal{D}/\mathcal{B} \to \mathcal{A}$
+$\overline{v} \colon \Cat{D}/\Cat{B} \to \Cat{A}$
 by the universal property of the quotient. Since
-$v \circ i = \id_{\mathcal{A}}$ by
-\StacksExtRef{07RB}{Categories, Lemma~(Tag~\texttt{07RB})}
+$v \CompOp i = \id_{\Cat{A}}$ by
+\StacksExtRef{07RB}{Categories, Lemma (Tag~\texttt{07RB})}
 we see that $\overline{v}$ is a left quasi-inverse to
-$\overline{i} : \mathcal{A} \to \mathcal{D}/\mathcal{B}$.
-We claim also the composition $\overline{i} \circ \overline{v}$
-is isomorphic to $\id_{\mathcal{D}/\mathcal{B}}$.
-Namely, suppose we have $X$ fitting into a distinguished triangle
-$A \to X \to B \to A[1]$ as in (3). Then $v(X) = A$ as was seen
+$\overline{i} \colon \Cat{A} \to \Cat{D}/\Cat{B}$.
+We claim also the composition $\overline{i} \CompOp \overline{v}$
+is isomorphic to $\id_{\Cat{D}/\Cat{B}}$.
+Namely, suppose we have $X$ fitting into a \term[key=distinguished-triangle]{distinguished triangle}
+$A \to X \to B \to A\Shift{1}$ as in (3). Then $v(X) = A$ as was seen
 in the proof of \RefStmt{Lemma}{lemma-right-adjoint}.
-Viewing $X$ as an object of $\mathcal{D}/\mathcal{B}$
+Viewing $X$ as an object of $\Cat{D}/\Cat{B}$
 we have $\overline{i}(\overline{v}(X)) = A$ and there
 is a functorial isomorphism $\overline{i}(\overline{v}(X)) = A \to X$
-in $\mathcal{D}/\mathcal{B}$. Thus we find that indeed
-$\overline{v} : \mathcal{D}/\mathcal{B} \to \mathcal{A}$
+in $\Cat{D}/\Cat{B}$. Thus we find that indeed
+$\overline{v} \colon \Cat{D}/\Cat{B} \to \Cat{A}$
 is an equivalence. To show that
-$\mathcal{B} \to \mathcal{D}/\mathcal{A}$ is an equivalence and
-the left adjoint to the inclusion functor $\mathcal{B} \to \mathcal{D}$
-is $\mathcal{D} \to \mathcal{D}/\mathcal{A} \to \mathcal{B}$
+$\Cat{B} \to \Cat{D}/\Cat{A}$ is an equivalence and
+the left adjoint to the inclusion functor $\Cat{B} \to \Cat{D}$
+is $\Cat{D} \to \Cat{D}/\Cat{A} \to \Cat{B}$
 is dual to what we just said.
 \end{proof}

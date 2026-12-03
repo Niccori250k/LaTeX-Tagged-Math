@@ -1,0 +1,232 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathpaper-terms}[2026/12/01 Semantic terminology and named-theorem hyperlinking]
+
+\ifdefined\directlua\else
+  \PackageError{mathpaper-terms}{LuaLaTeX is required}{%
+    The mathpaper-terms package uses Lua for O(1) term tracking and validation.}
+\fi
+
+\RequirePackage{xcolor}
+\providecolor{mpDefTerm}{HTML}{5A1420}
+\providecolor{mpTermLink}{HTML}{204E96}
+
+\ExplSyntaxOn
+\tl_new:N \l__mp_terms_mode_tl
+\tl_set:Nn \l__mp_terms_mode_tl { norm }
+\tl_new:N \l__mp_terms_map_tl
+\bool_new:N \l__mp_terms_auto_hooks_bool
+
+\DeclareKeys[mathpaper-terms]
+  {
+    mode .choice:,
+    mode / norm .code:n = { \tl_set:Nn \l__mp_terms_mode_tl { norm } },
+    mode / all  .code:n = { \tl_set:Nn \l__mp_terms_mode_tl { all } },
+    mode / off  .code:n = { \tl_set:Nn \l__mp_terms_mode_tl { off } },
+    mode .initial:n = norm,
+    termmap    .tl_set:N   = \l__mp_terms_map_tl,
+    termmap    .initial:n  = {},
+    auto-hooks .bool_set:N = \l__mp_terms_auto_hooks_bool,
+    auto-hooks .initial:n  = true,
+  }
+\ProcessKeyOptions[mathpaper-terms]
+
+\directlua{
+  mp_terms = require('mathpaper-terms')
+  mp_terms.set_mode('\luaescapestring{\tl_to_str:V \l__mp_terms_mode_tl}')
+}
+\tl_if_blank:VF \l__mp_terms_map_tl
+  {
+    \directlua{
+      mp_terms.load_map('\luaescapestring{\tl_to_str:V \l__mp_terms_map_tl}')
+    }
+  }
+
+\bool_new:N \l__mp_term_def_bool
+\bool_new:N \l__mp_term_anchor_bool
+\tl_new:N \l__mp_term_key_tl
+\tl_new:N \l__mp_term_target_tl
+
+\keys_define:nn { mp / term }
+  {
+    def    .bool_set:N = \l__mp_term_def_bool,
+    def    .default:n  = true,
+    anchor .bool_set:N = \l__mp_term_anchor_bool,
+    anchor .default:n  = true,
+    key    .tl_set:N   = \l__mp_term_key_tl,
+  }
+
+\cs_new_protected:Npn \__mp_emit_termlink:nn #1 #2
+  {
+    \cs_if_exist:NTF \hyperlink
+      {
+        \group_begin:
+          \cs_if_exist:NT \hypersetup { \hypersetup{linkcolor=mpTermLink} }
+          \hyperlink{#1}{#2}
+        \group_end:
+      }
+      { #2 }
+  }
+
+\cs_new_protected:Npn \__mp_emit_termanchor:n #1
+  {
+    \cs_if_exist:NT \hypertarget
+      { \hypertarget{#1}{} }
+  }
+
+\cs_new_protected:Npn \__mp_handle_term:nnn #1 #2 #3
+  {
+    % #1 = kind ("def" | "thm"), #2 = options ("def, key=..."), #3 = visible text
+    \tl_if_blank:nTF {#2}
+      {
+        \tl_set:Ne \l__mp_term_target_tl
+          {
+            \directlua
+              {
+                mp_terms.decide_link(
+                  '#1',
+                  '',
+                  '\luaescapestring{\tl_to_str:n {#3}}'
+                )
+              }
+          }
+        \tl_if_empty:NTF \l__mp_term_target_tl
+          { #3 }
+          { \exp_args:NV \__mp_emit_termlink:nn \l__mp_term_target_tl {#3} }
+      }
+      {
+        \bool_set_false:N \l__mp_term_def_bool
+        \bool_set_true:N \l__mp_term_anchor_bool
+        \tl_clear:N \l__mp_term_key_tl
+        \keys_set:nn { mp / term } {#2}
+        \bool_if:NTF \l__mp_term_def_bool
+          {
+            \bool_if:NT \l__mp_term_anchor_bool
+              {
+                \tl_set:Ne \l__mp_term_target_tl
+                  {
+                    \directlua
+                      {
+                        mp_terms.register_def(
+                          '#1',
+                          '\luaescapestring{\tl_to_str:V \l__mp_term_key_tl}',
+                          '\luaescapestring{\tl_to_str:n {#3}}'
+                        )
+                      }
+                  }
+                \exp_args:NV \__mp_emit_termanchor:n \l__mp_term_target_tl
+              }
+            \tl_if_blank:nF {#3}
+              {
+                \str_if_eq:nnTF {#1} { def }
+                  {
+                    \str_if_eq:eeTF { \l__mp_terms_mode_tl } { off }
+                      { \emph{#3} }
+                      { {\color{mpDefTerm}\emph{#3}} }
+                  }
+                  { #3 }
+              }
+          }
+          {
+            \tl_set:Ne \l__mp_term_target_tl
+              {
+                \directlua
+                  {
+                    mp_terms.decide_link(
+                      '#1',
+                      '\luaescapestring{\tl_to_str:V \l__mp_term_key_tl}',
+                      '\luaescapestring{\tl_to_str:n {#3}}'
+                    )
+                  }
+              }
+            \tl_if_empty:NTF \l__mp_term_target_tl
+              { #3 }
+              { \exp_args:NV \__mp_emit_termlink:nn \l__mp_term_target_tl {#3} }
+          }
+      }
+  }
+
+\NewDocumentCommand{\term}{O{} m}{\__mp_handle_term:nnn{def}{#1}{#2}}
+\NewDocumentCommand{\thm}{O{} m}{\__mp_handle_term:nnn{thm}{#1}{#2}}
+
+\NewDocumentCommand{\TermNextSection}{}
+  {
+    \directlua{mp_terms.next_section()}
+  }
+\NewDocumentCommand{\TermNextScope}{}
+  {
+    \directlua{mp_terms.next_scope()}
+  }
+
+\NewDocumentCommand{\RegisterTermScopeEnv}{m}
+  {
+    \clist_map_inline:nn {#1}
+      {
+        \AddToHook{env/##1/before}{\TermNextScope}
+      }
+  }
+\NewDocumentCommand{\RegisterTermSectionCmd}{m}
+  {
+    \clist_map_inline:nn {#1}
+      {
+        \AddToHook{cmd/##1/before}{\TermNextSection}
+      }
+  }
+
+\NewDocumentCommand{\LoadTermMap}{m}
+  {
+    \directlua{
+      mp_terms.load_map('\luaescapestring{\tl_to_str:n {#1}}')
+    }
+  }
+
+\NewDocumentCommand{\SetTermClickable}{m m}
+  {
+    \exp_args:Ne \str_case:nnF { \str_lowercase:n {#2} }
+      {
+        { true }  { \directlua{mp_terms.set_clickable('\luaescapestring{\tl_to_str:n {#1}}', true)} }
+        { false } { \directlua{mp_terms.set_clickable('\luaescapestring{\tl_to_str:n {#1}}', false)} }
+      }
+      {
+        \PackageError{mathpaper-terms}
+          {Invalid~boolean~'#2'~in~\string\SetTermClickable}
+          {Expected~'true'~or~'false'.}
+      }
+  }
+
+\NewDocumentCommand{\SetTermLinksMode}{m}
+  {
+    \exp_args:Ne \str_case:nnF { \str_lowercase:n {#1} }
+      {
+        { norm } { \tl_set:Nn \l__mp_terms_mode_tl { norm } }
+        { all }  { \tl_set:Nn \l__mp_terms_mode_tl { all } }
+        { off }  { \tl_set:Nn \l__mp_terms_mode_tl { off } }
+      }
+      {
+        \PackageError{mathpaper-terms}
+          {Invalid~mode~'#1'~in~\string\SetTermLinksMode}
+          {Expected~'norm',~'all',~or~'off'.}
+      }
+    \directlua{mp_terms.set_mode('\luaescapestring{\tl_to_str:V \l__mp_terms_mode_tl}')}
+  }
+
+\bool_if:NT \l__mp_terms_auto_hooks_bool
+  {
+    \RegisterTermSectionCmd{chapter, section, subsection}
+    \RegisterTermScopeEnv{
+      theorem, lemma, proposition, corollary,
+      definition, remark, example, examples, proof, namedtheorem
+    }
+  }
+
+\AtEndDocument{\directlua{mp_terms.report_missing()}}
+\ExplSyntaxOff
+
+\def\mp@terms@pdfstr@opt[#1]#2{#2}
+\AddToHook{package/hyperref/after}{%
+  \pdfstringdefDisableCommands{%
+    \def\term{\@ifnextchar[{\mp@terms@pdfstr@opt}{\@firstofone}}%
+    \def\thm{\@ifnextchar[{\mp@terms@pdfstr@opt}{\@firstofone}}%
+  }%
+}
+
+\endinput

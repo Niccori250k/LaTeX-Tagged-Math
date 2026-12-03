@@ -1,0 +1,503 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathpaper}[2026/12/01 Base package for semantically tagged mathematical papers]
+
+% ============================================================================
+% 1. Package Options
+% ============================================================================
+\ExplSyntaxOn
+\bool_new:N \l__mp_sans_text_bool
+\bool_new:N \l__mp_sans_math_bool
+\tl_new:N   \l__mp_fontpath_tl
+\tl_new:N   \l__mp_sfrac_scale_tl
+\tl_new:N   \l__mp_notation_tl
+\tl_set:Nn  \l__mp_notation_tl { original }
+\tl_new:N   \l__mp_termlinks_mode_tl
+\tl_set:Nn  \l__mp_termlinks_mode_tl { norm }
+\tl_new:N   \l__mp_termmap_tl
+\bool_new:N \l__mp_alggeom_bool
+\bool_new:N \l__mp_diagrams_bool
+\bool_new:N \l__mp_hyperref_bool
+\bool_new:N \l__mp_patches_bool
+\bool_new:N \l__mp_typearea_bool
+\tl_new:N   \l__mp_div_tl
+\bool_new:N \l__mp_biblatex_bool
+\bool_new:N \l__mp_biblang_bool
+\bool_new:N \l__mp_index_bool
+\tl_new:N   \l__mp_theorems_tl
+\tl_set:Nn  \l__mp_theorems_tl { none }
+
+\DeclareKeys[mathpaper]
+  {
+    text .choice:,
+    text / serif      .code:n = { \bool_set_false:N \l__mp_sans_text_bool },
+    text / sans       .code:n = { \bool_set_true:N  \l__mp_sans_text_bool },
+    text / sans-serif .code:n = { \bool_set_true:N  \l__mp_sans_text_bool },
+    text .initial:n = serif,
+
+    math .choice:,
+    math / serif      .code:n = { \bool_set_false:N \l__mp_sans_math_bool },
+    math / sans       .code:n = { \bool_set_true:N  \l__mp_sans_math_bool },
+    math / sans-serif .code:n = { \bool_set_true:N  \l__mp_sans_math_bool },
+    math .initial:n = serif,
+
+    fontpath    .tl_set:N   = \l__mp_fontpath_tl,
+    fontpath    .initial:n  = fonts/,
+    sfrac-scale .tl_set:N   = \l__mp_sfrac_scale_tl,
+    sfrac-scale .initial:n  = 0.80,
+
+    notation .choice:,
+    notation / original .code:n = { \tl_set:Nn \l__mp_notation_tl { original } },
+    notation / modern   .code:n = { \tl_set:Nn \l__mp_notation_tl { modern } },
+    notation .initial:n = original,
+
+    termlinks .choice:,
+    termlinks / norm .code:n = { \tl_set:Nn \l__mp_termlinks_mode_tl { norm } },
+    termlinks / all  .code:n = { \tl_set:Nn \l__mp_termlinks_mode_tl { all } },
+    termlinks / off  .code:n = { \tl_set:Nn \l__mp_termlinks_mode_tl { off } },
+    termlinks .initial:n = norm,
+    termmap   .tl_set:N   = \l__mp_termmap_tl,
+    termmap   .initial:n  = {},
+
+    alggeom  .bool_set:N = \l__mp_alggeom_bool,
+    alggeom  .initial:n  = false,
+    diagrams .bool_set:N = \l__mp_diagrams_bool,
+    diagrams .initial:n  = true,
+    hyperref .bool_set:N = \l__mp_hyperref_bool,
+    hyperref .initial:n  = true,
+    patches  .bool_set:N = \l__mp_patches_bool,
+    patches  .initial:n  = true,
+
+    typearea .bool_set:N = \l__mp_typearea_bool,
+    typearea .initial:n  = false,
+    div      .tl_set:N   = \l__mp_div_tl,
+    div      .initial:n  = 10,
+
+    biblatex .bool_set:N = \l__mp_biblatex_bool,
+    biblatex .initial:n  = false,
+    biblang  .bool_set:N = \l__mp_biblang_bool,
+    biblang  .initial:n  = true,
+    index    .bool_set:N = \l__mp_index_bool,
+    index    .initial:n  = false,
+
+    theorems .choice:,
+    theorems / none       .code:n = { \tl_set:Nn \l__mp_theorems_tl { none } },
+    theorems / plain      .code:n = { \tl_set:Nn \l__mp_theorems_tl { plain } },
+    theorems / section    .code:n = { \tl_set:Nn \l__mp_theorems_tl { section } },
+    theorems / chapter    .code:n = { \tl_set:Nn \l__mp_theorems_tl { chapter } },
+    theorems / unnumbered .code:n = { \tl_set:Nn \l__mp_theorems_tl { unnumbered } },
+    theorems .initial:n = none,
+  }
+\ProcessKeyOptions[mathpaper]
+
+\NewDocumentCommand{\mpIfSansText}{+m}{\bool_if:NT \l__mp_sans_text_bool {#1}}
+\NewDocumentCommand{\mpIfSansMath}{+m}{\bool_if:NT \l__mp_sans_math_bool {#1}}
+\cs_new_protected:Npn \__mp_if_typearea:n #1 { \bool_if:NT \l__mp_typearea_bool {#1} }
+\cs_new_protected:Npn \__mp_if_index:n    #1 { \bool_if:NT \l__mp_index_bool    {#1} }
+\cs_new_protected:Npn \__mp_if_biblatex:n #1 { \bool_if:NT \l__mp_biblatex_bool {#1} }
+\cs_new_protected:Npn \__mp_if_diagrams:n #1 { \bool_if:NT \l__mp_diagrams_bool {#1} }
+\cs_new_protected:Npn \__mp_if_hyperref:n #1 { \bool_if:NT \l__mp_hyperref_bool {#1} }
+\cs_new_protected:Npn \__mp_if_alggeom:n  #1 { \bool_if:NT \l__mp_alggeom_bool  {#1} }
+\cs_new_protected:Npn \__mp_if_patches:n  #1 { \bool_if:NT \l__mp_patches_bool  {#1} }
+\ExplSyntaxOff
+
+% ============================================================================
+% 2. Math Packages & Font Setup
+% ============================================================================
+\RequirePackage{mathtools}
+\RequirePackage{amsthm}
+\RequirePackage[newcmbb]{fontsetup}
+\ExplSyntaxOn
+\exp_args:Ne \PassOptionsToPackage { scale = \l__mp_sfrac_scale_tl } { luaskewfrac }
+\ExplSyntaxOff
+\RequirePackage{luaskewfrac}
+\RequirePackage{xcolor}
+
+\mpIfSansText{%
+  \renewcommand{\familydefault}{\sfdefault}%
+}
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \__mp_setmathfont_with_path:nn #1 #2
+  {
+    \use:e
+      {
+        \exp_not:N \setmathfont
+          [ Path = { \exp_not:V \l__mp_fontpath_tl }, \exp_not:n {#1} ]
+          { \exp_not:n {#2} }
+      }
+  }
+
+\cs_new_protected:Npn \__mp_setup_sans_math:
+  {
+    \exp_args:Ne \file_if_exist:nTF { \l__mp_fontpath_tl NewCMSansMath-Regular.otf }
+      {
+        \__mp_setmathfont_with_path:nn { StylisticSet=3, CharacterVariant=2 } { NewCMSansMath-Regular.otf }
+        \__mp_setmathfont_with_path:nn { range={\mathscr,\mathbfscr} } { NewCMSansMath-Regular.otf }
+        \expanded
+          {
+            \unexpanded{\RenewDocumentCommand\mathchancery{m}}{\noexpand\mathscr{\fam\the\allocationnumber\relax##1}}
+            \unexpanded{\RenewDocumentCommand\mathbfchancery{m}}{\noexpand\mathbfscr{\fam\the\allocationnumber\relax##1}}
+          }
+        \__mp_setmathfont_with_path:nn { range={\mathscr,\mathbfscr}, StylisticSet=1, CharacterVariant=2 } { NewCMSansMath-Regular.otf }
+      }
+      {
+        \setmathfont[StylisticSet=3, CharacterVariant=2]{NewCMSansMath-Regular.otf}
+        \setmathfont[range={\mathscr,\mathbfscr}]{NewCMSansMath-Regular.otf}
+        \expanded
+          {
+            \unexpanded{\RenewDocumentCommand\mathchancery{m}}{\noexpand\mathscr{\fam\the\allocationnumber\relax##1}}
+            \unexpanded{\RenewDocumentCommand\mathbfchancery{m}}{\noexpand\mathbfscr{\fam\the\allocationnumber\relax##1}}
+          }
+        \setmathfont[range={\mathscr,\mathbfscr}, StylisticSet=1, CharacterVariant=2]{NewCMSansMath-Regular.otf}
+      }
+    \setmathfontface\mathrm[
+      SizeFeatures={
+        {Size=-8, Font=NewCMSans08-Book.otf},
+        {Size=8,  Font=NewCMSans08-Book.otf},
+        {Size=8-, Font=NewCMSans10-Book.otf}
+      }
+    ]{NewCMSans08-Book.otf}
+    \setmathfontface\mathrm[version=bold]{NewCMSans10-Bold.otf}
+    \setmathfontface\mathit[
+      SizeFeatures={
+        {Size=-8, Font=NewCMSans08-BookOblique.otf},
+        {Size=8,  Font=NewCMSans08-BookOblique.otf},
+        {Size=8-, Font=NewCMSans10-BookOblique.otf}
+      }
+    ]{NewCMSans10-BookOblique.otf}
+    \setmathfontface\mathbf{NewCMSans10-Bold.otf}
+  }
+
+\cs_new_protected:Npn \__mp_setup_serif_local_math:
+  {
+    \__mp_setmathfont_with_path:nn { StylisticSet=3, CharacterVariant=2 } { NewCMMath-Book.otf }
+    \exp_args:Ne \file_if_exist:nT { \l__mp_fontpath_tl NewCMMath-Bold.otf }
+      {
+        \__mp_setmathfont_with_path:nn { version=bold, StylisticSet=3, CharacterVariant=2 } { NewCMMath-Bold.otf }
+      }
+    \__mp_setmathfont_with_path:nn { range={\mathscr,\mathbfscr}, StylisticSet=6 } { NewCMMath-Book.otf }
+    \expanded
+      {
+        \unexpanded{\RenewDocumentCommand\mathchancery{m}}{\noexpand\mathscr{\fam\the\allocationnumber\relax##1}}
+        \unexpanded{\RenewDocumentCommand\mathbfchancery{m}}{\noexpand\mathbfscr{\fam\the\allocationnumber\relax##1}}
+      }
+    \__mp_setmathfont_with_path:nn { range={\mathscr,\mathbfscr}, StylisticSet=1, CharacterVariant=2 } { NewCMMath-Book.otf }
+  }
+
+\bool_if:NTF \l__mp_sans_math_bool
+  { \__mp_setup_sans_math: }
+  {
+    \exp_args:Ne \file_if_exist:nT { \l__mp_fontpath_tl NewCMMath-Book.otf }
+      { \__mp_setup_serif_local_math: }
+  }
+\ExplSyntaxOff
+
+% ============================================================================
+% 3. Layout, Microtypography & Optional Bibliography / Index
+% ============================================================================
+\ExplSyntaxOn
+\bool_if:NT \l__mp_typearea_bool
+  {
+    \exp_args:Ne \PassOptionsToPackage { DIV = \l__mp_div_tl } { typearea }
+  }
+\ExplSyntaxOff
+\csname __mp_if_typearea:n\endcsname{\RequirePackage{typearea}}
+\RequirePackage{microtype}
+\emergencystretch=1.5em
+\RequirePackage{enumitem}
+
+\csname __mp_if_index:n\endcsname{\RequirePackage{imakeidx}}
+\csname __mp_if_biblatex:n\endcsname{\RequirePackage[backend=biber, maxbibnames=99]{biblatex}}
+
+% ============================================================================
+% 4. Tag-Safe Semantic Text Helpers
+% ============================================================================
+\NewCommandCopy{\personname}{\textsc}
+
+\ExplSyntaxOn
+\box_new:N \l__mp_ul_box
+\cs_new_protected:Npn \mp_text_underline:n #1
+  {
+    \mode_leave_vertical:
+    \hbox_set:Nn \l__mp_ul_box
+      {
+        \cs_if_exist:NT \SuspendTagging { \SuspendTagging { mp-ul } }
+        #1
+        \cs_if_exist:NT \ResumeTagging { \ResumeTagging { mp-ul } }
+      }
+    \rlap
+      {
+        \rule
+          [ -\dim_eval:n { \box_dp:N \l__mp_ul_box + 1.2pt } ]
+          { \box_wd:N \l__mp_ul_box }
+          { 0.4pt }
+      }
+    \hbox { #1 }
+  }
+\NewDocumentCommand{\textunderline}{m}{\mp_text_underline:n{#1}}
+
+\cs_new_protected:Npn \mp_lang_span:nn #1 #2
+  {
+    \cs_if_exist:NTF \tag_if_active:T
+      {
+        \tag_if_active:TF
+          {
+            \mode_leave_vertical:
+            \UseTaggingSocket{inline/begin}{tag=\UseStructureName{span},lang=#1}
+            #2
+            \UseTaggingSocket{inline/end}
+          }
+          {#2}
+      }
+      {#2}
+  }
+\NewDocumentCommand{\langspan}{m m}{\mp_lang_span:nn{#1}{#2}}
+
+\tl_new:N \l__mp_actualtext_tl
+\cs_new_protected:Npn \mp_actualtext_span:nn #1 #2
+  {
+    \cs_if_exist:NTF \tag_if_active:T
+      {
+        \tag_if_active:TF
+          {
+            \mode_leave_vertical:
+            \pdf_purify:nN {#1} \l__mp_actualtext_tl
+            \exp_args:Nne \UseTaggingSocket { inline/begin }
+              {
+                tag=\exp_not:N\UseStructureName{span},
+                actualtext={\exp_not:V \l__mp_actualtext_tl}
+              }
+            #2
+            \UseTaggingSocket { inline/end }
+          }
+          {#2}
+      }
+      {#2}
+  }
+\NewDocumentCommand{\ActualTextSpan}{m m}{\mp_actualtext_span:nn{#1}{#2}}
+
+% Biblatex language span integration (runs whenever biblatex is loaded).
+\prop_new:N \g__mp_bib_lang_prop
+\prop_gset_from_keyval:Nn \g__mp_bib_lang_prop
+  {
+    english    = en,
+    german     = de,
+    ngerman    = de,
+    french     = fr,
+    italian    = it,
+    romanian   = ro,
+    spanish    = es,
+    portuguese = pt,
+    russian    = ru,
+    japanese   = ja,
+    chinese    = zh,
+    polish     = pl,
+    dutch      = nl,
+    latin      = la,
+    hungarian  = hu,
+    czech      = cs,
+    swedish    = sv,
+    danish     = da,
+    norwegian  = no,
+  }
+\tl_new:N \l__mp_bib_lang_key_tl
+\tl_new:N \l__mp_bib_bcp_tl
+\NewDocumentCommand{\RegisterBibLang}{m m}
+  {
+    \tl_set:Ne \l__mp_bib_lang_key_tl { \str_lowercase:n {#1} }
+    \exp_args:NNV \prop_gput:Nnn \g__mp_bib_lang_prop \l__mp_bib_lang_key_tl {#2}
+  }
+
+\cs_new_protected:Npn \mp_bib_lang_wrap:n #1
+  {
+    \tl_set:Ne \l__mp_bib_lang_key_tl { \str_lowercase:n { \thefield{langid} } }
+    \prop_get:NVNTF \g__mp_bib_lang_prop \l__mp_bib_lang_key_tl \l__mp_bib_bcp_tl
+      { \exp_args:NV \mp_lang_span:nn \l__mp_bib_bcp_tl {#1} }
+      { #1 }
+  }
+\NewDocumentCommand{\mpBibLang}{m}{\mp_bib_lang_wrap:n{#1}}
+
+\AddToHook{package/biblatex/after}
+  {
+    \appto{\bibsetup}{\sloppy}
+    \bool_if:NT \l__mp_biblang_bool
+      {
+        \DeclareFieldFormat{title}{\mpBibLang{\mkbibemph{#1}}}
+        \DeclareFieldFormat[article,inbook,incollection,inproceedings,patent,thesis,unpublished]{title}{\mpBibLang{\mkbibquote{#1\isdot}}}
+        \DeclareFieldFormat{booktitle}{\mpBibLang{\mkbibemph{#1}}}
+        \DeclareFieldFormat{maintitle}{\mpBibLang{\mkbibemph{#1}}}
+        \DeclareFieldFormat{note}{\mpBibLang{#1\isdot}}
+      }
+  }
+\ExplSyntaxOff
+
+% ============================================================================
+% 5. Commutative Diagrams (TikZ)
+% ============================================================================
+\csname __mp_if_diagrams:n\endcsname{%
+  \RequirePackage{tikz}%
+  \usetikzlibrary{arrows.meta, decorations.markings, positioning, calc}%
+  \RequirePackage{tikzalignon}%
+  \tikzset{
+    mathdiagram/.style={
+      baseline=(current bounding box.center),
+      >={Straight Barb[length=3pt, width=4.5pt]},
+      every node/.style={inner xsep=1ex, inner ysep=0.85ex},
+      hook/.style={{Hooks[right, length=2.4pt, width=4.8pt]}->},
+      hook'/.style={{Hooks[left, length=2.4pt, width=4.8pt]}->},
+      onto/.style={->>},
+      equal/.style={-, double, double distance=1.8pt}
+    }
+  }%
+  % Text-mode centered display wrapper for commutative diagrams (and side-by-side pairs).
+  % Keeps <Figure> out of <Formula>; optional [#1] sets a right-aligned tag.
+  \NewDocumentEnvironment{diagramdisplay}{o}
+    {%
+      \begin{center}
+      \IfValueT{#1}{\leavevmode\hskip 0pt plus 1fill\relax}%
+      \ignorespaces
+    }%
+    {%
+      \unskip
+      \IfValueT{#1}{\hskip 0pt plus 1fill\relax\llap{(#1)}}%
+      \end{center}
+    }%
+}
+
+% ============================================================================
+% 6. Hyperlinks & PDF Destinations
+% ============================================================================
+\csname __mp_if_hyperref:n\endcsname{%
+  \RequirePackage[
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=green!50!black,
+    urlcolor=blue!70!black,
+    bookmarksnumbered=true,
+    psdextra
+  ]{hyperref}%
+}
+
+\newcounter{mpeqid}
+\AddToHook{package/hyperref/after}{%
+  \pdfstringdefDisableCommands{%
+    \def\textsc#1{#1}%
+    \def\personname#1{#1}%
+  }%
+  \AddToHook{env/equation/before}{\stepcounter{mpeqid}}%
+  \providecommand*{\theHequation}{}%
+  \renewcommand*{\theHequation}{\arabic{mpeqid}}%
+}
+
+% ============================================================================
+% 7. Submodules (Terms, Core Math, Optional Algebraic/Analytic Geometry)
+% ============================================================================
+\ExplSyntaxOn
+\tl_if_blank:VTF \l__mp_termmap_tl
+  {
+    \exp_args:Ne \PassOptionsToPackage
+      { mode = \l__mp_termlinks_mode_tl }
+      { mathpaper-terms }
+  }
+  {
+    \exp_args:Ne \PassOptionsToPackage
+      {
+        mode    = \l__mp_termlinks_mode_tl,
+        termmap = {\exp_not:V \l__mp_termmap_tl}
+      }
+      { mathpaper-terms }
+  }
+\exp_args:Ne \PassOptionsToPackage
+  { notation = \l__mp_notation_tl }
+  { mathpaper-math }
+\ExplSyntaxOff
+
+\RequirePackage{mathpaper-terms}
+\RequirePackage{mathpaper-math}
+\csname __mp_if_alggeom:n\endcsname{\RequirePackage{mathpaper-alggeom}}
+
+% ============================================================================
+% 8. Optional Theorem Environments
+% ============================================================================
+\ExplSyntaxOn
+\tl_new:N \l__mp_named_thm_title_tl
+\tl_new:N \l__mp_theorems_resolved_tl
+
+\str_if_eq:VnF \l__mp_theorems_tl { none }
+  {
+    \tl_set_eq:NN \l__mp_theorems_resolved_tl \l__mp_theorems_tl
+    \str_if_eq:VnT \l__mp_theorems_resolved_tl { chapter }
+      {
+        \cs_if_exist:cF { c@chapter }
+          {
+            \PackageWarningNoLine{mathpaper}
+              { theorems=chapter~requested~but~no~chapter~counter~exists;~falling~back~to~section }
+            \tl_set:Nn \l__mp_theorems_resolved_tl { section }
+          }
+      }
+
+    \theoremstyle{plain}
+    \str_case:Vn \l__mp_theorems_resolved_tl
+      {
+        { plain }
+          {
+            \newtheorem{theorem}{Theorem}
+            \newtheorem{lemma}[theorem]{Lemma}
+            \newtheorem{proposition}[theorem]{Proposition}
+            \newtheorem{corollary}[theorem]{Corollary}
+          }
+        { section }
+          {
+            \newtheorem{theorem}{Theorem}[section]
+            \newtheorem{lemma}[theorem]{Lemma}
+            \newtheorem{proposition}[theorem]{Proposition}
+            \newtheorem{corollary}[theorem]{Corollary}
+          }
+        { chapter }
+          {
+            \newtheorem{theorem}{Theorem}[chapter]
+            \newtheorem{lemma}[theorem]{Lemma}
+            \newtheorem{proposition}[theorem]{Proposition}
+            \newtheorem{corollary}[theorem]{Corollary}
+          }
+        { unnumbered }
+          {
+            \newtheorem*{theorem}{Theorem}
+            \newtheorem*{lemma}{Lemma}
+            \newtheorem*{proposition}{Proposition}
+            \newtheorem*{corollary}{Corollary}
+          }
+      }
+
+    \theoremstyle{definition}
+    \str_if_eq:VnTF \l__mp_theorems_resolved_tl { unnumbered }
+      {
+        \newtheorem*{definition}{Definition}
+        \newtheorem*{remark}{Remark}
+        \newtheorem*{example}{Example}
+        \newtheorem*{examples}{Examples}
+      }
+      {
+        \newtheorem{definition}[theorem]{Definition}
+        \newtheorem{remark}[theorem]{Remark}
+        \newtheorem{example}[theorem]{Example}
+        \newtheorem{examples}[theorem]{Examples}
+      }
+
+    \theoremstyle{plain}
+    \newtheorem*{mpinnernamedthm}{\l__mp_named_thm_title_tl}
+    \NewDocumentEnvironment{namedtheorem}{m}
+      {
+        \tl_set:Nn \l__mp_named_thm_title_tl {#1}
+        \begin{mpinnernamedthm}
+      }
+      { \end{mpinnernamedthm} }
+  }
+\ExplSyntaxOff
+
+% ============================================================================
+% 9. Upstream Patches
+% ============================================================================
+\csname __mp_if_patches:n\endcsname{\RequirePackage{mathpaper-patches}}
+
+\endinput

@@ -1,0 +1,299 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathpaper-math}[2026/12/01 Semantic mathematical macros with MathML intent tagging]
+
+\RequirePackage{mathtools}
+
+% ============================================================================
+% 1. Package Options & Public Primitives
+% ============================================================================
+\ExplSyntaxOn
+\bool_new:N \l__mp_modern_notation_bool
+\DeclareKeys[mathpaper-math]
+  {
+    notation .choice:,
+    notation / original .code:n = { \bool_set_false:N \l__mp_modern_notation_bool },
+    notation / modern   .code:n = { \bool_set_true:N  \l__mp_modern_notation_bool },
+    notation .initial:n = original,
+  }
+\ProcessKeyOptions[mathpaper-math]
+
+\prg_new_conditional:Npnn \mp_if_modern_notation: { T, F, TF }
+  {
+    \bool_if:NTF \l__mp_modern_notation_bool
+      { \prg_return_true: }
+      { \prg_return_false: }
+  }
+\NewDocumentCommand{\mpIfModernNotationTF}{+m +m}
+  {
+    \bool_if:NTF \l__mp_modern_notation_bool {#1} {#2}
+  }
+
+% Direct intent: use when #2 is a single simple_noad without sub/sup (ord, op, bin, rel)
+% or a multi-noad expression (produces <mrow intent="...">). Preserves TeX math class.
+\cs_new_protected:Npn \mp_mml_intent:nn #1 #2
+  {
+    \cs_if_exist:NTF \luamml_attribute:een
+      { \mode_if_math:TF { \luamml_attribute:een { intent } {#1} {#2} } {#2} }
+      {#2}
+  }
+
+% Grouped intent: appends \__luamml_flatten_current_mlist: so finish_flattened_mathgroup()
+% keeps a sub_mlist wrapper around accent_t (\widetilde/\widehat/\overline), fraction_t (\frac),
+% radical_t (\Uoverdelimiter), and scripted simple_noads, while luamml.mathflatten strips it cleanly.
+\cs_new_protected:Npn \mp_mml_intent_group:nn #1 #2
+  {
+    \cs_if_exist:NTF \luamml_attribute:een
+      { \mode_if_math:TF { \luamml_attribute:een { intent } {#1} { #2 \__luamml_flatten_current_mlist: } } {#2} }
+      {#2}
+  }
+
+% Argument marker: appends \__luamml_flatten_current_mlist: so arg="#1" attaches cleanly to
+% any argument type (including accent_t) without colliding with outer intent.
+\cs_new_protected:Npn \mp_mml_arg:nn #1 #2
+  {
+    \cs_if_exist:NTF \luamml_attribute:een
+      { \mode_if_math:TF { \luamml_attribute:een { arg } {#1} { #2 \__luamml_flatten_current_mlist: } } {#2} }
+      {#2}
+  }
+
+% Extensible Unicode math operators with luamml + tagpdf tagging support.
+\cs_new_protected:Npn \mp_long_extensible:nnnn #1 #2 #3 #4
+  {
+    \cs_if_exist:NTF \luamml_annotate:en
+      {
+        \bool_lazy_and:nnTF
+          { \tag_if_active_p: }
+          { \int_if_odd_p:n { \int_div_truncate:nn { \l__luamml_flag_int } { 8 } } }
+          {
+            \tag_mc_end_push:
+            \tag_struct_begin:n { tag = mo/mathml, stash }
+            \tag_mc_begin:n { tag = Span, actualtext = #3 }
+            \luamml_annotate:en
+              {
+                nucleus = true,
+                core = { [0] = 'mo', intent = '#4', '\c_backslash_str u{#2}' },
+                structnum = \tag_get:n { struct_num }
+              }
+              { \mathrel { \Uhextensible ~ width ~ #1 ~ 0 ~ "#2 } }
+            \tag_mc_end:
+            \tag_struct_end:
+            \tag_mc_begin_pop:n {}
+          }
+          {
+            \luamml_annotate:en
+              {
+                nucleus = true,
+                core = { [0] = 'mo', intent = '#4', '\c_backslash_str u{#2}' }
+              }
+              { \mathrel { \Uhextensible ~ width ~ #1 ~ 0 ~ "#2 } }
+          }
+      }
+      { \mathrel { \Uhextensible ~ width ~ #1 ~ 0 ~ "#2 } }
+  }
+
+\NewDocumentCommand{\MmlIntent}{m m}{\mp_mml_intent:nn{#1}{#2}}
+\NewDocumentCommand{\MmlIntentGroup}{m m}{\mp_mml_intent_group:nn{#1}{#2}}
+\NewDocumentCommand{\MmlArg}{m m}{\mp_mml_arg:nn{#1}{#2}}
+\NewDocumentCommand{\MmlLongExtensible}{m m m m}{\mp_long_extensible:nnnn{#1}{#2}{#3}{#4}}
+
+\cs_set_eq:NN \mp@intent      \mp_mml_intent:nn
+\cs_set_eq:NN \mp@intentgroup \mp_mml_intent_group:nn
+\cs_set_eq:NN \mp@arg         \mp_mml_arg:nn
+\cs_set_eq:NN \mp@ifblank     \tl_if_blank:nTF
+\cs_set_eq:NN \mp@ifeq        \tl_if_eq:nnTF
+\ExplSyntaxOff
+
+\DeclarePairedDelimiter{\mp@braces}{\{}{\}}
+\DeclarePairedDelimiter{\mp@brackets}{[}{]}
+\DeclarePairedDelimiter{\mp@verts}{\lvert}{\rvert}
+
+% ============================================================================
+% 2. Sets, Numbers & Standard Spaces
+% ============================================================================
+\NewDocumentCommand{\Set}{s o m}{%                      % Roster / enumerated set {a_1, ..., a_n}
+  \mp@intent{set($x)}{%
+    \IfBooleanTF{#1}%
+      {\mp@braces*{\mp@arg{x}{#3}}}%
+      {\IfNoValueTF{#2}{\mp@braces{\mp@arg{x}{#3}}}{\mp@braces[#2]{\mp@arg{x}{#3}}}}%
+  }%
+}
+\NewDocumentCommand{\SetBuilder}{s o m m}{%             % Set-builder / comprehension {a : P(a)}
+  \mp@intent{set(such-that:infix($x,$p))}{%
+    \IfBooleanTF{#1}%
+      {\mp@braces*{\mp@arg{x}{#3} : \mp@arg{p}{#4}}}%
+      {\IfNoValueTF{#2}{\mp@braces{\mp@arg{x}{#3} : \mp@arg{p}{#4}}}{\mp@braces[#2]{\mp@arg{x}{#3} : \mp@arg{p}{#4}}}}%
+  }%
+}
+\newcommand{\Natural}{\mp@intent{natural-numbers}{\symbb{N}}}        % Natural numbers
+\newcommand{\Integer}{\mp@intent{integers}{\symbb{Z}}}               % Integers
+\newcommand{\Rational}{\mp@intent{rational-numbers}{\symbb{Q}}}      % Rational numbers
+\newcommand{\Real}{\mp@intent{real-numbers}{\symbb{R}}}              % Real numbers
+\newcommand{\Complex}{\mp@intent{complex-numbers}{\symbb{C}}}        % Complex numbers
+\newcommand{\Cstar}{%                                                % Complex numbers without zero
+  \mpIfModernNotationTF
+    {\mp@intentgroup{nonzero-complex-numbers}{\symbb{C}^{\times}}}%
+    {\mp@intentgroup{nonzero-complex-numbers}{\symbb{C}^{*}}}%
+}
+\newcommand{\Proj}{\mp@intent{projective-space}{\symbb{P}}}          % Projective space
+\newcommand{\Mat}{\mp@intent{matrices}{\operatorname{M}}}            % Set of matrices
+
+% ============================================================================
+% 3. Topology, Functions & Maps
+% ============================================================================
+\NewDocumentCommand{\Top}{s o m}{%                                   % Underlying topological space |X|
+  \mp@intent{underlying-space($x)}{%
+    \IfBooleanTF{#1}%
+      {\mp@verts*{\mp@arg{x}{#3}}}%
+      {\IfNoValueTF{#2}{\mp@verts{\mp@arg{x}{#3}}}{\mp@verts[#2]{\mp@arg{x}{#3}}}}%
+  }%
+}
+\NewDocumentCommand{\Abs}{s o m}{%                                   % Absolute value |f(p)|
+  \mp@intent{absolute-value($x)}{%
+    \IfBooleanTF{#1}%
+      {\mp@verts*{\mp@arg{x}{#3}}}%
+      {\IfNoValueTF{#2}{\mp@verts{\mp@arg{x}{#3}}}{\mp@verts[#2]{\mp@arg{x}{#3}}}}%
+  }%
+}
+\NewDocumentCommand{\rest}{O{} m}{%                                  % Restriction |_{U}
+  \mp@intentgroup{restricted-to($u)}{#1\rvert_{\mp@arg{u}{#2}}}%
+}
+\newcommand{\Bdry}{\mp@intent{boundary}{\partial}}                   % Topological boundary
+\newcommand{\Closure}[1]{\mp@intentgroup{topological-closure($x)}{\overline{\mp@arg{x}{#1}}}} % Topological closure
+\newcommand{\id}{\mp@intent{identity}{\operatorname{id}}}            % Identity map
+\newcommand{\supp}{\mp@intent{support}{\operatorname{supp}}}         % Support
+\newcommand{\ImOp}{\mp@intent{image}{\operatorname{Im}}}             % Image of a map
+
+% ============================================================================
+% 4. Algebra: Rings, Ideals, Modules & Operations
+% ============================================================================
+\newcommand{\MaxId}{\mp@intent{maximal-ideal}{\symfrak{m}}}          % Maximal ideal
+\newcommand{\Ideal}[1]{\symfrak{#1}}                                 % Ring ideals \mathfrak{a}, \mathfrak{p}, ...
+\newcommand{\Transporter}[2]{%                                       % Transporter ideal (Q : P)
+  \mp@intent{transporter-ideal($q,$p)}{(\mp@arg{q}{#1} : \mp@arg{p}{#2})}%
+}
+\NewDocumentCommand{\Polynom}{m m}{%                                 % Polynomial ring / sheaf R[x_1, ..., x_n]
+  \mp@intent{polynomial-ring($r,$v)}{\mp@arg{r}{#1}[\mp@arg{v}{#2}]}%
+}
+\NewDocumentCommand{\Adjoin}{s o m m}{%                              % Ring adjunction / localization R[a]
+  \mp@intent{ring-adjunction($r,$a)}{%
+    \mp@arg{r}{#3}%
+    \IfBooleanTF{#1}%
+      {\mp@brackets*{\mp@arg{a}{#4}}}%
+      {\IfNoValueTF{#2}{\mp@brackets{\mp@arg{a}{#4}}}{\mp@brackets[#2]{\mp@arg{a}{#4}}}}%
+  }%
+}
+\newcommand{\Quot}[2]{%                                              % Quotient object A / B
+  \mp@intent{modulo:infix($a,$b)}{\mp@arg{a}{#1} / \mp@arg{b}{#2}}%
+}
+\newcommand{\Over}[2]{%                                              % Relative / over-space object X / Y
+  \mp@intent{over:infix($x,$y)}{\mp@arg{x}{#1} / \mp@arg{y}{#2}}%
+}
+\NewDocumentCommand{\Tensor}{o}{%                                    % Tensor product \otimes or \otimes_R
+  \IfValueTF{#1}%
+    {\mathbin{\mp@intentgroup{tensor-product-over($r)}{\otimes_{\mp@arg{r}{#1}}}}}%
+    {\mathbin{\mp@intent{tensor-product}{\otimes}}}%
+}
+\newcommand{\FibreProd}[1]{%                                         % Fibre product \times_Y
+  \mathbin{\mp@intentgroup{fibre-product-over($y)}{\times_{\mp@arg{y}{#1}}}}%
+}
+\NewDocumentCommand{\Dual}{m}{%                                      % Dual vector space / module
+  \mpIfModernNotationTF
+    {\mp@intentgroup{dual($x)}{{\mp@arg{x}{#1}}^{\vee}}}%
+    {\mp@intentgroup{dual($x)}{{\mp@arg{x}{#1}}^{*}}}%
+}
+\newcommand{\Hom}{\mp@intent{homomorphisms}{\operatorname{Hom}}}             % Hom sets
+\newcommand{\End}{\mp@intent{endomorphisms}{\operatorname{End}}}             % Endomorphism ring
+\newcommand{\Aut}{\mp@intent{automorphisms}{\operatorname{Aut}}}             % Automorphism group
+\newcommand{\Der}{\mp@intent{derivations}{\operatorname{Der}}}               % Derivation
+\newcommand{\Ker}{\mp@intent{kernel}{\operatorname{Ker}}}                    % Kernel
+\newcommand{\Coker}{\mp@intent{cokernel}{\operatorname{Coker}}}              % Cokernel
+\newcommand{\Ann}{\mp@intent{annihilator}{\operatorname{Ann}}}               % Annihilator
+\newcommand{\Ass}{\mp@intent{associated-primes}{\operatorname{Ass}}}         % Associated primes
+\newcommand{\rad}{\mp@intent{radical}{\operatorname{rad}}}                   % Radical
+\newcommand{\Tor}{\mp@intent{tor-functor}{\operatorname{Tor}}}               % Torsion functor
+\newcommand{\Spec}{\mp@intent{spectrum}{\operatorname{Spec}}}                % Spectrum of a ring
+\newcommand{\trdeg}{\mp@intent{transcendence-degree}{\operatorname{trdeg}}}  % Transcendence degree
+
+% ============================================================================
+% 5. Differential Calculus & Linear / Geometric Invariants
+% ============================================================================
+\NewDocumentCommand{\Tang}{s o m}{%                  % Tangent space / bundle TX, T_p X
+  \IfValueTF{#2}%
+    {\mp@intent{tangent-space-at($p,$x)}{T_{\mp@arg{p}{#2}}\IfBooleanTF{#1}{(\mp@arg{x}{#3})}{\mp@arg{x}{#3}}}}%
+    {\mp@intent{tangent-space($x)}{T\IfBooleanTF{#1}{(\mp@arg{x}{#3})}{\mp@arg{x}{#3}}}}%
+}
+\NewDocumentCommand{\RelTang}{o m m}{%               % Relative tangent space T(X/Y) or T_p(X/Y)
+  \IfValueTF{#1}%
+    {\mp@intent{relative-tangent-space-at($p,$x,$y)}{T_{\mp@arg{p}{#1}}(\mp@arg{x}{#2} / \mp@arg{y}{#3})}}%
+    {\mp@intent{relative-tangent-space($x,$y)}{T(\mp@arg{x}{#2} / \mp@arg{y}{#3})}}%
+}
+\NewDocumentCommand{\Norm}{o m m}{%                  % Normal space N(X/Y) or N_p(X/Y)
+  \IfValueTF{#1}%
+    {\mp@intent{normal-space-at($p,$x,$y)}{N_{\mp@arg{p}{#1}}(\mp@arg{x}{#2} / \mp@arg{y}{#3})}}%
+    {\mp@intent{normal-space($x,$y)}{N(\mp@arg{x}{#2} / \mp@arg{y}{#3})}}%
+}
+\NewDocumentCommand{\pdiff}{o o m m}{%               % Partial derivative \frac{\partial f}{\partial x}
+  \IfValueTF{#1}%
+    {\mp@intentgroup{nth-partial-derivative($n,$f,$v)}{\frac{\partial^{\mp@arg{n}{#1}}\mp@arg{f}{#3}}{\partial \mp@arg{v}{#4}^{\IfValueTF{#2}{#2}{#1}}}}}%
+    {\mp@ifblank{#3}%
+      {\mp@intentgroup{partial-derivative-operator($v)}{\frac{\partial}{\partial \mp@arg{v}{#4}}}}%
+      {\mp@intentgroup{partial-derivative($f,$v)}{\frac{\partial \mp@arg{f}{#3}}{\partial \mp@arg{v}{#4}}}}}%
+}
+\newcommand{\codim}{\mp@intent{codimension}{\operatorname{codim}}} % Codimension
+\newcommand{\rank}{\mp@intent{rank}{\operatorname{rank}}}          % Rank
+\newcommand{\corank}{\mp@intent{corank}{\operatorname{corank}}}    % Corank
+
+% ============================================================================
+% 6. Relations & Extensible Arrows
+% ============================================================================
+\newcommand{\defeq}{\mathrel{\mp@intent{defined-as}{\coloneq}}}               % ≔ (U+2254)
+\newcommand{\eqdefcolon}{\mathrel{\mp@intent{defines}{\eqcolon}}}              % ≕ (U+2255)
+\newcommand{\isoto}{\mathrel{\mp@intent{isomorphism-to}{\similarrightarrow}}} % ⥲ (U+2972)
+\newcommand{\into}{\mathrel{\mp@intent{injective-map-to}{\hookrightarrow}}}   % ↪ (U+21AA)
+\newcommand{\onto}{\mathrel{\mp@intent{surjective-map-to}{\twoheadrightarrow}}} % ↠ (U+21A0)
+\newcommand{\doublearrow}{\mathrel{\mp@intent{parallel-maps-to}{\rightrightarrows}}} % ⇉ (U+21C9)
+
+\ExplSyntaxOn
+\NewDocumentCommand{\longinto}{}{\mp_long_extensible:nnnn{1.6em}{21AA}{↪}{injective-map-to}}
+\NewDocumentCommand{\longonto}{}{\mp_long_extensible:nnnn{1.6em}{21A0}{↠}{surjective-map-to}}
+\NewDocumentCommand{\longisoto}{O{1.6em}}{\mp_long_extensible:nnnn{#1}{2972}{⥲}{isomorphism-to}}
+\NewDocumentCommand{\longisofrom}{O{1.6em}}{\mp_long_extensible:nnnn{#1}{2B49}{⭉}{isomorphism-from}}
+\ExplSyntaxOff
+
+\NewDocumentCommand{\overto}{O{2em} m}{%
+  \mp@ifeq{#2}{\sim}%
+    {\longisoto[#1]}%
+    {\mathrel{\mp@intentgroup{maps-via($f)}{\Uoverdelimiter width #1 0 "2192 {\mp@arg{f}{#2}}}}}%
+}
+\NewDocumentCommand{\overfrom}{O{2em} m}{%
+  \mp@ifeq{#2}{\sim}%
+    {\longisofrom[#1]}%
+    {\mathrel{\mp@intentgroup{maps-from-via($f)}{\Uoverdelimiter width #1 0 "2190 {\mp@arg{f}{#2}}}}}%
+}
+\NewDocumentCommand{\overinto}{O{2em} m}{%
+  \mathrel{\mp@intentgroup{embeds-via($f)}{\Uoverdelimiter width #1 0 "21AA {\mp@arg{f}{#2}}}}%
+}
+
+% ============================================================================
+% 7. PDF Bookmark String Fallbacks
+% ============================================================================
+\ExplSyntaxOn
+\AddToHook{package/hyperref/after}
+  {
+    \pdfstringdefDisableCommands
+      {
+        \def\Complex{ℂ}
+        \bool_if:NTF \l__mp_modern_notation_bool
+          { \def\Cstar{ℂ×} }
+          { \def\Cstar{ℂ*} }
+        \def\Natural{ℕ}
+        \def\Integer{ℤ}
+        \def\Rational{ℚ}
+        \def\Real{ℝ}
+        \def\Proj{ℙ}
+        \def\sigma{σ}
+      }
+  }
+\ExplSyntaxOff
+
+\endinput

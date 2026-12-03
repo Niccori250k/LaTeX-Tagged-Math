@@ -1,0 +1,90 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{luaskewfrac}[2026/11/24 Scaled skewed fractions via LuaTeX \Uskewed]
+
+% Require LuaTeX (\Uskewed, \mathstyle, \newattribute, and Lua callback API).
+\ifdefined\directlua\else
+  \PackageError{luaskewfrac}{LuaLaTeX is required}{%
+    The luaskewfrac package uses LuaTeX's \string\Uskewed\space primitive and Lua callbacks.}
+\fi
+
+% Package option: scale=<factor> (default 0.80, i.e., 80% of enclosing style).
+\ExplSyntaxOn
+\tl_new:N \l__luaskewfrac_scale_tl
+\DeclareKeys[luaskewfrac]{
+  scale .tl_set:N = \l__luaskewfrac_scale_tl,
+  scale .initial:n = 0.80,
+}
+\ProcessKeyOptions[luaskewfrac]
+
+% Allow runtime adjustment of numerator/denominator scale factor (e.g. 0.80).
+\NewDocumentCommand{\SetSkewFracScale}{m}{%
+  \tl_set:Nn \l__luaskewfrac_scale_tl {#1}%
+}
+\cs_new:Npn \luaskewfrac@scale {\l__luaskewfrac_scale_tl}
+\ExplSyntaxOff
+
+% Unicode U+2044 FRACTION SLASH as middle delimiter for \Uskewed; relies on
+% OTF SkewedFractionHorizontalGap / SkewedFractionVerticalGap (no 'exact').
+\newcommand{\luaskewfracslash}{\Udelimiter "0 "0 "2044}
+
+% Attribute marking \Uskewed fraction noads whose numerator and denominator
+% should be remapped to the scaled mirror families (100..115).
+\newattribute\luaskewfrac@attr
+
+% Load Lua helper and install callback after document math setup (and after luamml).
+\directlua{luaskewfrac = require('luaskewfrac')}
+\AddToHook{begindocument/end}{%
+  \directlua{luaskewfrac.register_callback('luaskewfrac@attr')}%
+}
+
+\newcount\luaskewfrac@fam
+\def\luaskewfrac@lastsig{}
+
+% Lazily build or refresh mirror families 100..115 whenever the active math
+% font triple (textfont0, scriptfont0, scriptscriptfont0) or scale changes.
+\newcommand{\luaskewfrac@ensure@fams}{%
+  \edef\luaskewfrac@sig{\number\fontid\textfont0:\number\fontid\scriptfont0:\number\fontid\scriptscriptfont0:\luaskewfrac@scale}%
+  \ifx\luaskewfrac@lastsig\luaskewfrac@sig
+  \else
+    \xdef\luaskewfrac@lastsig{\luaskewfrac@sig}%
+    \begingroup
+    \luaskewfrac@fam=0
+    \def\luaskewfrac@famlist{}%
+    \loop\ifnum\luaskewfrac@fam<16
+      \ifnum\fontid\textfont\luaskewfrac@fam>0
+        \edef\luaskewfrac@famlist{\luaskewfrac@famlist\number\luaskewfrac@fam,\number\fontid\textfont\luaskewfrac@fam,\number\fontid\scriptfont\luaskewfrac@fam,\number\fontid\scriptscriptfont\luaskewfrac@fam;}%
+      \fi
+      \advance\luaskewfrac@fam by 1
+    \repeat
+    \directlua{luaskewfrac.setup_from_string('\luaskewfrac@famlist', \luaskewfrac@scale, '\luaskewfrac@sig')}%
+    \endgroup
+  \fi
+}
+
+% Typeset a skewed fraction #1/#2 keeping the enclosing TeX style's proportions
+% scaled by \luaskewfrac@scale, without wrapping in {...} so surrounding
+% punctuation/relation spacing remains native.
+\NewDocumentCommand{\sfrac}{m m}{%
+  \luaskewfrac@ensure@fams
+  \begingroup\luaskewfrac@attr=1\relax
+  \ifcase\mathstyle
+    {{\displaystyle #1} \Uskewed \luaskewfracslash {\displaystyle #2}}%
+  \or
+    {{\crampeddisplaystyle #1} \Uskewed \luaskewfracslash {\crampeddisplaystyle #2}}%
+  \or
+    {{\textstyle #1} \Uskewed \luaskewfracslash {\textstyle #2}}%
+  \or
+    {{\crampedtextstyle #1} \Uskewed \luaskewfracslash {\crampedtextstyle #2}}%
+  \or
+    {{\scriptstyle #1} \Uskewed \luaskewfracslash {\scriptstyle #2}}%
+  \or
+    {{\crampedscriptstyle #1} \Uskewed \luaskewfracslash {\crampedscriptstyle #2}}%
+  \or
+    {{\scriptscriptstyle #1} \Uskewed \luaskewfracslash {\scriptscriptstyle #2}}%
+  \else
+    {{\crampedscriptscriptstyle #1} \Uskewed \luaskewfracslash {\crampedscriptscriptstyle #2}}%
+  \fi
+  \endgroup
+}
+
+\endinput

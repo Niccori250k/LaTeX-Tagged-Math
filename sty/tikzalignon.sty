@@ -1,0 +1,69 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tikzalignon}[2026/11/26 Subexpression-based horizontal node alignment for TikZ (LuaLaTeX)]
+
+% Require LuaTeX (attributes and Lua node-list inspection).
+\ifdefined\directlua\else
+  \PackageError{tikzalignon}{LuaLaTeX is required}{%
+    The tikzalignon package uses LuaTeX attributes and box inspection.}
+\fi
+
+\RequirePackage{tikz}
+
+% ============================================================================
+% Subexpression-based Horizontal Node Alignment for TikZ
+% ============================================================================
+% Usage:
+%   \node[align on] (lbl) at (x, y) {\(A \AlignTarget{B}_{\text{sub}} C\)};
+%
+% How it works (single pass, zero re-typesetting):
+% 1. \AlignTarget{#1} marks only its argument #1 with \tikzalignon@attr=1.
+%    In math mode, an e{^_} helper intercepts any immediately attached super-
+%    or subscript and resets the attribute to 0 inside the script so only the
+%    base #1 (e.g., \otimes rather than \otimes_{R/m}) is measured.
+% 2. #1 is never wrapped in an extra {...} group, preserving native TeX math
+%    atom spacing and luamml MathML trees.
+% 3. [align on] registers \tikzalignon@apply via \tikz@addtransform, which
+%    runs inside \tikz@node@transformations right after \pgfnodeparttextbox
+%    is typeset and right before \pgfmultipartnode places the node. Lua walks
+%    the finalized box, finds the bounding x-interval [min_x, max_x] of
+%    marked nodes, and emits \pgftransformxshift to center that span on (x,y).
+% ============================================================================
+
+\newattribute\tikzalignon@attr
+\edef\tikzalignon@attr@id{\the\allocationnumber}
+\directlua{tikzalignon = require('tikzalignon')}
+
+\ExplSyntaxOn
+\NewDocumentCommand{\AlignTarget}{m}
+  {
+    \mode_if_math:TF
+      { \__tikzalignon_target_math:n {#1} }
+      { \__tikzalignon_target_text:n {#1} }
+  }
+\NewDocumentCommand{\__tikzalignon_target_math:n}{m e{^_}}
+  {
+    \tikzalignon@attr = 1 \scan_stop:
+    #1
+    \tl_if_novalue:nF {#2} { ^ { \tikzalignon@attr = 0 \scan_stop: #2 } }
+    \tl_if_novalue:nF {#3} { _ { \tikzalignon@attr = 0 \scan_stop: #3 } }
+    \tikzalignon@attr = 0 \scan_stop:
+  }
+\cs_new_protected:Npn \__tikzalignon_target_text:n #1
+  {
+    \tikzalignon@attr = 1 \scan_stop:
+    #1
+    \tikzalignon@attr = 0 \scan_stop:
+  }
+\ExplSyntaxOff
+
+\newcommand{\tikzalignon@apply}{%
+  \directlua{tikzalignon.apply_shift(\number\pgfnodeparttextbox, \tikzalignon@attr@id)}%
+}
+
+\tikzset{
+  align on/.code={%
+    \tikz@addtransform{\tikzalignon@apply}%
+  },
+}
+
+\endinput

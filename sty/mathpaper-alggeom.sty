@@ -1,0 +1,85 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathpaper-alggeom}[2026/12/01 Semantic macros for algebraic and analytic geometry and sheaves]
+
+% ============================================================================
+% 1. Package Options & Core Dependency
+% ============================================================================
+\ExplSyntaxOn
+\DeclareKeys[mathpaper-alggeom]
+  {
+    notation .code:n = { \PassOptionsToPackage{notation=#1}{mathpaper-math} },
+  }
+\ProcessKeyOptions[mathpaper-alggeom]
+\ExplSyntaxOff
+
+\RequirePackage{mathpaper-math}
+
+% ============================================================================
+% 2. Ringed Spaces & Sheaf Morphisms
+% ============================================================================
+\NewDocumentCommand{\RingHom}{m e{_}}{%                                 % Associated sheaf/ring homomorphism \varphi^{\#}
+  \IfValueTF{#2}%
+    {\MmlIntentGroup{induced-sheaf-homomorphism($f)}{\widetilde{\MmlArg{f}{#1}}}_{#2}}%
+    {\MmlIntentGroup{induced-sheaf-homomorphism($f)}{\widetilde{\MmlArg{f}{#1}}}}%
+}
+
+% ============================================================================
+% 3. Special Sheaves & Sheaf Letters
+% ============================================================================
+\newcommand{\StrSh}{\MmlIntent{structure-sheaf}{\symchancery{O}}}                    % Structure sheaf \mathscr{O}
+\newcommand{\NilSh}{\MmlIntent{nilradical-sheaf}{\symchancery{N}}}                  % Nilradical sheaf \mathscr{N}
+\newcommand{\ContSh}{\MmlIntent{continuous-functions-sheaf}{\symchancery{C}}}       % Continuous functions sheaf \mathscr{C}
+\newcommand{\MeroSh}{\MmlIntent{meromorphic-functions-sheaf}{\symchancery{M}}}      % Meromorphic functions sheaf \mathscr{M}
+\newcommand{\ZeroSh}{\MmlIntent{zero-sheaf}{\symbf{0}}}                             % Zero sheaf 0
+\newcommand{\DiffSh}{\MmlIntent{sheaf-of-differentials}{\Omega}}                    % Sheaf of differentials \Omega_X
+\newcommand{\TangSh}{\MmlIntent{tangent-sheaf}{\symchancery{T}}}                    % Tangent sheaf \mathscr{T}_X
+\newcommand{\NormSh}{\MmlIntent{normal-sheaf}{\symchancery{N}}}                     % Normal sheaf \mathscr{N}_{X/Y}
+
+\newcommand{\Sh}[1]{\symchancery{#1}}
+\newcommand{\ShA}{\symchancery{A}}
+\newcommand{\ShB}{\symchancery{B}}
+\newcommand{\ShF}{\symchancery{F}}
+\newcommand{\ShG}{\symchancery{G}}
+\newcommand{\ShH}{\symchancery{H}}
+\newcommand{\ShI}{\symchancery{I}}
+\newcommand{\ShJ}{\symchancery{J}}
+\newcommand{\ShK}{\symchancery{K}}
+\newcommand{\ShM}{\symchancery{M}}
+\newcommand{\ShP}{\symchancery{P}}
+\newcommand{\ShQ}{\symchancery{Q}}
+\newcommand{\ShR}{\symchancery{R}}
+
+% ============================================================================
+% 4. Sheaf Functors & Operations
+% ============================================================================
+\NewDocumentCommand{\Pushforward}{m}{%                                 % Direct image / pushforward functor \varphi_*
+  \MmlIntentGroup{pushforward($f)}{{\MmlArg{f}{#1}}_{*}}%
+}
+\NewDocumentCommand{\Pullback}{m}{%                                    % Inverse image / pullback functor \varphi^*
+  \MmlIntentGroup{pullback($f)}{{\MmlArg{f}{#1}}^{*}}%
+}
+\NewDocumentCommand{\Cohom}{m m m}{%                                   % Sheaf cohomology group H^k(X, \ShF)
+  \MmlIntent{cohomology-group($k,$x,$f)}{H^{\MmlArg{k}{#1}}(\MmlArg{x}{#2}, \MmlArg{f}{#3})}%
+}
+\NewDocumentCommand{\DirectIm}{m m}{%                                  % Higher direct image functor R^k \varphi_*
+  \MmlIntent{higher-direct-image($k,$f)}{R^{\MmlArg{k}{#1}} {\MmlArg{f}{#2}}_{*}}%
+}
+\newcommand{\ShHom}{\MmlIntent{hom-sheaf}{\operatorname{\symchancery{H}\mkern-2mu\symit{om}}}}          % Hom sheaf
+\newcommand{\ShKer}{\MmlIntent{kernel-sheaf}{\operatorname{\symchancery{K}\mkern-1.5mu\symit{er}}}}     % Kernel sheaf
+\newcommand{\ShCoker}{\MmlIntent{cokernel-sheaf}{\operatorname{\symchancery{C}\mkern-1.5mu\symit{oker}}}} % Cokernel sheaf
+\newcommand{\ShAnn}{\MmlIntent{annihilator-sheaf}{\operatorname{\symchancery{A}\mkern-1.5mu\symit{nn}}}}  % Annihilator sheaf
+\newcommand{\ShIm}{\MmlIntent{image-sheaf}{\operatorname{\symchancery{I}\mkern-1.5mu\symit{m}}}}        % Image sheaf
+\newcommand{\ShRad}{\MmlIntent{radical-sheaf}{\operatorname{\symchancery{r}\mkern-1mu\symit{ad}}}}      % Radical sheaf
+
+% ============================================================================
+% 5. Geometry Constructions & Invariants
+% ============================================================================
+\newcommand{\Hol}{\MmlIntent{holomorphic-maps}{\operatorname{Hol}}}                        % Holomorphic maps
+\newcommand{\AnTensor}{\mathbin{\MmlIntent{analytic-tensor-product}{\otimeshat}}}        % Analytic tensor product ⨶ (U+2A36)
+\NewDocumentCommand{\Normlz}{m}{\MmlIntentGroup{normalization($x)}{\widetilde{\MmlArg{x}{#1}}}} % Normalization \widetilde{X}
+\newcommand{\red}{\MmlIntent{reduced}{\operatorname{red}}}                               % Reduced space
+\newcommand{\Sing}{\MmlIntent{singular-locus}{\operatorname{Sing}}}                      % Singular locus
+\newcommand{\emdim}{\MmlIntent{embedding-dimension}{\operatorname{emdim}}}               % Embedding dimension
+\newcommand{\prof}{\MmlIntent{depth}{\operatorname{prof}}}                               % Depth (profondeur)
+
+\endinput

@@ -2,40 +2,40 @@
 \label{section-homotopy}
 
 \noindent
-Let $\Cat{A}$ be an additive category. The homotopy category
-$\HomotCat{\Cat{A}}$ of $\Cat{A}$ is the \term[key=category-of-complexes]{category of complexes} of
-$\Cat{A}$ with morphisms given by morphisms of complexes up to homotopy.
+Let \(\Cat{A}\) be an additive category. The homotopy category
+\(\HomotCat{\Cat{A}}\) of \(\Cat{A}\) is the \term[key=category-of-complexes]{category of complexes} of
+\(\Cat{A}\) with morphisms given by morphisms of complexes up to homotopy.
 Here is the formal definition.
 
 \begin{definition}[\StacksTag{013H}]\label{definition-complexes-notation}
-Let $\Cat{A}$ be an additive category.
+Let \(\Cat{A}\) be an additive category.
 \begin{enumerate}
-\item We set $\Comp(\Cat{A}) = \text{CoCh}(\Cat{A})$
+\item\label{definition-complexes-notation-item-1} We set \(\Comp(\Cat{A}) = \CoCh(\Cat{A})\)
 be the \term[def, key=category-of-complexes]{category of (cochain) complexes}.
-\item A complex $\Cplx{K}$ is said to be
-\term[def, key=bounded-below]{bounded below} if $K^n = 0$ for all $n \ll 0$.
-\item A complex $\Cplx{K}$ is said to be
-\term[def, key=bounded-above]{bounded above} if $K^n = 0$ for all $n \gg 0$.
-\item A complex $\Cplx{K}$ is said to be
-\emph{bounded} if $K^n = 0$ for all $|n| \gg 0$.
-\item We let
-$\Comp^{+}(\Cat{A})$, $\Comp^{-}(\Cat{A})$,
-resp.\ $\Comp^b(\Cat{A})$ be the full subcategory
-of $\Comp(\Cat{A})$ whose objects are the complexes
+\item\label{definition-complexes-notation-item-2} A complex \(\Cplx{K}\) is said to be
+\term[def, key=bounded-below]{bounded below} if \(K^n = 0\) for all \(n \ll 0\).
+\item\label{definition-complexes-notation-item-3} A complex \(\Cplx{K}\) is said to be
+\term[def, key=bounded-above]{bounded above} if \(K^n = 0\) for all \(n \gg 0\).
+\item\label{definition-complexes-notation-item-4} A complex \(\Cplx{K}\) is said to be
+\term[def, key=bounded-complex]{bounded} if \(K^n = 0\) for all \(\Abs{n} \gg 0\).
+\item\label{definition-complexes-notation-item-5} We let
+\(\Comp^{+}(\Cat{A})\), \(\Comp^{-}(\Cat{A})\),
+resp.\ \(\Comp^b(\Cat{A})\) be the full subcategory
+of \(\Comp(\Cat{A})\) whose objects are the complexes
 which are \term[key=bounded-below]{bounded below}, \term[key=bounded-above]{bounded above}, resp.\ bounded.
-\item We let $\HomotCat{\Cat{A}}$ be the category with the same objects
-as $\Comp(\Cat{A})$ but as morphisms homotopy classes of
+\item\label{definition-complexes-notation-item-6} We let \(\HomotCat{\Cat{A}}\) be the category with the same objects
+as \(\Comp(\Cat{A})\) but as morphisms homotopy classes of
 maps of complexes (see
-\StacksExtRef{0112}{Homology, Lemma (Tag~\texttt{0112})}).
-\item We let $\HomotCat[+]{\Cat{A}}$, $\HomotCat[-]{\Cat{A}}$,
-resp.\ $\HomotCat[b]{\Cat{A}}$ be the full subcategory of $\HomotCat{\Cat{A}}$
+\StacksExtCite{0112}{Homology, Lemma}).
+\item\label{definition-complexes-notation-item-7} We let \(\HomotCat[+]{\Cat{A}}\), \(\HomotCat[-]{\Cat{A}}\),
+resp.\ \(\HomotCat[b]{\Cat{A}}\) be the full subcategory of \(\HomotCat{\Cat{A}}\)
 whose objects are \term[key=bounded-below]{bounded below}, \term[key=bounded-above]{bounded above}, resp.\ bounded
-complexes of $\Cat{A}$.
+complexes of \(\Cat{A}\).
 \end{enumerate}
 \end{definition}
 
 \noindent
-It will turn out that the categories $\HomotCat{\Cat{A}}$,
-$\HomotCat[+]{\Cat{A}}$, $\HomotCat[-]{\Cat{A}}$, and $\HomotCat[b]{\Cat{A}}$
+It will turn out that the categories \(\HomotCat{\Cat{A}}\),
+\(\HomotCat[+]{\Cat{A}}\), \(\HomotCat[-]{\Cat{A}}\), and \(\HomotCat[b]{\Cat{A}}\)
 are \term[key=triangulated-category]{triangulated categories}. To prove this we first develop
 some machinery related to \term[key=cone]{cones} and split exact sequences.

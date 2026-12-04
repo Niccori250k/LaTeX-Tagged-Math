@@ -10,51 +10,51 @@ A reference for the material in this section is \cite{Neeman-Grothendieck}.
 \cite[Theorem 3.1]{Neeman-Grothendieck}.
 \end{reference}
 
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category} with direct sums which is
-\term[key=compactly-generated]{compactly generated}. Let $H \colon \Cat{D} \to \textit{Ab}$ be a contravariant
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category} with direct sums which is
+\term[key=compactly-generated]{compactly generated}. Let \(H \colon \Cat{D} \to \AbCat\) be a contravariant
 \term[key=cohomological]{cohomological} functor which transforms direct sums into products.
-Then $H$ is representable.
+Then \(H\) is representable.
 \end{lemma}
 
 \begin{proof}
-Let $E_i$, $i \in I$ be a set of \term[key=compact-object]{compact objects} such that
-$\BigDirectSum_{i \in I} E_i$ generates $\Cat{D}$. We may and do assume
-that the set of objects $\{E_i\}$ is preserved under shifts. Consider pairs
-$(i, a)$ where $i \in I$ and $a \in H(E_i)$ and set
+Let \(E_i\), \(i \in I\) be a set of \term[key=compact-object]{compact objects} such that
+\(\BigDirectSum_{i \in I} E_i\) generates \(\Cat{D}\). We may and do assume
+that the set of objects \(\Family{E_i}\) is preserved under shifts. Consider pairs
+\((i, a)\) where \(i \in I\) and \(a \in H(E_i)\) and set
 \[
 X_1 = \BigDirectSum\nolimits_{(i, a)} E_i
 \]
-Since $H(X_1) = \Prod_{(i, a)} H(E_i)$ we see that $(a)_{(i, a)}$
-defines an element $a_1 \in H(X_1)$. Set $H_1 = \Hom_{\Cat{D}}(- , X_1)$.
-By Yoneda's lemma (\StacksExtRef{001P}{Categories, Lemma (Tag~\texttt{001P})})
-the element $a_1$ defines a natural transformation $H_1 \to H$.
+Since \(H(X_1) = \Prod_{(i, a)} H(E_i)\) we see that \((a)_{(i, a)}\)
+defines an element \(a_1 \in H(X_1)\). Set \(H_1 = \Hom_{\Cat{D}}(- , X_1)\).
+By Yoneda's lemma (\StacksExtCite{001P}{Categories, Lemma})
+the element \(a_1\) defines a natural transformation \(H_1 \to H\).
 
 \medskip\noindent
-We are going to inductively construct $X_n$ and transformations
-$a_n \colon H_n \to H$ where $H_n = \Hom_{\Cat{D}}(-, X_n)$.
+We are going to inductively construct \(X_n\) and transformations
+\(a_n \colon H_n \to H\) where \(H_n = \Hom_{\Cat{D}}(-, X_n)\).
 Namely, we apply the procedure
-above to the functor $\Ker(H_n \to H)$ to get an object
+above to the functor \(\Ker(H_n \to H)\) to get an object
 \[
 K_{n + 1} = \BigDirectSum\nolimits_{(i, k),\ k \in \Ker(H_n(E_i) \to H(E_i))} E_i
 \]
-and a transformation $\Hom_{\Cat{D}}(-, K_{n + 1}) \to \Ker(H_n \to H)$.
-By Yoneda's lemma the composition $\Hom_{\Cat{D}}(-, K_{n + 1}) \to H_n$
-gives a morphism $K_{n + 1} \to X_n$. We choose
+and a transformation \(\Hom_{\Cat{D}}(-, K_{n + 1}) \to \Ker(H_n \to H)\).
+By Yoneda's lemma the composition \(\Hom_{\Cat{D}}(-, K_{n + 1}) \to H_n\)
+gives a morphism \(K_{n + 1} \to X_n\). We choose
 a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-K_{n + 1} \to X_n \to X_{n + 1} \to K_{n + 1}\Shift{1}
+K_{n + 1} \to X_n \to X_{n + 1} \to \Shift{K_{n + 1}}{1}
 \]
-in $\Cat{D}$. The element $a_n \in H(X_n)$ maps to zero
-in $H(K_{n + 1})$ by construction. Since $H$ is \term[key=cohomological]{cohomological}
-we can lift it to an element $a_{n + 1} \in H(X_{n + 1})$.
+in \(\Cat{D}\). The element \(a_n \in H(X_n)\) maps to zero
+in \(H(K_{n + 1})\) by construction. Since \(H\) is \term[key=cohomological]{cohomological}
+we can lift it to an element \(a_{n + 1} \in H(X_{n + 1})\).
 
 \medskip\noindent
-We claim that $X = \HoColim X_n$ represents $H$. Applying $H$
+We claim that \(X = \HoColim X_n\) represents \(H\). Applying \(H\)
 to the defining \term[key=distinguished-triangle]{distinguished triangle}
 \[
 \BigDirectSum X_n \to
 \BigDirectSum X_n \to X \to
-\BigDirectSum X_n\Shift{1}
+\BigDirectSum \Shift{X_n}{1}
 \]
 we obtain an exact sequence
 \[
@@ -62,45 +62,45 @@ we obtain an exact sequence
 \Prod H(X_n) \leftarrow 
 H(X)
 \]
-Thus there exists an element $a \in H(X)$ mapping to $(a_n)$
-in $\Prod H(X_n)$. Hence a natural transformation
-$\Hom_{\Cat{D}}(- , X) \to H$ such that
+Thus there exists an element \(a \in H(X)\) mapping to \((a_n)\)
+in \(\Prod H(X_n)\). Hence a natural transformation
+\(\Hom_{\Cat{D}}(- , X) \to H\) such that
 \[
 \Hom_{\Cat{D}}(-, X_1) \to
 \Hom_{\Cat{D}}(-, X_2) \to
 \Hom_{\Cat{D}}(-, X_3) \to \ldots \to
 \Hom_{\Cat{D}}(-, X) \to H
 \]
-commutes. For each $i$ the map $\Hom_{\Cat{D}}(E_i, X) \to H(E_i)$
-is surjective, by construction of $X_1$. On the other hand, by construction
-of $X_n \to X_{n + 1}$ the kernel of $\Hom_{\Cat{D}}(E_i, X_n) \to H(E_i)$
+commutes. For each \(i\) the map \(\Hom_{\Cat{D}}(E_i, X) \to H(E_i)\)
+is surjective, by construction of \(X_1\). On the other hand, by construction
+of \(X_n \to X_{n + 1}\) the kernel of \(\Hom_{\Cat{D}}(E_i, X_n) \to H(E_i)\)
 is killed by the map
-$\Hom_{\Cat{D}}(E_i, X_n) \to \Hom_{\Cat{D}}(E_i, X_{n + 1})$.
+\(\Hom_{\Cat{D}}(E_i, X_n) \to \Hom_{\Cat{D}}(E_i, X_{n + 1})\).
 Since
 \[
 \Hom_{\Cat{D}}(E_i, X) = \colim \Hom_{\Cat{D}}(E_i, X_n)
 \]
 by \RefStmt{Lemma}{lemma-commutes-with-countable-sums}
-we see that $\Hom_{\Cat{D}}(E_i, X) \to H(E_i)$ is injective.
+we see that \(\Hom_{\Cat{D}}(E_i, X) \to H(E_i)\) is injective.
 
 \medskip\noindent
 To finish the proof, consider the subcategory
 \[
-\Cat{D}' =
-\{Y \in \Ob(\Cat{D}) \mid \Hom_{\Cat{D}}(Y\Shift{n}, X) \to H(Y\Shift{n})
-\text{ is an isomorphism for all }n\}
+\Cat{D'} =
+\SetBuilder{Y \in \Ob(\Cat{D})}{\Hom_{\Cat{D}}(\Shift{Y}{n}, X) \to H(\Shift{Y}{n})
+\text{ is an isomorphism for all }n}
 \]
-As $\Hom_{\Cat{D}}(-, X) \to H$ is a transformation between
+As \(\Hom_{\Cat{D}}(-, X) \to H\) is a transformation between
 \term[key=cohomological]{cohomological} functors,
-the subcategory $\Cat{D}'$ is a strictly full, \term[key=saturated]{saturated}, triangulated
-subcategory of $\Cat{D}$ (details omitted; see proof of
+the subcategory \(\Cat{D'}\) is a strictly full, \term[key=saturated]{saturated}, \term[key=triangulated-subcategory]{triangulated
+subcategory} of \(\Cat{D}\) (details omitted; see proof of
 \RefStmt{Lemma}{lemma-homological-functor-kernel}). Moreover, as both
-$H$ and $\Hom_{\Cat{D}}(-, X)$ transform direct sums into products,
-we see that direct sums of objects of $\Cat{D}'$ are in $\Cat{D}'$.
-Thus \term[key=derived-colimit]{derived colimits} of objects of $\Cat{D}'$ are in $\Cat{D}'$.
-Since $\{E_i\}$ is preserved under shifts, we see that $E_i$
-is an object of $\Cat{D}'$ for all $i$. It follows from
-\RefStmt{Lemma}{lemma-write-as-colimit} that $\Cat{D}' = \Cat{D}$
+\(H\) and \(\Hom_{\Cat{D}}(-, X)\) transform direct sums into products,
+we see that direct sums of objects of \(\Cat{D'}\) are in \(\Cat{D'}\).
+Thus \term[key=derived-colimit]{derived colimits} of objects of \(\Cat{D'}\) are in \(\Cat{D'}\).
+Since \(\Family{E_i}\) is preserved under shifts, we see that \(E_i\)
+is an object of \(\Cat{D'}\) for all \(i\). It follows from
+\RefStmt{Lemma}{lemma-write-as-colimit} that \(\Cat{D'} = \Cat{D}\)
 and the proof is complete.
 \end{proof}
 
@@ -110,22 +110,22 @@ and the proof is complete.
 \cite[Theorem 4.1]{Neeman-Grothendieck}.
 \end{reference}
 
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category} with direct sums which is
-\term[key=compactly-generated]{compactly generated}. Let $F \colon \Cat{D} \to \Cat{D}'$ be an
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category} with direct sums which is
+\term[key=compactly-generated]{compactly generated}. Let \(F \colon \Cat{D} \to \Cat{D'}\) be an
 \term[key=exact-functor]{exact functor} of \term[key=triangulated-category]{triangulated categories} which transforms direct sums
-into direct sums. Then $F$ has an exact right adjoint.
+into direct sums. Then \(F\) has an exact right adjoint.
 \end{proposition}
 
 \begin{proof}
-For an object $Y$ of $\Cat{D}'$ consider the contravariant functor
+For an object \(Y\) of \(\Cat{D'}\) consider the contravariant functor
 \[
-\Cat{D} \to \textit{Ab},\quad W \mapsto \Hom_{\Cat{D}'}(F(W), Y)
+\Cat{D} \to \AbCat,\quad W \mapsto \Hom_{\Cat{D'}}(F(W), Y)
 \]
-This is a \term[key=cohomological]{cohomological} functor as $F$ is exact and transforms direct sums
-into products as $F$ transforms direct sums into direct sums. Thus by
-\RefStmt{Lemma}{lemma-brown} we find an object $X$ of $\Cat{D}$ such that
-$\Hom_{\Cat{D}}(W, X) = \Hom_{\Cat{D}'}(F(W), Y)$.
-\StacksExtRef{0A8B}{The existence of the adjoint follows from
-Categories, Lemma (Tag~\texttt{0A8B})}.
+This is a \term[key=cohomological]{cohomological} functor as \(F\) is exact and transforms direct sums
+into products as \(F\) transforms direct sums into direct sums. Thus by
+\RefStmt{Lemma}{lemma-brown} we find an object \(X\) of \(\Cat{D}\) such that
+\(\Hom_{\Cat{D}}(W, X) = \Hom_{\Cat{D'}}(F(W), Y)\).
+\StacksExtCite{0A8B}{The existence of the adjoint follows from
+Categories, Lemma}.
 Exactness follows from \RefStmt{Lemma}{lemma-adjoint-is-exact}.
 \end{proof}

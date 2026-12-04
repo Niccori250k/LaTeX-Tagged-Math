@@ -3,46 +3,46 @@
 
 \noindent
 Sometimes we can compute the \term[key=right-derived-functor]{right derived functor} of a composition.
-Suppose that $\Cat{A}, \Cat{B}, \Cat{C}$ be abelian categories.
-Let $F \colon \Cat{A} \to \Cat{B}$ and $G \colon \Cat{B} \to \Cat{C}$
+Suppose that \(\Cat{A}, \Cat{B}, \Cat{C}\) be abelian categories.
+Let \(F \colon \Cat{A} \to \Cat{B}\) and \(G \colon \Cat{B} \to \Cat{C}\)
 be left \term[key=exact-functor]{exact functors}. Assume that the \term[key=right-derived-functor]{right derived functors}
-$\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$,
-$\RDer{G} \colon \DerCat[+]{\Cat{B}} \to \DerCat[+]{\Cat{C}}$, and
-$R(G \CompOp F) \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{C}}$
+\(\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\),
+\(\RDer{G} \colon \DerCat[+]{\Cat{B}} \to \DerCat[+]{\Cat{C}}\), and
+\(\RDer{(G \CompOp F)} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{C}}\)
 are everywhere defined. Then there exists a canonical transformation
 \[
-t \colon R(G \CompOp F) \longrightarrow \RDer{G} \CompOp \RDer{F}
+t \colon \RDer{(G \CompOp F)} \longrightarrow \RDer{G} \CompOp \RDer{F}
 \]
-of functors from $\DerCat[+]{\Cat{A}}$ to $\DerCat[+]{\Cat{C}}$, see
+of functors from \(\DerCat[+]{\Cat{A}}\) to \(\DerCat[+]{\Cat{C}}\), see
 \RefStmt{Lemma}{lemma-compose-derived-functors-general}.
 This transformation need not always be an isomorphism.
 
 \begin{lemma}[\StacksTag{015M}]\label{lemma-compose-derived-functors}
-Let $\Cat{A}, \Cat{B}, \Cat{C}$ be abelian categories.
-Let $F \colon \Cat{A} \to \Cat{B}$ and $G \colon \Cat{B} \to \Cat{C}$
-be left \term[key=exact-functor]{exact functors}. Assume $\Cat{A}$, $\Cat{B}$ have
+Let \(\Cat{A}, \Cat{B}, \Cat{C}\) be abelian categories.
+Let \(F \colon \Cat{A} \to \Cat{B}\) and \(G \colon \Cat{B} \to \Cat{C}\)
+be left \term[key=exact-functor]{exact functors}. Assume \(\Cat{A}\), \(\Cat{B}\) have
 enough injectives. The following are equivalent
 \begin{enumerate}
-\item $F(I)$ is \term[key=right-acyclic]{right acyclic} for $G$ for each injective object $I$
-of $\Cat{A}$, and
-\item the canonical map
+\item\label{lemma-compose-derived-functors-item-1} \(F(I)\) is \term[key=right-acyclic]{right acyclic} for \(G\) for each injective object \(I\)
+of \(\Cat{A}\), and
+\item\label{lemma-compose-derived-functors-item-2} the canonical map
 \[
-t \colon R(G \CompOp F) \longrightarrow \RDer{G} \CompOp \RDer{F}.
+t \colon \RDer{(G \CompOp F)} \longrightarrow \RDer{G} \CompOp \RDer{F}.
 \]
-is isomorphism of functors from $\DerCat[+]{\Cat{A}}$ to $\DerCat[+]{\Cat{C}}$.
+is isomorphism of functors from \(\DerCat[+]{\Cat{A}}\) to \(\DerCat[+]{\Cat{C}}\).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-If (2) holds, then (1) follows by evaluating the isomorphism
-$t$ on $\RDer{F}(I) = F(I)$. Conversely, assume (1) holds.
-Let $\Cplx{A}$ be a \term[key=bounded-below]{bounded below} complex of $\Cat{A}$.
-Choose an \term[key=injective-resolution]{injective resolution} $\Cplx{A} \to \Cplx{I}$.
-The map $t$ is given (see proof of
+If \RefItem{lemma-compose-derived-functors-item-2}{(2)} holds, then \RefItem{lemma-compose-derived-functors-item-1}{(1)} follows by evaluating the isomorphism
+\(t\) on \(\RDer{F}(I) = F(I)\). Conversely, assume \RefItem{lemma-compose-derived-functors-item-1}{(1)} holds.
+Let \(\Cplx{A}\) be a \term[key=bounded-below]{bounded below} complex of \(\Cat{A}\).
+Choose an \term[key=injective-resolution]{injective resolution} \(\Cplx{A} \to \Cplx{I}\).
+The map \(t\) is given (see proof of
 \RefStmt{Lemma}{lemma-compose-derived-functors-general})
 by the maps
 \[
-R(G \CompOp F)(\Cplx{A}) =
+\RDer{(G \CompOp F)}(\Cplx{A}) =
 (G \CompOp F)(\Cplx{I}) =
 G(F(\Cplx{I}))) \to
 \RDer{G}(F(\Cplx{I})) =
@@ -55,27 +55,27 @@ where the arrow is an isomorphism by
 \begin{lemma}[Grothendieck spectral sequence; \StacksTag{015N}]\label{lemma-grothendieck-spectral-sequence}
 With assumptions as in \RefStmt{Lemma}{lemma-compose-derived-functors}
 and assuming the equivalent conditions (1) and (2) hold.
-Let $X$ be an object of $\DerCat[+]{\Cat{A}}$.
-There exists a spectral sequence $(E_r, d_r)_{r \geq 0}$
-consisting of bigraded objects $E_r$ of $\Cat{C}$ with
-$d_r$ of bidegree $(r, - r + 1)$ and with
+Let \(X\) be an object of \(\DerCat[+]{\Cat{A}}\).
+There exists a spectral sequence \((E_r, d_r)_{r \geq 0}\)
+consisting of bigraded objects \(E_r\) of \(\Cat{C}\) with
+\(d_r\) of bidegree \((r, - r + 1)\) and with
 \[
-E_2^{p, q} = \RDer[p]{G}(H^q(\RDer{F}(X)))
+E_2^{p, q} = \RDer[p]{G}(\Cohomology{q}{\RDer{F}(X)})
 \]
 Moreover, this spectral sequence is bounded, converges to
-$H^*(R(G \CompOp F)(X))$, and induces a finite filtration
-on each $H^n(R(G \CompOp F)(X))$.
+\(\Cohomology{*}{\RDer{(G \CompOp F)}(X)}\), and induces a finite filtration
+on each \(\Cohomology{n}{\RDer{(G \CompOp F)}(X)}\).
 \end{lemma}
 
 \noindent
-For an object $A$ of $\Cat{A}$ we get
-$E_2^{p, q} = \RDer[p]{G}(\RDer[q]{F}(A))$ converging to $R^{p + q}(G \CompOp F)(A)$.
+For an object \(A\) of \(\Cat{A}\) we get
+\(E_2^{p, q} = \RDer[p]{G}(\RDer[q]{F}(A))\) converging to \(\RDer[p + q]{(G \CompOp F)}(A)\).
 
 \begin{proof}
-We may represent $X$ by a \term[key=bounded-below]{bounded below} complex $\Cplx{A}$.
-Choose an \term[key=injective-resolution]{injective resolution} $\Cplx{A} \to \Cplx{I}$.
+We may represent \(X\) by a \term[key=bounded-below]{bounded below} complex \(\Cplx{A}\).
+Choose an \term[key=injective-resolution]{injective resolution} \(\Cplx{A} \to \Cplx{I}\).
 Choose a \term[key=cartan-eilenberg-resolution]{Cartan-Eilenberg resolution}
-$F(\Cplx{I}) \to \DblCplx{I}$ using
+\(F(\Cplx{I}) \to \DblCplx{I}\) using
 \RefStmt{Lemma}{lemma-cartan-eilenberg}.
 Apply the second spectral sequence of
 \RefStmt{Lemma}{lemma-two-ss-complex-functor}.

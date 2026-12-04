@@ -7,157 +7,157 @@ more cases. Resolutions need not use injectives and the method also
 works in the unbounded case in some situations.
 
 \begin{definition}[\StacksTag{015H}]\label{definition-cartan-eilenberg}
-Let $\Cat{A}$ be an abelian category.
-Let $\Cplx{K}$ be a \term[key=bounded-below]{bounded below} complex.
-A \term[def, key=cartan-eilenberg-resolution]{Cartan-Eilenberg resolution} of $\Cplx{K}$
-is given by a double complex $\DblCplx{I}$
-and a morphism of complexes $\epsilon \colon \Cplx{K} \to \SliceCplx*{I}{0}$
+Let \(\Cat{A}\) be an abelian category.
+Let \(\Cplx{K}\) be a \term[key=bounded-below]{bounded below} complex.
+A \term[def, key=cartan-eilenberg-resolution]{Cartan-Eilenberg resolution} of \(\Cplx{K}\)
+is given by a double complex \(\DblCplx{I}\)
+and a morphism of complexes \(\epsilon \colon \Cplx{K} \to \SliceCplx*{I}{0}\)
 with the following properties:
 \begin{enumerate}
-\item There exists a $i \ll 0$ such that $I^{p, q} = 0$ for all $p < i$
-and all $q$.
-\item We have $I^{p, q} = 0$ if $q < 0$.
-\item The complex $\SliceCplx{I}{p}$ is an \term[key=injective-resolution]{injective resolution} of $K^p$.
-\item The complex $\Ker(\SliceCplx{d_{1}}{p})$ is an \term[key=injective-resolution]{injective resolution}
-of $\Ker(d_K^p)$.
-\item The complex $\ImOp(\SliceCplx{d_{1}}{p})$ is an \term[key=injective-resolution]{injective resolution}
-of $\ImOp(d_K^p)$.
-\item The complex $H^p_I(\DblCplx{I})$ is an \term[key=injective-resolution]{injective resolution}
-of $H^p(\Cplx{K})$.
+\item\label{definition-cartan-eilenberg-item-1} There exists a \(i \ll 0\) such that \(I^{p, q} = 0\) for all \(p < i\)
+and all \(q\).
+\item\label{definition-cartan-eilenberg-item-2} We have \(I^{p, q} = 0\) if \(q < 0\).
+\item\label{definition-cartan-eilenberg-item-3} The complex \(\SliceCplx{I}{p}\) is an \term[key=injective-resolution]{injective resolution} of \(K^p\).
+\item\label{definition-cartan-eilenberg-item-4} The complex \(\Ker(\SliceCplx{d_{1}}{p})\) is an \term[key=injective-resolution]{injective resolution}
+of \(\Ker(d_K^p)\).
+\item\label{definition-cartan-eilenberg-item-5} The complex \(\ImOp(\SliceCplx{d_{1}}{p})\) is an \term[key=injective-resolution]{injective resolution}
+of \(\ImOp(d_K^p)\).
+\item\label{definition-cartan-eilenberg-item-6} The complex \(\Cohomology[I]{p}{\DblCplx{I}}\) is an \term[key=injective-resolution]{injective resolution}
+of \(\Cohomology{p}{\Cplx{K}}\).
 \end{enumerate}
 \end{definition}
 
 \begin{lemma}[\StacksTag{015I}]\label{lemma-cartan-eilenberg}
-Let $\Cat{A}$ be an abelian category with enough injectives.
-Let $\Cplx{K}$ be a \term[key=bounded-below]{bounded below} complex.
-There exists a \term[key=cartan-eilenberg-resolution]{Cartan-Eilenberg resolution} of $\Cplx{K}$.
+Let \(\Cat{A}\) be an abelian category with enough injectives.
+Let \(\Cplx{K}\) be a \term[key=bounded-below]{bounded below} complex.
+There exists a \term[key=cartan-eilenberg-resolution]{Cartan-Eilenberg resolution} of \(\Cplx{K}\).
 \end{lemma}
 
 \begin{proof}
-Suppose that $K^p = 0$ for $p < n$. Decompose $\Cplx{K}$ into
-short exact sequences as follows: Set $Z^p = \Ker(d^p)$,
-$B^p = \ImOp(d^{p - 1})$, $H^p = Z^p/B^p$, and consider
+Suppose that \(K^p = 0\) for \(p < n\). Decompose \(\Cplx{K}\) into
+short exact sequences as follows: Set \(Z^p = \Ker(d^p)\),
+\(B^p = \ImOp(d^{p - 1})\), \(\Cohomology{p}{} = \Quot{Z^p}{B^p}\), and consider
 \[
 \begin{matrix}
 0 \to Z^n \to K^n \to B^{n + 1} \to 0 \\
-0 \to B^{n + 1} \to Z^{n + 1} \to H^{n + 1} \to 0 \\
+0 \to B^{n + 1} \to Z^{n + 1} \to \Cohomology{n + 1}{} \to 0 \\
 0 \to Z^{n + 1} \to K^{n + 1} \to B^{n + 2} \to 0 \\
-0 \to B^{n + 2} \to Z^{n + 2} \to H^{n + 2} \to 0 \\
+0 \to B^{n + 2} \to Z^{n + 2} \to \Cohomology{n + 2}{} \to 0 \\
 \ldots
 \end{matrix}
 \]
-Set $I^{p, q} = 0$ for $p < n$. Inductively we choose
+Set \(I^{p, q} = 0\) for \(p < n\). Inductively we choose
 \term[key=injective-resolution]{injective resolutions} as follows:
 \begin{enumerate}
-\item Choose an \term[key=injective-resolution]{injective resolution} $Z^n \to \SliceCplx{J_{Z}}{n}$
-with $J_Z^{n, m} = 0$ for $m < 0$, see
+\item\label{proof-lemma-cartan-eilenberg-item-1} Choose an \term[key=injective-resolution]{injective resolution} \(Z^n \to \SliceCplx{J_{Z}}{n}\)
+with \(J_Z^{n, m} = 0\) for \(m < 0\), see
 \RefStmt{Lemma}{lemma-injective-resolutions-exist}.
-\item Using \RefStmt{Lemma}{lemma-injective-resolution-ses} choose injective
-resolutions $K^n \to \SliceCplx{I}{n}$, $B^{n + 1} \to \SliceCplx{J_{B}}{n + 1}$
-with $I^{n, m} = 0$ for $m < 0$ and $J_B^{n + 1, m} = 0$ for $m < 0$,
+\item\label{proof-lemma-cartan-eilenberg-item-2} Using \RefStmt{Lemma}{lemma-injective-resolution-ses} choose \term[key=injective-resolution]{injective
+resolutions} \(K^n \to \SliceCplx{I}{n}\), \(B^{n + 1} \to \SliceCplx{J_{B}}{n + 1}\)
+with \(I^{n, m} = 0\) for \(m < 0\) and \(J_B^{n + 1, m} = 0\) for \(m < 0\),
 and an exact sequence of complexes
-$0 \to \SliceCplx{J_{Z}}{n} \to \SliceCplx{I}{n} \to \SliceCplx{J_{B}}{n + 1} \to 0$
+\(0 \to \SliceCplx{J_{Z}}{n} \to \SliceCplx{I}{n} \to \SliceCplx{J_{B}}{n + 1} \to 0\)
 compatible with the short exact sequence
-$0 \to Z^n \to K^n \to B^{n + 1} \to 0$.
-\item Using \RefStmt{Lemma}{lemma-injective-resolution-ses} choose injective
-resolutions $Z^{n + 1} \to \SliceCplx{J_{Z}}{n + 1}$,
-$H^{n + 1} \to \SliceCplx{J_{H}}{n + 1}$
-with $J_Z^{n + 1, m} = 0$ for $m < 0$ and $J_H^{n + 1, m} = 0$ for $m < 0$
+\(0 \to Z^n \to K^n \to B^{n + 1} \to 0\).
+\item\label{proof-lemma-cartan-eilenberg-item-3} Using \RefStmt{Lemma}{lemma-injective-resolution-ses} choose \term[key=injective-resolution]{injective
+resolutions} \(Z^{n + 1} \to \SliceCplx{J_{Z}}{n + 1}\),
+\(\Cohomology{n + 1}{} \to \SliceCplx{J_{H}}{n + 1}\)
+with \(J_Z^{n + 1, m} = 0\) for \(m < 0\) and \(J_H^{n + 1, m} = 0\) for \(m < 0\)
 and an exact sequence of complexes
-$0 \to \SliceCplx{J_{B}}{n + 1} \to \SliceCplx{J_{Z}}{n + 1}
-\to \SliceCplx{J_{H}}{n + 1} \to 0$
+\(0 \to \SliceCplx{J_{B}}{n + 1} \to \SliceCplx{J_{Z}}{n + 1}
+\to \SliceCplx{J_{H}}{n + 1} \to 0\)
 compatible with the short exact sequence
-$0 \to B^{n + 1} \to Z^{n + 1} \to H^{n + 1} \to 0$.
-\item Etc.
+\(0 \to B^{n + 1} \to Z^{n + 1} \to \Cohomology{n + 1}{} \to 0\).
+\item\label{proof-lemma-cartan-eilenberg-item-4} Etc.
 \end{enumerate}
-Taking as maps $\Cplx{d_{1}} \colon \SliceCplx{I}{p} \to \SliceCplx{I}{p + 1}$
+Taking as maps \(\Cplx{d_{1}} \colon \SliceCplx{I}{p} \to \SliceCplx{I}{p + 1}\)
 the compositions
-$\SliceCplx{I}{p} \to \SliceCplx{J_{B}}{p + 1} \to
-\SliceCplx{J_{Z}}{p + 1} \to \SliceCplx{I}{p + 1}$ everything is clear.
+\(\SliceCplx{I}{p} \to \SliceCplx{J_{B}}{p + 1} \to
+\SliceCplx{J_{Z}}{p + 1} \to \SliceCplx{I}{p + 1}\) everything is clear.
 \end{proof}
 
 \begin{lemma}[\StacksTag{015J}]\label{lemma-two-ss-complex-functor}
-Let $F \colon \Cat{A} \to \Cat{B}$ be a left \term[key=exact-functor]{exact functor} of
+Let \(F \colon \Cat{A} \to \Cat{B}\) be a left \term[key=exact-functor]{exact functor} of
 abelian categories.
-Let $\Cplx{K}$ be a \term[key=bounded-below]{bounded below} complex of $\Cat{A}$.
-Let $\DblCplx{I}$ be a \term[key=cartan-eilenberg-resolution]{Cartan-Eilenberg resolution}
-for $\Cplx{K}$. The spectral sequences
-$({}'E_r, {}'d_r)_{r \geq 0}$ and $({}''E_r, {}''d_r)_{r \geq 0}$
-associated to the double complex $F(\DblCplx{I})$
+Let \(\Cplx{K}\) be a \term[key=bounded-below]{bounded below} complex of \(\Cat{A}\).
+Let \(\DblCplx{I}\) be a \term[key=cartan-eilenberg-resolution]{Cartan-Eilenberg resolution}
+for \(\Cplx{K}\). The spectral sequences
+\(\SysFamily[r \geq 0]{{}'E_r, {}'d_r}\) and \(\SysFamily[r \geq 0]{{}''E_r, {}''d_r}\)
+associated to the double complex \(F(\DblCplx{I})\)
 satisfy the relations
 \[
 {}'E_1^{p, q} = \RDer[q]{F}(K^p)
 \quad
 \text{and}
 \quad
-{}''E_2^{p, q} = \RDer[p]{F}(H^q(\Cplx{K}))
+{}''E_2^{p, q} = \RDer[p]{F}(\Cohomology{q}{\Cplx{K}})
 \]
 Moreover, these spectral sequences are bounded, converge to
-$H^*(\RDer{F}(\Cplx{K}))$, and the associated induced filtrations on
-$H^n(\RDer{F}(\Cplx{K}))$ are finite.
+\(\Cohomology{*}{\RDer{F}(\Cplx{K})}\), and the associated induced filtrations on
+\(\Cohomology{n}{\RDer{F}(\Cplx{K})}\) are finite.
 \end{lemma}
 
 \begin{proof}
 We will use the following remarks without further mention:
 \begin{enumerate}
-\item As $\SliceCplx{I}{p}$ is an \term[key=injective-resolution]{injective resolution} of
-$K^p$ we see that $\RDer{F}$ is defined at $K^p\Shift{0}$
-with value $F(\SliceCplx{I}{p})$.
-\item As $H^p_I(\DblCplx{I})$ is an \term[key=injective-resolution]{injective resolution} of
-$H^p(\Cplx{K})$ the derived functor $\RDer{F}$ is defined at $H^p(\Cplx{K})\Shift{0}$
-with value $F(H^p_I(\DblCplx{I}))$.
-\item \StacksExtRef{0133}{By
-Homology, Lemma (Tag~\texttt{0133})}
-the total complex $\Tot(\DblCplx{I})$
+\item\label{proof-lemma-two-ss-complex-functor-item-1} As \(\SliceCplx{I}{p}\) is an \term[key=injective-resolution]{injective resolution} of
+\(K^p\) we see that \(\RDer{F}\) is defined at \(\Shift{K^p}{0}\)
+with value \(F(\SliceCplx{I}{p})\).
+\item\label{proof-lemma-two-ss-complex-functor-item-2} As \(\Cohomology[I]{p}{\DblCplx{I}}\) is an \term[key=injective-resolution]{injective resolution} of
+\(\Cohomology{p}{\Cplx{K}}\) the derived functor \(\RDer{F}\) is defined at \(\Shift{\Cohomology{p}{\Cplx{K}}}{0}\)
+with value \(F(\Cohomology[I]{p}{\DblCplx{I}})\).
+\item\label{proof-lemma-two-ss-complex-functor-item-3} \StacksExtCite{0133}{By
+Homology, Lemma}
+the total complex \(\Tot(\DblCplx{I})\)
 is an \term[key=injective-resolution]{injective resolution} of
-$\Cplx{K}$. Hence $\RDer{F}$ is defined at $\Cplx{K}$ with value
-$F(\Tot(\DblCplx{I}))$.
+\(\Cplx{K}\). Hence \(\RDer{F}\) is defined at \(\Cplx{K}\) with value
+\(F(\Tot(\DblCplx{I}))\).
 \end{enumerate}
 Consider the two spectral sequences associated to the double complex
-$\DblCplx{L} = F(\DblCplx{I})$, see
-\StacksExtRef{0130}{Homology, Lemma (Tag~\texttt{0130})}.
-These are both bounded, converge to $H^*(\Tot(\DblCplx{L}))$,
-and induce finite filtrations on $H^n(\Tot(\DblCplx{L}))$, see
-\StacksExtRef{0132}{Homology, Lemma (Tag~\texttt{0132})}.
+\(\DblCplx{L} = F(\DblCplx{I})\), see
+\StacksExtCite{0130}{Homology, Lemma}.
+These are both bounded, converge to \(\Cohomology{*}{\Tot(\DblCplx{L})}\),
+and induce finite filtrations on \(\Cohomology{n}{\Tot(\DblCplx{L})}\), see
+\StacksExtCite{0132}{Homology, Lemma}.
 Since
-$\Tot(\DblCplx{L}) =
+\(\Tot(\DblCplx{L}) =
 \Tot(F(\DblCplx{I})) =
-F(\Tot(\DblCplx{I}))$ computes
-$\RDer{F}(\Cplx{K})$ we find the final assertion of the lemma holds true.
+F(\Tot(\DblCplx{I}))\) computes
+\(\RDer{F}(\Cplx{K})\) we find the final assertion of the lemma holds true.
 
 \medskip\noindent
 Computation of the first spectral sequence. We have
-${}'E_1^{p, q} = H^q(\SliceCplx{L}{p})$ in other words
+\({}'E_1^{p, q} = \Cohomology{q}{\SliceCplx{L}{p}}\) in other words
 \[
-{}'E_1^{p, q} = H^q(F(\SliceCplx{I}{p})) = \RDer[q]{F}(K^p)
+{}'E_1^{p, q} = \Cohomology{q}{F(\SliceCplx{I}{p})} = \RDer[q]{F}(K^p)
 \]
 as desired. Observe for later use that the maps
-${}'d_1^{p, q} \colon {}'E_1^{p, q} \to {}'E_1^{p + 1, q}$ are the maps
-$\RDer[q]{F}(K^p) \to \RDer[q]{F}(K^{p + 1})$ induced by $K^p \to K^{p + 1}$
-and the fact that $\RDer[q]{F}$ is a functor.
+\({}'d_1^{p, q} \colon {}'E_1^{p, q} \to {}'E_1^{p + 1, q}\) are the maps
+\(\RDer[q]{F}(K^p) \to \RDer[q]{F}(K^{p + 1})\) induced by \(K^p \to K^{p + 1}\)
+and the fact that \(\RDer[q]{F}\) is a functor.
 
 \medskip\noindent
 Computation of the second spectral sequence. We have
-${}''E_1^{p, q} = H^q(\SliceCplx*{L}{p}) = H^q(F(\SliceCplx*{I}{p}))$.
-Note that the complex $\SliceCplx*{I}{p}$ is \term[key=bounded-below]{bounded below},
+\({}''E_1^{p, q} = \Cohomology{q}{\SliceCplx*{L}{p}} = \Cohomology{q}{F(\SliceCplx*{I}{p})}\).
+Note that the complex \(\SliceCplx*{I}{p}\) is \term[key=bounded-below]{bounded below},
 consists of injectives, and moreover each kernel, image, and
 cohomology group of the differentials is an injective object
-of $\Cat{A}$. Hence we can split the differentials, i.e.,
+of \(\Cat{A}\). Hence we can split the differentials, i.e.,
 each differential is a split surjection onto a direct summand.
-It follows that the same is true after applying $F$. Hence
-${}''E_1^{p, q} = F(H^q(\SliceCplx*{I}{p})) = F(H^q_I(\SliceCplx*{I}{p}))$.
-The differentials on this are $(-1)^q$ times $F$ applied to
-the differential of the complex $H^p_I(\DblCplx{I})$
-which is an \term[key=injective-resolution]{injective resolution} of $H^p(\Cplx{K})$. Hence the
-description of the $E_2$ terms.
+It follows that the same is true after applying \(F\). Hence
+\({}''E_1^{p, q} = F(\Cohomology{q}{\SliceCplx*{I}{p}}) = F(\Cohomology[I]{q}{\SliceCplx*{I}{p}})\).
+The differentials on this are \((-1)^q\) times \(F\) applied to
+the differential of the complex \(\Cohomology[I]{p}{\DblCplx{I}}\)
+which is an \term[key=injective-resolution]{injective resolution} of \(\Cohomology{p}{\Cplx{K}}\). Hence the
+description of the \(E_2\) terms.
 \end{proof}
 
 \begin{remark}[\StacksTag{015K}]\label{remark-functorial-ss}
 The spectral sequences of \RefStmt{Lemma}{lemma-two-ss-complex-functor}
-are functorial in the complex $\Cplx{K}$. This follows from functoriality
+are functorial in the complex \(\Cplx{K}\). This follows from functoriality
 properties of \term[key=cartan-eilenberg-resolution]{Cartan-Eilenberg resolutions}. On the other hand, they are
 both examples of a more general spectral sequence which may be associated
-to a filtered complex of $\Cat{A}$. The functoriality will follow from
-its construction. We will return to this in the section on the filtered
-\term[key=derived-category]{derived category}, see \RefStmt{Remark}{remark-final-functorial}.
+to a filtered complex of \(\Cat{A}\). The functoriality will follow from
+its construction. We will return to this in the section on the \term[key=filtered-derived-category]{filtered
+derived category}, see \RefStmt{Remark}{remark-final-functorial}.
 \end{remark}

@@ -6,54 +6,54 @@ There is another case where the unbounded derived functor exists.
 Namely, when the functor has bounded \term[key=cohomological]{cohomological} dimension.
 
 \begin{lemma}[\StacksTag{07K6}]\label{lemma-replace-resolution}
-Let $\Cat{A}$ be an abelian category. Let
-$d \colon \Ob(\Cat{A}) \to \{0, 1, 2, \ldots, \infty\}$ be a function.
+Let \(\Cat{A}\) be an abelian category. Let
+\(d \colon \Ob(\Cat{A}) \to \Set{0, 1, 2, \ldots, \infty}\) be a function.
 Assume that
 \begin{enumerate}
-\item every object of $\Cat{A}$ is a subobject of an
-object $A$ with $d(A) = 0$,
-\item $d(A \DirectSum B) \leq \max \{d(A), d(B)\}$ for $A, B \in \Cat{A}$, and
-\item if $0 \to A \to B \to C \to 0$ is short exact, then
-$d(C) \leq \max\{d(A) - 1, d(B)\}$.
+\item\label{lemma-replace-resolution-item-1} every object of \(\Cat{A}\) is a subobject of an
+object \(A\) with \(d(A) = 0\),
+\item\label{lemma-replace-resolution-item-2} \(d(A \DirectSum B) \leq \max \Set{d(A), d(B)}\) for \(A, B \in \Cat{A}\), and
+\item\label{lemma-replace-resolution-item-3} if \(0 \to A \to B \to C \to 0\) is short exact, then
+\(d(C) \leq \max\Set{d(A) - 1, d(B)}\).
 \end{enumerate}
-Let $\Cplx{K}$ be a complex such that $n + d(K^n)$ tends to $-\infty$
-as $n \to -\infty$. Then there exists a \term[key=quasi-isomorphism]{quasi-isomorphism}
-$\Cplx{K} \to \Cplx{L}$ with $d(L^n) = 0$ for all $n \in \Integer$.
+Let \(\Cplx{K}\) be a complex such that \(n + d(K^n)\) tends to \(-\infty\)
+as \(n \to -\infty\). Then there exists a \term[key=quasi-isomorphism]{quasi-isomorphism}
+\(\Cplx{K} \to \Cplx{L}\) with \(d(L^n) = 0\) for all \(n \in \Integer\).
 \end{lemma}
 
 \begin{proof}
 By \RefStmt{Lemma}{lemma-subcategory-right-resolution} we can find a
-\term[key=quasi-isomorphism]{quasi-isomorphism} $\StupidGe{0}\Cplx{K} \to \Cplx{M}$ with
-$M^n = 0$ for $n < 0$ and $d(M^n) = 0$ for $n \geq 0$. Then $\Cplx{K}$
+\term[key=quasi-isomorphism]{quasi-isomorphism} \(\StupidGe{0}\Cplx{K} \to \Cplx{M}\) with
+\(M^n = 0\) for \(n < 0\) and \(d(M^n) = 0\) for \(n \geq 0\). Then \(\Cplx{K}\)
 is \term[key=quasi-isomorphic]{quasi-isomorphic} to the complex
 \[
 \ldots \to K^{-2} \to K^{-1} \to M^0 \to M^1 \to \ldots
 \]
-Hence we may assume that $d(K^n) = 0$ for $n \gg 0$. Note that
-the condition $n + d(K^n) \to -\infty$ as $n \to -\infty$ is not
+Hence we may assume that \(d(K^n) = 0\) for \(n \gg 0\). Note that
+the condition \(n + d(K^n) \to -\infty\) as \(n \to -\infty\) is not
 violated by this replacement.
 
 \medskip\noindent
-We are going to improve $\Cplx{K}$ by an (infinite) sequence of
+We are going to improve \(\Cplx{K}\) by an (infinite) sequence of
 \term[key=elementary-replacement]{elementary replacements}. An \term[def, key=elementary-replacement]{elementary replacement} is the following.
-Choose an index $n$ such that $d(K^n) > 0$. Choose an injection
-$K^n \to M$ where $d(M) = 0$. Set
-$M' = \Coker(K^n \to M \DirectSum K^{n + 1})$. Consider the map of complexes
+Choose an index \(n\) such that \(d(K^n) > 0\). Choose an injection
+\(K^n \to M\) where \(d(M) = 0\). Set
+\(M' = \Coker(K^n \to M \DirectSum K^{n + 1})\). Consider the map of complexes
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
-    alt={Commutative diagram with rows: K^* :, K^n - 1, K^n, K^n + 1, K^n + 2; (K')^* :, K^n - 1, M, M', K^n + 2}
+    alt={Commutative diagram with rows: K^* :, K^n - 1, K^n, K^n + 1, K^n + 2; K'^* :, K^n - 1, M, M', K^n + 2}
   ]
-    \node (n0_0) at (0.00, 1.55) {$\Cplx{K} :$};
-    \node (n0_1) at (2.69, 1.55) {$K^{n - 1}$};
-    \node (n0_2) at (5.07, 1.55) {$K^n$};
-    \node (n0_3) at (7.45, 1.55) {$K^{n + 1}$};
-    \node (n0_4) at (10.07, 1.55) {$K^{n + 2}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{(K')} :$};
-    \node (n1_1) at (2.69, 0.00) {$K^{n - 1}$};
-    \node (n1_2) at (5.07, 0.00) {$M$};
-    \node (n1_3) at (7.45, 0.00) {$M'$};
-    \node (n1_4) at (10.07, 0.00) {$K^{n + 2}$};
+    \node (n0_0) at (0.00, 1.55) {\(\Cplx{K} :\)};
+    \node (n0_1) at (2.54, 1.55) {\(K^{n - 1}\)};
+    \node (n0_2) at (4.92, 1.55) {\(K^n\)};
+    \node (n0_3) at (7.31, 1.55) {\(K^{n + 1}\)};
+    \node (n0_4) at (9.92, 1.55) {\(K^{n + 2}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{K'} :\)};
+    \node (n1_1) at (2.54, 0.00) {\(K^{n - 1}\)};
+    \node (n1_2) at (4.92, 0.00) {\(M\)};
+    \node (n1_3) at (7.31, 0.00) {\(M'\)};
+    \node (n1_4) at (9.92, 0.00) {\(K^{n + 2}\)};
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n1_1);
     \draw[->] (n0_1) -- (n0_2);
@@ -67,190 +67,190 @@ $M' = \Coker(K^n \to M \DirectSum K^{n + 1})$. Consider the map of complexes
     \draw[->] (n1_3) -- (n1_4);
   \end{tikzpicture}
 \end{diagramdisplay}
-It is clear that $\Cplx{K} \to \Cplx{(K')}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
-Moreover, it is clear that $d((K')^n) = 0$ and
+It is clear that \(\Cplx{K} \to \Cplx{K'}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
+Moreover, it is clear that \(d((K')^n) = 0\) and
 \[
-d((K')^{n + 1}) \leq \max\{d(K^n) - 1, d(M \DirectSum K^{n + 1})\} \leq
-\max\{d(K^n) - 1, d(K^{n + 1})\}
+d((K')^{n + 1}) \leq \max\Set{d(K^n) - 1, d(M \DirectSum K^{n + 1})} \leq
+\max\Set{d(K^n) - 1, d(K^{n + 1})}
 \]
 and the other values are unchanged.
 
 \medskip\noindent
 To finish the proof we carefully choose the order in which to do
-the \term[key=elementary-replacement]{elementary replacements} so that for every integer $m$ the complex
-$\StupidGe{m}\Cplx{K}$ is changed only a finite number of times.
+the \term[key=elementary-replacement]{elementary replacements} so that for every integer \(m\) the complex
+\(\StupidGe{m}\Cplx{K}\) is changed only a finite number of times.
 To do this set
 \[
-\xi(\Cplx{K}) = \max \{n + d(K^n) \mid d(K^n) > 0\}
+\xi(\Cplx{K}) = \max \SetBuilder{n + d(K^n)}{d(K^n) > 0}
 \]
 and
 \[
-I = \{n \in \Integer \mid \xi(\Cplx{K}) = n + d(K^n)
+I = \SetBuilder{n \in \Integer}{\xi(\Cplx{K}) = n + d(K^n)
 \text{ and }
- d(K^n) > 0\}
+ d(K^n) > 0}
 \]
-Our assumption that $n + d(K^n)$ tends to $-\infty$ as $n \to -\infty$
-and the fact that $d(K^n) = 0$ for $n >> 0$
-implies $\xi(\Cplx{K}) < +\infty$ and that $I$ is a finite set.
-It is clear that $\xi(\Cplx{(K')}) \leq \xi(\Cplx{K})$ for an
+Our assumption that \(n + d(K^n)\) tends to \(-\infty\) as \(n \to -\infty\)
+and the fact that \(d(K^n) = 0\) for \(n >> 0\)
+implies \(\xi(\Cplx{K}) < +\infty\) and that \(I\) is a finite set.
+It is clear that \(\xi(\Cplx{K'}) \leq \xi(\Cplx{K})\) for an
 elementary transformation as above. An elementary transformation
-changes the complex in degrees $\leq \xi(\Cplx{K}) + 1$. Hence if we can
+changes the complex in degrees \(\leq \xi(\Cplx{K}) + 1\). Hence if we can
 find finite sequence of elementary transformations which
-decrease $\xi(\Cplx{K})$, then we win. However, note that if we
+decrease \(\xi(\Cplx{K})\), then we win. However, note that if we
 do an elementary transformation starting with the smallest element
-$n \in I$, then we either decrease the size of $I$, or we increase
-$\min I$. Since every element of $I$ is $\leq \xi(\Cplx{K})$ we see
+\(n \in I\), then we either decrease the size of \(I\), or we increase
+\(\min I\). Since every element of \(I\) is \(\leq \xi(\Cplx{K})\) we see
 that we win after a finite number of steps.
 \end{proof}
 
 \begin{lemma}[\StacksTag{07K7}]\label{lemma-unbounded-right-derived}
-Let $F \colon \Cat{A} \to \Cat{B}$ be a left \term[key=exact-functor]{exact functor} of
+Let \(F \colon \Cat{A} \to \Cat{B}\) be a left \term[key=exact-functor]{exact functor} of
 abelian categories. Assume
 \begin{enumerate}
-\item every object of $\Cat{A}$ is a subobject of an object
-which is \term[key=right-acyclic]{right acyclic} for $F$,
-\item there exists an integer $n \geq 0$ such that $\RDer[n]{F} = 0$,
+\item\label{lemma-unbounded-right-derived-item-1} every object of \(\Cat{A}\) is a subobject of an object
+which is \term[key=right-acyclic]{right acyclic} for \(F\),
+\item\label{lemma-unbounded-right-derived-item-2} there exists an integer \(n \geq 0\) such that \(\RDer[n]{F} = 0\),
 \end{enumerate}
 Then
 \begin{enumerate}
-\item $\RDer{F} \colon \DerCat{\Cat{A}} \to \DerCat{\Cat{B}}$ exists,
-\item any complex consisting of \term[key=right-acyclic]{right acyclic} objects for $F$ computes $\RDer{F}$,
-\item any complex is the source of a \term[key=quasi-isomorphism]{quasi-isomorphism} into a complex
-consisting of \term[key=right-acyclic]{right acyclic} objects for $F$,
-\item for $E \in \DerCat{\Cat{A}}$
+\item\label{lemma-unbounded-right-derived-item-1-2} \(\RDer{F} \colon \DerCat{\Cat{A}} \to \DerCat{\Cat{B}}\) exists,
+\item\label{lemma-unbounded-right-derived-item-2-2} any complex consisting of \term[key=right-acyclic]{right acyclic} objects for \(F\) computes \(\RDer{F}\),
+\item\label{lemma-unbounded-right-derived-item-3} any complex is the source of a \term[key=quasi-isomorphism]{quasi-isomorphism} into a complex
+consisting of \term[key=right-acyclic]{right acyclic} objects for \(F\),
+\item\label{lemma-unbounded-right-derived-item-4} for \(E \in \DerCat{\Cat{A}}\)
 \begin{enumerate}
-\item $H^i(\RDer{F}(\TruncLe{a}E) \to H^i(\RDer{F}(E))$ is an isomorphism
-for $i \leq a$,
-\item $H^i(\RDer{F}(E)) \to H^i(\RDer{F}(\TruncGe{b - n + 1}E))$ is an isomorphism
-for $i \geq b$,
-\item if $H^i(E) = 0$ for $i \not \in [a, b]$ for some
-$-\infty \leq a \leq b \leq \infty$, then $H^i(\RDer{F}(E)) = 0$
-for $i \not \in [a, b + n - 1]$.
+\item\label{lemma-unbounded-right-derived-item-4-a} \(\Cohomology{i}{}(\RDer{F}(\TruncLe{a}E) \to \Cohomology{i}{\RDer{F}(E)}\) is an isomorphism
+for \(i \leq a\),
+\item\label{lemma-unbounded-right-derived-item-4-b} \(\Cohomology{i}{\RDer{F}(E)} \to \Cohomology{i}{\RDer{F}(\TruncGe{b - n + 1}E)}\) is an isomorphism
+for \(i \geq b\),
+\item\label{lemma-unbounded-right-derived-item-4-c} if \(\Cohomology{i}{E} = 0\) for \(i \not \in \ClosedInt{a}{b}\) for some
+\(-\infty \leq a \leq b \leq \infty\), then \(\Cohomology{i}{\RDer{F}(E)} = 0\)
+for \(i \not \in \ClosedInt{a}{b + n - 1}\).
 \end{enumerate}
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 Note that the first assumption implies that
-$\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$ exists, see
+\(\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\) exists, see
 \RefStmt{Proposition}{proposition-enough-acyclics}.
-Let $A$ be an object of $\Cat{A}$. Choose an injection $A \to A'$
-with $A'$ \term[key=acyclic]{acyclic}. Then we see that $\RDer[n + 1]{F}(A) = \RDer[n]{F}(A'/A) = 0$ by
-the long exact cohomology sequence. Hence we conclude that $\RDer[n + 1]{F} = 0$.
-Continuing like this using induction we find that $\RDer[m]{F} = 0$ for all
-$m \geq n$.
+Let \(A\) be an object of \(\Cat{A}\). Choose an injection \(A \to A'\)
+with \(A'\) \term[key=acyclic]{acyclic}. Then we see that \(\RDer[n + 1]{F}(A) = \RDer[n]{F}(\Quot{A'}{A}) = 0\) by
+the long exact cohomology sequence. Hence we conclude that \(\RDer[n + 1]{F} = 0\).
+Continuing like this using induction we find that \(\RDer[m]{F} = 0\) for all
+\(m \geq n\).
 
 \medskip\noindent
 We are going to use \RefStmt{Lemma}{lemma-replace-resolution} with the function
-$d \colon \Ob(\Cat{A}) \to \{0, 1, 2, \ldots \}$ given by
-$d(A) = \max \{0\} \cup \{i \mid \RDer[i]{F}(A) \not = 0\}$.
+\(d \colon \Ob(\Cat{A}) \to \Set{0, 1, 2, \ldots}\) given by
+\(d(A) = \max \Set{0} \cup \SetBuilder{i}{\RDer[i]{F}(A) \not = 0}\).
 The first assumption of \RefStmt{Lemma}{lemma-replace-resolution}
-is our assumption (1). The second assumption of
+is our assumption \RefItem{lemma-unbounded-right-derived-item-1-2}{(1)}. The second assumption of
 \RefStmt{Lemma}{lemma-replace-resolution} follows from the fact
-that $\RDer{F}(A \DirectSum B) = \RDer{F}(A) \DirectSum \RDer{F}(B)$. The third assumption of
+that \(\RDer{F}(A \DirectSum B) = \RDer{F}(A) \DirectSum \RDer{F}(B)\). The third assumption of
 \RefStmt{Lemma}{lemma-replace-resolution} follows from the long exact
-cohomology sequence. Hence for every complex $\Cplx{K}$ there exists a
-\term[key=quasi-isomorphism]{quasi-isomorphism} $\Cplx{K} \to \Cplx{L}$ into a complex of
-objects \term[key=right-acyclic]{right acyclic} for $F$. This proves statement (3).
+cohomology sequence. Hence for every complex \(\Cplx{K}\) there exists a
+\term[key=quasi-isomorphism]{quasi-isomorphism} \(\Cplx{K} \to \Cplx{L}\) into a complex of
+objects \term[key=right-acyclic]{right acyclic} for \(F\). This proves statement \RefItem{lemma-unbounded-right-derived-item-3}{(3)}.
 
 \medskip\noindent
-We claim that if $\Cplx{L} \to \Cplx{M}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism} of
-complexes of \term[key=right-acyclic]{right acyclic} objects for $F$, then
-$F(\Cplx{L}) \to F(\Cplx{M})$
+We claim that if \(\Cplx{L} \to \Cplx{M}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism} of
+complexes of \term[key=right-acyclic]{right acyclic} objects for \(F\), then
+\(F(\Cplx{L}) \to F(\Cplx{M})\)
 is a \term[key=quasi-isomorphism]{quasi-isomorphism}. If we prove this claim then we get statements
-(1) and (2) of the lemma by
+\RefItem{lemma-unbounded-right-derived-item-1-2}{(1)} and \RefItem{lemma-unbounded-right-derived-item-2-2}{(2)} of the lemma by
 \RefStmt{Lemma}{lemma-find-existence-computes}.
-To prove the claim pick an integer $i \in \Integer$.
+To prove the claim pick an integer \(i \in \Integer\).
 Consider the \term[key=distinguished-triangle]{distinguished triangle}
 \[
 \StupidGe{i - n - 1}\Cplx{L} \to
 \StupidGe{i - n - 1}\Cplx{M} \to \Cplx{Q},
 \]
-i.e., let $\Cplx{Q}$ be the \term[key=cone]{cone} of the first map.
-Note that $\Cplx{Q}$ is \term[key=bounded-below]{bounded below} and that
-$H^j(\Cplx{Q})$ is zero except possibly for $j = i - n - 1$
-or $j = i - n - 2$. We may apply $\RDer{F}$ to $\Cplx{Q}$.
+i.e., let \(\Cplx{Q}\) be the \term[key=cone]{cone} of the first map.
+Note that \(\Cplx{Q}\) is \term[key=bounded-below]{bounded below} and that
+\(\Cohomology{j}{\Cplx{Q}}\) is zero except possibly for \(j = i - n - 1\)
+or \(j = i - n - 2\). We may apply \(\RDer{F}\) to \(\Cplx{Q}\).
 Using the second spectral sequence of
 \RefStmt{Lemma}{lemma-two-ss-complex-functor}
-and the assumed vanishing of cohomology (2) we conclude
-that $H^j(\RDer{F}(\Cplx{Q}))$ is zero except possibly for
-$j \in \{i - n - 2, \ldots, i - 1\}$. Hence we see that
-$\RDer{F}(\StupidGe{i - n - 1}\Cplx{L}) \to \RDer{F}(\StupidGe{i - n - 1}\Cplx{M})$
-induces an isomorphism of cohomology objects in degrees $\geq i$.
+and the assumed vanishing of cohomology \RefItem{lemma-unbounded-right-derived-item-2-2}{(2)} we conclude
+that \(\Cohomology{j}{\RDer{F}(\Cplx{Q})}\) is zero except possibly for
+\(j \in \Set{i - n - 2, \ldots, i - 1}\). Hence we see that
+\(\RDer{F}(\StupidGe{i - n - 1}\Cplx{L}) \to \RDer{F}(\StupidGe{i - n - 1}\Cplx{M})\)
+induces an isomorphism of cohomology objects in degrees \(\geq i\).
 By \RefStmt{Proposition}{proposition-enough-acyclics} we know that
-$\RDer{F}(\StupidGe{i - n - 1}\Cplx{L}) = \StupidGe{i - n - 1}F(\Cplx{L})$
+\(\RDer{F}(\StupidGe{i - n - 1}\Cplx{L}) = \StupidGe{i - n - 1}F(\Cplx{L})\)
 and
-$\RDer{F}(\StupidGe{i - n - 1}\Cplx{M}) = \StupidGe{i - n - 1}F(\Cplx{M})$.
-We conclude that $F(\Cplx{L}) \to F(\Cplx{M})$
-is an isomorphism in degree $i$ as desired.
+\(\RDer{F}(\StupidGe{i - n - 1}\Cplx{M}) = \StupidGe{i - n - 1}F(\Cplx{M})\).
+We conclude that \(F(\Cplx{L}) \to F(\Cplx{M})\)
+is an isomorphism in degree \(i\) as desired.
 
 \medskip\noindent
-Part (4)(a) follows from \RefStmt{Lemma}{lemma-negative-vanishing}.
+Part \RefItem{lemma-unbounded-right-derived-item-4-a}{(4)(a)} follows from \RefStmt{Lemma}{lemma-negative-vanishing}.
 
 \medskip\noindent
-For part (4)(b) let $E$ be represented by the complex $\Cplx{L}$
-of objects \term[key=right-acyclic]{right acyclic} for $F$. By part (2) $\RDer{F}(E)$ is represented
-by the complex $F(\Cplx{L})$ and $\RDer{F}(\StupidGe{c}\Cplx{L})$
-is represented by $\StupidGe{c}F(\Cplx{L})$. Consider the
+For part \RefItem{lemma-unbounded-right-derived-item-4-b}{(4)(b)} let \(E\) be represented by the complex \(\Cplx{L}\)
+of objects \term[key=right-acyclic]{right acyclic} for \(F\). By part \RefItem{lemma-unbounded-right-derived-item-2-2}{(2)} \(\RDer{F}(E)\) is represented
+by the complex \(F(\Cplx{L})\) and \(\RDer{F}(\StupidGe{c}\Cplx{L})\)
+is represented by \(\StupidGe{c}F(\Cplx{L})\). Consider the
 \term[key=distinguished-triangle]{distinguished triangle}
 \[
-H^{b - n}(\Cplx{L})\Shift{n - b} \to
+\Shift{\Cohomology{b - n}{\Cplx{L}}}{n - b} \to
 \TruncGe{b - n}\Cplx{L} \to
 \TruncGe{b - n + 1}\Cplx{L}
 \]
 of \RefStmt{Remark}{remark-truncation-distinguished-triangle}.
 The vanishing established above gives that
-$H^i(\RDer{F}(\TruncGe{b - n}\Cplx{L}))$ agrees with
-$H^i(\RDer{F}(\TruncGe{b - n + 1}\Cplx{L}))$ for $i \geq b$.
+\(\Cohomology{i}{\RDer{F}(\TruncGe{b - n}\Cplx{L})}\) agrees with
+\(\Cohomology{i}{\RDer{F}(\TruncGe{b - n + 1}\Cplx{L})}\) for \(i \geq b\).
 Consider the short exact sequence of complexes
 \[
 0 \to
-\ImOp(L^{b - n - 1} \to L^{b - n})\Shift{n - b} \to
+\Shift{\ImOp(L^{b - n - 1} \to L^{b - n})}{n - b} \to
 \StupidGe{b - n}\Cplx{L} \to
 \TruncGe{b - n}\Cplx{L} \to 0
 \]
 Using the \term[key=distinguished-triangle]{distinguished triangle} associated to this
 (see \RefSec{section-canonical-delta-functor})
 and the vanishing as before we conclude that
-$H^i(\RDer{F}(\TruncGe{b - n}\Cplx{L}))$ agrees with
-$H^i(\RDer{F}(\StupidGe{b - n}\Cplx{L}))$ for $i \geq b$.
-Since the map $\RDer{F}(\StupidGe{b - n}\Cplx{L}) \to \RDer{F}(\Cplx{L})$
-is represented by $\StupidGe{b - n}F(\Cplx{L}) \to F(\Cplx{L})$
-we conclude that this in turn agrees with $H^i(\RDer{F}(\Cplx{L}))$
-for $i \geq b$ as desired.
+\(\Cohomology{i}{\RDer{F}(\TruncGe{b - n}\Cplx{L})}\) agrees with
+\(\Cohomology{i}{\RDer{F}(\StupidGe{b - n}\Cplx{L})}\) for \(i \geq b\).
+Since the map \(\RDer{F}(\StupidGe{b - n}\Cplx{L}) \to \RDer{F}(\Cplx{L})\)
+is represented by \(\StupidGe{b - n}F(\Cplx{L}) \to F(\Cplx{L})\)
+we conclude that this in turn agrees with \(\Cohomology{i}{\RDer{F}(\Cplx{L})}\)
+for \(i \geq b\) as desired.
 
 \medskip\noindent
-Proof of (4)(c). Under the assumption on $E$ we have
-$\TruncLe{a - 1}E = 0$ and we get the vanishing
-of $H^i(\RDer{F}(E))$ for $i \leq a - 1$ from part (4)(a).
-Similarly, we have $\TruncGe{b + 1}E = 0$ and hence
-we get the vanishing of $H^i(\RDer{F}(E))$ for $i \geq b + n$ from
-part (4)(b).
+Proof of \RefItem{lemma-unbounded-right-derived-item-4-c}{(4)(c)}. Under the assumption on \(E\) we have
+\(\TruncLe{a - 1}E = 0\) and we get the vanishing
+of \(\Cohomology{i}{\RDer{F}(E)}\) for \(i \leq a - 1\) from part \RefItem{lemma-unbounded-right-derived-item-4-a}{(4)(a)}.
+Similarly, we have \(\TruncGe{b + 1}E = 0\) and hence
+we get the vanishing of \(\Cohomology{i}{\RDer{F}(E)}\) for \(i \geq b + n\) from
+part \RefItem{lemma-unbounded-right-derived-item-4-b}{(4)(b)}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{07K8}]\label{lemma-unbounded-left-derived}
-Let $F \colon \Cat{A} \to \Cat{B}$ be a right \term[key=exact-functor]{exact functor} of
+Let \(F \colon \Cat{A} \to \Cat{B}\) be a right \term[key=exact-functor]{exact functor} of
 abelian categories. If
 \begin{enumerate}
-\item every object of $\Cat{A}$ is a quotient of an object
-which is \term[key=left-acyclic]{left acyclic} for $F$,
-\item there exists an integer $n \geq 0$ such that $L^nF = 0$,
+\item\label{lemma-unbounded-left-derived-item-1} every object of \(\Cat{A}\) is a quotient of an object
+which is \term[key=left-acyclic]{left acyclic} for \(F\),
+\item\label{lemma-unbounded-left-derived-item-2} there exists an integer \(n \geq 0\) such that \(\LDer*[n]{F} = 0\),
 \end{enumerate}
 Then
 \begin{enumerate}
-\item $\LDer{F} \colon \DerCat{\Cat{A}} \to \DerCat{\Cat{B}}$ exists,
-\item any complex consisting of \term[key=left-acyclic]{left acyclic} objects for $F$ computes $\LDer{F}$,
-\item any complex is the target of a \term[key=quasi-isomorphism]{quasi-isomorphism} from a complex
-consisting of \term[key=left-acyclic]{left acyclic} objects for $F$,
-\item for $E \in \DerCat{\Cat{A}}$
+\item\label{lemma-unbounded-left-derived-item-1-2} \(\LDer{F} \colon \DerCat{\Cat{A}} \to \DerCat{\Cat{B}}\) exists,
+\item\label{lemma-unbounded-left-derived-item-2-2} any complex consisting of \term[key=left-acyclic]{left acyclic} objects for \(F\) computes \(\LDer{F}\),
+\item\label{lemma-unbounded-left-derived-item-3} any complex is the target of a \term[key=quasi-isomorphism]{quasi-isomorphism} from a complex
+consisting of \term[key=left-acyclic]{left acyclic} objects for \(F\),
+\item\label{lemma-unbounded-left-derived-item-4} for \(E \in \DerCat{\Cat{A}}\)
 \begin{enumerate}
-\item $H^i(\LDer{F}(\TruncLe{a + n - 1}E) \to H^i(\LDer{F}(E))$ is an isomorphism
-for $i \leq a$,
-\item $H^i(\LDer{F}(E)) \to H^i(\LDer{F}(\TruncGe{b}E))$ is an isomorphism
-for $i \geq b$,
-\item if $H^i(E) = 0$ for $i \not \in [a, b]$ for some
-$-\infty \leq a \leq b \leq \infty$, then $H^i(\LDer{F}(E)) = 0$
-for $i \not \in [a - n + 1, b]$.
+\item\label{lemma-unbounded-left-derived-item-4-a} \(\Cohomology{i}{}(\LDer{F}(\TruncLe{a + n - 1}E) \to \Cohomology{i}{\LDer{F}(E)}\) is an isomorphism
+for \(i \leq a\),
+\item\label{lemma-unbounded-left-derived-item-4-b} \(\Cohomology{i}{\LDer{F}(E)} \to \Cohomology{i}{\LDer{F}(\TruncGe{b}E)}\) is an isomorphism
+for \(i \geq b\),
+\item\label{lemma-unbounded-left-derived-item-4-c} if \(\Cohomology{i}{E} = 0\) for \(i \not \in \ClosedInt{a}{b}\) for some
+\(-\infty \leq a \leq b \leq \infty\), then \(\Cohomology{i}{\LDer{F}(E)} = 0\)
+for \(i \not \in \ClosedInt{a - n + 1}{b}\).
 \end{enumerate}
 \end{enumerate}
 \end{lemma}

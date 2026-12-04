@@ -2,93 +2,93 @@
 \label{section-operate-on-full}
 
 \noindent
-Let $\Cat{T}$ be a \term[key=triangulated-category]{triangulated category}. We will identify full
-subcategories of $\Cat{T}$ with subsets of $\Ob(\Cat{T})$.
-Given full subcategories $\Cat{A}, \Cat{B}, \ldots$ we let
+Let \(\Cat{T}\) be a \term[key=triangulated-category]{triangulated category}. We will identify full
+subcategories of \(\Cat{T}\) with subsets of \(\Ob(\Cat{T})\).
+Given full subcategories \(\Cat{A}, \Cat{B}, \ldots\) we let
 \begin{enumerate}
-\item $\Cat{A}[a, b]$ for $-\infty \leq a \leq b \leq \infty$
-be the full subcategory of $\Cat{T}$ consisting of all objects
-$A\Shift{-i}$ with $i \in [a, b] \cap \Integer$
-with $A \in \Ob(\Cat{A})$ (note the minus sign!),
-\item $smd(\Cat{A})$ be the full subcategory of $\Cat{T}$
+\item\label{doc-item-1-2} \(\ShiftRange{\Cat{A}}{a}{b}\) for \(-\infty \leq a \leq b \leq \infty\)
+be the full subcategory of \(\Cat{T}\) consisting of all objects
+\(\Shift{A}{-i}\) with \(i \in \ClosedInt{a}{b} \cap \Integer\)
+with \(A \in \Ob(\Cat{A})\) (note the minus sign!),
+\item\label{doc-item-2-2} \(\SmdHull(\Cat{A})\) be the full subcategory of \(\Cat{T}\)
 consisting of all objects which are isomorphic to direct summands of objects
-of $\Cat{A}$,
-\item $add(\Cat{A})$ be the full subcategory of $\Cat{T}$
+of \(\Cat{A}\),
+\item\label{doc-item-3} \(\AddHull(\Cat{A})\) be the full subcategory of \(\Cat{T}\)
 consisting of all objects which are isomorphic to finite direct sums of objects
-of $\Cat{A}$,
-\item $\Cat{A} \star \Cat{B}$ be the full subcategory of $\Cat{T}$
-consisting of all objects $X$ of $\Cat{T}$ which fit into a distinguished
-\term[key=triangle]{triangle} $A \to X \to B$ with $A \in \Ob(\Cat{A})$ and
-$B \in \Ob(\Cat{B})$,
-\item $\Cat{A}^{\star n} = \Cat{A} \star \ldots \star \Cat{A}$
-with $n \geq 1$ factors (we will see $\star$ is associative below),
-\item $smd(add(\Cat{A})^{\star n}) =
-smd(add(\Cat{A}) \star \ldots \star add(\Cat{A}))$
-with $n \geq 1$ factors.
+of \(\Cat{A}\),
+\item\label{doc-item-4} \(\Cat{A} \ExtProd \Cat{B}\) be the full subcategory of \(\Cat{T}\)
+consisting of all objects \(X\) of \(\Cat{T}\) which fit into a \term[key=distinguished-triangle]{distinguished
+triangle} \(A \to X \to B\) with \(A \in \Ob(\Cat{A})\) and
+\(B \in \Ob(\Cat{B})\),
+\item\label{doc-item-5} \(\ExtPow{\Cat{A}}{n} = \Cat{A} \ExtProd \ldots \ExtProd \Cat{A}\)
+with \(n \geq 1\) factors (we will see \(\ExtProd\) is associative below),
+\item\label{doc-item-6} \(\SmdHull(\AddHull(\Cat{A})^{\ExtProd n}) =
+\SmdHull(\AddHull(\Cat{A}) \ExtProd \ldots \ExtProd \AddHull(\Cat{A}))\)
+with \(n \geq 1\) factors.
 \end{enumerate}
-If $E$ is an object of $\Cat{T}$, then we think of $E$ sometimes
-also as the full subcategory of $\Cat{T}$ whose single object is $E$.
-Then we can consider things like $add(E[-1, 2])$ and so on and so forth.
+If \(E\) is an object of \(\Cat{T}\), then we think of \(E\) sometimes
+also as the full subcategory of \(\Cat{T}\) whose single object is \(E\).
+Then we can consider things like \(\AddHull(\ShiftRange{E}{-1}{2})\) and so on and so forth.
 We warn the reader that this notation is not universally accepted.
 
 \begin{lemma}[\StacksTag{0FX1}]\label{lemma-associativity-star}
-Let $\Cat{T}$ be a \term[key=triangulated-category]{triangulated category}.
-Given full subcategories $\Cat{A}$, $\Cat{B}$, $\Cat{C}$
-we have $(\Cat{A} \star \Cat{B}) \star \Cat{C} =
-\Cat{A} \star (\Cat{B} \star \Cat{C})$.
+Let \(\Cat{T}\) be a \term[key=triangulated-category]{triangulated category}.
+Given full subcategories \(\Cat{A}\), \(\Cat{B}\), \(\Cat{C}\)
+we have \((\Cat{A} \ExtProd \Cat{B}) \ExtProd \Cat{C} =
+\Cat{A} \ExtProd (\Cat{B} \ExtProd \Cat{C})\).
 \end{lemma}
 
 \begin{proof}
-If we have \term[key=distinguished-triangle]{distinguished triangles} $A \to X \to B$ and $X \to Y \to C$
-then by Axiom TR4 we have \term[key=distinguished-triangle]{distinguished triangles}
-$A \to Y \to Z$ and $B \to Z \to C$.
+If we have \term[key=distinguished-triangle]{distinguished triangles} \(A \to X \to B\) and \(X \to Y \to C\)
+then by Axiom \RefItem{definition-triangulated-category-item-tr4}{TR4} we have \term[key=distinguished-triangle]{distinguished triangles}
+\(A \to Y \to Z\) and \(B \to Z \to C\).
 \end{proof}
 
 \begin{lemma}[\StacksTag{0FX2}]\label{lemma-smd-star}
-Let $\Cat{T}$ be a \term[key=triangulated-category]{triangulated category}.
-Given full subcategories $\Cat{A}$, $\Cat{B}$
+Let \(\Cat{T}\) be a \term[key=triangulated-category]{triangulated category}.
+Given full subcategories \(\Cat{A}\), \(\Cat{B}\)
 we have
-$smd(\Cat{A}) \star smd(\Cat{B}) \subset
-smd(\Cat{A} \star \Cat{B})$ and
-$smd(smd(\Cat{A}) \star smd(\Cat{B})) =
-smd(\Cat{A} \star \Cat{B})$.
+\(\SmdHull(\Cat{A}) \ExtProd \SmdHull(\Cat{B}) \subset
+\SmdHull(\Cat{A} \ExtProd \Cat{B})\) and
+\(\SmdHull(\SmdHull(\Cat{A}) \ExtProd \SmdHull(\Cat{B})) =
+\SmdHull(\Cat{A} \ExtProd \Cat{B})\).
 \end{lemma}
 
 \begin{proof}
-Suppose we have a \term[key=distinguished-triangle]{distinguished triangle} $A_1 \to X \to B_1$ where
-$A_1 \DirectSum A_2 \in \Ob(\Cat{A})$ and $B_1 \DirectSum B_2 \in \Ob(\Cat{B})$.
+Suppose we have a \term[key=distinguished-triangle]{distinguished triangle} \(A_1 \to X \to B_1\) where
+\(A_1 \DirectSum A_2 \in \Ob(\Cat{A})\) and \(B_1 \DirectSum B_2 \in \Ob(\Cat{B})\).
 Then we obtain a \term[key=distinguished-triangle]{distinguished triangle}
-$A_1 \DirectSum A_2 \to A_2 \DirectSum X \DirectSum B_2 \to B_1 \DirectSum B_2$
-which proves that $X$ is in $smd(\Cat{A} \star \Cat{B})$.
+\(A_1 \DirectSum A_2 \to A_2 \DirectSum X \DirectSum B_2 \to B_1 \DirectSum B_2\)
+which proves that \(X\) is in \(\SmdHull(\Cat{A} \ExtProd \Cat{B})\).
 This proves the inclusion. The equality follows trivially from this.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0FX3}]\label{lemma-add-star}
-Let $\Cat{T}$ be a \term[key=triangulated-category]{triangulated category}. Given full subcategories
-$\Cat{A}$, $\Cat{B}$ the full subcategories
-$add(\Cat{A}) \star add(\Cat{B})$ and
-$smd(add(\Cat{A}))$ are closed under direct sums.
+Let \(\Cat{T}\) be a \term[key=triangulated-category]{triangulated category}. Given full subcategories
+\(\Cat{A}\), \(\Cat{B}\) the full subcategories
+\(\AddHull(\Cat{A}) \ExtProd \AddHull(\Cat{B})\) and
+\(\SmdHull(\AddHull(\Cat{A}))\) are closed under direct sums.
 \end{lemma}
 
 \begin{proof}
-Namely, if $A \to X \to B$ and $A' \to X' \to B'$ are \term[key=distinguished-triangle]{distinguished triangles}
-and $A, A' \in add(\Cat{A})$ and $B, B' \in add(\Cat{B})$ then
-$A \DirectSum A' \to X \DirectSum X' \to B \DirectSum B'$ is a \term[key=distinguished-triangle]{distinguished triangle}
-with $A \DirectSum A' \in add(\Cat{A})$ and $B \DirectSum B' \in add(\Cat{B})$.
-The result for $smd(add(\Cat{A}))$ is trivial.
+Namely, if \(A \to X \to B\) and \(A' \to X' \to B'\) are \term[key=distinguished-triangle]{distinguished triangles}
+and \(A, A' \in \AddHull(\Cat{A})\) and \(B, B' \in \AddHull(\Cat{B})\) then
+\(A \DirectSum A' \to X \DirectSum X' \to B \DirectSum B'\) is a \term[key=distinguished-triangle]{distinguished triangle}
+with \(A \DirectSum A' \in \AddHull(\Cat{A})\) and \(B \DirectSum B' \in \AddHull(\Cat{B})\).
+The result for \(\SmdHull(\AddHull(\Cat{A}))\) is trivial.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0FX4}]\label{lemma-cone-n}
-Let $\Cat{T}$ be a \term[key=triangulated-category]{triangulated category}. Given a full subcategory
-$\Cat{A}$ for $n \geq 1$ the subcategory
+Let \(\Cat{T}\) be a \term[key=triangulated-category]{triangulated category}. Given a full subcategory
+\(\Cat{A}\) for \(n \geq 1\) the subcategory
 \[
-\Cat{C}_n = smd(add(\Cat{A})^{\star n}) =
-smd(add(\Cat{A}) \star \ldots \star add(\Cat{A}))
+\Cat{C_n} = \SmdHull(\AddHull(\Cat{A})^{\ExtProd n}) =
+\SmdHull(\AddHull(\Cat{A}) \ExtProd \ldots \ExtProd \AddHull(\Cat{A}))
 \]
-defined above is a strictly full subcategory of $\Cat{T}$
+defined above is a strictly full subcategory of \(\Cat{T}\)
 closed under direct sums and direct summands and
-$\Cat{C}_{n + m} = smd(\Cat{C}_n \star \Cat{C}_m)$
-for all $n, m \geq 1$.
+\(\Cat{C_{n + m}} = \SmdHull(\Cat{C_n} \ExtProd \Cat{C_m})\)
+for all \(n, m \geq 1\).
 \end{lemma}
 
 \begin{proof}
@@ -97,99 +97,99 @@ Immediate from \RefStmt{Lemma}{lemma-associativity-star}, \RefStmt{Lemma}{lemma-
 \end{proof}
 
 \begin{remark}[\StacksTag{0FX5}]\label{remark-operations-functor}
-Let $F \colon \Cat{T} \to \Cat{T}'$ be an \term[key=exact-functor]{exact functor} of triangulated
-categories. Given a full subcategory $\Cat{A}$ of $\Cat{T}$ we denote
-$F(\Cat{A})$ the full subcategory of $\Cat{T}'$ whose objects
-consists of all objects $F(A)$ with $A \in \Ob(\Cat{A})$. We have
+Let \(F \colon \Cat{T} \to \Cat{T'}\) be an \term[key=exact-functor]{exact functor} of \term[key=triangulated-category]{triangulated
+categories}. Given a full subcategory \(\Cat{A}\) of \(\Cat{T}\) we denote
+\(F(\Cat{A})\) the full subcategory of \(\Cat{T'}\) whose objects
+consists of all objects \(F(A)\) with \(A \in \Ob(\Cat{A})\). We have
 \[
-F(\Cat{A}[a, b]) = F(\Cat{A})[a, b]
+F(\ShiftRange{\Cat{A}}{a}{b}) = \ShiftRange{F(\Cat{A})}{a}{b}
 \]
 \[
-F(smd(\Cat{A})) \subset smd(F(\Cat{A})),
+F(\SmdHull(\Cat{A})) \subset \SmdHull(F(\Cat{A})),
 \]
 \[
-F(add(\Cat{A})) \subset add(F(\Cat{A})),
+F(\AddHull(\Cat{A})) \subset \AddHull(F(\Cat{A})),
 \]
 \[
-F(\Cat{A} \star \Cat{B}) \subset F(\Cat{A}) \star F(\Cat{B}),
+F(\Cat{A} \ExtProd \Cat{B}) \subset F(\Cat{A}) \ExtProd F(\Cat{B}),
 \]
 \[
-F(\Cat{A}^{\star n}) \subset F(\Cat{A})^{\star n}.
+F(\ExtPow{\Cat{A}}{n}) \subset F(\Cat{A})^{\ExtProd n}.
 \]
 We omit the trivial verifications.
 \end{remark}
 
 \begin{remark}[\StacksTag{0FX6}]\label{remark-operations-unions}
-Let $\Cat{T}$ be a \term[key=triangulated-category]{triangulated category}. Given full subcategories
-$\Cat{A}_1 \subset \Cat{A}_2 \subset \Cat{A}_3 \subset \ldots$
-and $\Cat{B}$ of $\Cat{T}$ we have
+Let \(\Cat{T}\) be a \term[key=triangulated-category]{triangulated category}. Given full subcategories
+\(\Cat{A_1} \subset \Cat{A_2} \subset \Cat{A_3} \subset \ldots\)
+and \(\Cat{B}\) of \(\Cat{T}\) we have
 \[
-\left(\bigcup \Cat{A}_i\right)[a, b] = \bigcup \Cat{A}_i[a, b]
+\ShiftRange*{\BigUnion \Cat{A_i}}{a}{b} = \BigUnion \ShiftRange{\Cat{A_i}}{a}{b}
 \]
 \[
-smd\left(\bigcup \Cat{A}_i\right) = \bigcup smd(\Cat{A}_i),
+smd\left(\BigUnion \Cat{A_i}\right) = \BigUnion \SmdHull(\Cat{A_i}),
 \]
 \[
-add\left(\bigcup \Cat{A}_i\right) = \bigcup add(\Cat{A}_i),
+add\left(\BigUnion \Cat{A_i}\right) = \BigUnion \AddHull(\Cat{A_i}),
 \]
 \[
-\left(\bigcup \Cat{A}_i\right) \star \Cat{B} =
-\bigcup \Cat{A}_i \star \Cat{B},
+\left(\BigUnion \Cat{A_i}\right) \ExtProd \Cat{B} =
+\BigUnion \Cat{A_i} \ExtProd \Cat{B},
 \]
 \[
-\Cat{B} \star \left(\bigcup \Cat{A}_i\right) =
-\bigcup \Cat{B} \star \Cat{A}_i,
+\Cat{B} \ExtProd \left(\BigUnion \Cat{A_i}\right) =
+\BigUnion \Cat{B} \ExtProd \Cat{A_i},
 \]
 \[
-\left(\bigcup \Cat{A}_i\right)^{\star n} =
-\bigcup \Cat{A}_i^{\star n}.
+\left(\BigUnion \Cat{A_i}\right)^{\ExtProd n} =
+\BigUnion \Cat{A_i}^{\ExtProd n}.
 \]
 We omit the trivial verifications.
 \end{remark}
 
 \begin{lemma}[\StacksTag{0FX7}]\label{lemma-in-cone-n}
-Let $\Cat{A}$ be an abelian category. Let $\Cat{D} = \DerCat{\Cat{A}}$.
-Let $\Cat{E} \subset \Ob(\Cat{A})$ be a subset which we view as
-a subset of $\Ob(\Cat{D})$ also. Let $K$ be an object of $\Cat{D}$.
+Let \(\Cat{A}\) be an abelian category. Let \(\Cat{D} = \DerCat{\Cat{A}}\).
+Let \(\ObjSet{E} \subset \Ob(\Cat{A})\) be a subset which we view as
+a subset of \(\Ob(\Cat{D})\) also. Let \(K\) be an object of \(\Cat{D}\).
 \begin{enumerate}
-\item Let $b \geq a$ and assume $H^i(K)$ is zero for $i \not \in [a, b]$
-and $H^i(K) \in \Cat{E}$ if $i \in [a, b]$. Then $K$ is in
-$smd(add(\Cat{E}[a, b])^{\star (b - a + 1)})$.
-\item Let $b \geq a$ and assume $H^i(K)$ is zero for $i \not \in [a, b]$
-and $H^i(K) \in smd(add(\Cat{E}))$ if $i \in [a, b]$. Then $K$ is in
-$smd(add(\Cat{E}[a, b])^{\star (b - a + 1)})$.
-\item Let $b \geq a$ and assume $K$ can be represented by a complex $\Cplx{K}$
-with $K^i = 0$ for $i \not \in [a, b]$ and $K^i \in \Cat{E}$ for
-$i \in [a, b]$. Then $K$ is in
-$smd(add(\Cat{E}[a, b])^{\star (b - a + 1)})$.
-\item Let $b \geq a$ and assume $K$ can be represented by a complex $\Cplx{K}$
-with $K^i = 0$ for $i \not \in [a, b]$ and $K^i \in smd(add(\Cat{E}))$ for
-$i \in [a, b]$. Then $K$ is in
-$smd(add(\Cat{E}[a, b])^{\star (b - a + 1)})$.
+\item\label{lemma-in-cone-n-item-1} Let \(b \geq a\) and assume \(\Cohomology{i}{K}\) is zero for \(i \not \in \ClosedInt{a}{b}\)
+and \(\Cohomology{i}{K} \in \ObjSet{E}\) if \(i \in \ClosedInt{a}{b}\). Then \(K\) is in
+\(\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)})\).
+\item\label{lemma-in-cone-n-item-2} Let \(b \geq a\) and assume \(\Cohomology{i}{K}\) is zero for \(i \not \in \ClosedInt{a}{b}\)
+and \(\Cohomology{i}{K} \in \SmdHull(\AddHull(\ObjSet{E}))\) if \(i \in \ClosedInt{a}{b}\). Then \(K\) is in
+\(\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)})\).
+\item\label{lemma-in-cone-n-item-3} Let \(b \geq a\) and assume \(K\) can be represented by a complex \(\Cplx{K}\)
+with \(K^i = 0\) for \(i \not \in \ClosedInt{a}{b}\) and \(K^i \in \ObjSet{E}\) for
+\(i \in \ClosedInt{a}{b}\). Then \(K\) is in
+\(\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)})\).
+\item\label{lemma-in-cone-n-item-4} Let \(b \geq a\) and assume \(K\) can be represented by a complex \(\Cplx{K}\)
+with \(K^i = 0\) for \(i \not \in \ClosedInt{a}{b}\) and \(K^i \in \SmdHull(\AddHull(\ObjSet{E}))\) for
+\(i \in \ClosedInt{a}{b}\). Then \(K\) is in
+\(\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)})\).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 We will use \RefStmt{Lemma}{lemma-cone-n} without further mention.
-We will prove (2) which trivially implies (1). We use induction
-on $b - a$. If $b - a = 0$, then $K$ is isomorphic to $H^i(K)\Shift{-a}$
-in $\Cat{D}$ and the result is immediate. If $b - a > 0$, then
+We will prove \RefItem{lemma-in-cone-n-item-2}{(2)} which trivially implies \RefItem{lemma-in-cone-n-item-1}{(1)}. We use induction
+on \(b - a\). If \(b - a = 0\), then \(K\) is isomorphic to \(\Shift{\Cohomology{i}{K}}{-a}\)
+in \(\Cat{D}\) and the result is immediate. If \(b - a > 0\), then
 we consider the \term[key=distinguished-triangle]{distinguished triangle}
 \[
-\TruncLe{b - 1}\Cplx{K} \to \Cplx{K} \to K^b\Shift{-b}
+\TruncLe{b - 1}\Cplx{K} \to \Cplx{K} \to \Shift{K^b}{-b}
 \]
-and we conclude by induction on $b - a$. We omit the proof of (3) and (4).
+and we conclude by induction on \(b - a\). We omit the proof of \RefItem{lemma-in-cone-n-item-3}{(3)} and \RefItem{lemma-in-cone-n-item-4}{(4)}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0FX8}]\label{lemma-forward-cone-n}
-Let $\Cat{T}$ be a \term[key=triangulated-category]{triangulated category}. Let
-$H \colon \Cat{T} \to \Cat{A}$ be a \term[key=homological]{homological} functor
-to an abelian category $\Cat{A}$.
-Let $a \leq b$ and $\Cat{E} \subset \Ob(\Cat{T})$
-be a subset such that $H^i(E) = 0$ for $E \in \Cat{E}$
-and $i \not \in [a, b]$.
-Then for $X \in smd(add(\Cat{E}[-m, m])^{\star n})$
-we have $H^i(X) = 0$ for $i \not \in [-m + na, m + nb]$.
+Let \(\Cat{T}\) be a \term[key=triangulated-category]{triangulated category}. Let
+\(H \colon \Cat{T} \to \Cat{A}\) be a \term[key=homological]{homological} functor
+to an abelian category \(\Cat{A}\).
+Let \(a \leq b\) and \(\ObjSet{E} \subset \Ob(\Cat{T})\)
+be a subset such that \(\Cohomology{i}{E} = 0\) for \(E \in \ObjSet{E}\)
+and \(i \not \in \ClosedInt{a}{b}\).
+Then for \(X \in \SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{-m}{m})^{\ExtProd n})\)
+we have \(\Cohomology{i}{X} = 0\) for \(i \not \in \ClosedInt{-m + na}{m + nb}\).
 \end{lemma}
 
 \begin{proof}

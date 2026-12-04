@@ -6,59 +6,59 @@ The following simple lemma shows that \term[key=right-derived-functor]{right der
 ``move to the right''.
 
 \begin{lemma}[\StacksTag{05TC}]\label{lemma-negative-vanishing}
-Let $F \colon \Cat{A} \to \Cat{B}$ be an additive functor
-between abelian categories. Let $\Cplx{K}$ be a complex of $\Cat{A}$
-and $a \in \Integer$.
+Let \(F \colon \Cat{A} \to \Cat{B}\) be an additive functor
+between abelian categories. Let \(\Cplx{K}\) be a complex of \(\Cat{A}\)
+and \(a \in \Integer\).
 \begin{enumerate}
-\item If $H^i(\Cplx{K}) = 0$ for all $i < a$ and $\RDer{F}$ is defined at
-$\Cplx{K}$, then $H^i(\RDer{F}(\Cplx{K})) = 0$ for all $i < a$.
-\item If $\RDer{F}$ is defined at $\Cplx{K}$ and $\TruncLe{a}\Cplx{K}$,
-then $H^i(\RDer{F}(\TruncLe{a}\Cplx{K})) = H^i(\RDer{F}(\Cplx{K}))$
-for all $i \leq a$.
+\item\label{lemma-negative-vanishing-item-1} If \(\Cohomology{i}{\Cplx{K}} = 0\) for all \(i < a\) and \(\RDer{F}\) is defined at
+\(\Cplx{K}\), then \(\Cohomology{i}{\RDer{F}(\Cplx{K})} = 0\) for all \(i < a\).
+\item\label{lemma-negative-vanishing-item-2} If \(\RDer{F}\) is defined at \(\Cplx{K}\) and \(\TruncLe{a}\Cplx{K}\),
+then \(\Cohomology{i}{\RDer{F}(\TruncLe{a}\Cplx{K})} = \Cohomology{i}{\RDer{F}(\Cplx{K})}\)
+for all \(i \leq a\).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Assume $\Cplx{K}$ satisfies the assumptions of (1).
-Let $s \colon \Cplx{K} \to \Cplx{L}$ be any \term[key=quasi-isomorphism]{quasi-isomorphism}.
-Then it is also true that $\Cplx{K} \to \TruncGe{a}\Cplx{L}$
-is a \term[key=quasi-isomorphism]{quasi-isomorphism} by our assumption on $\Cplx{K}$.
-Hence in the category $\Cplx{K}/\Qis^{+}(\Cat{A})$ the
-\term[key=quasi-isomorphism]{quasi-isomorphisms} $s \colon \Cplx{K} \to \Cplx{L}$ with $L^n = 0$
-for $n < a$ are cofinal. \StacksExtRef{0A1S}{From Categories, Lemma (Tag~\texttt{0A1S})}
-we deduce that $\RDer{F}$ is the value of the essentially constant
-ind-object $F(\Cplx{L})$ for these $s$. This means that
-$\id \colon \RDer{F}(\Cplx{K}) \to \RDer{F}(\Cplx{K})$ factors through
-$F(\Cplx{L})$ for some complex $\Cplx{L}$ with $L^n = 0$
-for $n < a$. It follows that $H^i(\RDer{F}(\Cplx{K})) = 0$ for $i < a$.
+Assume \(\Cplx{K}\) satisfies the assumptions of \RefItem{lemma-negative-vanishing-item-1}{(1)}.
+Let \(s \colon \Cplx{K} \to \Cplx{L}\) be any \term[key=quasi-isomorphism]{quasi-isomorphism}.
+Then it is also true that \(\Cplx{K} \to \TruncGe{a}\Cplx{L}\)
+is a \term[key=quasi-isomorphism]{quasi-isomorphism} by our assumption on \(\Cplx{K}\).
+Hence in the category \(\SliceCat{\Cplx{K}}{\Qis^{+}(\Cat{A})}\) the
+\term[key=quasi-isomorphism]{quasi-isomorphisms} \(s \colon \Cplx{K} \to \Cplx{L}\) with \(L^n = 0\)
+for \(n < a\) are cofinal. \StacksExtCite{0A1S}{From Categories, Lemma}
+we deduce that \(\RDer{F}\) is the value of the essentially constant
+ind-object \(F(\Cplx{L})\) for these \(s\). This means that
+\(\id \colon \RDer{F}(\Cplx{K}) \to \RDer{F}(\Cplx{K})\) factors through
+\(F(\Cplx{L})\) for some complex \(\Cplx{L}\) with \(L^n = 0\)
+for \(n < a\). It follows that \(\Cohomology{i}{\RDer{F}(\Cplx{K})} = 0\) for \(i < a\).
 
 \medskip\noindent
-To prove (2) we use the \term[key=distinguished-triangle]{distinguished triangle}
+To prove \RefItem{lemma-negative-vanishing-item-2}{(2)} we use the \term[key=distinguished-triangle]{distinguished triangle}
 \[
 \TruncLe{a}\Cplx{K} \to \Cplx{K} \to \TruncGe{a + 1}\Cplx{K}
-\to (\TruncLe{a}\Cplx{K})\Shift{1}
+\Shift{\to (\TruncLe{a}\Cplx{K})}{1}
 \]
 of \RefStmt{Remark}{remark-truncation-distinguished-triangle} to conclude
 via \RefStmt{Lemma}{lemma-2-out-of-3-defined} that
-$\RDer{F}$ is defined at $\TruncGe{a + 1}\Cplx{K}$ as well and that we have
+\(\RDer{F}\) is defined at \(\TruncGe{a + 1}\Cplx{K}\) as well and that we have
 a \term[key=distinguished-triangle]{distinguished triangle}
 \[
 \RDer{F}(\TruncLe{a}\Cplx{K}) \to \RDer{F}(\Cplx{K}) \to \RDer{F}(\TruncGe{a + 1}\Cplx{K})
-\to \RDer{F}(\TruncLe{a}\Cplx{K})\Shift{1}
+\to \Shift{\RDer{F}(\TruncLe{a}\Cplx{K})}{1}
 \]
-in $\DerCat{\Cat{B}}$. By part (1) we see that $\RDer{F}(\TruncGe{a + 1}\Cplx{K})$
-has vanishing cohomology in degrees $< a + 1$. The long exact cohomology
+in \(\DerCat{\Cat{B}}\). By part \RefItem{lemma-negative-vanishing-item-1}{(1)} we see that \(\RDer{F}(\TruncGe{a + 1}\Cplx{K})\)
+has vanishing cohomology in degrees \(< a + 1\). The long exact cohomology
 sequence of this \term[key=distinguished-triangle]{distinguished triangle} then shows what we want.
 \end{proof}
 
 \begin{definition}[\StacksTag{015A}]\label{definition-higher-derived-functors}
-Let $F \colon \Cat{A} \to \Cat{B}$ be an additive functor
+Let \(F \colon \Cat{A} \to \Cat{B}\) be an additive functor
 between abelian categories. Assume
-$\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$ is everywhere
-defined. Let $i \in \Integer$.
-The \emph{$i$th \term[key=right-derived-functor]{right derived functor} $\RDer[i]{F}$ of $F$} is the functor
+\(\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\) is everywhere
+defined. Let \(i \in \Integer\).
+The \(i\)th \term[key=right-derived-functor]{right derived functor} \(\RDer[i]{F}\) of \(F\) is the functor
 \[
-\RDer[i]{F} = H^i \CompOp \RDer{F} \colon \Cat{A}
+\RDer[i]{F} = \Cohomology{i}{} \CompOp \RDer{F} \colon \Cat{A}
 \longrightarrow
 \Cat{B}
 \]
@@ -70,195 +70,195 @@ of sense to take the \term[key=right-derived-functor]{right derived functor} unl
 is left exact.
 
 \begin{lemma}[\StacksTag{05TD}]\label{lemma-left-exact-higher-derived}
-Let $F \colon \Cat{A} \to \Cat{B}$ be an additive functor
+Let \(F \colon \Cat{A} \to \Cat{B}\) be an additive functor
 between abelian categories and assume
-$\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$ is everywhere
+\(\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\) is everywhere
 defined.
 \begin{enumerate}
-\item We have $\RDer[i]{F} = 0$ for $i < 0$,
-\item $\RDer[0]{F}$ is left exact,
-\item the map $F \to \RDer[0]{F}$ is an isomorphism if and
-only if $F$ is left exact.
+\item\label{lemma-left-exact-higher-derived-item-1} We have \(\RDer[i]{F} = 0\) for \(i < 0\),
+\item\label{lemma-left-exact-higher-derived-item-2} \(\RDer[0]{F}\) is left exact,
+\item\label{lemma-left-exact-higher-derived-item-3} the map \(F \to \RDer[0]{F}\) is an isomorphism if and
+only if \(F\) is left exact.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Let $A$ be an object of $\Cat{A}$. By \RefStmt{Lemma}{lemma-negative-vanishing}
-we have $H^i(\RDer{F}(A\Shift{0}) = 0$ for $i < 0$. This proves (1).
+Let \(A\) be an object of \(\Cat{A}\). By \RefStmt{Lemma}{lemma-negative-vanishing}
+we have \(\Cohomology{i}{}(\RDer{F}(\Shift{A}{0}) = 0\) for \(i < 0\). This proves \RefItem{lemma-left-exact-higher-derived-item-1}{(1)}.
 
 \medskip\noindent
-Let $0 \to A \to B \to C \to 0$ be a short exact sequence of $\Cat{A}$.
+Let \(0 \to A \to B \to C \to 0\) be a short exact sequence of \(\Cat{A}\).
 By
 \RefStmt{Lemma}{lemma-derived-canonical-delta-functor}
 we obtain a \term[key=distinguished-triangle]{distinguished triangle}
-$(A\Shift{0}, B\Shift{0}, C\Shift{0}, a, b, c)$ in $\DerCat[+]{\Cat{A}}$.
-From the long exact cohomology sequence (and the vanishing for $i < 0$
-proved above) we deduce that $0 \to \RDer[0]{F}(A) \to \RDer[0]{F}(B) \to \RDer[0]{F}(C)$
-is exact. Hence $\RDer[0]{F}$ is left exact. Of course this also proves that if
-$F \to \RDer[0]{F}$ is an isomorphism, then $F$ is left exact.
+\((\Shift{A}{0}, \Shift{B}{0}, \Shift{C}{0}, a, b, c)\) in \(\DerCat[+]{\Cat{A}}\).
+From the long exact cohomology sequence (and the vanishing for \(i < 0\)
+proved above) we deduce that \(0 \to \RDer[0]{F}(A) \to \RDer[0]{F}(B) \to \RDer[0]{F}(C)\)
+is exact. Hence \(\RDer[0]{F}\) is left exact. Of course this also proves that if
+\(F \to \RDer[0]{F}\) is an isomorphism, then \(F\) is left exact.
 
 \medskip\noindent
-Assume $F$ is left exact. Recall that $\RDer{F}(A\Shift{0})$ is the value of the
-essentially constant system $F(\Cplx{K})$ for $s \colon A\Shift{0} \to \Cplx{K}$
-\term[key=quasi-isomorphism]{quasi-isomorphisms}. It follows that $\RDer[0]{F}(A)$ is the value of the essentially
-constant system $H^0(F(\Cplx{K}))$ for $s \colon A\Shift{0} \to \Cplx{K}$
-\term[key=quasi-isomorphism]{quasi-isomorphisms}, see \StacksExtRef{05SH}{Categories, Lemma (Tag~\texttt{05SH})}.
-But if $s \colon A\Shift{0} \to \Cplx{K}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}, then
-$A\Shift{0} \to \TruncGe{0}\Cplx{K}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
-Hence in the category $A\Shift{0}/\Qis^{+}(\Cat{A})$ the
-\term[key=quasi-isomorphism]{quasi-isomorphisms} $s \colon A\Shift{0} \to \Cplx{K}$ with $K^n = 0$ for $n < 0$
-are cofinal. \StacksExtRef{0A1S}{It follows from
-Categories, Lemma (Tag~\texttt{0A1S})}
-that we may restrict to such $s$.
-Moreover, for such an $s$ the sequence
+Assume \(F\) is left exact. Recall that \(\RDer{F}(\Shift{A}{0})\) is the value of the
+essentially constant system \(F(\Cplx{K})\) for \(s \colon \Shift{A}{0} \to \Cplx{K}\)
+\term[key=quasi-isomorphism]{quasi-isomorphisms}. It follows that \(\RDer[0]{F}(A)\) is the value of the essentially
+constant system \(\Cohomology{0}{F(\Cplx{K})}\) for \(s \colon \Shift{A}{0} \to \Cplx{K}\)
+\term[key=quasi-isomorphism]{quasi-isomorphisms}, see \StacksExtCite{05SH}{Categories, Lemma}.
+But if \(s \colon \Shift{A}{0} \to \Cplx{K}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}, then
+\(\Shift{A}{0} \to \TruncGe{0}\Cplx{K}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
+Hence in the category \(\SliceCat{\Shift{A}{0}}{\Qis^{+}(\Cat{A})}\) the
+\term[key=quasi-isomorphism]{quasi-isomorphisms} \(s \colon \Shift{A}{0} \to \Cplx{K}\) with \(K^n = 0\) for \(n < 0\)
+are cofinal. \StacksExtCite{0A1S}{It follows from
+Categories, Lemma}
+that we may restrict to such \(s\).
+Moreover, for such an \(s\) the sequence
 \[
 0 \to A \to K^0 \to K^1
 \]
-is exact. Since $F$ is left exact we see that
-$0 \to F(A) \to F(K^0) \to F(K^1)$ is exact as well.
-It follows that $F(A) \to H^0(F(\Cplx{K}))$ is an isomorphism
-and the system is actually constant with value $F(A)$.
-We conclude $\RDer[0]{F} = F$ as desired.
+is exact. Since \(F\) is left exact we see that
+\(0 \to F(A) \to F(K^0) \to F(K^1)\) is exact as well.
+It follows that \(F(A) \to \Cohomology{0}{F(\Cplx{K})}\) is an isomorphism
+and the system is actually constant with value \(F(A)\).
+We conclude \(\RDer[0]{F} = F\) as desired.
 \end{proof}
 
 \begin{lemma}[\StacksTag{015C}]\label{lemma-F-acyclic}
-Let $F \colon \Cat{A} \to \Cat{B}$ be an additive functor
+Let \(F \colon \Cat{A} \to \Cat{B}\) be an additive functor
 between abelian categories and assume
-$\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$ is everywhere
-defined. Let $A$ be an object of $\Cat{A}$.
+\(\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\) is everywhere
+defined. Let \(A\) be an object of \(\Cat{A}\).
 \begin{enumerate}
-\item $A$ is \term[key=right-acyclic]{right acyclic} for $F$ if and only if
-$F(A) \to \RDer[0]{F}(A)$ is an isomorphism and $\RDer[i]{F}(A) = 0$ for all $i > 0$,
-\item if $F$ is left exact, then $A$ is \term[key=right-acyclic]{right acyclic} for $F$
-if and only if $\RDer[i]{F}(A) = 0$ for all $i > 0$.
+\item\label{lemma-F-acyclic-item-1} \(A\) is \term[key=right-acyclic]{right acyclic} for \(F\) if and only if
+\(F(A) \to \RDer[0]{F}(A)\) is an isomorphism and \(\RDer[i]{F}(A) = 0\) for all \(i > 0\),
+\item\label{lemma-F-acyclic-item-2} if \(F\) is left exact, then \(A\) is \term[key=right-acyclic]{right acyclic} for \(F\)
+if and only if \(\RDer[i]{F}(A) = 0\) for all \(i > 0\).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-If $A$ is \term[key=right-acyclic]{right acyclic} for $F$, then $\RDer{F}(A\Shift{0}) = F(A)\Shift{0}$ and in
-particular $F(A) \to \RDer[0]{F}(A)$ is an isomorphism and
-$\RDer[i]{F}(A) = 0$ for $i \not = 0$. Conversely, if $F(A) \to \RDer[0]{F}(A)$
-is an isomorphism and $\RDer[i]{F}(A) = 0$ for all $i > 0$ then
-$F(A\Shift{0}) \to \RDer{F}(A\Shift{0})$ is a \term[key=quasi-isomorphism]{quasi-isomorphism} by
-\RefStmt{Lemma}{lemma-left-exact-higher-derived} part (1)
-and hence $A$ is \term[key=acyclic]{acyclic}. If $F$ is left exact then $F = \RDer[0]{F}$, see
+If \(A\) is \term[key=right-acyclic]{right acyclic} for \(F\), then \(\RDer{F}(\Shift{A}{0}) = \Shift{F(A)}{0}\) and in
+particular \(F(A) \to \RDer[0]{F}(A)\) is an isomorphism and
+\(\RDer[i]{F}(A) = 0\) for \(i \not = 0\). Conversely, if \(F(A) \to \RDer[0]{F}(A)\)
+is an isomorphism and \(\RDer[i]{F}(A) = 0\) for all \(i > 0\) then
+\(F(\Shift{A}{0}) \to \RDer{F}(\Shift{A}{0})\) is a \term[key=quasi-isomorphism]{quasi-isomorphism} by
+\RefStmt{Lemma}{lemma-left-exact-higher-derived} part \RefItem{lemma-F-acyclic-item-1}{(1)}
+and hence \(A\) is \term[key=acyclic]{acyclic}. If \(F\) is left exact then \(F = \RDer[0]{F}\), see
 \RefStmt{Lemma}{lemma-left-exact-higher-derived}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{015D}]\label{lemma-F-acyclic-ses}
-Let $F \colon \Cat{A} \to \Cat{B}$ be a left \term[key=exact-functor]{exact functor}
+Let \(F \colon \Cat{A} \to \Cat{B}\) be a left \term[key=exact-functor]{exact functor}
 between abelian categories and assume
-$\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$ is everywhere
-defined. Let $0 \to A \to B \to C \to 0$ be a short exact sequence
-of $\Cat{A}$.
+\(\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\) is everywhere
+defined. Let \(0 \to A \to B \to C \to 0\) be a short exact sequence
+of \(\Cat{A}\).
 \begin{enumerate}
-\item If $A$ and $C$ are \term[key=right-acyclic]{right acyclic} for $F$ then so is $B$.
-\item If $A$ and $B$ are \term[key=right-acyclic]{right acyclic} for $F$ then so is $C$.
-\item If $B$ and $C$ are \term[key=right-acyclic]{right acyclic} for $F$ and $F(B) \to F(C)$ is
-surjective then $A$ is \term[key=right-acyclic]{right acyclic} for $F$.
+\item\label{lemma-F-acyclic-ses-item-1} If \(A\) and \(C\) are \term[key=right-acyclic]{right acyclic} for \(F\) then so is \(B\).
+\item\label{lemma-F-acyclic-ses-item-2} If \(A\) and \(B\) are \term[key=right-acyclic]{right acyclic} for \(F\) then so is \(C\).
+\item\label{lemma-F-acyclic-ses-item-3} If \(B\) and \(C\) are \term[key=right-acyclic]{right acyclic} for \(F\) and \(F(B) \to F(C)\) is
+surjective then \(A\) is \term[key=right-acyclic]{right acyclic} for \(F\).
 \end{enumerate}
 In each of the three cases
 \[
 0 \to F(A) \to F(B) \to F(C) \to 0
 \]
-is a short exact sequence of $\Cat{B}$.
+is a short exact sequence of \(\Cat{B}\).
 \end{lemma}
 
 \begin{proof}
 By
 \RefStmt{Lemma}{lemma-derived-canonical-delta-functor}
 we obtain a \term[key=distinguished-triangle]{distinguished triangle}
-$(A\Shift{0}, B\Shift{0}, C\Shift{0}, a, b, c)$ in $\DerCat[+]{\Cat{A}}$.
-As $\RDer{F}$ is an \term[key=exact-functor]{exact functor} and since
-$\RDer[i]{F} = 0$ for $i < 0$ and $\RDer[0]{F} = F$
+\((\Shift{A}{0}, \Shift{B}{0}, \Shift{C}{0}, a, b, c)\) in \(\DerCat[+]{\Cat{A}}\).
+As \(\RDer{F}\) is an \term[key=exact-functor]{exact functor} and since
+\(\RDer[i]{F} = 0\) for \(i < 0\) and \(\RDer[0]{F} = F\)
 (\RefStmt{Lemma}{lemma-left-exact-higher-derived})
 we obtain an exact cohomology sequence
 \[
 0 \to F(A) \to F(B) \to F(C) \to \RDer[1]{F}(A) \to \ldots
 \]
-in the abelian category $\Cat{B}$. Thus the lemma follows from
+in the abelian category \(\Cat{B}\). Thus the lemma follows from
 the characterization of \term[key=acyclic]{acyclic} objects in
 \RefStmt{Lemma}{lemma-F-acyclic}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05TE}]\label{lemma-right-derived-delta-functor}
-Let $F \colon \Cat{A} \to \Cat{B}$ be an additive functor
+Let \(F \colon \Cat{A} \to \Cat{B}\) be an additive functor
 between abelian categories and assume
-$\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$ is everywhere defined.
+\(\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\) is everywhere defined.
 \begin{enumerate}
-\item The functors $\RDer[i]{F}$, $i \geq 0$ come equipped with a canonical
-structure of a \term[key=delta-functor]{$\delta$-functor} from $\Cat{A} \to \Cat{B}$, see
-\StacksExtRef{010Q}{Homology, Definition (Tag~\texttt{010Q})}.
-\item If every object of $\Cat{A}$ is a subobject of a right
-\term[key=acyclic]{acyclic} object for $F$, then $\{\RDer[i]{F}, \delta\}_{i \geq 0}$ is a
-universal \term[key=delta-functor]{$\delta$-functor}, see
-\StacksExtRef{010S}{Homology, Definition (Tag~\texttt{010S})}.
+\item\label{lemma-right-derived-delta-functor-item-1} The functors \(\RDer[i]{F}\), \(i \geq 0\) come equipped with a canonical
+structure of a \term[key=delta-functor]{\(\delta\)-functor} from \(\Cat{A} \to \Cat{B}\), see
+\StacksExtCite{010Q}{Homology, Definition}.
+\item\label{lemma-right-derived-delta-functor-item-2} If every object of \(\Cat{A}\) is a subobject of a \term[key=right-acyclic]{right
+acyclic} object for \(F\), then \(\Family[i \geq 0]{\RDer[i]{F}, \delta}\) is a
+universal \term[key=delta-functor]{\(\delta\)-functor}, see
+\StacksExtCite{010S}{Homology, Definition}.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-The functor $\Cat{A} \to \Comp^{+}(\Cat{A})$,
-$A \mapsto A\Shift{0}$ is exact. The functor
-$\Comp^{+}(\Cat{A}) \to \DerCat[+]{\Cat{A}}$
-is a \term[key=delta-functor]{$\delta$-functor}, see
+The functor \(\Cat{A} \to \Comp^{+}(\Cat{A})\),
+\(A \mapsto \Shift{A}{0}\) is exact. The functor
+\(\Comp^{+}(\Cat{A}) \to \DerCat[+]{\Cat{A}}\)
+is a \term[key=delta-functor]{\(\delta\)-functor}, see
 \RefStmt{Lemma}{lemma-derived-canonical-delta-functor}.
-The functor $\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$ is exact.
-Finally, the functor $H^0 \colon \DerCat[+]{\Cat{B}} \to \Cat{B}$
+The functor \(\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\) is exact.
+Finally, the functor \(\Cohomology{0}{} \colon \DerCat[+]{\Cat{B}} \to \Cat{B}\)
 is a \term[key=homological]{homological} functor, see
 \RefStmt{Definition}{definition-unbounded-derived-category}.
-Hence we get the structure of a \term[key=delta-functor]{$\delta$-functor} from
+Hence we get the structure of a \term[key=delta-functor]{\(\delta\)-functor} from
 \RefStmt{Lemma}{lemma-compose-delta-functor-homological}
 and
 \RefStmt{Lemma}{lemma-exact-compose-delta-functor}.
-Part (2) follows from
-\StacksExtRef{010T}{Homology, Lemma (Tag~\texttt{010T})}
+Part \RefItem{lemma-right-derived-delta-functor-item-2}{(2)} follows from
+\StacksExtCite{010T}{Homology, Lemma}
 and the description of acyclics in
 \RefStmt{Lemma}{lemma-F-acyclic}.
 \end{proof}
 
 \begin{lemma}[Leray's acyclicity lemma; \StacksTag{015E}]\label{lemma-leray-acyclicity}
-Let $F \colon \Cat{A} \to \Cat{B}$ be an additive functor
-between abelian categories. Let $\Cplx{A}$ be a \term[key=bounded-below]{bounded below} complex
-of right $F$-\term[key=acyclic]{acyclic} objects such that $\RDer{F}$ is defined at
-$\Cplx{A}$\footnote{For example this holds if
-$\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$ is everywhere defined.}.
+Let \(F \colon \Cat{A} \to \Cat{B}\) be an additive functor
+between abelian categories. Let \(\Cplx{A}\) be a \term[key=bounded-below]{bounded below} complex
+of right \(F\)-\term[key=acyclic]{acyclic} objects such that \(\RDer{F}\) is defined at
+\(\Cplx{A}\)\footnote{For example this holds if
+\(\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\) is everywhere defined.}.
 The canonical map
 \[
 F(\Cplx{A}) \longrightarrow \RDer{F}(\Cplx{A})
 \]
-is an isomorphism in $\DerCat[+]{\Cat{B}}$, i.e., $\Cplx{A}$ computes
-$\RDer{F}$.
+is an isomorphism in \(\DerCat[+]{\Cat{B}}\), i.e., \(\Cplx{A}\) computes
+\(\RDer{F}\).
 \end{lemma}
 
 \begin{proof}
-Let $\Cplx{A}$ be a bounded complex of right $F$-\term[key=acyclic]{acyclic} objects.
-We claim that $\RDer{F}$ is defined at $\Cplx{A}$ and that
-$F(\Cplx{A}) \to \RDer{F}(\Cplx{A})$ is an isomorphism in $\DerCat[+]{\Cat{B}}$.
-Namely, it holds for complexes with at most one nonzero right $F$-\term[key=acyclic]{acyclic}
+Let \(\Cplx{A}\) be a bounded complex of right \(F\)-\term[key=acyclic]{acyclic} objects.
+We claim that \(\RDer{F}\) is defined at \(\Cplx{A}\) and that
+\(F(\Cplx{A}) \to \RDer{F}(\Cplx{A})\) is an isomorphism in \(\DerCat[+]{\Cat{B}}\).
+Namely, it holds for complexes with at most one nonzero right \(F\)-\term[key=acyclic]{acyclic}
 object by \RefStmt{Definition}{definition-derived-functor}.
 Next, suppose that
-$A^n = 0$ for $n \not \in [a, b]$. Using the ``stupid'' truncations we obtain
+\(A^n = 0\) for \(n \not \in \ClosedInt{a}{b}\). Using the ``stupid'' truncations we obtain
 a termwise split short exact sequence of complexes
 \[
 0 \to \StupidGe{a + 1} \Cplx{A} \to \Cplx{A} \to
 \StupidLe{a} \Cplx{A} \to 0
 \]
 see
-\StacksExtRef{0118}{Homology, Section (Tag~\texttt{0118})}.
+\StacksExtCite{0118}{Homology, Section}.
 Thus a \term[key=distinguished-triangle]{distinguished triangle}
-$(\StupidGe{a + 1} \Cplx{A}, \Cplx{A}, \StupidLe{a} \Cplx{A})$.
-By induction hypothesis $\RDer{F}$ is defined for the two outer complexes
-and these complexes compute $\RDer{F}$. Then the same is true for the middle one
+\((\StupidGe{a + 1} \Cplx{A}, \Cplx{A}, \StupidLe{a} \Cplx{A})\).
+By induction hypothesis \(\RDer{F}\) is defined for the two outer complexes
+and these complexes compute \(\RDer{F}\). Then the same is true for the middle one
 by \RefStmt{Lemma}{lemma-2-out-of-3-computes}.
 
 \medskip\noindent
-Suppose that $\Cplx{A}$ is a \term[key=bounded-below]{bounded below} complex of \term[key=acyclic]{acyclic} objects
-such that $\RDer{F}$ is defined at $\Cplx{A}$.
-To show that $F(\Cplx{A}) \to \RDer{F}(\Cplx{A})$
-is an isomorphism in $\DerCat[+]{\Cat{B}}$
-it suffices to show that $H^i(F(\Cplx{A})) \to H^i(\RDer{F}(\Cplx{A}))$
+Suppose that \(\Cplx{A}\) is a \term[key=bounded-below]{bounded below} complex of \term[key=acyclic]{acyclic} objects
+such that \(\RDer{F}\) is defined at \(\Cplx{A}\).
+To show that \(F(\Cplx{A}) \to \RDer{F}(\Cplx{A})\)
+is an isomorphism in \(\DerCat[+]{\Cat{B}}\)
+it suffices to show that \(\Cohomology{i}{F(\Cplx{A})} \to \Cohomology{i}{\RDer{F}(\Cplx{A})}\)
 is an isomorphism for
-all $i$. Pick $i$. Consider the termwise split short exact sequence of
+all \(i\). Pick \(i\). Consider the termwise split short exact sequence of
 complexes
 \[
 0 \to \StupidGe{i + 2} \Cplx{A} \to \Cplx{A} \to
@@ -277,9 +277,9 @@ Hence we get \term[key=distinguished-triangle]{distinguished triangles}
 (\StupidGe{i + 2} F(\Cplx{A}), F(\Cplx{A}),
 \StupidLe{i + 1} F(\Cplx{A}))
 \]
-Since $\RDer{F}$ is defined at $\Cplx{A}$ (by assumption)
-and at $\StupidLe{i + 1}\Cplx{A}$ (by the first paragraph)
-we see that $\RDer{F}$ is defined at $\StupidGe{i + 2}\Cplx{A}$
+Since \(\RDer{F}\) is defined at \(\Cplx{A}\) (by assumption)
+and at \(\StupidLe{i + 1}\Cplx{A}\) (by the first paragraph)
+we see that \(\RDer{F}\) is defined at \(\StupidGe{i + 2}\Cplx{A}\)
 and we get a \term[key=distinguished-triangle]{distinguished triangle}
 \[
 (\RDer{F}(\StupidGe{i + 2} \Cplx{A}), \RDer{F}(\Cplx{A}),
@@ -291,33 +291,33 @@ Using these \term[key=distinguished-triangle]{distinguished triangles} we obtain
   \begin{tikzpicture}[
     mathdiagram,
     every node/.append style={font=\small, inner xsep=0.45ex, inner ysep=0.6ex},
-    alt={Commutative diagram with rows: H^i(sigma_>= i + 2 F(A^*)), H^i(F(A^*)), H^i(sigma_<= i + 1 F(A^*)), H^i + 1(sigma_>= i + 2 F(A^*)); H^i(RF(sigma_>= i + 2 A^*)), H^i(RF(A^*)), H^i(RF(sigma_<= i + 1 A^*)), H^i + 1(RF(si...}
+    alt={Commutative diagram with rows: isigma_>= i + 2 F(A^*), H^i(F(A^*)), isigma_<= i + 1 F(A^*), i + 1sigma_>= i + 2 F(A^*); iRF(sigma_>= i + 2 A^*), iRF(A^*), iRF(sigma_<= i + 1 A^*), i + 1RF(sigma_>= i + 2 A^*)}
   ]
-    \node (n0_0) at (0.00, 1.75) {$H^i(\StupidGe{i + 2} F(\Cplx{A}))$};
-    \node (n0_1) at (3.00, 1.75) {$H^i(F(\Cplx{A}))$};
-    \node (n0_2) at (6.01, 1.75) {$H^i(\StupidLe{i + 1} F(\Cplx{A}))$};
-    \node (n0_3) at (9.41, 1.75) {$H^{i + 1}(\StupidGe{i + 2} F(\Cplx{A}))$};
-    \node (n1_0) at (0.00, 0.00) {$H^i(\RDer{F}(\StupidGe{i + 2} \Cplx{A}))$};
-    \node (n1_1) at (3.00, 0.00) {$H^i(\RDer{F}(\Cplx{A}))$};
-    \node (n1_2) at (6.01, 0.00) {$H^i(\RDer{F}(\StupidLe{i + 1} \Cplx{A}))$};
-    \node (n1_3) at (9.41, 0.00) {$H^{i + 1}(\RDer{F}(\StupidGe{i + 2} \Cplx{A}))$};
+    \node (n0_0) at (0.00, 1.75) {\(\Cohomology{i}{\StupidGe{i + 2} F(\Cplx{A})}\)};
+    \node (n0_1) at (2.98, 1.75) {\(\Cohomology{i}{F(\Cplx{A})}\)};
+    \node (n0_2) at (5.97, 1.75) {\(\Cohomology{i}{\StupidLe{i + 1} F(\Cplx{A})}\)};
+    \node (n0_3) at (9.41, 1.75) {\(\Cohomology{i + 1}{\StupidGe{i + 2} F(\Cplx{A})}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cohomology{i}{\RDer{F}(\StupidGe{i + 2} \Cplx{A})}\)};
+    \node (n1_1) at (2.98, 0.00) {\(\Cohomology{i}{\RDer{F}(\Cplx{A})}\)};
+    \node (n1_2) at (5.97, 0.00) {\(\Cohomology{i}{\RDer{F}(\StupidLe{i + 1} \Cplx{A})}\)};
+    \node (n1_3) at (9.41, 0.00) {\(\Cohomology{i + 1}{\RDer{F}(\StupidGe{i + 2} \Cplx{A})}\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n0_2);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$\alpha$} (n1_1);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(\alpha\)} (n1_1);
     \draw[->] (n0_2) -- (n0_3);
-    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$\beta$} (n1_2);
+    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {\(\beta\)} (n1_2);
     \draw[->] (n0_3) -- (n1_3);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
     \draw[->] (n1_2) -- (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-By the results of the first paragraph the map $\beta$ is an isomorphism.
+By the results of the first paragraph the map \(\beta\) is an isomorphism.
 By inspection the objects on the upper left and the upper right
 are zero. Hence to finish the proof it suffices to show that
-$H^i(\RDer{F}(\StupidGe{i + 2} \Cplx{A})) = 0$ and
-$H^{i + 1}(\RDer{F}(\StupidGe{i + 2} \Cplx{A})) = 0$.
+\(\Cohomology{i}{\RDer{F}(\StupidGe{i + 2} \Cplx{A})} = 0\) and
+\(\Cohomology{i + 1}{\RDer{F}(\StupidGe{i + 2} \Cplx{A})} = 0\).
 This follows immediately from
 \RefStmt{Lemma}{lemma-negative-vanishing}.
 \end{proof}
@@ -329,61 +329,61 @@ A functor on Abelian categories is extended to the (\term[key=bounded-below]{bou
 \term[key=derived-category]{derived category} by resolving with a complex that is \term[key=acyclic]{acyclic} for that functor.
 \end{slogan}
 
-Let $F \colon \Cat{A} \to \Cat{B}$ be an additive functor of
+Let \(F \colon \Cat{A} \to \Cat{B}\) be an additive functor of
 abelian categories.
 \begin{enumerate}
-\item If every object of $\Cat{A}$ injects into an object \term[key=acyclic]{acyclic}
-for $\RDer{F}$, then $\RDer{F}$ is defined on all of $\HomotCat[+]{\Cat{A}}$
+\item\label{proposition-enough-acyclics-item-1} If every object of \(\Cat{A}\) injects into an object \term[key=acyclic]{acyclic}
+for \(\RDer{F}\), then \(\RDer{F}\) is defined on all of \(\HomotCat[+]{\Cat{A}}\)
 and we obtain an \term[key=exact-functor]{exact functor}
 \[
 \RDer{F} \colon \DerCat[+]{\Cat{A}} \longrightarrow \DerCat[+]{\Cat{B}}
 \]
 see \RefEq{equation-everywhere}. Moreover, any \term[key=bounded-below]{bounded below} complex
-$\Cplx{A}$ whose terms are \term[key=acyclic]{acyclic} for $\RDer{F}$ computes $\RDer{F}$.
-\item If every object of $\Cat{A}$ is quotient of
-an object \term[key=acyclic]{acyclic} for $\LDer{F}$, then $\LDer{F}$ is defined on all of
-$\HomotCat[-]{\Cat{A}}$ and we obtain an \term[key=exact-functor]{exact functor}
+\(\Cplx{A}\) whose terms are \term[key=acyclic]{acyclic} for \(\RDer{F}\) computes \(\RDer{F}\).
+\item\label{proposition-enough-acyclics-item-2} If every object of \(\Cat{A}\) is quotient of
+an object \term[key=acyclic]{acyclic} for \(\LDer{F}\), then \(\LDer{F}\) is defined on all of
+\(\HomotCat[-]{\Cat{A}}\) and we obtain an \term[key=exact-functor]{exact functor}
 \[
 \LDer{F} \colon \DerCat[-]{\Cat{A}} \longrightarrow \DerCat[-]{\Cat{B}}
 \]
 see \RefEq{equation-everywhere}. Moreover, any \term[key=bounded-above]{bounded above} complex
-$\Cplx{A}$ whose terms are \term[key=acyclic]{acyclic} for $\LDer{F}$ computes $\LDer{F}$.
+\(\Cplx{A}\) whose terms are \term[key=acyclic]{acyclic} for \(\LDer{F}\) computes \(\LDer{F}\).
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Assume every object of $\Cat{A}$ injects into an object \term[key=acyclic]{acyclic}
-for $\RDer{F}$. Let $\Cat{I}$ be the set of objects \term[key=acyclic]{acyclic} for $\RDer{F}$.
-Let $\Cplx{K}$ be a \term[key=bounded-below]{bounded below} complex in $\Cat{A}$. By
+Assume every object of \(\Cat{A}\) injects into an object \term[key=acyclic]{acyclic}
+for \(\RDer{F}\). Let \(\ObjSet{I}\) be the set of objects \term[key=acyclic]{acyclic} for \(\RDer{F}\).
+Let \(\Cplx{K}\) be a \term[key=bounded-below]{bounded below} complex in \(\Cat{A}\). By
 \RefStmt{Lemma}{lemma-subcategory-right-resolution}
-there exists a \term[key=quasi-isomorphism]{quasi-isomorphism} $\alpha \colon \Cplx{K} \to \Cplx{I}$ with
-$\Cplx{I}$ \term[key=bounded-below]{bounded below} and $I^n \in \Cat{I}$. Hence in order to
-prove (1) it suffices to show that
-$F(\Cplx{I}) \to F(\Cplx{(I')})$ is a \term[key=quasi-isomorphism]{quasi-isomorphism} when
-$s \colon \Cplx{I} \to \Cplx{(I')}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism} of bounded
-below complexes of objects from $\Cat{I}$, see
+there exists a \term[key=quasi-isomorphism]{quasi-isomorphism} \(\alpha \colon \Cplx{K} \to \Cplx{I}\) with
+\(\Cplx{I}\) \term[key=bounded-below]{bounded below} and \(I^n \in \ObjSet{I}\). Hence in order to
+prove \RefItem{proposition-enough-acyclics-item-1}{(1)} it suffices to show that
+\(F(\Cplx{I}) \to F(\Cplx{I'})\) is a \term[key=quasi-isomorphism]{quasi-isomorphism} when
+\(s \colon \Cplx{I} \to \Cplx{I'}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism} of \term[key=bounded-below]{bounded
+below} complexes of objects from \(\ObjSet{I}\), see
 \RefStmt{Lemma}{lemma-find-existence-computes}.
-Note that the \term[key=cone]{cone} $\Cplx{C(s)}$ is an \term[key=acyclic]{acyclic} \term[key=bounded-below]{bounded below} complex
-all of whose terms are in $\Cat{I}$.
+Note that the \term[key=cone]{cone} \(\Cplx{\MapCone{s}}\) is an \term[key=acyclic]{acyclic} \term[key=bounded-below]{bounded below} complex
+all of whose terms are in \(\ObjSet{I}\).
 Hence it suffices to show: given an \term[key=acyclic]{acyclic} \term[key=bounded-below]{bounded below} complex
-$\Cplx{I}$ all of whose terms are in $\Cat{I}$ the complex
-$F(\Cplx{I})$ is \term[key=acyclic]{acyclic}.
+\(\Cplx{I}\) all of whose terms are in \(\ObjSet{I}\) the complex
+\(F(\Cplx{I})\) is \term[key=acyclic]{acyclic}.
 
 \medskip\noindent
-Say $I^n = 0$ for $n < n_0$. Setting $J^n = \ImOp(d^n)$ we break
-$\Cplx{I}$ into short exact sequences
-$0 \to J^n \to I^{n + 1} \to J^{n + 1} \to 0$
-for $n \geq n_0$. These sequences induce \term[key=distinguished-triangle]{distinguished triangles}
-$(J^n, I^{n + 1}, J^{n + 1})$ in $\DerCat[+]{\Cat{A}}$ by
+Say \(I^n = 0\) for \(n < n_0\). Setting \(J^n = \ImOp(d^n)\) we break
+\(\Cplx{I}\) into short exact sequences
+\(0 \to J^n \to I^{n + 1} \to J^{n + 1} \to 0\)
+for \(n \geq n_0\). These sequences induce \term[key=distinguished-triangle]{distinguished triangles}
+\((J^n, I^{n + 1}, J^{n + 1})\) in \(\DerCat[+]{\Cat{A}}\) by
 \RefStmt{Lemma}{lemma-derived-canonical-delta-functor}.
-For each $k \in \Integer$ denote $H_k$ the assertion:
-For all $n \leq k$ the object $J^n$ is in $\Cat{I}$.
-Then $H_k$ holds trivially for $k < n_0$. If $H_n$ holds,
+For each \(k \in \Integer\) denote \(H_k\) the assertion:
+For all \(n \leq k\) the object \(J^n\) is in \(\ObjSet{I}\).
+Then \(H_k\) holds trivially for \(k < n_0\). If \(H_n\) holds,
 then \RefStmt{Lemma}{lemma-2-out-of-3-computes} shows that
-$J^{n + 1}$ is in $\Cat{I}$ and we have $H_{n + 1}$.
+\(J^{n + 1}\) is in \(\ObjSet{I}\) and we have \(H_{n + 1}\).
 By \RefStmt{Proposition}{proposition-derived-functor} we have a
-\term[key=distinguished-triangle]{distinguished triangle} $(\RDer{F}(J^n), \RDer{F}(I^{n + 1}), \RDer{F}(J^{n + 1}))$.
-Since $J^n, I^{n + 1}, J^{n + 1}$ are in $\Cat{I}$
+\term[key=distinguished-triangle]{distinguished triangle} \((\RDer{F}(J^n), \RDer{F}(I^{n + 1}), \RDer{F}(J^{n + 1}))\).
+Since \(J^n, I^{n + 1}, J^{n + 1}\) are in \(\ObjSet{I}\)
 the long exact cohomology sequence
 \RefEq{equation-long-exact-cohomology-sequence-D}
 associated to this \term[key=distinguished-triangle]{distinguished triangle} collapses
@@ -391,26 +391,26 @@ to an exact sequence
 \[
 0 \to F(J^n) \to F(I^{n + 1}) \to F(J^{n + 1}) \to 0
 \]
-This in turn proves that $F(\Cplx{I})$ is exact.
+This in turn proves that \(F(\Cplx{I})\) is exact.
 
 \medskip\noindent
-The proof in the case of $\LDer{F}$ is dual.
+The proof in the case of \(\LDer{F}\) is dual.
 \end{proof}
 
 \begin{lemma}[\StacksTag{015F}]\label{lemma-right-derived-exact-functor}
-Let $F \colon \Cat{A} \to \Cat{B}$ be an \term[key=exact-functor]{exact functor} of
+Let \(F \colon \Cat{A} \to \Cat{B}\) be an \term[key=exact-functor]{exact functor} of
 abelian categories. Then
 \begin{enumerate}
-\item every object of $\Cat{A}$ is \term[key=right-acyclic]{right acyclic} for $F$,
-\item $\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}$ is everywhere defined,
-\item $\RDer{F} \colon \DerCat{\Cat{A}} \to \DerCat{\Cat{B}}$ is everywhere defined,
-\item every complex computes $\RDer{F}$, in other words, the canonical
-map $F(\Cplx{K}) \to \RDer{F}(\Cplx{K})$ is an isomorphism for all complexes, and
-\item $\RDer[i]{F} = 0$ for $i \not = 0$.
+\item\label{lemma-right-derived-exact-functor-item-1} every object of \(\Cat{A}\) is \term[key=right-acyclic]{right acyclic} for \(F\),
+\item\label{lemma-right-derived-exact-functor-item-2} \(\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\) is everywhere defined,
+\item\label{lemma-right-derived-exact-functor-item-3} \(\RDer{F} \colon \DerCat{\Cat{A}} \to \DerCat{\Cat{B}}\) is everywhere defined,
+\item\label{lemma-right-derived-exact-functor-item-4} every complex computes \(\RDer{F}\), in other words, the canonical
+map \(F(\Cplx{K}) \to \RDer{F}(\Cplx{K})\) is an isomorphism for all complexes, and
+\item\label{lemma-right-derived-exact-functor-item-5} \(\RDer[i]{F} = 0\) for \(i \not = 0\).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-This is true because $F$ transforms \term[key=acyclic]{acyclic} complexes into \term[key=acyclic]{acyclic} complexes
+This is true because \(F\) transforms \term[key=acyclic]{acyclic} complexes into \term[key=acyclic]{acyclic} complexes
 and \term[key=quasi-isomorphism]{quasi-isomorphisms} into \term[key=quasi-isomorphism]{quasi-isomorphisms}. Details omitted.
 \end{proof}

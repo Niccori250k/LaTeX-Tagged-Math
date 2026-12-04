@@ -9,91 +9,91 @@ system in the source category and we want to find the ``correct'' extension
 of the \term[key=exact-functor]{exact functor} to the localized category.
 
 \begin{situation}[\StacksTag{05S8}]\label{situation-derived-functor}
-Here $F \colon \Cat{D} \to \Cat{D}'$ is an \term[key=exact-functor]{exact functor} of triangulated
-categories and $S$ is a \term[key=saturated]{saturated} multiplicative
-system in $\Cat{D}$ compatible with the structure
-of \term[key=triangulated-category]{triangulated category} on $\Cat{D}$.
+Here \(F \colon \Cat{D} \to \Cat{D'}\) is an \term[key=exact-functor]{exact functor} of \term[key=triangulated-category]{triangulated
+categories} and \(S\) is a \term[key=saturated]{saturated} multiplicative
+system in \(\Cat{D}\) compatible with the structure
+of \term[key=triangulated-category]{triangulated category} on \(\Cat{D}\).
 \end{situation}
 
 \noindent
-Let $X \in \Ob(\Cat{D})$. \StacksExtRef{05Q0}{Recall from
-Categories, Remark (Tag~\texttt{05Q0})}
-the filtered category $X/S$ of arrows $s \colon X \to X'$ in $S$ with source $X$.
+Let \(X \in \Ob(\Cat{D})\). \StacksExtCite{05Q0}{Recall from
+Categories, Remark}
+the filtered category \(\SliceCat{X}{S}\) of arrows \(s \colon X \to X'\) in \(S\) with source \(X\).
 Dually, in
-\StacksExtRef{05Q4}{Categories, Remark (Tag~\texttt{05Q4})}
-we defined the cofiltered category $S/X$ of arrows $s \colon X' \to X$ in $S$
-with target $X$.
+\StacksExtCite{05Q4}{Categories, Remark}
+we defined the cofiltered category \(\CosliceCat{S}{X}\) of arrows \(s \colon X' \to X\) in \(S\)
+with target \(X\).
 
 \begin{definition}[\StacksTag{05S9}]\label{definition-right-derived-functor-defined}
 Assumptions and notation as in
 \RefStmt{Situation}{situation-derived-functor}.
-Let $X \in \Ob(\Cat{D})$.
+Let \(X \in \Ob(\Cat{D})\).
 \begin{enumerate}
-\item we say the \term[def, key=right-derived-functor]{right derived functor} $\RDer{F}$ is defined at
-$X$ if the ind-object
+\item\label{definition-right-derived-functor-defined-item-1} we say the \term[def, key=right-derived-functor]{right derived functor} \(\RDer{F}\) is defined at
+\(X\) if the ind-object
 \[
-(X/S) \longrightarrow \Cat{D}', \quad
+(\SliceCat{X}{S}) \longrightarrow \Cat{D'}, \quad
 (s \colon X \to X') \longmapsto F(X')
 \]
-is essentially constant\footnote{\StacksExtRef{05PT}{For a discussion of when an ind-object
+is essentially constant\footnote{\StacksExtCite{05PT}{For a discussion of when an ind-object
 or pro-object of a category is essentially constant we refer to
-Categories, Section (Tag~\texttt{05PT})}.};
+Categories, Section}.};
 in this case the value
-$Y$ in $\Cat{D}'$ is called the \emph{value of $\RDer{F}$ at $X$}.
-\item we say the \term[def, key=left-derived-functor]{left derived functor} $\LDer{F}$ is defined at $X$
+\(Y\) in \(\Cat{D'}\) is called the \term[def, anchor=false, key=right-derived-functor]{value of \(\RDer{F}\) at \(X\)}.
+\item\label{definition-right-derived-functor-defined-item-2} we say the \term[def, key=left-derived-functor]{left derived functor} \(\LDer{F}\) is defined at \(X\)
 if the pro-object
 \[
-(S/X) \longrightarrow \Cat{D}', \quad
+(\CosliceCat{S}{X}) \longrightarrow \Cat{D'}, \quad
 (s\colon X' \to X) \longmapsto F(X')
 \]
-is essentially constant; in this case the value $Y$ in $\Cat{D}'$
-is called the \emph{value of $\LDer{F}$ at $X$}.
+is essentially constant; in this case the value \(Y\) in \(\Cat{D'}\)
+is called the \term[def, anchor=false, key=left-derived-functor]{value of \(\LDer{F}\) at \(X\)}.
 \end{enumerate}
 By abuse of notation we often denote the values simply
-$\RDer{F}(X)$ or $\LDer{F}(X)$.
+\(\RDer{F}(X)\) or \(\LDer{F}(X)\).
 \end{definition}
 
 \noindent
-It will turn out that the full subcategory of $\Cat{D}$ consisting
-of objects where $\RDer{F}$ is defined is a \term[key=triangulated-subcategory]{triangulated subcategory}, and
-$\RDer{F}$ will define a functor on this subcategory which transforms morphisms
-of $S$ into isomorphisms.
+It will turn out that the full subcategory of \(\Cat{D}\) consisting
+of objects where \(\RDer{F}\) is defined is a \term[key=triangulated-subcategory]{triangulated subcategory}, and
+\(\RDer{F}\) will define a functor on this subcategory which transforms morphisms
+of \(S\) into isomorphisms.
 
 \begin{lemma}[\StacksTag{05SA}]\label{lemma-derived-functor}
 Assumptions and notation as in
 \RefStmt{Situation}{situation-derived-functor}.
-Let $f \colon X \to Y$ be a morphism of $\Cat{D}$.
+Let \(f \colon X \to Y\) be a morphism of \(\Cat{D}\).
 \begin{enumerate}
-\item If $\RDer{F}$ is defined at $X$ and $Y$ then there exists a unique
-morphism $\RDer{F}(f) \colon \RDer{F}(X) \to \RDer{F}(Y)$ between the values such that
+\item\label{lemma-derived-functor-item-1} If \(\RDer{F}\) is defined at \(X\) and \(Y\) then there exists a unique
+morphism \(\RDer{F}(f) \colon \RDer{F}(X) \to \RDer{F}(Y)\) between the values such that
 for any commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: X, X'; Y, Y'}
   ]
-    \node (n0_0) at (0.00, 1.75) {$X$};
-    \node (n0_1) at (2.15, 1.75) {$X'$};
-    \node (n1_0) at (0.00, 0.00) {$Y$};
-    \node (n1_1) at (2.15, 0.00) {$Y'$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f$} (n1_0);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$s$} (n0_1);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$f'$} (n1_1);
-    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$s'$} (n1_1);
+    \node (n0_0) at (0.00, 1.75) {\(X\)};
+    \node (n0_1) at (2.15, 1.75) {\(X'\)};
+    \node (n1_0) at (0.00, 0.00) {\(Y\)};
+    \node (n1_1) at (2.15, 0.00) {\(Y'\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(f\)} (n1_0);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(s\)} (n0_1);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(f'\)} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {\(s'\)} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-with $s, s' \in S$ the diagram
+with \(s, s' \in S\) the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: F(X), F(X'), RF(X); F(Y), F(Y'), RF(Y)}
   ]
-    \node (n0_0) at (0.00, 1.55) {$F(X)$};
-    \node (n0_1) at (2.25, 1.55) {$F(X')$};
-    \node (n0_2) at (4.58, 1.55) {$\RDer{F}(X)$};
-    \node (n1_0) at (0.00, 0.00) {$F(Y)$};
-    \node (n1_1) at (2.25, 0.00) {$F(Y')$};
-    \node (n1_2) at (4.58, 0.00) {$\RDer{F}(Y)$};
+    \node (n0_0) at (0.00, 1.55) {\(F(X)\)};
+    \node (n0_1) at (2.25, 1.55) {\(F(X')\)};
+    \node (n0_2) at (4.58, 1.55) {\(\RDer{F}(X)\)};
+    \node (n1_0) at (0.00, 0.00) {\(F(Y)\)};
+    \node (n1_1) at (2.25, 0.00) {\(F(Y')\)};
+    \node (n1_2) at (4.58, 0.00) {\(\RDer{F}(Y)\)};
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n1_1);
@@ -104,36 +104,36 @@ with $s, s' \in S$ the diagram
   \end{tikzpicture}
 \end{diagramdisplay}
 commutes.
-\item If $\LDer{F}$ is defined at $X$ and $Y$ then there exists a unique
-morphism $\LDer{F}(f) \colon \LDer{F}(X) \to \LDer{F}(Y)$ between the values such that
+\item\label{lemma-derived-functor-item-2} If \(\LDer{F}\) is defined at \(X\) and \(Y\) then there exists a unique
+morphism \(\LDer{F}(f) \colon \LDer{F}(X) \to \LDer{F}(Y)\) between the values such that
 for any commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: X', X; Y', Y}
   ]
-    \node (n0_0) at (0.00, 1.75) {$X'$};
-    \node (n0_1) at (2.15, 1.75) {$X$};
-    \node (n1_0) at (0.00, 0.00) {$Y'$};
-    \node (n1_1) at (2.15, 0.00) {$Y$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f'$} (n1_0);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$s$} (n0_1);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$f$} (n1_1);
-    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$s'$} (n1_1);
+    \node (n0_0) at (0.00, 1.75) {\(X'\)};
+    \node (n0_1) at (2.15, 1.75) {\(X\)};
+    \node (n1_0) at (0.00, 0.00) {\(Y'\)};
+    \node (n1_1) at (2.15, 0.00) {\(Y\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(f'\)} (n1_0);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(s\)} (n0_1);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(f\)} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {\(s'\)} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-with $s, s'$ in $S$ the diagram
+with \(s, s'\) in \(S\) the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: LF(X), F(X'), F(X); LF(Y), F(Y'), F(Y)}
   ]
-    \node (n0_0) at (0.00, 1.55) {$\LDer{F}(X)$};
-    \node (n0_1) at (2.33, 1.55) {$F(X')$};
-    \node (n0_2) at (4.58, 1.55) {$F(X)$};
-    \node (n1_0) at (0.00, 0.00) {$\LDer{F}(Y)$};
-    \node (n1_1) at (2.33, 0.00) {$F(Y')$};
-    \node (n1_2) at (4.58, 0.00) {$F(Y)$};
+    \node (n0_0) at (0.00, 1.55) {\(\LDer{F}(X)\)};
+    \node (n0_1) at (2.33, 1.55) {\(F(X')\)};
+    \node (n0_2) at (4.58, 1.55) {\(F(X)\)};
+    \node (n1_0) at (0.00, 0.00) {\(\LDer{F}(Y)\)};
+    \node (n1_1) at (2.33, 0.00) {\(F(Y')\)};
+    \node (n1_2) at (4.58, 0.00) {\(F(Y)\)};
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n1_1);
@@ -148,47 +148,47 @@ commutes.
 \end{lemma}
 
 \begin{proof}
-Part (1) holds if we only assume that the colimits
+Part \RefItem{lemma-derived-functor-item-1}{(1)} holds if we only assume that the colimits
 \[
 \RDer{F}(X) = \colim_{s \colon X \to X'} F(X')
 \quad\text{and}\quad
 \RDer{F}(Y) = \colim_{s' \colon Y \to Y'} F(Y')
 \]
-exist. Namely, to give a morphism $\RDer{F}(X) \to \RDer{F}(Y)$ between the colimits
-is the same thing as giving for each $s \colon X \to X'$ in $\Ob(X/S)$
-a morphism $F(X') \to \RDer{F}(Y)$ compatible with morphisms in the category
-$X/S$. To get the morphism we choose a commutative diagram
+exist. Namely, to give a morphism \(\RDer{F}(X) \to \RDer{F}(Y)\) between the colimits
+is the same thing as giving for each \(s \colon X \to X'\) in \(\Ob(\SliceCat{X}{S})\)
+a morphism \(F(X') \to \RDer{F}(Y)\) compatible with morphisms in the category
+\(\SliceCat{X}{S}\). To get the morphism we choose a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: X, X'; Y, Y'}
   ]
-    \node (n0_0) at (0.00, 1.75) {$X$};
-    \node (n0_1) at (2.15, 1.75) {$X'$};
-    \node (n1_0) at (0.00, 0.00) {$Y$};
-    \node (n1_1) at (2.15, 0.00) {$Y'$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f$} (n1_0);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$s$} (n0_1);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$f'$} (n1_1);
-    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$s'$} (n1_1);
+    \node (n0_0) at (0.00, 1.75) {\(X\)};
+    \node (n0_1) at (2.15, 1.75) {\(X'\)};
+    \node (n1_0) at (0.00, 0.00) {\(Y\)};
+    \node (n1_1) at (2.15, 0.00) {\(Y'\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(f\)} (n1_0);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(s\)} (n0_1);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(f'\)} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {\(s'\)} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-with $s, s'$ in $S$ as is possible by MS2 and we set
-$F(X') \to \RDer{F}(Y)$ equal to the composition $F(X') \to F(Y') \to \RDer{F}(Y)$.
+with \(s, s'\) in \(S\) as is possible by \StacksExtRef{04VC}{MS2} and we set
+\(F(X') \to \RDer{F}(Y)\) equal to the composition \(F(X') \to F(Y') \to \RDer{F}(Y)\).
 To see that this is independent of the choice of the diagram above use
-MS3. Details omitted. The proof of (2) is dual.
+\StacksExtRef{04VC}{MS3}. Details omitted. The proof of \RefItem{lemma-derived-functor-item-2}{(2)} is dual.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05SB}]\label{lemma-derived-inverts}
 Assumptions and notation as in
 \RefStmt{Situation}{situation-derived-functor}.
-Let $s \colon X \to Y$ be an element of $S$.
+Let \(s \colon X \to Y\) be an element of \(S\).
 \begin{enumerate}
-\item $\RDer{F}$ is defined at $X$ if and only if it is defined at $Y$.
-In this case the map $\RDer{F}(s) \colon \RDer{F}(X) \to \RDer{F}(Y)$ between values
+\item\label{lemma-derived-inverts-item-1} \(\RDer{F}\) is defined at \(X\) if and only if it is defined at \(Y\).
+In this case the map \(\RDer{F}(s) \colon \RDer{F}(X) \to \RDer{F}(Y)\) between values
 is an isomorphism.
-\item $\LDer{F}$ is defined at $X$ if and only if it is defined at $Y$.
-In this case the map $\LDer{F}(s) \colon \LDer{F}(X) \to \LDer{F}(Y)$ between values
+\item\label{lemma-derived-inverts-item-2} \(\LDer{F}\) is defined at \(X\) if and only if it is defined at \(Y\).
+In this case the map \(\LDer{F}(s) \colon \LDer{F}(X) \to \LDer{F}(Y)\) between values
 is an isomorphism.
 \end{enumerate}
 \end{lemma}
@@ -205,14 +205,14 @@ Derived functors are compatible with shifts
 
 Assumptions and notation as in
 \RefStmt{Situation}{situation-derived-functor}.
-Let $X$ be an object of $\Cat{D}$ and $n \in \Integer$.
+Let \(X\) be an object of \(\Cat{D}\) and \(n \in \Integer\).
 \begin{enumerate}
-\item $\RDer{F}$ is defined at $X$ if and only if it is defined at $X\Shift{n}$.
+\item\label{lemma-derived-shift-item-1} \(\RDer{F}\) is defined at \(X\) if and only if it is defined at \(\Shift{X}{n}\).
 In this case there is a canonical isomorphism
-$\RDer{F}(X)\Shift{n}= \RDer{F}(X\Shift{n})$ between values.
-\item $\LDer{F}$ is defined at $X$ if and only if it is defined at $X\Shift{n}$.
+\(\Shift{\RDer{F}(X)}{n}= \RDer{F}(\Shift{X}{n})\) between values.
+\item\label{lemma-derived-shift-item-2} \(\LDer{F}\) is defined at \(X\) if and only if it is defined at \(\Shift{X}{n}\).
 In this case there is a canonical isomorphism
-$\LDer{F}(X)\Shift{n} \to \LDer{F}(X\Shift{n})$ between values.
+\(\Shift{\LDer{F}(X)}{n} \to \LDer{F}(\Shift{X}{n})\) between values.
 \end{enumerate}
 \end{lemma}
 
@@ -223,83 +223,83 @@ Omitted.
 \begin{lemma}[\StacksTag{05SC}]\label{lemma-2-out-of-3-defined}
 Assumptions and notation as in
 \RefStmt{Situation}{situation-derived-functor}.
-Let $(X, Y, Z, f, g, h)$ be a \term[key=distinguished-triangle]{distinguished triangle} of $\Cat{D}$.
-If $\RDer{F}$ is defined at two out of three of $X, Y, Z$, then it is defined
+Let \((X, Y, Z, f, g, h)\) be a \term[key=distinguished-triangle]{distinguished triangle} of \(\Cat{D}\).
+If \(\RDer{F}\) is defined at two out of three of \(X, Y, Z\), then it is defined
 at the third. Moreover, in this case
 \[
 (\RDer{F}(X), \RDer{F}(Y), \RDer{F}(Z), \RDer{F}(f), \RDer{F}(g), \RDer{F}(h))
 \]
-is a \term[key=distinguished-triangle]{distinguished triangle} in $\Cat{D}'$. Similarly for $\LDer{F}$.
+is a \term[key=distinguished-triangle]{distinguished triangle} in \(\Cat{D'}\). Similarly for \(\LDer{F}\).
 \end{lemma}
 
 \begin{proof}
-Say $\RDer{F}$ is defined at $X, Y$ with values $A, B$.
-Let $\RDer{F}(f) \colon A \to B$ be the induced morphism, see
+Say \(\RDer{F}\) is defined at \(X, Y\) with values \(A, B\).
+Let \(\RDer{F}(f) \colon A \to B\) be the induced morphism, see
 \RefStmt{Lemma}{lemma-derived-functor}.
 We may choose a \term[key=distinguished-triangle]{distinguished triangle}
-$(A, B, C, \RDer{F}(f), b, c)$
-in $\Cat{D}'$. We claim that $C$ is a value of $\RDer{F}$ at $Z$.
+\((A, B, C, \RDer{F}(f), b, c)\)
+in \(\Cat{D'}\). We claim that \(C\) is a value of \(\RDer{F}\) at \(Z\).
 
 \medskip\noindent
-To see this pick $s \colon X \to X'$ in $S$ such that there exists a morphism
-$\alpha \colon A \to F(X')$ as in
-\StacksExtRef{05PU}{Categories, Definition (Tag~\texttt{05PU})}.
+To see this pick \(s \colon X \to X'\) in \(S\) such that there exists a morphism
+\(\alpha \colon A \to F(X')\) as in
+\StacksExtCite{05PU}{Categories, Definition}.
 We may choose a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: X, X'; Y, Y'}
   ]
-    \node (n0_0) at (0.00, 1.75) {$X$};
-    \node (n0_1) at (2.15, 1.75) {$X'$};
-    \node (n1_0) at (0.00, 0.00) {$Y$};
-    \node (n1_1) at (2.15, 0.00) {$Y'$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f$} (n1_0);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$s$} (n0_1);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$f'$} (n1_1);
-    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$s'$} (n1_1);
+    \node (n0_0) at (0.00, 1.75) {\(X\)};
+    \node (n0_1) at (2.15, 1.75) {\(X'\)};
+    \node (n1_0) at (0.00, 0.00) {\(Y\)};
+    \node (n1_1) at (2.15, 0.00) {\(Y'\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(f\)} (n1_0);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(s\)} (n0_1);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(f'\)} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {\(s'\)} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-with $s' \in S$ by MS2. Using that $Y/S$ is filtered we can (after replacing
-$s'$ by some $s'' \colon Y \to Y''$ in $S$) assume that there exists
-a morphism $\beta \colon B \to F(Y')$ as in
-\StacksExtRef{05PU}{Categories, Definition (Tag~\texttt{05PU})}.
+with \(s' \in S\) by \StacksExtRef{04VC}{MS2}. Using that \(\SliceCat{Y}{S}\) is filtered we can (after replacing
+\(s'\) by some \(s'' \colon Y \to Y''\) in \(S\)) assume that there exists
+a morphism \(\beta \colon B \to F(Y')\) as in
+\StacksExtCite{05PU}{Categories, Definition}.
 Picture
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: A alpha, F(X'), A; B beta, F(Y'), B}
   ]
-    \node (n0_0) at (0.00, 1.75) {$A \alpha$};
-    \node (n0_1) at (2.47, 1.75) {$F(X')$};
-    \node (n0_2) at (4.71, 1.75) {$A$};
-    \node (n1_0) at (0.00, 0.00) {$B \beta$};
-    \node (n1_1) at (2.47, 0.00) {$F(Y')$};
-    \node (n1_2) at (4.71, 0.00) {$B$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$\RDer{F}(f)$} (n1_0);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$-$} (n0_1);
+    \node (n0_0) at (0.00, 1.75) {\(A \alpha\)};
+    \node (n0_1) at (2.47, 1.75) {\(F(X')\)};
+    \node (n0_2) at (4.71, 1.75) {\(A\)};
+    \node (n1_0) at (0.00, 0.00) {\(B \beta\)};
+    \node (n1_1) at (2.47, 0.00) {\(F(Y')\)};
+    \node (n1_2) at (4.71, 0.00) {\(B\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(\RDer{F}(f)\)} (n1_0);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(-\)} (n0_1);
     \draw[->] (n0_1) -- (n0_2);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$F(f')$} (n1_1);
-    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$\RDer{F}(f)$} (n1_2);
-    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$-$} (n1_1);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(F(f')\)} (n1_1);
+    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {\(\RDer{F}(f)\)} (n1_2);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {\(-\)} (n1_1);
     \draw[->] (n1_1) -- (n1_2);
   \end{tikzpicture}
 \end{diagramdisplay}
 It may not be true that the left square commutes, but the outer and
 right squares commute.
-The assumption that the ind-object $\{F(Y')\}_{s' \colon Y' \to Y}$
-is essentially constant means that there exists a $s'' \colon Y \to Y''$
-in $S$ and a morphism $h \colon Y' \to Y''$ such that $s'' = h \CompOp s'$ and
-such that $F(h)$ equal to $F(Y') \to B \to F(Y') \to F(Y'')$. Hence
-after replacing $Y'$ by $Y''$ and $\beta$ by $F(h) \CompOp \beta$ the
+The assumption that the ind-object \(\Family[s' \colon Y' \to Y]{F(Y')}\)
+is essentially constant means that there exists a \(s'' \colon Y \to Y''\)
+in \(S\) and a morphism \(h \colon Y' \to Y''\) such that \(s'' = h \CompOp s'\) and
+such that \(F(h)\) equal to \(F(Y') \to B \to F(Y') \to F(Y'')\). Hence
+after replacing \(Y'\) by \(Y''\) and \(\beta\) by \(F(h) \CompOp \beta\) the
 diagram will commute (by direct computation with arrows).
 
 \medskip\noindent
-Using MS6 choose a \term[key=morphism-of-triangles]{morphism of triangles}
+Using \RefItem{definition-localization-item-ms6}{MS6} choose a \term[key=morphism-of-triangles]{morphism of triangles}
 \[
 (s, s', s'') \colon (X, Y, Z, f, g, h) \longrightarrow (X', Y', Z', f', g', h')
 \]
-with $s'' \in S$. By TR3 choose a \term[key=morphism-of-triangles]{morphism of triangles}
+with \(s'' \in S\). By \RefItem{definition-triangulated-category-item-tr3}{TR3} choose a \term[key=morphism-of-triangles]{morphism of triangles}
 \[
 (\alpha, \beta, \gamma) \colon (A, B, C, \RDer{F}(f), b, c)
 \longrightarrow
@@ -307,45 +307,44 @@ with $s'' \in S$. By TR3 choose a \term[key=morphism-of-triangles]{morphism of t
 \]
 
 \medskip\noindent
-By \RefStmt{Lemma}{lemma-derived-inverts} it suffices to prove that $\RDer{F}(Z')$
-is defined and that the arrow $\gamma \colon C \to F(Z')$ induces an isomorphism
-$C \to \RDer{F}(Z')$. Namely, then we will get an isomorphism
+By \RefStmt{Lemma}{lemma-derived-inverts} it suffices to prove that \(\RDer{F}(Z')\)
+is defined and that the arrow \(\gamma \colon C \to F(Z')\) induces an isomorphism
+\(C \to \RDer{F}(Z')\). Namely, then we will get an isomorphism
 \[
 (A, B, C, \RDer{F}(f), b, c)
 \longrightarrow
 (\RDer{F}(X'), \RDer{F}(Y'), \RDer{F}(Z'), \RDer{F}(f'), \RDer{F}(g'), \RDer{F}(h'))
 \]
-of \term[key=triangle]{triangles} and by TR1 we conclude that the target is a
-\term[key=distinguished-triangle]{distinguished triangle}. Consider the category $\Cat{I}$ of
+of \term[key=triangle]{triangles} and by \RefItem{definition-triangulated-category-item-tr1}{TR1} we conclude that the target is a
+\term[key=distinguished-triangle]{distinguished triangle}. Consider the category \(\Cat{I}\) of
 \RefStmt{Lemma}{lemma-limit-triangles}
 of \term[key=triangle]{triangles}
 \[
 \Cat{I} =
-\{(t, t', t'') \colon (X', Y', Z', f', g', h') \to (X'', Y'', Z'', f'', g'', h'')
-\mid (t, t', t'') \in S\}
+\SetBuilder{(t, t', t'') \colon (X', Y', Z', f', g', h') \to (X'', Y'', Z'', f'', g'', h'')}{(t, t', t'') \in S}
 \]
-To show that the system $F(Z'')$ is essentially constant over the category
-$Z'/S$ is equivalent to showing that the system of $F(Z'')$ is essentially
-constant over $\Cat{I}$ because $\Cat{I} \to Z'/S$ is cofinal, see
-\StacksExtRef{0A1S}{Categories, Lemma (Tag~\texttt{0A1S})}
+To show that the system \(F(Z'')\) is essentially constant over the category
+\(\SliceCat{Z'}{S}\) is equivalent to showing that the system of \(F(Z'')\) is essentially
+constant over \(\Cat{I}\) because \(\Cat{I} \to \SliceCat{Z'}{S}\) is cofinal, see
+\StacksExtCite{0A1S}{Categories, Lemma}
 (cofinality is proven in \RefStmt{Lemma}{lemma-limit-triangles}).
-For any object $W$ in $\Cat{D}'$ we
+For any object \(W\) in \(\Cat{D'}\) we
 consider the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: colim_I Mor_D'(W, F(X'')), Mor_D'(W, A); colim_I Mor_D'(W, F(Y'')), Mor_D'(W, B); colim_I Mor_D'(W, F(Z'')), Mor_D'(W, C); colim_I Mor_D'(W, F(X''[1])), Mor_D'(W, A[1]); colim_I Mor_D'(W...}
   ]
-    \node (n0_0) at (0.00, 6.20) {$\colim_{\Cat{I}} \Mor_{\Cat{D}'}(W, F(X''))$};
-    \node (n0_1) at (4.06, 6.20) {$\Mor_{\Cat{D}'}(W, A)$};
-    \node (n1_0) at (0.00, 4.65) {$\colim_{\Cat{I}} \Mor_{\Cat{D}'}(W, F(Y''))$};
-    \node (n1_1) at (4.06, 4.65) {$\Mor_{\Cat{D}'}(W, B)$};
-    \node (n2_0) at (0.00, 3.10) {$\colim_{\Cat{I}} \Mor_{\Cat{D}'}(W, F(Z''))$};
-    \node (n2_1) at (4.06, 3.10) {$\Mor_{\Cat{D}'}(W, C)$};
-    \node (n3_0) at (0.00, 1.55) {$\colim_{\Cat{I}} \Mor_{\Cat{D}'}(W, F(X''\Shift{1}))$};
-    \node (n3_1) at (4.06, 1.55) {$\Mor_{\Cat{D}'}(W, A\Shift{1})$};
-    \node (n4_0) at (0.00, 0.00) {$\colim_{\Cat{I}} \Mor_{\Cat{D}'}(W, F(Y''\Shift{1}))$};
-    \node (n4_1) at (4.06, 0.00) {$\Mor_{\Cat{D}'}(W, B\Shift{1})$};
+    \node (n0_0) at (0.00, 6.20) {\(\colim_{\Cat{I}} \Mor_{\Cat{D'}}(W, F(X''))\)};
+    \node (n0_1) at (4.06, 6.20) {\(\Mor_{\Cat{D'}}(W, A)\)};
+    \node (n1_0) at (0.00, 4.65) {\(\colim_{\Cat{I}} \Mor_{\Cat{D'}}(W, F(Y''))\)};
+    \node (n1_1) at (4.06, 4.65) {\(\Mor_{\Cat{D'}}(W, B)\)};
+    \node (n2_0) at (0.00, 3.10) {\(\colim_{\Cat{I}} \Mor_{\Cat{D'}}(W, F(Z''))\)};
+    \node (n2_1) at (4.06, 3.10) {\(\Mor_{\Cat{D'}}(W, C)\)};
+    \node (n3_0) at (0.00, 1.55) {\(\colim_{\Cat{I}} \Mor_{\Cat{D'}}(W, F(\Shift{X''}{1}))\)};
+    \node (n3_1) at (4.06, 1.55) {\(\Mor_{\Cat{D'}}(W, \Shift{A}{1})\)};
+    \node (n4_0) at (0.00, 0.00) {\(\colim_{\Cat{I}} \Mor_{\Cat{D'}}(W, F(\Shift{Y''}{1}))\)};
+    \node (n4_1) at (4.06, 0.00) {\(\Mor_{\Cat{D'}}(W, \Shift{B}{1})\)};
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n0_0);
     \draw[->] (n0_1) -- (n1_1);
@@ -362,239 +361,239 @@ consider the diagram
   \end{tikzpicture}
 \end{diagramdisplay}
 where the horizontal arrows are given by composing with
-$(\alpha, \beta, \gamma)$. Since filtered colimits are exact
-(\StacksExtRef{00DB}{Algebra, Lemma (Tag~\texttt{00DB})}) the left column
-is an exact sequence. Thus the $5$ lemma
-(\StacksExtRef{05QB}{Homology, Lemma (Tag~\texttt{05QB})}) tells us the map
+\((\alpha, \beta, \gamma)\). Since filtered colimits are exact
+(\StacksExtCite{00DB}{Algebra, Lemma}) the left column
+is an exact sequence. Thus the \(5\) lemma
+(\StacksExtCite{05QB}{Homology, Lemma}) tells us the map
 \[
-\colim_{\Cat{I}} \Mor_{\Cat{D}'}(W, F(Z''))
+\colim_{\Cat{I}} \Mor_{\Cat{D'}}(W, F(Z''))
 \longrightarrow
-\Mor_{\Cat{D}'}(W, C)
+\Mor_{\Cat{D'}}(W, C)
 \]
-is bijective. We conclude that $F(Z'')$ is essentially constant
-over $\Cat{I}$ with value $C$ by part (4) of
-\StacksExtRef{05PY}{Categories, Lemma (Tag~\texttt{05PY})}.
+is bijective. We conclude that \(F(Z'')\) is essentially constant
+over \(\Cat{I}\) with value \(C\) by part (4) of
+\StacksExtCite{05PY}{Categories, Lemma}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05SD}]\label{lemma-direct-sum-defined}
 Assumptions and notation as in \RefStmt{Situation}{situation-derived-functor}.
-Let $X, Y$ be objects of $\Cat{D}$.
+Let \(X, Y\) be objects of \(\Cat{D}\).
 \begin{enumerate}
-\item If $\RDer{F}$ is defined at $X$ and $Y$, then $\RDer{F}$ is defined at $X \DirectSum Y$.
-\item If $\Cat{D}'$ is Karoubian and $\RDer{F}$ is defined at $X \DirectSum Y$,
-then $\RDer{F}$ is defined at both $X$ and $Y$.
+\item\label{lemma-direct-sum-defined-item-1} If \(\RDer{F}\) is defined at \(X\) and \(Y\), then \(\RDer{F}\) is defined at \(X \DirectSum Y\).
+\item\label{lemma-direct-sum-defined-item-2} If \(\Cat{D'}\) is Karoubian and \(\RDer{F}\) is defined at \(X \DirectSum Y\),
+then \(\RDer{F}\) is defined at both \(X\) and \(Y\).
 \end{enumerate}
-In either case we have $\RDer{F}(X \DirectSum Y) = \RDer{F}(X) \DirectSum \RDer{F}(Y)$.
-Similarly for $\LDer{F}$.
+In either case we have \(\RDer{F}(X \DirectSum Y) = \RDer{F}(X) \DirectSum \RDer{F}(Y)\).
+Similarly for \(\LDer{F}\).
 \end{lemma}
 
 \begin{proof}
-If $\RDer{F}$ is defined at $X$ and $Y$, then the \term[key=distinguished-triangle]{distinguished triangle}
-$X \to X \DirectSum Y \to Y \to X\Shift{1}$ (\RefStmt{Lemma}{lemma-split}) and
+If \(\RDer{F}\) is defined at \(X\) and \(Y\), then the \term[key=distinguished-triangle]{distinguished triangle}
+\(X \to X \DirectSum Y \to Y \to \Shift{X}{1}\) (\RefStmt{Lemma}{lemma-split}) and
 \RefStmt{Lemma}{lemma-2-out-of-3-defined}
-shows that $\RDer{F}$ is defined at $X \DirectSum Y$ and that we
+shows that \(\RDer{F}\) is defined at \(X \DirectSum Y\) and that we
 have a \term[key=distinguished-triangle]{distinguished triangle}
-$\RDer{F}(X) \to \RDer{F}(X \DirectSum Y) \to \RDer{F}(Y) \to \RDer{F}(X)\Shift{1}$.
+\(\RDer{F}(X) \to \RDer{F}(X \DirectSum Y) \to \RDer{F}(Y) \to \Shift{\RDer{F}(X)}{1}\).
 Applying \RefStmt{Lemma}{lemma-split} to this once more we find
-that $\RDer{F}(X \DirectSum Y) = \RDer{F}(X) \DirectSum \RDer{F}(Y)$.
-This proves (1) and the final assertion.
+that \(\RDer{F}(X \DirectSum Y) = \RDer{F}(X) \DirectSum \RDer{F}(Y)\).
+This proves \RefItem{lemma-direct-sum-defined-item-1}{(1)} and the final assertion.
 
 \medskip\noindent
-Conversely, assume that $\RDer{F}$ is defined at $X \DirectSum Y$ and that $\Cat{D}'$
-is Karoubian. Since $S$ is a \term[key=saturated]{saturated} system $S$ is the set of arrows which
+Conversely, assume that \(\RDer{F}\) is defined at \(X \DirectSum Y\) and that \(\Cat{D'}\)
+is Karoubian. Since \(S\) is a \term[key=saturated]{saturated} system \(S\) is the set of arrows which
 become invertible under the additive localization functor
-$Q \colon \Cat{D} \to S^{-1}\Cat{D}$, see
-\StacksExtRef{05Q9}{Categories, Lemma (Tag~\texttt{05Q9})}.
-Thus for any $s \colon X \to X'$ and $s' \colon Y \to Y'$ in $S$ the morphism
-$s \DirectSum s' \colon X \DirectSum Y \to X' \DirectSum Y'$ is an element of $S$.
+\(Q \colon \Cat{D} \to \LocCat{S}{\Cat{D}}\), see
+\StacksExtCite{05Q9}{Categories, Lemma}.
+Thus for any \(s \colon X \to X'\) and \(s' \colon Y \to Y'\) in \(S\) the morphism
+\(s \DirectSum s' \colon X \DirectSum Y \to X' \DirectSum Y'\) is an element of \(S\).
 In this way we obtain a functor
 \[
-X/S \times Y/S \longrightarrow (X \DirectSum Y)/S
+\SliceCat{X}{S} \times \SliceCat{Y}{S} \SliceCat{\longrightarrow (X \DirectSum Y)}{S}
 \]
-Recall that the categories $X/S, Y/S, (X \DirectSum Y)/S$ are filtered
-(\StacksExtRef{05Q0}{Categories, Remark (Tag~\texttt{05Q0})}).
-\StacksExtRef{0A2C}{By Categories, Lemma (Tag~\texttt{0A2C})}
-$X/S \times Y/S$ is filtered and
-$F|_{X/S} \colon X/S \to \Cat{D}'$ (resp.\ $G|_{Y/S} \colon Y/S \to \Cat{D}'$)
+Recall that the categories \(\SliceCat{X}{S}, \SliceCat{Y}{S}, \SliceCat{(X \DirectSum Y)}{S}\) are filtered
+(\StacksExtCite{05Q0}{Categories, Remark}).
+\StacksExtCite{0A2C}{By Categories, Lemma}
+\(\SliceCat{X}{S} \times \SliceCat{Y}{S}\) is filtered and
+\(F\rest{\SliceCat{X}{S}} \colon \SliceCat{X}{S} \to \Cat{D'}\) (resp.\ \(G\rest{\SliceCat{Y}{S}} \colon \SliceCat{Y}{S} \to \Cat{D'}\))
 is essentially constant if and only if
-$F|_{X/S} \CompOp \PrOp_1 \colon X/S \times Y/S \to \Cat{D}'$
-(resp.\ $G|_{Y/S} \CompOp \PrOp_2 \colon X/S \times Y/S \to \Cat{D}'$)
+\(F\rest{\SliceCat{X}{S}} \CompOp \PrOp_1 \colon \SliceCat{X}{S} \times \SliceCat{Y}{S} \to \Cat{D'}\)
+(resp.\ \(G\rest{\SliceCat{Y}{S}} \CompOp \PrOp_2 \colon \SliceCat{X}{S} \times \SliceCat{Y}{S} \to \Cat{D'}\))
 is essentially constant. Below we will show that the displayed functor
 is cofinal, hence by
-\StacksExtRef{0A1S}{Categories, Lemma (Tag~\texttt{0A1S})},
-we see that $F|_{(X \DirectSum Y)/S}$ is essentially constant implies that
-$F|_{X/S} \CompOp \PrOp_1 \DirectSum F|_{Y/S} \CompOp \PrOp_2 \colon X/S \times Y/S \to \Cat{D}'$
-is essentially constant. \StacksExtRef{0A2G}{By Homology, Lemma (Tag~\texttt{0A2G})}
-(and this is where we use that $\Cat{D}'$ is Karoubian)
+\StacksExtCite{0A1S}{Categories, Lemma},
+we see that \(F\rest{\SliceCat{(X \DirectSum Y)}{S}}\) is essentially constant implies that
+\(F\rest{\SliceCat{X}{S}} \CompOp \PrOp_1 \DirectSum F\rest{\SliceCat{Y}{S}} \CompOp \PrOp_2 \colon \SliceCat{X}{S} \times \SliceCat{Y}{S} \to \Cat{D'}\)
+is essentially constant. \StacksExtCite{0A2G}{By Homology, Lemma}
+(and this is where we use that \(\Cat{D'}\) is Karoubian)
 we see that 
-$F|_{X/S} \CompOp \PrOp_1 \DirectSum F|_{Y/S} \CompOp \PrOp_2$
+\(F\rest{\SliceCat{X}{S}} \CompOp \PrOp_1 \DirectSum F\rest{\SliceCat{Y}{S}} \CompOp \PrOp_2\)
 being essentially constant implies
-$F|_{X/S} \CompOp \PrOp_1$ and
-$F|_{Y/S} \CompOp \PrOp_2$ are essentially constant proving that $\RDer{F}$ is
-defined at $X$ and $Y$.
+\(F\rest{\SliceCat{X}{S}} \CompOp \PrOp_1\) and
+\(F\rest{\SliceCat{Y}{S}} \CompOp \PrOp_2\) are essentially constant proving that \(\RDer{F}\) is
+defined at \(X\) and \(Y\).
 
 \medskip\noindent
 Proof that the displayed functor is cofinal.
-To do this pick any $t \colon X \DirectSum Y \to Z$ in $S$.
-Using MS2 we can find morphisms $Z \to X'$, $Z \to Y'$
-and $s \colon X \to X'$, $s' \colon Y \to Y'$ in $S$ such that
+To do this pick any \(t \colon X \DirectSum Y \to Z\) in \(S\).
+Using \StacksExtRef{04VC}{MS2} we can find morphisms \(Z \to X'\), \(Z \to Y'\)
+and \(s \colon X \to X'\), \(s' \colon Y \to Y'\) in \(S\) such that
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: X, X + Y, Y; X', Z, Y'}
   ]
-    \node (n0_0) at (0.00, 1.75) {$X$};
-    \node (n0_1) at (2.24, 1.75) {$X \DirectSum Y$};
-    \node (n0_2) at (4.47, 1.75) {$Y$};
-    \node (n1_0) at (0.00, 0.00) {$X'$};
-    \node (n1_1) at (2.24, 0.00) {$Z$};
-    \node (n1_2) at (4.47, 0.00) {$Y'$};
-    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$s$} (n1_0);
+    \node (n0_0) at (0.00, 1.75) {\(X\)};
+    \node (n0_1) at (2.24, 1.75) {\(X \DirectSum Y\)};
+    \node (n0_2) at (4.47, 1.75) {\(Y\)};
+    \node (n1_0) at (0.00, 0.00) {\(X'\)};
+    \node (n1_1) at (2.24, 0.00) {\(Z\)};
+    \node (n1_2) at (4.47, 0.00) {\(Y'\)};
+    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {\(s\)} (n1_0);
     \draw[->] (n0_1) -- (n1_1);
     \draw[->] (n0_1) -- (n0_0);
     \draw[->] (n0_1) -- (n0_2);
-    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {$s'$} (n1_2);
+    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {\(s'\)} (n1_2);
     \draw[->] (n1_1) -- (n1_0);
     \draw[->] (n1_1) -- (n1_2);
   \end{tikzpicture}
 \end{diagramdisplay}
-commutes. This proves there is a map $Z \to X' \DirectSum Y'$ in
-$(X \DirectSum Y)/S$, i.e., we get part (1) of \StacksExtRef{04E6}{Categories, Definition (Tag~\texttt{04E6})}. To prove part (2) it suffices
-to prove that given $t \colon X \DirectSum Y \to Z$ and morphisms
-$s_i \DirectSum s'_i \colon Z \to X'_i \DirectSum Y'_i$, $i = 1, 2$ in $(X \DirectSum Y)/S$
-we can find morphisms $a \colon X'_1 \to X'$, $b \colon X'_2 \to X'$,
-$c \colon Y'_1 \to Y'$, $d \colon Y'_2 \to Y'$ in $S$ such that
-$a \CompOp s_1 = b \CompOp s_2$ and $c \CompOp s'_1 = d \CompOp s'_2$.
-To do this we first choose any $X'$ and $Y'$ and maps $a, b, c, d$
-in $S$; this is possible as $X/S$ and $Y/S$ are filtered. Then the
-two maps $a \CompOp s_1, b \CompOp s_2 \colon Z \to X'$ become equal in
-$S^{-1}\Cat{D}$. Hence we can find a morphism
-$X' \to X''$ in $S$ equalizing them. Similarly we find $Y' \to Y''$ in $S$
-equalizing $c \CompOp s'_1$ and $d \CompOp s'_2$. Replacing $X'$ by $X''$ and
-$Y'$ by $Y''$ we get $a \CompOp s_1 = b \CompOp s_2$ and
-$c \CompOp s'_1 = d \CompOp s'_2$.
+commutes. This proves there is a map \(Z \to X' \DirectSum Y'\) in
+\(\SliceCat{(X \DirectSum Y)}{S}\), i.e., we get part \RefItem{lemma-direct-sum-defined-item-1}{(1)} of \StacksExtCite{04E6}{Categories, Definition}. To prove part \RefItem{lemma-direct-sum-defined-item-2}{(2)} it suffices
+to prove that given \(t \colon X \DirectSum Y \to Z\) and morphisms
+\(s_i \DirectSum s'_i \colon Z \to X'_i \DirectSum Y'_i\), \(i = 1, 2\) in \(\SliceCat{(X \DirectSum Y)}{S}\)
+we can find morphisms \(a \colon X'_1 \to X'\), \(b \colon X'_2 \to X'\),
+\(c \colon Y'_1 \to Y'\), \(d \colon Y'_2 \to Y'\) in \(S\) such that
+\(a \CompOp s_1 = b \CompOp s_2\) and \(c \CompOp s'_1 = d \CompOp s'_2\).
+To do this we first choose any \(X'\) and \(Y'\) and maps \(a, b, c, d\)
+in \(S\); this is possible as \(\SliceCat{X}{S}\) and \(\SliceCat{Y}{S}\) are filtered. Then the
+two maps \(a \CompOp s_1, b \CompOp s_2 \colon Z \to X'\) become equal in
+\(\LocCat{S}{\Cat{D}}\). Hence we can find a morphism
+\(X' \to X''\) in \(S\) equalizing them. Similarly we find \(Y' \to Y''\) in \(S\)
+equalizing \(c \CompOp s'_1\) and \(d \CompOp s'_2\). Replacing \(X'\) by \(X''\) and
+\(Y'\) by \(Y''\) we get \(a \CompOp s_1 = b \CompOp s_2\) and
+\(c \CompOp s'_1 = d \CompOp s'_2\).
 
 \medskip\noindent
-The proof of the corresponding statements for $\LDer{F}$ are dual.
+The proof of the corresponding statements for \(\LDer{F}\) are dual.
 \end{proof}
 
 \begin{proposition}[\StacksTag{05SE}]\label{proposition-derived-functor}
 Assumptions and notation as in \RefStmt{Situation}{situation-derived-functor}.
 \begin{enumerate}
-\item The full subcategory $\Cat{E}$ of $\Cat{D}$ consisting of
-objects at which $\RDer{F}$ is defined is a strictly full triangulated
-subcategory of $\Cat{D}$.
-\item We obtain an \term[key=exact-functor]{exact functor}
-$\RDer{F} \colon \Cat{E} \longrightarrow \Cat{D}'$
+\item\label{proposition-derived-functor-item-1} The full subcategory \(\Cat{E}\) of \(\Cat{D}\) consisting of
+objects at which \(\RDer{F}\) is defined is a strictly full \term[key=triangulated-subcategory]{triangulated
+subcategory} of \(\Cat{D}\).
+\item\label{proposition-derived-functor-item-2} We obtain an \term[key=exact-functor]{exact functor}
+\(\RDer{F} \colon \Cat{E} \longrightarrow \Cat{D'}\)
 of \term[key=triangulated-category]{triangulated categories}.
-\item Elements of $S$ with either source or target
-in $\Cat{E}$ are morphisms of $\Cat{E}$.
-\item Any element of $S_{\Cat{E}} = \Arrows(\Cat{E}) \cap S$
-is mapped to an isomorphism by $\RDer{F}$.
-\item The set $S_{\Cat{E}}$ is a \term[key=saturated]{saturated} multiplicative system in
-$\Cat{E}$ compatible with the triangulated structure.
-\item The functor $S_{\Cat{E}}^{-1}\Cat{E} \to S^{-1}\Cat{D}$
+\item\label{proposition-derived-functor-item-3} Elements of \(S\) with either source or target
+in \(\Cat{E}\) are morphisms of \(\Cat{E}\).
+\item\label{proposition-derived-functor-item-4} Any element of \(S_{\Cat{E}} = \Arrows(\Cat{E}) \cap S\)
+is mapped to an isomorphism by \(\RDer{F}\).
+\item\label{proposition-derived-functor-item-5} The set \(S_{\Cat{E}}\) is a \term[key=saturated]{saturated} multiplicative system in
+\(\Cat{E}\) compatible with the triangulated structure.
+\item\label{proposition-derived-functor-item-6} The functor \(\LocCat{S_{\Cat{E}}}{\Cat{E}} \to \LocCat{S}{\Cat{D}}\)
 is a fully faithful \term[key=exact-functor]{exact functor} of \term[key=triangulated-category]{triangulated categories}.
-\item We obtain an \term[key=exact-functor]{exact functor}
+\item\label{proposition-derived-functor-item-7} We obtain an \term[key=exact-functor]{exact functor}
 \[
-\RDer{F} \colon S_{\Cat{E}}^{-1}\Cat{E} \longrightarrow \Cat{D}'.
+\RDer{F} \colon \LocCat{S_{\Cat{E}}}{\Cat{E}} \longrightarrow \Cat{D'}.
 \]
-\item If $\Cat{D}'$ is Karoubian, then $\Cat{E}$ is a \term[key=saturated]{saturated}
-\term[key=triangulated-subcategory]{triangulated subcategory} of $\Cat{D}$.
+\item\label{proposition-derived-functor-item-8} If \(\Cat{D'}\) is Karoubian, then \(\Cat{E}\) is a \term[key=saturated]{saturated}
+\term[key=triangulated-subcategory]{triangulated subcategory} of \(\Cat{D}\).
 \end{enumerate}
-A similar result holds for $\LDer{F}$.
+A similar result holds for \(\LDer{F}\).
 \end{proposition}
 
 \begin{proof}
-Since $S$ is \term[key=saturated]{saturated} it contains all isomorphisms (see remark
-following \StacksExtRef{05Q8}{Categories, Definition (Tag~\texttt{05Q8})}).
-Hence (1) follows from \RefStmt{Lemma}{lemma-derived-inverts},
+Since \(S\) is \term[key=saturated]{saturated} it contains all isomorphisms (see remark
+following \StacksExtCite{05Q8}{Categories, Definition}).
+Hence \RefItem{proposition-derived-functor-item-1}{(1)} follows from \RefStmt{Lemma}{lemma-derived-inverts},
 \RefStmt{Lemma}{lemma-2-out-of-3-defined}, and \RefStmt{Lemma}{lemma-derived-shift}.
-We get (2) from \RefStmt{Lemma}{lemma-derived-functor}, \RefStmt{Lemma}{lemma-derived-shift},
+We get \RefItem{proposition-derived-functor-item-2}{(2)} from \RefStmt{Lemma}{lemma-derived-functor}, \RefStmt{Lemma}{lemma-derived-shift},
 and \RefStmt{Lemma}{lemma-2-out-of-3-defined}.
-We get (3) from \RefStmt{Lemma}{lemma-derived-inverts}.
-Part (4) follows from \RefStmt{Lemma}{lemma-derived-inverts}.
-Part (5) follows from the definitions and part (3).
-The fully faithfulness in (6) follows from (3) and
+We get \RefItem{proposition-derived-functor-item-3}{(3)} from \RefStmt{Lemma}{lemma-derived-inverts}.
+Part \RefItem{proposition-derived-functor-item-4}{(4)} follows from \RefStmt{Lemma}{lemma-derived-inverts}.
+Part \RefItem{proposition-derived-functor-item-5}{(5)} follows from the definitions and part \RefItem{proposition-derived-functor-item-3}{(3)}.
+The fully faithfulness in \RefItem{proposition-derived-functor-item-6}{(6)} follows from \RefItem{proposition-derived-functor-item-3}{(3)} and
 the definitions. The fact that
-$S_{\Cat{E}}^{-1}\Cat{E} \to S^{-1}\Cat{D}$
+\(\LocCat{S_{\Cat{E}}}{\Cat{E}} \to \LocCat{S}{\Cat{D}}\)
 is exact follows from the fact that a \term[key=triangle]{triangle} in
-$S_{\Cat{E}}^{-1}\Cat{E}$ is distinguished
+\(\LocCat{S_{\Cat{E}}}{\Cat{E}}\) is distinguished
 if and only if it is isomorphic to the image of a
-\term[key=distinguished-triangle]{distinguished triangle} in $\Cat{E}$, see proof of
+\term[key=distinguished-triangle]{distinguished triangle} in \(\Cat{E}\), see proof of
 \RefStmt{Proposition}{proposition-construct-localization}.
-The factorization of $\RDer{F} \colon \Cat{E} \to \Cat{D}'$
-through an \term[key=exact-functor]{exact functor} $S_{\Cat{E}}^{-1}\Cat{E} \to \Cat{D}'$
+The factorization of \(\RDer{F} \colon \Cat{E} \to \Cat{D'}\)
+through an \term[key=exact-functor]{exact functor} \(\LocCat{S_{\Cat{E}}}{\Cat{E}} \to \Cat{D'}\)
 follows from \RefStmt{Lemma}{lemma-universal-property-localization}.
-Finally, part (8) follows from \RefStmt{Lemma}{lemma-direct-sum-defined}.
+Finally, part \RefItem{proposition-derived-functor-item-8}{(8)} follows from \RefStmt{Lemma}{lemma-direct-sum-defined}.
 \end{proof}
 
 \noindent
 \RefStmt{Proposition}{proposition-derived-functor}
-tells us that $\RDer{F}$ lives on a maximal strictly full
-\term[key=triangulated-subcategory]{triangulated subcategory} of $S^{-1}\Cat{D}$ and is an \term[key=exact-functor]{exact functor}
+tells us that \(\RDer{F}\) lives on a maximal strictly full
+\term[key=triangulated-subcategory]{triangulated subcategory} of \(\LocCat{S}{\Cat{D}}\) and is an \term[key=exact-functor]{exact functor}
 on this \term[key=triangulated-category]{triangulated category}. Picture:
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
-    alt={Commutative diagram with rows: D, D'; S^-1D, S_E^-1E}
+    alt={Commutative diagram with rows: D, D'; S^-1D, S_EE}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\Cat{D}$};
-    \node (n0_3) at (7.00, 1.75) {$\Cat{D}'$};
-    \node (n1_0) at (0.00, 0.00) {$S^{-1}\Cat{D}$};
-    \node (n1_2) at (4.62, 0.00) {$S_{\Cat{E}}^{-1}\Cat{E}$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$Q$} (n1_0);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$F$} (n0_3);
-    \draw[->] (n1_2) -- node[auto, swap, font=\scriptsize] {$\text{fully faithful}$} node[auto, font=\scriptsize] {$\text{exact}$} (n1_0);
-    \draw[->] (n1_2) -- node[auto, swap, font=\scriptsize] {$\RDer{F}$} (n0_3);
+    \node (n0_0) at (0.00, 1.75) {\(\Cat{D}\)};
+    \node (n0_3) at (6.57, 1.75) {\(\Cat{D'}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\LocCat{S}{\Cat{D}}\)};
+    \node (n1_2) at (4.40, 0.00) {\(\LocCat{S_{\Cat{E}}}{\Cat{E}}\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(Q\)} (n1_0);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(F\)} (n0_3);
+    \draw[->] (n1_2) -- node[auto, swap, font=\scriptsize] {\(\text{fully faithful}\)} node[auto, font=\scriptsize] {\(\text{exact}\)} (n1_0);
+    \draw[->] (n1_2) -- node[auto, swap, font=\scriptsize] {\(\RDer{F}\)} (n0_3);
   \end{tikzpicture}
 \end{diagramdisplay}
 
 \begin{definition}[\StacksTag{05SV}]\label{definition-everywhere-defined}
 In
 \RefStmt{Situation}{situation-derived-functor}.
-We say $F$ is \term[def, key=right-derivable]{right derivable}, or that $\RDer{F}$ \emph{everywhere defined}
-if $\RDer{F}$ is defined at every object of $\Cat{D}$.
-We say $F$ is \term[def, key=left-derivable]{left derivable}, or that $\LDer{F}$ \emph{everywhere defined}
-if $\LDer{F}$ is defined at every object of $\Cat{D}$.
+We say \(F\) is \term[def, key=right-derivable]{right derivable}, or that \(\RDer{F}\) \term[def, key=everywhere-defined]{everywhere defined}
+if \(\RDer{F}\) is defined at every object of \(\Cat{D}\).
+We say \(F\) is \term[def, key=left-derivable]{left derivable}, or that \(\LDer{F}\) \term[def, anchor=false, key=everywhere-defined]{everywhere defined}
+if \(\LDer{F}\) is defined at every object of \(\Cat{D}\).
 \end{definition}
 
 \noindent
 In this case we obtain a right (resp.\ left) derived functor
 \begin{equation}
 \label{equation-everywhere}
-\RDer{F} \colon S^{-1}\Cat{D} \longrightarrow \Cat{D}',
+\RDer{F} \colon \LocCat{S}{\Cat{D}} \longrightarrow \Cat{D'},
 \quad\text{(resp. }
-\LDer{F} \colon S^{-1}\Cat{D} \longrightarrow \Cat{D}'),
+\LDer{F} \colon \LocCat{S}{\Cat{D}} \longrightarrow \Cat{D'}),
 \end{equation}
 see
 \RefStmt{Proposition}{proposition-derived-functor}.
-In most interesting situations it is not the case that $\RDer{F} \CompOp Q$ is
-equal to $F$. In fact, it might happen that the canonical map
-$F(X) \to \RDer{F}(X)$ is never an isomorphism. In practice this does not happen,
-because in practice we only know how to prove $F$ is \term[key=right-derivable]{right derivable} by
-showing that $\RDer{F}$ can be computed by evaluating $F$ at judiciously chosen
-objects of the \term[key=triangulated-category]{triangulated category} $\Cat{D}$. This warrants
+In most interesting situations it is not the case that \(\RDer{F} \CompOp Q\) is
+equal to \(F\). In fact, it might happen that the canonical map
+\(F(X) \to \RDer{F}(X)\) is never an isomorphism. In practice this does not happen,
+because in practice we only know how to prove \(F\) is \term[key=right-derivable]{right derivable} by
+showing that \(\RDer{F}\) can be computed by evaluating \(F\) at judiciously chosen
+objects of the \term[key=triangulated-category]{triangulated category} \(\Cat{D}\). This warrants
 a definition.
 
 \begin{definition}[\StacksTag{05SX}]\label{definition-computes}
 In
 \RefStmt{Situation}{situation-derived-functor}.
 \begin{enumerate}
-\item An object $X$ of $\Cat{D}$ \emph{computes} $\RDer{F}$ if $\RDer{F}$ is defined
-at $X$ and the canonical map $F(X) \to \RDer{F}(X)$ is an isomorphism.
-\item An object $X$ of $\Cat{D}$ \emph{computes} $\LDer{F}$ if $\LDer{F}$ is defined
-at $X$ and the canonical map $\LDer{F}(X) \to F(X)$ is an isomorphism.
+\item\label{definition-computes-item-1} An object \(X\) of \(\Cat{D}\) \term[def, key=computes-derived]{computes} \(\RDer{F}\) if \(\RDer{F}\) is defined
+at \(X\) and the canonical map \(F(X) \to \RDer{F}(X)\) is an isomorphism.
+\item\label{definition-computes-item-2} An object \(X\) of \(\Cat{D}\) \term[def, anchor=false, key=computes-derived]{computes} \(\LDer{F}\) if \(\LDer{F}\) is defined
+at \(X\) and the canonical map \(\LDer{F}(X) \to F(X)\) is an isomorphism.
 \end{enumerate}
 \end{definition}
 
 \begin{lemma}[\StacksTag{05SY}]\label{lemma-computes-shift}
 Assumptions and notation as in
 \RefStmt{Situation}{situation-derived-functor}.
-Let $X$ be an object of $\Cat{D}$ and $n \in \Integer$.
+Let \(X\) be an object of \(\Cat{D}\) and \(n \in \Integer\).
 \begin{enumerate}
-\item $X$ computes $\RDer{F}$ if and only if $X\Shift{n}$ computes $\RDer{F}$.
-\item $X$ computes $\LDer{F}$ if and only if $X\Shift{n}$ computes $\LDer{F}$.
+\item\label{lemma-computes-shift-item-1} \(X\) computes \(\RDer{F}\) if and only if \(\Shift{X}{n}\) computes \(\RDer{F}\).
+\item\label{lemma-computes-shift-item-2} \(X\) computes \(\LDer{F}\) if and only if \(\Shift{X}{n}\) computes \(\LDer{F}\).
 \end{enumerate}
 \end{lemma}
 
@@ -605,14 +604,14 @@ Omitted.
 \begin{lemma}[\StacksTag{05SZ}]\label{lemma-2-out-of-3-computes}
 Assumptions and notation as in
 \RefStmt{Situation}{situation-derived-functor}.
-Let $(X, Y, Z, f, g, h)$ be a \term[key=distinguished-triangle]{distinguished triangle} of $\Cat{D}$.
-If $X, Y$ compute $\RDer{F}$ then so does $Z$. Similar for $\LDer{F}$.
+Let \((X, Y, Z, f, g, h)\) be a \term[key=distinguished-triangle]{distinguished triangle} of \(\Cat{D}\).
+If \(X, Y\) compute \(\RDer{F}\) then so does \(Z\). Similar for \(\LDer{F}\).
 \end{lemma}
 
 \begin{proof}
 By
 \RefStmt{Lemma}{lemma-2-out-of-3-defined}
-we know that $\RDer{F}$ is defined at $Z$ and that $\RDer{F}$ applied to the
+we know that \(\RDer{F}\) is defined at \(Z\) and that \(\RDer{F}\) applied to the
 \term[key=triangle]{triangle} produces a \term[key=distinguished-triangle]{distinguished triangle}.
 Consider the morphism of \term[key=distinguished-triangle]{distinguished triangles}
 \begin{diagramdisplay}
@@ -620,8 +619,8 @@ Consider the morphism of \term[key=distinguished-triangle]{distinguished triangl
     mathdiagram,
     alt={Commutative diagram with rows: (F(X), F(Y), F(Z), F(f), F(g), F(h)); (RF(X), RF(Y), RF(Z), RF(f), RF(g), RF(h))}
   ]
-    \node (n0_0) at (0.00, 1.55) {$(F(X), F(Y), F(Z), F(f), F(g), F(h))$};
-    \node (n1_0) at (0.00, 0.00) {$(\RDer{F}(X), \RDer{F}(Y), \RDer{F}(Z), \RDer{F}(f), \RDer{F}(g), \RDer{F}(h))$};
+    \node (n0_0) at (0.00, 1.55) {\((F(X), F(Y), F(Z), F(f), F(g), F(h))\)};
+    \node (n1_0) at (0.00, 0.00) {\((\RDer{F}(X), \RDer{F}(Y), \RDer{F}(Z), \RDer{F}(f), \RDer{F}(g), \RDer{F}(h))\)};
     \draw[->] (n0_0) -- (n1_0);
   \end{tikzpicture}
 \end{diagramdisplay}
@@ -630,45 +629,45 @@ Two out of three maps are isomorphisms, hence so is the third.
 
 \begin{lemma}[\StacksTag{05T0}]\label{lemma-direct-sum-computes}
 Assumptions and notation as in \RefStmt{Situation}{situation-derived-functor}.
-Let $X, Y$ be objects of $\Cat{D}$. If $X \DirectSum Y$ computes $\RDer{F}$, then
-$X$ and $Y$ compute $\RDer{F}$. Similarly for $\LDer{F}$.
+Let \(X, Y\) be objects of \(\Cat{D}\). If \(X \DirectSum Y\) computes \(\RDer{F}\), then
+\(X\) and \(Y\) compute \(\RDer{F}\). Similarly for \(\LDer{F}\).
 \end{lemma}
 
 \begin{proof}
-If $X \DirectSum Y$ computes $\RDer{F}$, then $\RDer{F}(X \DirectSum Y) = F(X) \DirectSum F(Y)$.
+If \(X \DirectSum Y\) computes \(\RDer{F}\), then \(\RDer{F}(X \DirectSum Y) = F(X) \DirectSum F(Y)\).
 In the proof of \RefStmt{Lemma}{lemma-direct-sum-defined} we have seen that
-the functor $X/S \times Y/S \to (X \DirectSum Y)/S$, $(s, s') \mapsto s \DirectSum s'$
-is cofinal. \StacksExtRef{0A1S}{Thus by Categories, Lemma (Tag~\texttt{0A1S})} and by
-characterization (4) of \StacksExtRef{05PY}{Categories, Lemma (Tag~\texttt{05PY})}
-we know that for any object $W$ in $\Cat{D}'$ the map
+the functor \(\SliceCat{X}{S} \times \SliceCat{Y}{S} \SliceCat{\to (X \DirectSum Y)}{S}\), \((s, s') \mapsto s \DirectSum s'\)
+is cofinal. \StacksExtCite{0A1S}{Thus by Categories, Lemma} and by
+characterization (4) of \StacksExtCite{05PY}{Categories, Lemma}
+we know that for any object \(W\) in \(\Cat{D'}\) the map
 \[
-\Hom_{\Cat{D}'}(F(X \DirectSum Y), W)
+\Hom_{\Cat{D'}}(F(X \DirectSum Y), W)
 \longrightarrow
-\colim_{s \colon X \to X', s' \colon Y \to Y'} \Hom_{\Cat{D}'}(F(X' \DirectSum Y'), W)
+\colim_{s \colon X \to X', s' \colon Y \to Y'} \Hom_{\Cat{D'}}(F(X' \DirectSum Y'), W)
 \]
 is bijective. Since this arrow is clearly compatible with direct sum
 decompositions on both sides, we conclude that the map
 \[
-\Hom_{\Cat{D}'}(F(X), W)
+\Hom_{\Cat{D'}}(F(X), W)
 \longrightarrow
-\colim_{s \colon X \to X'} \Hom_{\Cat{D}'}(F(X'), W)
+\colim_{s \colon X \to X'} \Hom_{\Cat{D'}}(F(X'), W)
 \]
-is bijective (minor detail omitted). \StacksExtRef{05PY}{Thus by 
-Categories, Lemma (Tag~\texttt{05PY})}
-we conclude $\RDer{F}$ is defined at $X$ with value $F(X)$.
-Similarly for $Y$.
+is bijective (minor detail omitted). \StacksExtCite{05PY}{Thus by 
+Categories, Lemma}
+we conclude \(\RDer{F}\) is defined at \(X\) with value \(F(X)\).
+Similarly for \(Y\).
 \end{proof}
 
 \begin{lemma}[\StacksTag{05T1}]\label{lemma-existence-computes}
 Assumptions and notation as in
 \RefStmt{Situation}{situation-derived-functor}.
 \begin{enumerate}
-\item If for every object $X \in \Ob(\Cat{D})$
-there exists an arrow $s \colon X \to X'$ in $S$ such that $X'$ computes
-$\RDer{F}$, then $\RDer{F}$ is everywhere defined.
-\item If for every object $X \in \Ob(\Cat{D})$
-there exists an arrow $s \colon X' \to X$ in $S$ such that $X'$ computes
-$\LDer{F}$, then $\LDer{F}$ is everywhere defined.
+\item\label{lemma-existence-computes-item-1} If for every object \(X \in \Ob(\Cat{D})\)
+there exists an arrow \(s \colon X \to X'\) in \(S\) such that \(X'\) computes
+\(\RDer{F}\), then \(\RDer{F}\) is everywhere defined.
+\item\label{lemma-existence-computes-item-2} If for every object \(X \in \Ob(\Cat{D})\)
+there exists an arrow \(s \colon X' \to X\) in \(S\) such that \(X'\) computes
+\(\LDer{F}\), then \(\LDer{F}\) is everywhere defined.
 \end{enumerate}
 \end{lemma}
 
@@ -679,54 +678,54 @@ This is clear from the definitions.
 \begin{lemma}[\StacksTag{06XN}]\label{lemma-find-existence-computes}
 Assumptions and notation as in
 \RefStmt{Situation}{situation-derived-functor}.
-If there exists a subset $\Cat{I} \subset \Ob(\Cat{D})$
+If there exists a subset \(\Cat{I} \subset \Ob(\Cat{D})\)
 such that
 \begin{enumerate}
-\item for all $X \in \Ob(\Cat{D})$
-there exists $s \colon X \to X'$ in $S$ with $X' \in \Cat{I}$,
+\item\label{lemma-find-existence-computes-item-1} for all \(X \in \Ob(\Cat{D})\)
+there exists \(s \colon X \to X'\) in \(S\) with \(X' \in \Cat{I}\),
 and
-\item for every arrow $s \colon X \to X'$ in $S$ with $X, X' \in \Cat{I}$
-the map $F(s) \colon F(X) \to F(X')$ is an isomorphism,
+\item\label{lemma-find-existence-computes-item-2} for every arrow \(s \colon X \to X'\) in \(S\) with \(X, X' \in \Cat{I}\)
+the map \(F(s) \colon F(X) \to F(X')\) is an isomorphism,
 \end{enumerate}
-then $\RDer{F}$ is everywhere defined and every $X \in \Cat{I}$
-computes $\RDer{F}$. Dually, if there exists a subset
-$\Cat{P} \subset \Ob(\Cat{D})$
+then \(\RDer{F}\) is everywhere defined and every \(X \in \Cat{I}\)
+computes \(\RDer{F}\). Dually, if there exists a subset
+\(\ObjSet{P} \subset \Ob(\Cat{D})\)
 such that
 \begin{enumerate}
-\item for all $X \in \Ob(\Cat{D})$
-there exists $s \colon X' \to X$ in $S$ with $X' \in \Cat{P}$,
+\item\label{lemma-find-existence-computes-item-1-2} for all \(X \in \Ob(\Cat{D})\)
+there exists \(s \colon X' \to X\) in \(S\) with \(X' \in \ObjSet{P}\),
 and
-\item for every arrow $s \colon X \to X'$ in $S$ with $X, X' \in \Cat{P}$
-the map $F(s) \colon F(X) \to F(X')$ is an isomorphism,
+\item\label{lemma-find-existence-computes-item-2-2} for every arrow \(s \colon X \to X'\) in \(S\) with \(X, X' \in \ObjSet{P}\)
+the map \(F(s) \colon F(X) \to F(X')\) is an isomorphism,
 \end{enumerate}
-then $\LDer{F}$ is everywhere defined and every $X \in \Cat{P}$
-computes $\LDer{F}$.
+then \(\LDer{F}\) is everywhere defined and every \(X \in \ObjSet{P}\)
+computes \(\LDer{F}\).
 \end{lemma}
 
 \begin{proof}
-Let $X$ be an object of $\Cat{D}$.
-Assumption (1) implies that the arrows $s \colon X \to X'$ in $S$ with
-$X' \in \Cat{I}$ are cofinal in the category $X/S$. Assumption
-(2) implies that $F$ is constant on this cofinal subcategory.
-Clearly this implies that $F \colon (X/S) \to \Cat{D}'$ is essentially
-constant with value $F(X')$ for any $s \colon X \to X'$ in $S$
-with $X' \in \Cat{I}$.
+Let \(X\) be an object of \(\Cat{D}\).
+Assumption \RefItem{lemma-find-existence-computes-item-1-2}{(1)} implies that the arrows \(s \colon X \to X'\) in \(S\) with
+\(X' \in \Cat{I}\) are cofinal in the category \(\SliceCat{X}{S}\). Assumption
+\RefItem{lemma-find-existence-computes-item-2-2}{(2)} implies that \(F\) is constant on this cofinal subcategory.
+Clearly this implies that \(F \colon (\SliceCat{X}{S}) \to \Cat{D'}\) is essentially
+constant with value \(F(X')\) for any \(s \colon X \to X'\) in \(S\)
+with \(X' \in \Cat{I}\).
 \end{proof}
 
 \begin{lemma}[\StacksTag{05T2}]\label{lemma-compose-derived-functors-general}
-Let $\Cat{A}, \Cat{B}, \Cat{C}$ be \term[key=triangulated-category]{triangulated categories}.
-Let $S$, resp.\ $S'$ be a \term[key=saturated]{saturated} multiplicative system in
-$\Cat{A}$, resp.\ $\Cat{B}$ compatible with the triangulated structure.
-Let $F \colon \Cat{A} \to \Cat{B}$ and $G \colon \Cat{B} \to \Cat{C}$
-be \term[key=exact-functor]{exact functors}. Denote $F' \colon \Cat{A} \to (S')^{-1}\Cat{B}$ the
-composition of $F$ with the localization functor.
+Let \(\Cat{A}, \Cat{B}, \Cat{C}\) be \term[key=triangulated-category]{triangulated categories}.
+Let \(S\), resp.\ \(S'\) be a \term[key=saturated]{saturated} multiplicative system in
+\(\Cat{A}\), resp.\ \(\Cat{B}\) compatible with the triangulated structure.
+Let \(F \colon \Cat{A} \to \Cat{B}\) and \(G \colon \Cat{B} \to \Cat{C}\)
+be \term[key=exact-functor]{exact functors}. Denote \(F' \colon \Cat{A} \to \LocCat*{S'}{\Cat{B}}\) the
+composition of \(F\) with the localization functor.
 \begin{enumerate}
-\item If $\RDer{F}'$, $\RDer{G}$, $R(G \CompOp F)$ are everywhere defined, then there
+\item\label{lemma-compose-derived-functors-general-item-1} If \(\RDer{F'}\), \(\RDer{G}\), \(\RDer{(G \CompOp F)}\) are everywhere defined, then there
 is a canonical transformation of functors
-$t \colon R(G \CompOp F) \longrightarrow \RDer{G} \CompOp \RDer{F}'$.
-\item If $\LDer{F}'$, $\LDer{G}$, $L(G \CompOp F)$ are everywhere defined, then there
+\(t \colon \RDer{(G \CompOp F)} \longrightarrow \RDer{G} \CompOp \RDer{F'}\).
+\item\label{lemma-compose-derived-functors-general-item-2} If \(\LDer{F'}\), \(\LDer{G}\), \(\LDer{(G \CompOp F)}\) are everywhere defined, then there
 is a canonical transformation of functors
-$t \colon \LDer{G} \CompOp \LDer{F}' \to L(G \CompOp F)$.
+\(t \colon \LDer{G} \CompOp \LDer{F'} \to \LDer{(G \CompOp F)}\).
 \end{enumerate}
 \end{lemma}
 
@@ -734,33 +733,33 @@ $t \colon \LDer{G} \CompOp \LDer{F}' \to L(G \CompOp F)$.
 In this proof we try to be careful. Hence let us think of
 the derived functors as the functors
 \[
-\RDer{F}' \colon S^{-1}\Cat{A} \to (S')^{-1}\Cat{B}, \quad
-R(G \CompOp F) \colon S^{-1}\Cat{A} \to \Cat{C}, \quad
-\RDer{G} \colon (S')^{-1}\Cat{B} \to \Cat{C}.
+\RDer{F'} \colon \LocCat{S}{\Cat{A}} \to \LocCat*{S'}{\Cat{B}}, \quad
+\RDer{(G \CompOp F)} \colon \LocCat{S}{\Cat{A}} \to \Cat{C}, \quad
+\RDer{G} \colon \LocCat*{S'}{\Cat{B}} \to \Cat{C}.
 \]
 Let us denote
-$Q_A \colon \Cat{A} \to S^{-1}\Cat{A}$ and
-$Q_B \colon \Cat{B} \to (S')^{-1}\Cat{B}$
-the localization functors. Then $F' = Q_B \CompOp F$. Note that for
-every object $Y$ of $\Cat{B}$ there is a canonical map
+\(Q_A \colon \Cat{A} \to \LocCat{S}{\Cat{A}}\) and
+\(Q_B \colon \Cat{B} \to \LocCat*{S'}{\Cat{B}}\)
+the localization functors. Then \(F' = Q_B \CompOp F\). Note that for
+every object \(Y\) of \(\Cat{B}\) there is a canonical map
 \[
 G(Y) \longrightarrow \RDer{G}(Q_B(Y))
 \]
 in other words, there is a transformation of functors
-$t' \colon G \to \RDer{G} \CompOp Q_B$. Let $X$ be an object of $\Cat{A}$.
+\(t' \colon G \to \RDer{G} \CompOp Q_B\). Let \(X\) be an object of \(\Cat{A}\).
 We have
 \begin{align*}
-R(G \CompOp F)(Q_A(X))
+\RDer{(G \CompOp F)}(Q_A(X))
 & = \colim_{s \colon X \to X' \in S} G(F(X')) \\
 & \overto{t'} \colim_{s \colon X \to X' \in S} \RDer{G}(Q_B(F(X'))) \\
 & = \colim_{s \colon X \to X' \in S} \RDer{G}(F'(X')) \\
 & = \RDer{G}(\colim_{s \colon X \to X' \in S} F'(X')) \\
-& = \RDer{G}(\RDer{F}'(X)).
+& = \RDer{G}(\RDer{F'}(X)).
 \end{align*}
-The system $F'(X')$ is essentially constant in the category
-$(S')^{-1}\Cat{B}$. Hence we may pull the colimit inside the
-functor $\RDer{G}$ in the third equality of the diagram above, see
-\StacksExtRef{05SH}{Categories, Lemma (Tag~\texttt{05SH})}
+The system \(F'(X')\) is essentially constant in the category
+\(\LocCat*{S'}{\Cat{B}}\). Hence we may pull the colimit inside the
+functor \(\RDer{G}\) in the third equality of the diagram above, see
+\StacksExtCite{05SH}{Categories, Lemma}
 and its proof. We omit the proof this defines a transformation
 of functors. The case of \term[key=left-derived-functor]{left derived functors} is similar.
 \end{proof}

@@ -2,38 +2,38 @@
 \label{section-postnikov}
 
 \noindent
-A reference for this section is \cite{Orlov-K3}. Let $\Cat{D}$
+A reference for this section is \cite{Orlov-K3}. Let \(\Cat{D}\)
 be a \term[key=triangulated-category]{triangulated category}. Let
 \[
 X_n \to X_{n - 1} \to \ldots \to X_0
 \]
-be a complex in $\Cat{D}$. In this section we consider the problem
+be a complex in \(\Cat{D}\). In this section we consider the problem
 of constructing a ``totalization'' of this complex.
 
 \begin{definition}[\StacksTag{0D7Z}]\label{definition-postnikov-system}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Let
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Let
 \[
 X_n \to X_{n - 1} \to \ldots \to X_0
 \]
-be a complex in $\Cat{D}$. A \term[def, key=postnikov-system]{Postnikov system} is defined
+be a complex in \(\Cat{D}\). A \term[def, key=postnikov-system]{Postnikov system} is defined
 inductively as follows.
 \begin{enumerate}
-\item If $n = 0$, then it is an isomorphism $Y_0 \to X_0$.
-\item If $n = 1$, then it is a choice of an isomorphism $Y_0 \to X_0$ and
+\item\label{definition-postnikov-system-item-1} If \(n = 0\), then it is an isomorphism \(Y_0 \to X_0\).
+\item\label{definition-postnikov-system-item-2} If \(n = 1\), then it is a choice of an isomorphism \(Y_0 \to X_0\) and
 a choice of a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-Y_1 \to X_1 \to Y_0 \to Y_1\Shift{1}
+Y_1 \to X_1 \to Y_0 \to \Shift{Y_1}{1}
 \]
-where $X_1 \to Y_0$ composed with $Y_0 \to X_0$ is the given morphism
-$X_1 \to X_0$.
-\item If $n > 1$, then it is a choice of a \term[key=postnikov-system]{Postnikov system}
-for $X_{n - 1} \to \ldots \to X_0$ and a choice of a distinguished
-\term[key=triangle]{triangle}
+where \(X_1 \to Y_0\) composed with \(Y_0 \to X_0\) is the given morphism
+\(X_1 \to X_0\).
+\item\label{definition-postnikov-system-item-3} If \(n > 1\), then it is a choice of a \term[key=postnikov-system]{Postnikov system}
+for \(X_{n - 1} \to \ldots \to X_0\) and a choice of a \term[key=distinguished-triangle]{distinguished
+triangle}
 \[
-Y_n \to X_n \to Y_{n - 1} \to Y_n\Shift{1}
+Y_n \to X_n \to Y_{n - 1} \to \Shift{Y_n}{1}
 \]
-where the morphism $X_n \to Y_{n - 1}$ composed with
-$Y_{n - 1} \to X_{n - 1}$ is the given morphism $X_n \to X_{n - 1}$.
+where the morphism \(X_n \to Y_{n - 1}\) composed with
+\(Y_{n - 1} \to X_{n - 1}\) is the given morphism \(X_n \to X_{n - 1}\).
 \end{enumerate}
 Given a morphism
 \refstepcounter{equation}\label{equation-map-complexes}
@@ -42,14 +42,14 @@ Given a morphism
     mathdiagram,
     alt={Commutative diagram with rows: X_n, X_n - 1, ..., X_0; X'_n, X'_n - 1, ..., X'_0}
   ]
-    \node (n0_0) at (0.00, 1.55) {$X_n$};
-    \node (n0_1) at (2.47, 1.55) {$X_{n - 1}$};
-    \node (n0_2) at (4.92, 1.55) {$\ldots$};
-    \node (n0_3) at (7.09, 1.55) {$X_0$};
-    \node (n1_0) at (0.00, 0.00) {$X'_n$};
-    \node (n1_1) at (2.47, 0.00) {$X'_{n - 1}$};
-    \node (n1_2) at (4.92, 0.00) {$\ldots$};
-    \node (n1_3) at (7.09, 0.00) {$X'_0$};
+    \node (n0_0) at (0.00, 1.55) {\(X_n\)};
+    \node (n0_1) at (2.47, 1.55) {\(X_{n - 1}\)};
+    \node (n0_2) at (4.92, 1.55) {\(\ldots\)};
+    \node (n0_3) at (7.09, 1.55) {\(X_0\)};
+    \node (n1_0) at (0.00, 0.00) {\(X'_n\)};
+    \node (n1_1) at (2.47, 0.00) {\(X'_{n - 1}\)};
+    \node (n1_2) at (4.92, 0.00) {\(\ldots\)};
+    \node (n1_3) at (7.09, 0.00) {\(X'_0\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n0_2);
@@ -61,7 +61,7 @@ Given a morphism
     \draw[->] (n1_2) -- (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-between complexes of the same length in $\Cat{D}$
+between complexes of the same length in \(\Cat{D}\)
 there is an obvious notion of a \term[def, key=morphism-of-postnikov-systems]{morphism of Postnikov systems}.
 \end{definition}
 
@@ -69,197 +69,197 @@ there is an obvious notion of a \term[def, key=morphism-of-postnikov-systems]{mo
 Here is a key example.
 
 \begin{example}[\StacksTag{0D8Z}]\label{example-key-postnikov}
-Let $\Cat{A}$ be an abelian category. Let $\ldots \to A_2 \to A_1 \to A_0$
-be a chain complex in $\Cat{A}$.
+Let \(\Cat{A}\) be an abelian category. Let \(\ldots \to A_2 \to A_1 \to A_0\)
+be a chain complex in \(\Cat{A}\).
 Then we can consider the objects
 \[
 X_n = A_n
 \quad\text{and}\quad
-Y_n = (A_n \to A_{n - 1} \to \ldots \to A_0)\Shift{-n}
+Y_n = \Shift*{A_n \to A_{n - 1} \to \ldots \to A_0}{-n}
 \]
-of $\DerCat{\Cat{A}}$. With the evident canonical maps $Y_n \to X_n$ and
-$Y_0 \to Y_1\Shift{1} \to Y_2\Shift{2} \to \ldots$ the \term[key=distinguished-triangle]{distinguished triangles}
-$Y_n \to X_n \to Y_{n - 1} \to Y_n\Shift{1}$ define a \term[key=postnikov-system]{Postnikov system} as in
+of \(\DerCat{\Cat{A}}\). With the evident canonical maps \(Y_n \to X_n\) and
+\(Y_0 \to \Shift{Y_1}{1} \to \Shift{Y_2}{2} \to \ldots\) the \term[key=distinguished-triangle]{distinguished triangles}
+\(Y_n \to X_n \to Y_{n - 1} \to \Shift{Y_n}{1}\) define a \term[key=postnikov-system]{Postnikov system} as in
 \RefStmt{Definition}{definition-postnikov-system} for
-$\ldots \to X_2 \to X_1 \to X_0$. Here we are using the obvious
-extension of \term[key=postnikov-system]{Postnikov systems} for an infinite complex of $\DerCat{\Cat{A}}$.
-Finally, if colimits over $\Natural$ exist and are exact in $\Cat{A}$
+\(\ldots \to X_2 \to X_1 \to X_0\). Here we are using the obvious
+extension of \term[key=postnikov-system]{Postnikov systems} for an infinite complex of \(\DerCat{\Cat{A}}\).
+Finally, if colimits over \(\Natural\) exist and are exact in \(\Cat{A}\)
 then
 \[
-\HoColim Y_n\Shift{n} = (\ldots \to A_2 \to A_1 \to A_0 \to 0 \to \ldots)
+\HoColim \Shift{Y_n}{n} = (\ldots \to A_2 \to A_1 \to A_0 \to 0 \to \ldots)
 \]
-in $\DerCat{\Cat{A}}$. This follows immediately from
+in \(\DerCat{\Cat{A}}\). This follows immediately from
 \RefStmt{Lemma}{lemma-colim-hocolim}.
 \end{example}
 
 \noindent
-Given a complex $X_n \to X_{n - 1} \to \ldots \to X_0$ and a Postnikov
-system as in \RefStmt{Definition}{definition-postnikov-system}
+Given a complex \(X_n \to X_{n - 1} \to \ldots \to X_0\) and a \term[key=postnikov-system]{Postnikov
+system} as in \RefStmt{Definition}{definition-postnikov-system}
 we can consider the maps
 \[
-Y_0 \to Y_1\Shift{1} \to \ldots \to Y_n\Shift{n}
+Y_0 \to \Shift{Y_1}{1} \to \ldots \to \Shift{Y_n}{n}
 \]
 These maps fit together in certain \term[key=distinguished-triangle]{distinguished triangles}
-and fit with the given maps between the $X_i$. Here is a
-picture for $n = 3$:
+and fit with the given maps between the \(X_i\). Here is a
+picture for \(n = 3\):
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     every node/.append style={font=\small, inner xsep=0.45ex, inner ysep=0.6ex},
     alt={Commutative diagram with rows: Y_0, Y_1[1], Y_2[2], Y_3[3]; X_1[1], X_2[2], X_3[3]}
   ]
-    \node (n0_0) at (0.00, 1.75) {$Y_0$};
-    \node (n0_2) at (3.63, 1.75) {$Y_1\Shift{1}$};
-    \node (n0_4) at (7.37, 1.75) {$Y_2\Shift{2}$};
-    \node (n0_6) at (11.12, 1.75) {$Y_3\Shift{3}$};
-    \node (n1_1) at (1.75, 0.00) {$X_1\Shift{1}$};
-    \node (n1_3) at (5.50, 0.00) {$X_2\Shift{2}$};
-    \node (n1_5) at (9.25, 0.00) {$X_3\Shift{3}$};
+    \node (n0_0) at (0.00, 1.75) {\(Y_0\)};
+    \node (n0_2) at (3.63, 1.75) {\(\Shift{Y_1}{1}\)};
+    \node (n0_4) at (7.37, 1.75) {\(\Shift{Y_2}{2}\)};
+    \node (n0_6) at (11.12, 1.75) {\(\Shift{Y_3}{3}\)};
+    \node (n1_1) at (1.75, 0.00) {\(\Shift{X_1}{1}\)};
+    \node (n1_3) at (5.50, 0.00) {\(\Shift{X_2}{2}\)};
+    \node (n1_5) at (9.25, 0.00) {\(\Shift{X_3}{3}\)};
     \draw[->] (n0_0) -- (n0_2);
     \draw[->] (n0_2) -- (n1_1);
     \draw[->] (n0_2) -- (n0_4);
     \draw[->] (n0_4) -- (n1_3);
     \draw[->] (n0_4) -- (n0_6);
     \draw[->] (n0_6) -- (n1_5);
-    \draw[->] (n1_1) -- node[auto, swap, font=\scriptsize] {$+1$} (n0_0);
-    \draw[->] (n1_3) -- node[auto, swap, font=\scriptsize] {$+1$} (n1_1);
-    \draw[->] (n1_3) -- node[auto, swap, font=\scriptsize] {$+1$} (n0_2);
-    \draw[->] (n1_5) -- node[auto, swap, font=\scriptsize] {$+1$} (n1_3);
-    \draw[->] (n1_5) -- node[auto, swap, font=\scriptsize] {$+1$} (n0_4);
+    \draw[->] (n1_1) -- node[auto, swap, font=\scriptsize] {\(+1\)} (n0_0);
+    \draw[->] (n1_3) -- node[auto, swap, font=\scriptsize] {\(+1\)} (n1_1);
+    \draw[->] (n1_3) -- node[auto, swap, font=\scriptsize] {\(+1\)} (n0_2);
+    \draw[->] (n1_5) -- node[auto, swap, font=\scriptsize] {\(+1\)} (n1_3);
+    \draw[->] (n1_5) -- node[auto, swap, font=\scriptsize] {\(+1\)} (n0_4);
   \end{tikzpicture}
 \end{diagramdisplay}
-We encourage the reader to think of $Y_n\Shift{n}$ as obtained from
-$X_0, X_1\Shift{1}, \ldots, X_n\Shift{n}$; for example if the maps
-$X_i \to X_{i - 1}$ are zero, then we can take
-$Y_n\Shift{n} = \BigDirectSum_{i = 0, \ldots, n} X_i\Shift{i}$.
+We encourage the reader to think of \(\Shift{Y_n}{n}\) as obtained from
+\(X_0, \Shift{X_1}{1}, \ldots, \Shift{X_n}{n}\); for example if the maps
+\(X_i \to X_{i - 1}\) are zero, then we can take
+\(\Shift{Y_n}{n} = \BigDirectSum_{i = 0, \ldots, n} \Shift{X_i}{i}\).
 \term[key=postnikov-system]{Postnikov systems} do not always exist.
-Here is a simple lemma for low $n$.
+Here is a simple lemma for low \(n\).
 
 \begin{lemma}[\StacksTag{0D81}]\label{lemma-postnikov-system-small-cases}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Consider
-\term[key=postnikov-system]{Postnikov systems} for complexes of length $n$.
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Consider
+\term[key=postnikov-system]{Postnikov systems} for complexes of length \(n\).
 \begin{enumerate}
-\item For $n = 0$ \term[key=postnikov-system]{Postnikov systems} always exist and
+\item\label{lemma-postnikov-system-small-cases-item-1} For \(n = 0\) \term[key=postnikov-system]{Postnikov systems} always exist and
 any morphism \RefEq{equation-map-complexes} of complexes
 extends to a unique \term[key=morphism-of-postnikov-systems]{morphism of Postnikov systems}.
-\item For $n = 1$ \term[key=postnikov-system]{Postnikov systems} always exist and
+\item\label{lemma-postnikov-system-small-cases-item-2} For \(n = 1\) \term[key=postnikov-system]{Postnikov systems} always exist and
 any morphism \RefEq{equation-map-complexes} of complexes
 extends to a (nonunique) \term[key=morphism-of-postnikov-systems]{morphism of Postnikov systems}.
-\item For $n = 2$ \term[key=postnikov-system]{Postnikov systems} always exist but
+\item\label{lemma-postnikov-system-small-cases-item-3} For \(n = 2\) \term[key=postnikov-system]{Postnikov systems} always exist but
 morphisms \RefEq{equation-map-complexes} of complexes
 in general do not extend to \term[key=morphism-of-postnikov-systems]{morphisms of Postnikov systems}.
-\item For $n > 2$ \term[key=postnikov-system]{Postnikov systems} do not always exist.
+\item\label{lemma-postnikov-system-small-cases-item-4} For \(n > 2\) \term[key=postnikov-system]{Postnikov systems} do not always exist.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-The case $n = 0$ is immediate as isomorphisms are invertible.
-The case $n = 1$ follows immediately from TR1 (existence of \term[key=triangle]{triangles})
-and TR3 (extending morphisms to \term[key=triangle]{triangles}).
-For the case $n = 2$ we argue as follows.
-Set $Y_0 = X_0$. By the case $n = 1$ we can choose
+The case \(n = 0\) is immediate as isomorphisms are invertible.
+The case \(n = 1\) follows immediately from \RefItem{definition-triangulated-category-item-tr1}{TR1} (existence of \term[key=triangle]{triangles})
+and \RefItem{definition-triangulated-category-item-tr3}{TR3} (extending morphisms to \term[key=triangle]{triangles}).
+For the case \(n = 2\) we argue as follows.
+Set \(Y_0 = X_0\). By the case \(n = 1\) we can choose
 a \term[key=postnikov-system]{Postnikov system}
 \[
-Y_1 \to X_1 \to Y_0 \to Y_1\Shift{1}
+Y_1 \to X_1 \to Y_0 \to \Shift{Y_1}{1}
 \]
-Since the composition $X_2 \to X_1 \to X_0$ is zero, we can factor
-$X_2 \to X_1$ (nonuniquely) as $X_2 \to Y_1 \to X_1$ by
+Since the composition \(X_2 \to X_1 \to X_0\) is zero, we can factor
+\(X_2 \to X_1\) (nonuniquely) as \(X_2 \to Y_1 \to X_1\) by
 \RefStmt{Lemma}{lemma-representable-homological}.
-Then we simply fit the morphism $X_2 \to Y_1$ into a distinguished
-\term[key=triangle]{triangle}
+Then we simply fit the morphism \(X_2 \to Y_1\) into a \term[key=distinguished-triangle]{distinguished
+triangle}
 \[
-Y_2 \to X_2 \to Y_1 \to Y_2\Shift{1}
+Y_2 \to X_2 \to Y_1 \to \Shift{Y_2}{1}
 \]
-to get the \term[key=postnikov-system]{Postnikov system} for $n = 2$.
-For $n > 2$ we cannot argue similarly, as we do not
-know whether the composition $X_n \to X_{n - 1} \to Y_{n - 1}$
-is zero in $\Cat{D}$.
+to get the \term[key=postnikov-system]{Postnikov system} for \(n = 2\).
+For \(n > 2\) we cannot argue similarly, as we do not
+know whether the composition \(X_n \to X_{n - 1} \to Y_{n - 1}\)
+is zero in \(\Cat{D}\).
 \end{proof}
 
 \begin{lemma}[\StacksTag{0D82}]\label{lemma-maps-postnikov-systems-vanishing}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Given a map
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Given a map
 \RefEq{equation-map-complexes} consider the condition
 \begin{equation}
 \label{equation-P}
-\Hom(X_i\Shift{i - j - 1}, X'_j) = 0 \text{ for }i > j + 1
+\Hom(\Shift{X_i}{i - j - 1}, X'_j) = 0 \text{ for }i > j + 1
 \end{equation}
 Then
 \begin{enumerate}
-\item If we have a \term[key=postnikov-system]{Postnikov system} for
-$X'_n \to X'_{n - 1} \to \ldots \to X'_0$ then
+\item\label{lemma-maps-postnikov-systems-vanishing-item-1} If we have a \term[key=postnikov-system]{Postnikov system} for
+\(X'_n \to X'_{n - 1} \to \ldots \to X'_0\) then
 property \RefEq{equation-P} implies that
 \[
-\Hom(X_i\Shift{i - j - 1}, Y'_j) = 0 \text{ for }i > j + 1
+\Hom(\Shift{X_i}{i - j - 1}, Y'_j) = 0 \text{ for }i > j + 1
 \]
-\item If we are given \term[key=postnikov-system]{Postnikov systems} for both complexes and
+\item\label{lemma-maps-postnikov-systems-vanishing-item-2} If we are given \term[key=postnikov-system]{Postnikov systems} for both complexes and
 we have \RefEq{equation-P}, then the map extends to a (nonunique) map
 of \term[key=postnikov-system]{Postnikov systems}.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-We first prove (1) by induction on $j$. For the base case $j = 0$
-there is nothing to prove as $Y'_0 \to X'_0$ is an isomorphism.
-Say the result holds for $j - 1$. We consider the \term[key=distinguished-triangle]{distinguished triangle}
+We first prove \RefItem{lemma-maps-postnikov-systems-vanishing-item-1}{(1)} by induction on \(j\). For the base case \(j = 0\)
+there is nothing to prove as \(Y'_0 \to X'_0\) is an isomorphism.
+Say the result holds for \(j - 1\). We consider the \term[key=distinguished-triangle]{distinguished triangle}
 \[
-Y'_j \to X'_j \to Y'_{j - 1} \to Y'_j\Shift{1}
+Y'_j \to X'_j \to Y'_{j - 1} \to \Shift{Y'_j}{1}
 \]
 The \term[key=long-exact-sequence]{long exact sequence} of \RefStmt{Lemma}{lemma-representable-homological}
 gives an exact sequence
 \[
-\Hom(X_i\Shift{i - j - 1}, Y'_{j - 1}\Shift{-1}) \to
-\Hom(X_i\Shift{i - j - 1}, Y'_j) \to
-\Hom(X_i\Shift{i - j - 1}, X'_j)
+\Hom(\Shift{X_i}{i - j - 1}, \Shift{Y'_{j - 1}}{-1}) \to
+\Hom(\Shift{X_i}{i - j - 1}, Y'_j) \to
+\Hom(\Shift{X_i}{i - j - 1}, X'_j)
 \]
 From the induction hypothesis and \RefEq{equation-P} we conclude the outer
 groups are zero and we win.
 
 \medskip\noindent
-Proof of (2). For $n = 1$ the existence of morphisms has been
+Proof of \RefItem{lemma-maps-postnikov-systems-vanishing-item-2}{(2)}. For \(n = 1\) the existence of morphisms has been
 established in \RefStmt{Lemma}{lemma-postnikov-system-small-cases}.
-For $n > 1$ by induction, we may assume given the map of
-\term[key=postnikov-system]{Postnikov systems} of length $n - 1$. The problem is that we do
+For \(n > 1\) by induction, we may assume given the map of
+\term[key=postnikov-system]{Postnikov systems} of length \(n - 1\). The problem is that we do
 not know whether the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: X_n, Y_n - 1; X'_n, Y'_n - 1}
   ]
-    \node (n0_0) at (0.00, 1.55) {$X_n$};
-    \node (n0_1) at (2.47, 1.55) {$Y_{n - 1}$};
-    \node (n1_0) at (0.00, 0.00) {$X'_n$};
-    \node (n1_1) at (2.47, 0.00) {$Y'_{n - 1}$};
+    \node (n0_0) at (0.00, 1.55) {\(X_n\)};
+    \node (n0_1) at (2.47, 1.55) {\(Y_{n - 1}\)};
+    \node (n1_0) at (0.00, 0.00) {\(X'_n\)};
+    \node (n1_1) at (2.47, 0.00) {\(Y'_{n - 1}\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n1_1);
     \draw[->] (n1_0) -- (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-is commutative. Denote $\alpha \colon X_n \to Y'_{n - 1}$ the difference.
-Then we do know that the composition of $\alpha$ with
-$Y'_{n - 1} \to X'_{n - 1}$ is zero (because of what it means
-to be a map of \term[key=postnikov-system]{Postnikov systems} of length $n - 1$).
+is commutative. Denote \(\alpha \colon X_n \to Y'_{n - 1}\) the difference.
+Then we do know that the composition of \(\alpha\) with
+\(Y'_{n - 1} \to X'_{n - 1}\) is zero (because of what it means
+to be a map of \term[key=postnikov-system]{Postnikov systems} of length \(n - 1\)).
 By the \term[key=distinguished-triangle]{distinguished triangle}
-$Y'_{n - 1} \to X'_{n - 1} \to Y'_{n - 2} \to Y'_{n - 1}\Shift{1}$,
-this means that $\alpha$ is the composition of
-$Y'_{n - 2}\Shift{-1} \to Y'_{n - 1}$ with
-a map $\alpha' \colon X_n \to Y'_{n - 2}\Shift{-1}$. Then \RefEq{equation-P} guarantees
-$\alpha'$ is zero by part (1) of the lemma. Thus $\alpha$ is zero.
+\(Y'_{n - 1} \to X'_{n - 1} \to Y'_{n - 2} \to \Shift{Y'_{n - 1}}{1}\),
+this means that \(\alpha\) is the composition of
+\(\Shift{Y'_{n - 2}}{-1} \to Y'_{n - 1}\) with
+a map \(\alpha' \colon X_n \to \Shift{Y'_{n - 2}}{-1}\). Then \RefEq{equation-P} guarantees
+\(\alpha'\) is zero by part \RefItem{lemma-maps-postnikov-systems-vanishing-item-1}{(1)} of the lemma. Thus \(\alpha\) is zero.
 To finish the proof of existence, the commutativity guarantees
 we can choose the dotted arrow fitting into the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
-    alt={Commutative diagram with rows: Y_n - 1[-1], Y_n, X_n, Y_n - 1; Y'_n - 1[-1], Y'_n, X'_n, Y'_n - 1}
+    alt={Commutative diagram with rows: Y_n - 1-1, Y_n, X_n, Y_n - 1; Y'_n - 1-1, Y'_n, X'_n, Y'_n - 1}
   ]
-    \node (n0_0) at (0.00, 1.55) {$Y_{n - 1}\Shift{-1}$};
-    \node (n0_1) at (2.76, 1.55) {$Y_n$};
-    \node (n0_2) at (4.94, 1.55) {$X_n$};
-    \node (n0_3) at (7.41, 1.55) {$Y_{n - 1}$};
-    \node (n1_0) at (0.00, 0.00) {$Y'_{n - 1}\Shift{-1}$};
-    \node (n1_1) at (2.76, 0.00) {$Y'_n$};
-    \node (n1_2) at (4.94, 0.00) {$X'_n$};
-    \node (n1_3) at (7.41, 0.00) {$Y'_{n - 1}$};
+    \node (n0_0) at (0.00, 1.55) {\(\Shift{Y_{n - 1}}{-1}\)};
+    \node (n0_1) at (2.62, 1.55) {\(Y_n\)};
+    \node (n0_2) at (4.79, 1.55) {\(X_n\)};
+    \node (n0_3) at (7.26, 1.55) {\(Y_{n - 1}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Shift{Y'_{n - 1}}{-1}\)};
+    \node (n1_1) at (2.62, 0.00) {\(Y'_n\)};
+    \node (n1_2) at (4.79, 0.00) {\(X'_n\)};
+    \node (n1_3) at (7.26, 0.00) {\(Y'_{n - 1}\)};
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n0_2);
@@ -272,35 +272,35 @@ we can choose the dotted arrow fitting into the diagram
     \draw[->] (n1_2) -- (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-by TR3.
+by \RefItem{definition-triangulated-category-item-tr3}{TR3}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0FXE}]\label{lemma-uniqueness-maps-postnikov-systems}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Given a map
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Given a map
 \RefEq{equation-map-complexes} assume we are given
 \term[key=postnikov-system]{Postnikov systems} for both complexes. If
 \begin{enumerate}
-\item $\Hom(X_i\Shift{i}, Y'_n\Shift{n}) = 0$ for $i = 1, \ldots, n$, or
-\item $\Hom(Y_n\Shift{n}, X'_{n - i}\Shift{n - i}) = 0$ for $i = 1, \ldots, n$, or
-\item $\Hom(X_{j - i}\Shift{-i + 1}, X'_j) = 0$ and
-$\Hom(X_j, X'_{j - i}\Shift{-i}) = 0$ for $j \geq i > 0$,
+\item\label{lemma-uniqueness-maps-postnikov-systems-item-1} \(\Hom(\Shift{X_i}{i}, \Shift{Y'_n}{n}) = 0\) for \(i = 1, \ldots, n\), or
+\item\label{lemma-uniqueness-maps-postnikov-systems-item-2} \(\Hom(\Shift{Y_n}{n}, \Shift{X'_{n - i}}{n - i}) = 0\) for \(i = 1, \ldots, n\), or
+\item\label{lemma-uniqueness-maps-postnikov-systems-item-3} \(\Hom(\Shift{X_{j - i}}{-i + 1}, X'_j) = 0\) and
+\(\Hom(X_j, \Shift{X'_{j - i}}{-i}) = 0\) for \(j \geq i > 0\),
 \end{enumerate}
 then there exists at most one morphism between these \term[key=postnikov-system]{Postnikov systems}.
 \end{lemma}
 
 \begin{proof}
-Proof of (1). Look at the following diagram
+Proof of \RefItem{lemma-uniqueness-maps-postnikov-systems-item-1}{(1)}. Look at the following diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: Y_0, Y_1[1], Y_2[2], ..., Y_n[n]; Y'_n[n]}
   ]
-    \node (n0_0) at (0.00, 1.55) {$Y_0$};
-    \node (n0_1) at (2.54, 1.55) {$Y_1\Shift{1}$};
-    \node (n0_2) at (5.01, 1.55) {$Y_2\Shift{2}$};
-    \node (n0_3) at (7.32, 1.55) {$\ldots$};
-    \node (n0_4) at (9.63, 1.55) {$Y_n\Shift{n}$};
-    \node (n1_0) at (0.00, 0.00) {$Y'_n\Shift{n}$};
+    \node (n0_0) at (0.00, 1.55) {\(Y_0\)};
+    \node (n0_1) at (2.54, 1.55) {\(\Shift{Y_1}{1}\)};
+    \node (n0_2) at (5.01, 1.55) {\(\Shift{Y_2}{2}\)};
+    \node (n0_3) at (7.32, 1.55) {\(\ldots\)};
+    \node (n0_4) at (9.63, 1.55) {\(\Shift{Y_n}{n}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Shift{Y'_n}{n}\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n0_2);
@@ -311,45 +311,45 @@ Proof of (1). Look at the following diagram
     \draw[->] (n0_4) -- (n1_0);
   \end{tikzpicture}
 \end{diagramdisplay}
-The arrows are the composition of the morphism $Y_n\Shift{n} \to Y'_n\Shift{n}$
-and the morphism $Y_i\Shift{i} \to Y_n\Shift{n}$. The arrow $Y_0 \to Y'_n\Shift{n}$
-is determined as it is the composition $Y_0 = X_0 \to X'_0 = Y'_0 \to Y'_n\Shift{n}$.
-Since we have the \term[key=distinguished-triangle]{distinguished triangle} $Y_0 \to Y_1\Shift{1} \to X_1\Shift{1}$
-we see that $\Hom(X_1\Shift{1}, Y'_n\Shift{n}) = 0$ guarantees that the second vertical
+The arrows are the composition of the morphism \(\Shift{Y_n}{n} \to \Shift{Y'_n}{n}\)
+and the morphism \(\Shift{Y_i}{i} \to \Shift{Y_n}{n}\). The arrow \(Y_0 \to \Shift{Y'_n}{n}\)
+is determined as it is the composition \(Y_0 = X_0 \to X'_0 = Y'_0 \to \Shift{Y'_n}{n}\).
+Since we have the \term[key=distinguished-triangle]{distinguished triangle} \(Y_0 \to \Shift{Y_1}{1} \to \Shift{X_1}{1}\)
+we see that \(\Hom(\Shift{X_1}{1}, \Shift{Y'_n}{n}) = 0\) guarantees that the second vertical
 arrow is unique. Since we have the \term[key=distinguished-triangle]{distinguished triangle}
-$Y_1\Shift{1} \to Y_2\Shift{2} \to X_2\Shift{2}$ we see that $\Hom(X_2\Shift{2}, Y'_n\Shift{n}) = 0$
+\(\Shift{Y_1}{1} \to \Shift{Y_2}{2} \to \Shift{X_2}{2}\) we see that \(\Hom(\Shift{X_2}{2}, \Shift{Y'_n}{n}) = 0\)
 guarantees that the third vertical arrow is unique. And so on.
 
 \medskip\noindent
-Proof of (2). The composition $Y_n\Shift{n} \to Y'_n\Shift{n} \to X_n\Shift{n}$ is
-the same as the composition $Y_n\Shift{n} \to X_n\Shift{n} \to X'_n\Shift{n}$ and hence
+Proof of \RefItem{lemma-uniqueness-maps-postnikov-systems-item-2}{(2)}. The composition \(\Shift{Y_n}{n} \to \Shift{Y'_n}{n} \to \Shift{X_n}{n}\) is
+the same as the composition \(\Shift{Y_n}{n} \to \Shift{X_n}{n} \to \Shift{X'_n}{n}\) and hence
 is unique. Then using the \term[key=distinguished-triangle]{distinguished triangle}
-$Y'_{n - 1}\Shift{n - 1} \to Y'_n\Shift{n} \to X'_n\Shift{n}$ we see that it suffices
-to show $\Hom(Y_n\Shift{n}, Y'_{n - 1}\Shift{n - 1}) = 0$. Using the distinguished
-\term[key=triangle]{triangles}
+\(\Shift{Y'_{n - 1}}{n - 1} \to \Shift{Y'_n}{n} \to \Shift{X'_n}{n}\) we see that it suffices
+to show \(\Hom(\Shift{Y_n}{n}, \Shift{Y'_{n - 1}}{n - 1}) = 0\). Using the \term[key=distinguished-triangle]{distinguished
+triangles}
 \[
-Y'_{n - i - 1}\Shift{n - i - 1} \to Y'_{n - i}\Shift{n - i} \to X'_{n - i}\Shift{n - i}
+\Shift{Y'_{n - i - 1}}{n - i - 1} \to \Shift{Y'_{n - i}}{n - i} \to \Shift{X'_{n - i}}{n - i}
 \]
 we get this vanishing from our assumption. Small details omitted.
 
 \medskip\noindent
-Proof of (3). Looking at the proof of
+Proof of \RefItem{lemma-uniqueness-maps-postnikov-systems-item-3}{(3)}. Looking at the proof of
 \RefStmt{Lemma}{lemma-maps-postnikov-systems-vanishing}
-and arguing by induction on $n$ it suffices to show that the dotted arrow
+and arguing by induction on \(n\) it suffices to show that the dotted arrow
 in the \term[key=morphism-of-triangles]{morphism of triangles}
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
-    alt={Commutative diagram with rows: Y_n - 1[-1], Y_n, X_n, Y_n - 1; Y'_n - 1[-1], Y'_n, X'_n, Y'_n - 1}
+    alt={Commutative diagram with rows: Y_n - 1-1, Y_n, X_n, Y_n - 1; Y'_n - 1-1, Y'_n, X'_n, Y'_n - 1}
   ]
-    \node (n0_0) at (0.00, 1.55) {$Y_{n - 1}\Shift{-1}$};
-    \node (n0_1) at (2.76, 1.55) {$Y_n$};
-    \node (n0_2) at (4.94, 1.55) {$X_n$};
-    \node (n0_3) at (7.41, 1.55) {$Y_{n - 1}$};
-    \node (n1_0) at (0.00, 0.00) {$Y'_{n - 1}\Shift{-1}$};
-    \node (n1_1) at (2.76, 0.00) {$Y'_n$};
-    \node (n1_2) at (4.94, 0.00) {$X'_n$};
-    \node (n1_3) at (7.41, 0.00) {$Y'_{n - 1}$};
+    \node (n0_0) at (0.00, 1.55) {\(\Shift{Y_{n - 1}}{-1}\)};
+    \node (n0_1) at (2.62, 1.55) {\(Y_n\)};
+    \node (n0_2) at (4.79, 1.55) {\(X_n\)};
+    \node (n0_3) at (7.26, 1.55) {\(Y_{n - 1}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Shift{Y'_{n - 1}}{-1}\)};
+    \node (n1_1) at (2.62, 0.00) {\(Y'_n\)};
+    \node (n1_2) at (4.79, 0.00) {\(X'_n\)};
+    \node (n1_3) at (7.26, 0.00) {\(Y'_{n - 1}\)};
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n0_2);
@@ -363,57 +363,57 @@ in the \term[key=morphism-of-triangles]{morphism of triangles}
   \end{tikzpicture}
 \end{diagramdisplay}
 is unique. By \RefStmt{Lemma}{lemma-uniqueness-third-arrow} part (5)
-it suffices to show that $\Hom(Y_{n - 1}, X'_n) = 0$ and
-$\Hom(X_n, Y'_{n - 1}\Shift{-1}) = 0$.
+it suffices to show that \(\Hom(Y_{n - 1}, X'_n) = 0\) and
+\(\Hom(X_n, \Shift{Y'_{n - 1}}{-1}) = 0\).
 To prove the first vanishing we use the \term[key=distinguished-triangle]{distinguished triangles}
-$Y_{n - i - 1}\Shift{-i} \to Y_{n - i}\Shift{-(i - 1)} \to X_{n - i}\Shift{-(i - 1)}$
-for $i > 0$ and induction on $i$ to see that the assumed
-vanishing of $\Hom(X_{n - i}\Shift{-i + 1}, X'_n)$ is enough.
+\(\Shift{Y_{n - i - 1}}{-i} \to \Shift{Y_{n - i}}{-(i - 1)} \to \Shift{X_{n - i}}{-(i - 1)}\)
+for \(i > 0\) and induction on \(i\) to see that the assumed
+vanishing of \(\Hom(\Shift{X_{n - i}}{-i + 1}, X'_n)\) is enough.
 For the second we similarly use the \term[key=distinguished-triangle]{distinguished triangles}
-$Y'_{n - i - 1}\Shift{-i - 1} \to Y'_{n - i}\Shift{-i} \to X'_{n - i}\Shift{-i}$
+\(\Shift{Y'_{n - i - 1}}{-i - 1} \to \Shift{Y'_{n - i}}{-i} \to \Shift{X'_{n - i}}{-i}\)
 to see that the assumed vanishing of
-$\Hom(X_n, X'_{n - i}\Shift{-i})$ is enough as well.
+\(\Hom(X_n, \Shift{X'_{n - i}}{-i})\) is enough as well.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0D83}]\label{lemma-existence-postnikov-system}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}.
-Let $X_n \to X_{n - 1} \to \ldots \to X_0$ be
-a complex in $\Cat{D}$. If
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}.
+Let \(X_n \to X_{n - 1} \to \ldots \to X_0\) be
+a complex in \(\Cat{D}\). If
 \[
-\Hom(X_i\Shift{i - j - 2}, X_j) = 0 \text{ for }i > j + 2
+\Hom(\Shift{X_i}{i - j - 2}, X_j) = 0 \text{ for }i > j + 2
 \]
 then there exists a \term[key=postnikov-system]{Postnikov system}. If we have
 \[
-\Hom(X_i\Shift{i - j - 1}, X_j) = 0 \text{ for }i > j + 1
+\Hom(\Shift{X_i}{i - j - 1}, X_j) = 0 \text{ for }i > j + 1
 \]
 then any two \term[key=postnikov-system]{Postnikov systems} are isomorphic.
 \end{lemma}
 
 \begin{proof}
-We argue by induction on $n$. The cases $n = 0, 1, 2$
+We argue by induction on \(n\). The cases \(n = 0, 1, 2\)
 follow from \RefStmt{Lemma}{lemma-postnikov-system-small-cases}.
-Assume $n > 2$.
+Assume \(n > 2\).
 Suppose given a \term[key=postnikov-system]{Postnikov system} for the complex
-$X_{n - 1} \to X_{n - 2} \to \ldots \to X_0$.
+\(X_{n - 1} \to X_{n - 2} \to \ldots \to X_0\).
 The only obstruction to extending this to a \term[key=postnikov-system]{Postnikov system}
-of length $n$ is that we have to find a morphism
-$X_n \to Y_{n - 1}$ such that the composition
-$X_n \to Y_{n - 1} \to X_{n - 1}$ is equal to the given map
-$X_n \to X_{n - 1}$. Considering the \term[key=distinguished-triangle]{distinguished triangle}
+of length \(n\) is that we have to find a morphism
+\(X_n \to Y_{n - 1}\) such that the composition
+\(X_n \to Y_{n - 1} \to X_{n - 1}\) is equal to the given map
+\(X_n \to X_{n - 1}\). Considering the \term[key=distinguished-triangle]{distinguished triangle}
 \[
-Y_{n - 1} \to X_{n - 1} \to Y_{n - 2} \to Y_{n - 1}\Shift{1}
+Y_{n - 1} \to X_{n - 1} \to Y_{n - 2} \to \Shift{Y_{n - 1}}{1}
 \]
 and the associated \term[key=long-exact-sequence]{long exact sequence} coming from this
-and the functor $\Hom(X_n, -)$
+and the functor \(\Hom(X_n, -)\)
 (see \RefStmt{Lemma}{lemma-representable-homological})
 we find that it suffices to show that the composition
-$X_n \to X_{n - 1} \to Y_{n - 2}$ is zero.
-Since we know that $X_n \to X_{n - 1} \to X_{n - 2}$ is zero
+\(X_n \to X_{n - 1} \to Y_{n - 2}\) is zero.
+Since we know that \(X_n \to X_{n - 1} \to X_{n - 2}\) is zero
 we can apply the \term[key=distinguished-triangle]{distinguished triangle}
 \[
-Y_{n - 2} \to X_{n - 2} \to Y_{n - 3} \to Y_{n - 2}\Shift{1}
+Y_{n - 2} \to X_{n - 2} \to Y_{n - 3} \to \Shift{Y_{n - 2}}{1}
 \]
-to see that it suffices if $\Hom(X_n, Y_{n - 3}\Shift{-1}) = 0$.
+to see that it suffices if \(\Hom(X_n, \Shift{Y_{n - 3}}{-1}) = 0\).
 Arguing exactly as in the proof of
 \RefStmt{Lemma}{lemma-maps-postnikov-systems-vanishing} part (1)
 the reader easily sees this follows from the condition

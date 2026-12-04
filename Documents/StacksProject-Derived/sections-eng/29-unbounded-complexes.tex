@@ -7,23 +7,23 @@ The following lemma is useful to find ``good'' left resolutions of
 unbounded complexes.
 
 \begin{lemma}[\StacksTag{06XX}]\label{lemma-special-direct-system}
-Let $\Cat{A}$ be an abelian category. Let
-$\Cat{P} \subset \Ob(\Cat{A})$ be a subset.
-Assume $\Cat{P}$ contains $0$, is closed under (finite) direct sums,
-and every object of $\Cat{A}$ is a quotient of an
-element of $\Cat{P}$. Let $\Cplx{K}$ be a complex.
+Let \(\Cat{A}\) be an abelian category. Let
+\(\ObjSet{P} \subset \Ob(\Cat{A})\) be a subset.
+Assume \(\ObjSet{P}\) contains \(0\), is closed under (finite) direct sums,
+and every object of \(\Cat{A}\) is a quotient of an
+element of \(\ObjSet{P}\). Let \(\Cplx{K}\) be a complex.
 There exists a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: P_1, P_2, ...; tau_<= 1K^*, tau_<= 2K^*, ...}
   ]
-    \node (n0_0) at (0.00, 1.55) {$\Cplx{P_{1}}$};
-    \node (n0_1) at (3.20, 1.55) {$\Cplx{P_{2}}$};
-    \node (n0_2) at (5.87, 1.55) {$\ldots$};
-    \node (n1_0) at (0.00, 0.00) {$\TruncLe{1}\Cplx{K}$};
-    \node (n1_1) at (3.20, 0.00) {$\TruncLe{2}\Cplx{K}$};
-    \node (n1_2) at (5.87, 0.00) {$\ldots$};
+    \node (n0_0) at (0.00, 1.55) {\(\Cplx{P_{1}}\)};
+    \node (n0_1) at (3.20, 1.55) {\(\Cplx{P_{2}}\)};
+    \node (n0_2) at (5.87, 1.55) {\(\ldots\)};
+    \node (n1_0) at (0.00, 0.00) {\(\TruncLe{1}\Cplx{K}\)};
+    \node (n1_1) at (3.20, 0.00) {\(\TruncLe{2}\Cplx{K}\)};
+    \node (n1_2) at (5.87, 0.00) {\(\ldots\)};
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n1_1);
@@ -34,62 +34,62 @@ There exists a commutative diagram
 \end{diagramdisplay}
 in the \term[key=category-of-complexes]{category of complexes} such that
 \begin{enumerate}
-\item the vertical arrows are \term[key=quasi-isomorphism]{quasi-isomorphisms} and termwise surjective,
-\item $\Cplx{P_{n}}$ is a \term[key=bounded-above]{bounded above} complex with terms in
-$\Cat{P}$,
-\item the arrows $\Cplx{P_{n}} \to \Cplx{P_{n + 1}}$
+\item\label{lemma-special-direct-system-item-1} the vertical arrows are \term[key=quasi-isomorphism]{quasi-isomorphisms} and termwise surjective,
+\item\label{lemma-special-direct-system-item-2} \(\Cplx{P_{n}}\) is a \term[key=bounded-above]{bounded above} complex with terms in
+\(\ObjSet{P}\),
+\item\label{lemma-special-direct-system-item-3} the arrows \(\Cplx{P_{n}} \to \Cplx{P_{n + 1}}\)
 are \term[key=termwise-split-injection]{termwise split injections} and each cokernel
-$P^i_{n + 1}/P^i_n$ is an element of $\Cat{P}$.
+\(\Quot{P^i_{n + 1}}{P^i_n}\) is an element of \(\ObjSet{P}\).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-We are going to use that the homotopy category $\HomotCat{\Cat{A}}$ is a
+We are going to use that the homotopy category \(\HomotCat{\Cat{A}}\) is a
 \term[key=triangulated-category]{triangulated category}, see \RefStmt{Proposition}{proposition-homotopy-category-triangulated}.
 By \RefStmt{Lemma}{lemma-subcategory-left-resolution} we can find a
-termwise surjective map of complexes $\Cplx{P_{1}} \to \TruncLe{1}\Cplx{K}$
+termwise surjective map of complexes \(\Cplx{P_{1}} \to \TruncLe{1}\Cplx{K}\)
 which is a \term[key=quasi-isomorphism]{quasi-isomorphism}
-such that the terms of $\Cplx{P_{1}}$ are in $\Cat{P}$.
+such that the terms of \(\Cplx{P_{1}}\) are in \(\ObjSet{P}\).
 By induction it suffices, given
-$\Cplx{P_{1}}, \ldots, \Cplx{P_{n}}$ to construct
-$\Cplx{P_{n + 1}}$ and the maps
-$\Cplx{P_{n}} \to \Cplx{P_{n + 1}}$ and
-$\Cplx{P_{n + 1}} \to \TruncLe{n + 1}\Cplx{K}$.
+\(\Cplx{P_{1}}, \ldots, \Cplx{P_{n}}\) to construct
+\(\Cplx{P_{n + 1}}\) and the maps
+\(\Cplx{P_{n}} \to \Cplx{P_{n + 1}}\) and
+\(\Cplx{P_{n + 1}} \to \TruncLe{n + 1}\Cplx{K}\).
 
 \medskip\noindent
 Choose a \term[key=distinguished-triangle]{distinguished triangle}
-$\Cplx{P_{n}} \to \TruncLe{n + 1}\Cplx{K} \to \Cplx{C} \to \Cplx{P_{n}}\Shift{1}$
-in $\HomotCat{\Cat{A}}$. Applying
+\(\Cplx{P_{n}} \to \TruncLe{n + 1}\Cplx{K} \to \Cplx{C} \to \Shift{\Cplx{P_{n}}}{1}\)
+in \(\HomotCat{\Cat{A}}\). Applying
 \RefStmt{Lemma}{lemma-subcategory-left-resolution} we choose a
-map of complexes $\Cplx{Q} \to \Cplx{C}$
-which is a \term[key=quasi-isomorphism]{quasi-isomorphism} such that the terms of $\Cplx{Q}$
-are in $\Cat{P}$. By the axioms of \term[key=triangulated-category]{triangulated categories}
-we may fit the composition $\Cplx{Q} \to \Cplx{C} \to \Cplx{P_{n}}\Shift{1}$ into
+map of complexes \(\Cplx{Q} \to \Cplx{C}\)
+which is a \term[key=quasi-isomorphism]{quasi-isomorphism} such that the terms of \(\Cplx{Q}\)
+are in \(\ObjSet{P}\). By the axioms of \term[key=triangulated-category]{triangulated categories}
+we may fit the composition \(\Cplx{Q} \to \Cplx{C} \to \Shift{\Cplx{P_{n}}}{1}\) into
 a \term[key=distinguished-triangle]{distinguished triangle}
-$\Cplx{P_{n}} \to \Cplx{P_{n + 1}} \to \Cplx{Q} \to \Cplx{P_{n}}\Shift{1}$
-in $\HomotCat{\Cat{A}}$.
+\(\Cplx{P_{n}} \to \Cplx{P_{n + 1}} \to \Cplx{Q} \to \Shift{\Cplx{P_{n}}}{1}\)
+in \(\HomotCat{\Cat{A}}\).
 By \RefStmt{Lemma}{lemma-improve-distinguished-triangle-homotopy}
 we may and do assume
-$0 \to \Cplx{P_{n}} \to \Cplx{P_{n + 1}} \to \Cplx{Q} \to 0$
+\(0 \to \Cplx{P_{n}} \to \Cplx{P_{n + 1}} \to \Cplx{Q} \to 0\)
 is a termwise split short exact sequence. This implies that
-the terms of $\Cplx{P_{n + 1}}$ are in $\Cat{P}$ and that
-$\Cplx{P_{n}} \to \Cplx{P_{n + 1}}$ is a \term[key=termwise-split-injection]{termwise split injection}
-whose cokernels are in $\Cat{P}$.
+the terms of \(\Cplx{P_{n + 1}}\) are in \(\ObjSet{P}\) and that
+\(\Cplx{P_{n}} \to \Cplx{P_{n + 1}}\) is a \term[key=termwise-split-injection]{termwise split injection}
+whose cokernels are in \(\ObjSet{P}\).
 By the axioms of \term[key=triangulated-category]{triangulated categories} we obtain a map
 of \term[key=distinguished-triangle]{distinguished triangles}
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
-    alt={Commutative diagram with rows: P_n, P_n + 1, Q^*, P_n[1]; P_n, tau_<= n + 1K^*, C^*, P_n[1]}
+    alt={Commutative diagram with rows: P_n, P_n + 1, Q^*, P_n1; P_n, tau_<= n + 1K^*, C^*, P_n1}
   ]
-    \node (n0_0) at (0.00, 1.55) {$\Cplx{P_{n}}$};
-    \node (n0_1) at (2.96, 1.55) {$\Cplx{P_{n + 1}}$};
-    \node (n0_2) at (5.92, 1.55) {$\Cplx{Q}$};
-    \node (n0_3) at (8.23, 1.55) {$\Cplx{P_{n}}\Shift{1}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{P_{n}}$};
-    \node (n1_1) at (2.96, 0.00) {$\TruncLe{n + 1}\Cplx{K}$};
-    \node (n1_2) at (5.92, 0.00) {$\Cplx{C}$};
-    \node (n1_3) at (8.23, 0.00) {$\Cplx{P_{n}}\Shift{1}$};
+    \node (n0_0) at (0.00, 1.55) {\(\Cplx{P_{n}}\)};
+    \node (n0_1) at (2.96, 1.55) {\(\Cplx{P_{n + 1}}\)};
+    \node (n0_2) at (5.92, 1.55) {\(\Cplx{Q}\)};
+    \node (n0_3) at (8.09, 1.55) {\(\Shift{\Cplx{P_{n}}}{1}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{P_{n}}\)};
+    \node (n1_1) at (2.96, 0.00) {\(\TruncLe{n + 1}\Cplx{K}\)};
+    \node (n1_2) at (5.92, 0.00) {\(\Cplx{C}\)};
+    \node (n1_3) at (8.09, 0.00) {\(\Shift{\Cplx{P_{n}}}{1}\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n0_2);
@@ -102,107 +102,107 @@ of \term[key=distinguished-triangle]{distinguished triangles}
     \draw[->] (n1_2) -- (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-in the \term[key=triangulated-category]{triangulated category} $\HomotCat{\Cat{A}}$. Choose an actual morphism of
-complexes $f \colon \Cplx{P_{n + 1}} \to \TruncLe{n + 1}\Cplx{K}$.
+in the \term[key=triangulated-category]{triangulated category} \(\HomotCat{\Cat{A}}\). Choose an actual morphism of
+complexes \(f \colon \Cplx{P_{n + 1}} \to \TruncLe{n + 1}\Cplx{K}\).
 The left square of the diagram above commutes up to homotopy, but as
-$\Cplx{P_{n}} \to \Cplx{P_{n + 1}}$ is a \term[key=termwise-split-injection]{termwise split injection}
-we can lift the homotopy and modify our choice of $f$ to make it commute.
-Finally, $f$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}, because both $\Cplx{P_{n}} \to \Cplx{P_{n}}$
-and $\Cplx{Q} \to \Cplx{C}$ are.
+\(\Cplx{P_{n}} \to \Cplx{P_{n + 1}}\) is a \term[key=termwise-split-injection]{termwise split injection}
+we can lift the homotopy and modify our choice of \(f\) to make it commute.
+Finally, \(f\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}, because both \(\Cplx{P_{n}} \to \Cplx{P_{n}}\)
+and \(\Cplx{Q} \to \Cplx{C}\) are.
 
 \medskip\noindent
 At this point we have all the properties we want, except we don't know
-that the map $f \colon \Cplx{P_{n + 1}} \to \TruncLe{n + 1}\Cplx{K}$
+that the map \(f \colon \Cplx{P_{n + 1}} \to \TruncLe{n + 1}\Cplx{K}\)
 is termwise surjective. Since we have the commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: P_n, P_n + 1; tau_<= nK^*, tau_<= n + 1K^*}
   ]
-    \node (n0_0) at (0.00, 1.55) {$\Cplx{P_{n}}$};
-    \node (n0_1) at (3.48, 1.55) {$\Cplx{P_{n + 1}}$};
-    \node (n1_0) at (0.00, 0.00) {$\TruncLe{n}\Cplx{K}$};
-    \node (n1_1) at (3.48, 0.00) {$\TruncLe{n + 1}\Cplx{K}$};
+    \node (n0_0) at (0.00, 1.55) {\(\Cplx{P_{n}}\)};
+    \node (n0_1) at (3.48, 1.55) {\(\Cplx{P_{n + 1}}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\TruncLe{n}\Cplx{K}\)};
+    \node (n1_1) at (3.48, 0.00) {\(\TruncLe{n + 1}\Cplx{K}\)};
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n1_1);
     \draw[->] (n1_0) -- (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-of complexes, by induction hypothesis we see that $f$ is surjective
-on terms in all degrees except possibly $n$ and $n + 1$. Choose
-an object $P \in \Cat{P}$ and a surjection $q \colon P \to K^n$.
+of complexes, by induction hypothesis we see that \(f\) is surjective
+on terms in all degrees except possibly \(n\) and \(n + 1\). Choose
+an object \(P \in \ObjSet{P}\) and a surjection \(q \colon P \to K^n\).
 Consider the map
 \[
 g \colon \Cplx{P} = (\ldots \to 0 \to P \overto{1} P \to 0 \to \ldots)
 \longrightarrow
 \TruncLe{n + 1}\Cplx{K}
 \]
-with first copy of $P$ in degree $n$ and maps given by
-$q$ in degree $n$ and $d_K \CompOp q$ in degree $n + 1$.
-This is a surjection in degree $n$ and the cokernel in
-degree $n + 1$ is $H^{n + 1}(\TruncLe{n + 1}\Cplx{K})$;
-to see this recall that $\TruncLe{n + 1}\Cplx{K}$ has
-$\Ker(d_K^{n + 1})$ in degree $n + 1$.
-However, since $f$ is a \term[key=quasi-isomorphism]{quasi-isomorphism} we know that
-$H^{n + 1}(f)$ is surjective. Hence after replacing 
-$f \colon \Cplx{P_{n + 1}} \to \TruncLe{n + 1}\Cplx{K}$
+with first copy of \(P\) in degree \(n\) and maps given by
+\(q\) in degree \(n\) and \(d_K \CompOp q\) in degree \(n + 1\).
+This is a surjection in degree \(n\) and the cokernel in
+degree \(n + 1\) is \(\Cohomology{n + 1}{\TruncLe{n + 1}\Cplx{K}}\);
+to see this recall that \(\TruncLe{n + 1}\Cplx{K}\) has
+\(\Ker(d_K^{n + 1})\) in degree \(n + 1\).
+However, since \(f\) is a \term[key=quasi-isomorphism]{quasi-isomorphism} we know that
+\(\Cohomology{n + 1}{f}\) is surjective. Hence after replacing 
+\(f \colon \Cplx{P_{n + 1}} \to \TruncLe{n + 1}\Cplx{K}\)
 by
-$f \DirectSum g \colon \Cplx{P_{n + 1}} \DirectSum \Cplx{P} \to \TruncLe{n + 1}\Cplx{K}$
+\(f \DirectSum g \colon \Cplx{P_{n + 1}} \DirectSum \Cplx{P} \to \TruncLe{n + 1}\Cplx{K}\)
 we win.
 \end{proof}
 
 \noindent
-In some cases we can use the lemma above to show that a left derived
-functor is everywhere defined.
+In some cases we can use the lemma above to show that a \term[key=left-derived-functor]{left derived
+functor} is everywhere defined.
 
 \begin{proposition}[\StacksTag{0794}]\label{proposition-left-derived-exists}
-Let $F \colon \Cat{A} \to \Cat{B}$ be a right \term[key=exact-functor]{exact functor}
-of abelian categories. Let $\Cat{P} \subset \Ob(\Cat{A})$ be a
+Let \(F \colon \Cat{A} \to \Cat{B}\) be a right \term[key=exact-functor]{exact functor}
+of abelian categories. Let \(\ObjSet{P} \subset \Ob(\Cat{A})\) be a
 subset. Assume
 \begin{enumerate}
-\item $\Cat{P}$ contains $0$, is closed under (finite) direct sums,
-and every object of $\Cat{A}$ is a quotient of an
-element of $\Cat{P}$,
-\item for any \term[key=bounded-above]{bounded above} \term[key=acyclic]{acyclic} complex $\Cplx{P}$ of
-$\Cat{A}$ with $P^n \in \Cat{P}$ for all $n$ the
-complex $F(\Cplx{P})$ is exact,
-\item $\Cat{A}$ and $\Cat{B}$ have colimits
-of systems over $\Natural$,
-\item colimits over $\Natural$ are exact in both
-$\Cat{A}$ and $\Cat{B}$, and
-\item $F$ commutes with colimits over $\Natural$.
+\item\label{proposition-left-derived-exists-item-1} \(\ObjSet{P}\) contains \(0\), is closed under (finite) direct sums,
+and every object of \(\Cat{A}\) is a quotient of an
+element of \(\ObjSet{P}\),
+\item\label{proposition-left-derived-exists-item-2} for any \term[key=bounded-above]{bounded above} \term[key=acyclic]{acyclic} complex \(\Cplx{P}\) of
+\(\Cat{A}\) with \(P^n \in \ObjSet{P}\) for all \(n\) the
+complex \(F(\Cplx{P})\) is exact,
+\item\label{proposition-left-derived-exists-item-3} \(\Cat{A}\) and \(\Cat{B}\) have colimits
+of systems over \(\Natural\),
+\item\label{proposition-left-derived-exists-item-4} colimits over \(\Natural\) are exact in both
+\(\Cat{A}\) and \(\Cat{B}\), and
+\item\label{proposition-left-derived-exists-item-5} \(F\) commutes with colimits over \(\Natural\).
 \end{enumerate}
-Then $\LDer{F}$ is defined on all of $\DerCat{\Cat{A}}$.
+Then \(\LDer{F}\) is defined on all of \(\DerCat{\Cat{A}}\).
 \end{proposition}
 
 \begin{proof}
-By (1) and \RefStmt{Lemma}{lemma-subcategory-left-resolution} for any bounded
-above complex $\Cplx{K}$ there exists a \term[key=quasi-isomorphism]{quasi-isomorphism}
-$\Cplx{P} \to \Cplx{K}$ with $\Cplx{P}$ \term[key=bounded-above]{bounded above} and
-$P^n \in \Cat{P}$ for all $n$. Suppose that
-$s \colon \Cplx{P} \to \Cplx{(P')}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism} of bounded
-above complexes consisting of objects of $\Cat{P}$. Then
-$F(\Cplx{P}) \to F(\Cplx{(P')})$ is a \term[key=quasi-isomorphism]{quasi-isomorphism} because
-$F(\Cplx{C(s)})$ is \term[key=acyclic]{acyclic} by assumption (2). This already shows that
-$\LDer{F}$ is defined on $\DerCat[-]{\Cat{A}}$ and that a \term[key=bounded-above]{bounded above}
-complex consisting of objects of $\Cat{P}$ computes $\LDer{F}$, see
+By \RefItem{proposition-left-derived-exists-item-1}{(1)} and \RefStmt{Lemma}{lemma-subcategory-left-resolution} for any \term[key=bounded-above]{bounded
+above} complex \(\Cplx{K}\) there exists a \term[key=quasi-isomorphism]{quasi-isomorphism}
+\(\Cplx{P} \to \Cplx{K}\) with \(\Cplx{P}\) \term[key=bounded-above]{bounded above} and
+\(P^n \in \ObjSet{P}\) for all \(n\). Suppose that
+\(s \colon \Cplx{P} \to \Cplx{P'}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism} of \term[key=bounded-above]{bounded
+above} complexes consisting of objects of \(\ObjSet{P}\). Then
+\(F(\Cplx{P}) \to F(\Cplx{P'})\) is a \term[key=quasi-isomorphism]{quasi-isomorphism} because
+\(F(\Cplx{\MapCone{s}})\) is \term[key=acyclic]{acyclic} by assumption \RefItem{proposition-left-derived-exists-item-2}{(2)}. This already shows that
+\(\LDer{F}\) is defined on \(\DerCat[-]{\Cat{A}}\) and that a \term[key=bounded-above]{bounded above}
+complex consisting of objects of \(\ObjSet{P}\) computes \(\LDer{F}\), see
 \RefStmt{Lemma}{lemma-find-existence-computes}.
 
 \medskip\noindent
-Next, let $\Cplx{K}$ be an arbitrary complex of $\Cat{A}$.
+Next, let \(\Cplx{K}\) be an arbitrary complex of \(\Cat{A}\).
 Choose a diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: P_1, P_2, ...; tau_<= 1K^*, tau_<= 2K^*, ...}
   ]
-    \node (n0_0) at (0.00, 1.55) {$\Cplx{P_{1}}$};
-    \node (n0_1) at (3.20, 1.55) {$\Cplx{P_{2}}$};
-    \node (n0_2) at (5.87, 1.55) {$\ldots$};
-    \node (n1_0) at (0.00, 0.00) {$\TruncLe{1}\Cplx{K}$};
-    \node (n1_1) at (3.20, 0.00) {$\TruncLe{2}\Cplx{K}$};
-    \node (n1_2) at (5.87, 0.00) {$\ldots$};
+    \node (n0_0) at (0.00, 1.55) {\(\Cplx{P_{1}}\)};
+    \node (n0_1) at (3.20, 1.55) {\(\Cplx{P_{2}}\)};
+    \node (n0_2) at (5.87, 1.55) {\(\ldots\)};
+    \node (n1_0) at (0.00, 0.00) {\(\TruncLe{1}\Cplx{K}\)};
+    \node (n1_1) at (3.20, 0.00) {\(\TruncLe{2}\Cplx{K}\)};
+    \node (n1_2) at (5.87, 0.00) {\(\ldots\)};
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n1_1);
@@ -212,14 +212,14 @@ Choose a diagram
   \end{tikzpicture}
 \end{diagramdisplay}
 as in \RefStmt{Lemma}{lemma-special-direct-system}. Note that
-the map $\colim \Cplx{P_{n}} \to \Cplx{K}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}
-because colimits over $\Natural$ in $\Cat{A}$ are exact
-and $H^i(\Cplx{P_{n}}) = H^i(\Cplx{K})$ for $n > i$. We claim that
+the map \(\colim \Cplx{P_{n}} \to \Cplx{K}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}
+because colimits over \(\Natural\) in \(\Cat{A}\) are exact
+and \(\Cohomology{i}{\Cplx{P_{n}}} = \Cohomology{i}{\Cplx{K}}\) for \(n > i\). We claim that
 \[
 F(\colim \Cplx{P_{n}}) = \colim F(\Cplx{P_{n}})
 \]
-(termwise colimits) is $\LDer{F}(\Cplx{K})$, i.e., that $\colim \Cplx{P_{n}}$
-computes $\LDer{F}$. To see this, by \RefStmt{Lemma}{lemma-find-existence-computes},
+(termwise colimits) is \(\LDer{F}(\Cplx{K})\), i.e., that \(\colim \Cplx{P_{n}}\)
+computes \(\LDer{F}\). To see this, by \RefStmt{Lemma}{lemma-find-existence-computes},
 it suffices to prove the following claim. Suppose that
 \[
 \colim \Cplx{Q_{n}} = \Cplx{Q}
@@ -227,57 +227,57 @@ it suffices to prove the following claim. Suppose that
 \Cplx{P} = \colim \Cplx{P_{n}}
 \]
 is a \term[key=quasi-isomorphism]{quasi-isomorphism} of complexes, such that each
-$\Cplx{P_{n}}$, $\Cplx{Q_{n}}$ is a \term[key=bounded-above]{bounded above} complex whose terms are
-in $\Cat{P}$ and the maps $\Cplx{P_{n}} \to \TruncLe{n}\Cplx{P}$ and
-$\Cplx{Q_{n}} \to \TruncLe{n}\Cplx{Q}$ are \term[key=quasi-isomorphism]{quasi-isomorphisms}.
-Claim: $F(\alpha)$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
+\(\Cplx{P_{n}}\), \(\Cplx{Q_{n}}\) is a \term[key=bounded-above]{bounded above} complex whose terms are
+in \(\ObjSet{P}\) and the maps \(\Cplx{P_{n}} \to \TruncLe{n}\Cplx{P}\) and
+\(\Cplx{Q_{n}} \to \TruncLe{n}\Cplx{Q}\) are \term[key=quasi-isomorphism]{quasi-isomorphisms}.
+Claim: \(F(\alpha)\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
 
 \medskip\noindent
-The problem is that we do not assume that $\alpha$ is given as a colimit
-of maps between the complexes $\Cplx{P_{n}}$ and $\Cplx{Q_{n}}$. However,
-for each $n$ we know that the solid arrows in the diagram
+The problem is that we do not assume that \(\alpha\) is given as a colimit
+of maps between the complexes \(\Cplx{P_{n}}\) and \(\Cplx{Q_{n}}\). However,
+for each \(n\) we know that the solid arrows in the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: R^*; P_n, L^*, Q_n; tau_<= nP^*, tau_<= nQ^*}
   ]
-    \node (n0_1) at (2.67, 3.10) {$\Cplx{R}$};
-    \node (n1_0) at (0.00, 1.55) {$\Cplx{P_{n}}$};
-    \node (n1_1) at (2.67, 1.55) {$\Cplx{L}$};
-    \node (n1_2) at (5.34, 1.55) {$\Cplx{Q_{n}}$};
-    \node (n2_0) at (0.00, 0.00) {$\TruncLe{n}\Cplx{P}$};
-    \node (n2_2) at (5.34, 0.00) {$\TruncLe{n}\Cplx{Q}$};
+    \node (n0_1) at (2.67, 3.10) {\(\Cplx{R}\)};
+    \node (n1_0) at (0.00, 1.55) {\(\Cplx{P_{n}}\)};
+    \node (n1_1) at (2.67, 1.55) {\(\Cplx{L}\)};
+    \node (n1_2) at (5.34, 1.55) {\(\Cplx{Q_{n}}\)};
+    \node (n2_0) at (0.00, 0.00) {\(\TruncLe{n}\Cplx{P}\)};
+    \node (n2_2) at (5.34, 0.00) {\(\TruncLe{n}\Cplx{Q}\)};
     \draw[->, densely dotted] (n0_1) -- (n1_1);
     \draw[->] (n1_0) -- (n2_0);
     \draw[->, densely dotted] (n1_1) -- (n1_0);
     \draw[->, densely dotted] (n1_1) -- (n1_2);
     \draw[->] (n1_2) -- (n2_2);
-    \draw[->] (n2_0) -- node[auto, font=\scriptsize] {$\TruncLe{n}\alpha$} (n2_2);
+    \draw[->] (n2_0) -- node[auto, font=\scriptsize] {\(\TruncLe{n}\alpha\)} (n2_2);
   \end{tikzpicture}
 \end{diagramdisplay}
 are \term[key=quasi-isomorphism]{quasi-isomorphisms}. Because \term[key=quasi-isomorphism]{quasi-isomorphisms} form a multiplicative
-system in $\HomotCat{\Cat{A}}$ (see \RefStmt{Lemma}{lemma-acyclic})
+system in \(\HomotCat{\Cat{A}}\) (see \RefStmt{Lemma}{lemma-acyclic})
 we can find a \term[key=quasi-isomorphism]{quasi-isomorphism}
-$\Cplx{L} \to \Cplx{P_{n}}$ and map of complexes $\Cplx{L} \to \Cplx{Q_{n}}$
+\(\Cplx{L} \to \Cplx{P_{n}}\) and map of complexes \(\Cplx{L} \to \Cplx{Q_{n}}\)
 such that the diagram above commutes up to homotopy. Then
-$\TruncLe{n}\Cplx{L} \to \Cplx{L}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
+\(\TruncLe{n}\Cplx{L} \to \Cplx{L}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
 Hence (by the first part of the proof) we can find a \term[key=bounded-above]{bounded above}
-complex $\Cplx{R}$ whose terms are in $\Cat{P}$ and a \term[key=quasi-isomorphism]{quasi-isomorphism}
-$\Cplx{R} \to \Cplx{L}$ (as indicated in the diagram). Using the result
+complex \(\Cplx{R}\) whose terms are in \(\ObjSet{P}\) and a \term[key=quasi-isomorphism]{quasi-isomorphism}
+\(\Cplx{R} \to \Cplx{L}\) (as indicated in the diagram). Using the result
 of the first paragraph of the proof we see that
-$F(\Cplx{R}) \to F(\Cplx{P_{n}})$ and $F(\Cplx{R}) \to F(\Cplx{Q_{n}})$
+\(F(\Cplx{R}) \to F(\Cplx{P_{n}})\) and \(F(\Cplx{R}) \to F(\Cplx{Q_{n}})\)
 are \term[key=quasi-isomorphism]{quasi-isomorphisms}. Thus we obtain an isomorphism
-$H^i(F(\Cplx{P_{n}})) \to H^i(F(\Cplx{Q_{n}}))$ fitting into the commutative
+\(\Cohomology{i}{F(\Cplx{P_{n}})} \to \Cohomology{i}{F(\Cplx{Q_{n}})}\) fitting into the commutative
 diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
-    alt={Commutative diagram with rows: H^i(F(P_n)), H^i(F(Q_n)); H^i(F(P^*)), H^i(F(Q^*))}
+    alt={Commutative diagram with rows: iF(P_n), iF(Q_n); H^i(F(P^*)), H^i(F(Q^*))}
   ]
-    \node (n0_0) at (0.00, 1.55) {$H^i(F(\Cplx{P_{n}}))$};
-    \node (n0_1) at (3.20, 1.55) {$H^i(F(\Cplx{Q_{n}}))$};
-    \node (n1_0) at (0.00, 0.00) {$H^i(F(\Cplx{P}))$};
-    \node (n1_1) at (3.20, 0.00) {$H^i(F(\Cplx{Q}))$};
+    \node (n0_0) at (0.00, 1.55) {\(\Cohomology{i}{F(\Cplx{P_{n}})}\)};
+    \node (n0_1) at (3.20, 1.55) {\(\Cohomology{i}{F(\Cplx{Q_{n}})}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cohomology{i}{F(\Cplx{P})}\)};
+    \node (n1_1) at (3.20, 0.00) {\(\Cohomology{i}{F(\Cplx{Q})}\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n1_1);
@@ -285,35 +285,35 @@ diagram
   \end{tikzpicture}
 \end{diagramdisplay}
 The exact same argument shows that these maps are also compatible
-as $n$ varies. Since by (4) and (5) we have
+as \(n\) varies. Since by \RefItem{proposition-left-derived-exists-item-4}{(4)} and \RefItem{proposition-left-derived-exists-item-5}{(5)} we have
 \[
-H^i(F(\Cplx{P})) =
-H^i(F(\colim \Cplx{P_{n}})) =
-H^i(\colim F(\Cplx{P_{n}})) = \colim H^i(F(\Cplx{P_{n}}))
+\Cohomology{i}{F(\Cplx{P})} =
+\Cohomology{i}{F(\colim \Cplx{P_{n}})} =
+\Cohomology{i}{\colim F(\Cplx{P_{n}})} = \colim \Cohomology{i}{F(\Cplx{P_{n}})}
 \]
-and similarly for $\Cplx{Q}$ we conclude that
-$H^i(\alpha) \colon H^i(F(\Cplx{P}) \to H^i(F(\Cplx{Q})$ is an isomorphism
+and similarly for \(\Cplx{Q}\) we conclude that
+\(\Cohomology{i}{\alpha} \colon \Cohomology{i}{}(F(\Cplx{P}) \to \Cohomology{i}{}(F(\Cplx{Q})\) is an isomorphism
 and the claim follows.
 \end{proof}
 
 \begin{lemma}[\StacksTag{070F}]\label{lemma-special-inverse-system}
-Let $\Cat{A}$ be an abelian category. Let
-$\Cat{I} \subset \Ob(\Cat{A})$ be a subset.
-Assume $\Cat{I}$ contains $0$, is closed under (finite) products,
-and every object of $\Cat{A}$ is a subobject of an
-element of $\Cat{I}$. Let $\Cplx{K}$ be a complex.
+Let \(\Cat{A}\) be an abelian category. Let
+\(\ObjSet{I} \subset \Ob(\Cat{A})\) be a subset.
+Assume \(\ObjSet{I}\) contains \(0\), is closed under (finite) products,
+and every object of \(\Cat{A}\) is a subobject of an
+element of \(\ObjSet{I}\). Let \(\Cplx{K}\) be a complex.
 There exists a commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: ..., tau_>= -2K^*, tau_>= -1K^*; ..., I_2, I_1}
   ]
-    \node (n0_0) at (0.00, 1.55) {$\ldots$};
-    \node (n0_1) at (2.75, 1.55) {$\TruncGe{-2}\Cplx{K}$};
-    \node (n0_2) at (6.09, 1.55) {$\TruncGe{-1}\Cplx{K}$};
-    \node (n1_0) at (0.00, 0.00) {$\ldots$};
-    \node (n1_1) at (2.75, 0.00) {$\Cplx{I_{2}}$};
-    \node (n1_2) at (6.09, 0.00) {$\Cplx{I_{1}}$};
+    \node (n0_0) at (0.00, 1.55) {\(\ldots\)};
+    \node (n0_1) at (2.75, 1.55) {\(\TruncGe{-2}\Cplx{K}\)};
+    \node (n0_2) at (6.09, 1.55) {\(\TruncGe{-1}\Cplx{K}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\ldots\)};
+    \node (n1_1) at (2.75, 0.00) {\(\Cplx{I_{2}}\)};
+    \node (n1_2) at (6.09, 0.00) {\(\Cplx{I_{1}}\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n0_2);
     \draw[->] (n0_1) -- (n1_1);
@@ -324,10 +324,10 @@ There exists a commutative diagram
 \end{diagramdisplay}
 in the \term[key=category-of-complexes]{category of complexes} such that
 \begin{enumerate}
-\item the vertical arrows are \term[key=quasi-isomorphism]{quasi-isomorphisms} and termwise injective,
-\item $\Cplx{I_{n}}$ is a \term[key=bounded-below]{bounded below} complex with terms in $\Cat{I}$,
-\item the arrows $\Cplx{I_{n + 1}} \to \Cplx{I_{n}}$ are termwise split
-surjections and $\Ker(I^i_{n + 1} \to I^i_n)$ is an element of $\Cat{I}$.
+\item\label{lemma-special-inverse-system-item-1} the vertical arrows are \term[key=quasi-isomorphism]{quasi-isomorphisms} and termwise injective,
+\item\label{lemma-special-inverse-system-item-2} \(\Cplx{I_{n}}\) is a \term[key=bounded-below]{bounded below} complex with terms in \(\ObjSet{I}\),
+\item\label{lemma-special-inverse-system-item-3} the arrows \(\Cplx{I_{n + 1}} \to \Cplx{I_{n}}\) are \term[key=termwise-split-surjection]{termwise split
+surjections} and \(\Ker(I^i_{n + 1} \to I^i_n)\) is an element of \(\ObjSet{I}\).
 \end{enumerate}
 \end{lemma}
 

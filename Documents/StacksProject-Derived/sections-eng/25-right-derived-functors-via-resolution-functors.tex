@@ -3,43 +3,43 @@
 
 \noindent
 The content of the following lemma is that we can simply define
-$\RDer{F}(\Cplx{K}) = F(j(\Cplx{K}))$ if we are given a \term[key=resolution-functor]{resolution functor} $j$.
+\(\RDer{F}(\Cplx{K}) = F(j(\Cplx{K}))\) if we are given a \term[key=resolution-functor]{resolution functor} \(j\).
 
 \begin{lemma}[\StacksTag{05TN}]\label{lemma-right-derived-functor}
-Let $\Cat{A}$ be an abelian category with enough injectives
-Let $F \colon \Cat{A} \to \Cat{B}$ be an additive functor into
-an abelian category. Let $(i, j)$ be a \term[key=resolution-functor]{resolution functor}, see
+Let \(\Cat{A}\) be an abelian category with enough injectives
+Let \(F \colon \Cat{A} \to \Cat{B}\) be an additive functor into
+an abelian category. Let \((i, j)\) be a \term[key=resolution-functor]{resolution functor}, see
 \RefStmt{Definition}{definition-localization-functor}.
-The \term[key=right-derived-functor]{right derived functor} $\RDer{F}$ of $F$ fits into the following
-$2$-commutative diagram
+The \term[key=right-derived-functor]{right derived functor} \(\RDer{F}\) of \(F\) fits into the following
+\(2\)-commutative diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: D^+(A), K^+(I); D^+(B)}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\DerCat[+]{\Cat{A}}$};
-    \node (n0_2) at (4.94, 1.75) {$\HomotCat[+]{\Cat{I}}$};
-    \node (n1_1) at (2.47, 0.00) {$\DerCat[+]{\Cat{B}}$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$\RDer{F}$} (n1_1);
-    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$j'$} (n0_2);
-    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$F$} (n1_1);
+    \node (n0_0) at (0.00, 1.75) {\(\DerCat[+]{\Cat{A}}\)};
+    \node (n0_2) at (4.94, 1.75) {\(\HomotCat[+]{\Cat{I}}\)};
+    \node (n1_1) at (2.47, 0.00) {\(\DerCat[+]{\Cat{B}}\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(\RDer{F}\)} (n1_1);
+    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {\(j'\)} (n0_2);
+    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {\(F\)} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-where $j'$ is the functor from
+where \(j'\) is the functor from
 \RefStmt{Lemma}{lemma-resolution-functor-quasi-inverse}.
 \end{lemma}
 
 \begin{proof}
 By
 \RefStmt{Lemma}{lemma-injective-acyclic}
-we have $\RDer{F}(\Cplx{K}) = F(j(\Cplx{K}))$.
+we have \(\RDer{F}(\Cplx{K}) = F(j(\Cplx{K}))\).
 \end{proof}
 
 \begin{remark}[\StacksTag{0158}]\label{remark-right-derived-functor}
 In the situation of
 \RefStmt{Lemma}{lemma-right-derived-functor}
-we see that we have actually lifted the right derived
-functor to an \term[key=exact-functor]{exact functor}
-$F \CompOp j' \colon \DerCat[+]{\Cat{A}} \to \HomotCat[+]{\Cat{B}}$.
+we see that we have actually lifted the \term[key=right-derived-functor]{right derived
+functor} to an \term[key=exact-functor]{exact functor}
+\(F \CompOp j' \colon \DerCat[+]{\Cat{A}} \to \HomotCat[+]{\Cat{B}}\).
 It is occasionally useful to use such a factorization.
 \end{remark}

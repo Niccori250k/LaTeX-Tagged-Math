@@ -5,98 +5,98 @@
 Results on adjoint functors between \term[key=triangulated-category]{triangulated categories}.
 
 \begin{lemma}[\StacksTag{0A8D}]\label{lemma-adjoint-is-exact}
-Let $F \colon \Cat{D} \to \Cat{D}'$ be an \term[key=exact-functor]{exact functor} between
-\term[key=triangulated-category]{triangulated categories}. If $F$ admits a right adjoint
-$G\colon \Cat{D}' \to \Cat{D}$, then $G$ is also an \term[key=exact-functor]{exact functor}.
+Let \(F \colon \Cat{D} \to \Cat{D'}\) be an \term[key=exact-functor]{exact functor} between
+\term[key=triangulated-category]{triangulated categories}. If \(F\) admits a right adjoint
+\(G\colon \Cat{D'} \to \Cat{D}\), then \(G\) is also an \term[key=exact-functor]{exact functor}.
 \end{lemma}
 
 \begin{proof}
-Let $\xi_X \colon F(X\Shift{1}) \to F(X)\Shift{1}$ be as in
+Let \(\xi_X \colon F(\Shift{X}{1}) \to \Shift{F(X)}{1}\) be as in
 \RefStmt{Definition}{definition-exact-functor-triangulated-categories}.
-Let $\epsilon_A \colon F(G(A)) \to A$ be the adjunction map.
+Let \(\epsilon_A \colon F(G(A)) \to A\) be the adjunction map.
 Consider the composition
 \[
-F(G(A)\Shift{1}) \overto{\xi_{G(A)}} F(G(A))\Shift{1} \overto{\epsilon_A\Shift{1}} A\Shift{1}
+F(\Shift{G(A)}{1}) \overto{\xi_{G(A)}} \Shift{F(G(A))}{1} \overto{\Shift{\epsilon_A}{1}} \Shift{A}{1}
 \]
-This map is adjoint to a map $G(A)\Shift{1} \to G(A\Shift{1})$ which we claim to
+This map is adjoint to a map \(\Shift{G(A)}{1} \to G(\Shift{A}{1})\) which we claim to
 be an isomorphism. To see this, by the Yoneda lemma it suffices to
-show that we get a bijection on applying $\Mor_{\Cat{D}}(X\Shift{1}, -)$
-for every object $X$ of $\Cat{D}$.
-Now, every morphism $f \colon X\Shift{1} \to G(A)\Shift{1}$ is of the form $g\Shift{1}$ for a unique
-$g \colon X \to G(A)$ and every $g$ is adjoint to a unique
-$h \colon F(X) \to A$ and in turn $h\Shift{1} \CompOp \xi_X$ is adjoint to a unique
-$i \colon X\Shift{1} \to G(A\Shift{1})$. The rule sending $f$ to $i$ gives a bijection between
-$\Mor_{\Cat{D}}(X\Shift{1}, G(A)\Shift{1})$ and $\Mor_{\Cat{D}}(X\Shift{1}, G(A\Shift{1}))$.
-\StacksExtRef{0036}{That this bijection is given by the morphism above follows from
-the discussion in Categories, Section (Tag~\texttt{0036})}
+show that we get a bijection on applying \(\Mor_{\Cat{D}}(\Shift{X}{1}, -)\)
+for every object \(X\) of \(\Cat{D}\).
+Now, every morphism \(f \colon \Shift{X}{1} \to \Shift{G(A)}{1}\) is of the form \(\Shift{g}{1}\) for a unique
+\(g \colon X \to G(A)\) and every \(g\) is adjoint to a unique
+\(h \colon F(X) \to A\) and in turn \(\Shift{h}{1} \CompOp \xi_X\) is adjoint to a unique
+\(i \colon \Shift{X}{1} \to G(\Shift{A}{1})\). The rule sending \(f\) to \(i\) gives a bijection between
+\(\Mor_{\Cat{D}}(\Shift{X}{1}, \Shift{G(A)}{1})\) and \(\Mor_{\Cat{D}}(\Shift{X}{1}, G(\Shift{A}{1}))\).
+\StacksExtCite{0036}{That this bijection is given by the morphism above follows from
+the discussion in Categories, Section}
 and the following calculation
 \begin{align*}
-\epsilon_A\Shift{1} \CompOp \xi_{G(A)} \CompOp F(f)
+\Shift{\epsilon_A}{1} \CompOp \xi_{G(A)} \CompOp F(f)
 & =
-\epsilon_A\Shift{1} \CompOp \xi_{G(A)} \CompOp F(g\Shift{1}) \\
+\Shift{\epsilon_A}{1} \CompOp \xi_{G(A)} \CompOp F(\Shift{g}{1}) \\
 & =
-\epsilon_A\Shift{1} \CompOp F(g)\Shift{1} \CompOp \xi_X \\
+\Shift{\epsilon_A}{1} \CompOp \Shift{F(g)}{1} \CompOp \xi_X \\
 & = 
-(\epsilon_A \CompOp F(g))\Shift{1} \CompOp \xi_X \\
+\Shift*{\epsilon_A \CompOp F(g)}{1} \CompOp \xi_X \\
 & =
-h\Shift{1} \CompOp \xi_X
+\Shift{h}{1} \CompOp \xi_X
 \end{align*}
-Some details omitted. We will show that $G$ is an \term[key=exact-functor]{exact functor} using the
-inverse of the isomorphisms $G(A)\Shift{1} \to G(A\Shift{1})$. These isomorphisms
-are functorial in $A$ (details omitted).
+Some details omitted. We will show that \(G\) is an \term[key=exact-functor]{exact functor} using the
+inverse of the isomorphisms \(\Shift{G(A)}{1} \to G(\Shift{A}{1})\). These isomorphisms
+are functorial in \(A\) (details omitted).
 
 \medskip\noindent
-Let $A \to B \to C \to A\Shift{1}$ be a \term[key=distinguished-triangle]{distinguished triangle} in $\Cat{D}'$.
+Let \(A \to B \to C \to \Shift{A}{1}\) be a \term[key=distinguished-triangle]{distinguished triangle} in \(\Cat{D'}\).
 Choose a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-G(A) \to G(B) \to X \to G(A)\Shift{1}
+G(A) \to G(B) \to X \to \Shift{G(A)}{1}
 \]
-in $\Cat{D}$. Then $F(G(A)) \to F(G(B)) \to F(X) \to F(G(A))\Shift{1}$
-is a \term[key=distinguished-triangle]{distinguished triangle} in $\Cat{D}'$. By TR3 we can choose
+in \(\Cat{D}\). Then \(F(G(A)) \to F(G(B)) \to F(X) \to \Shift{F(G(A))}{1}\)
+is a \term[key=distinguished-triangle]{distinguished triangle} in \(\Cat{D'}\). By \RefItem{definition-triangulated-category-item-tr3}{TR3} we can choose
 a morphism of \term[key=distinguished-triangle]{distinguished triangles}
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: F(G(A)), F(G(B)), F(X), F(G(A))[1]; A, B, C, A[1]}
   ]
-    \node (n0_0) at (0.00, 1.75) {$F(G(A))$};
-    \node (n0_1) at (2.62, 1.75) {$F(G(B))$};
-    \node (n0_2) at (5.01, 1.75) {$F(X)$};
-    \node (n0_3) at (7.63, 1.75) {$F(G(A))\Shift{1}$};
-    \node (n1_0) at (0.00, 0.00) {$A$};
-    \node (n1_1) at (2.62, 0.00) {$B$};
-    \node (n1_2) at (5.01, 0.00) {$C$};
-    \node (n1_3) at (7.63, 0.00) {$A\Shift{1}$};
+    \node (n0_0) at (0.00, 1.75) {\(F(G(A))\)};
+    \node (n0_1) at (2.62, 1.75) {\(F(G(B))\)};
+    \node (n0_2) at (5.01, 1.75) {\(F(X)\)};
+    \node (n0_3) at (7.63, 1.75) {\(\Shift{F(G(A))}{1}\)};
+    \node (n1_0) at (0.00, 0.00) {\(A\)};
+    \node (n1_1) at (2.62, 0.00) {\(B\)};
+    \node (n1_2) at (5.01, 0.00) {\(C\)};
+    \node (n1_3) at (7.63, 0.00) {\(\Shift{A}{1}\)};
     \draw[->] (n0_0) -- (n0_1);
-    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$\epsilon_A$} (n1_0);
+    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {\(\epsilon_A\)} (n1_0);
     \draw[->] (n0_1) -- (n0_2);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$\epsilon_B$} (n1_1);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(\epsilon_B\)} (n1_1);
     \draw[->] (n0_2) -- (n0_3);
     \draw[->] (n0_2) -- (n1_2);
-    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {$\epsilon_A\Shift{1}$} (n1_3);
+    \draw[->] (n0_3) -- node[auto, font=\scriptsize] {\(\Shift{\epsilon_A}{1}\)} (n1_3);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
     \draw[->] (n1_2) -- (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-Recall that the arrow $F(X) \to F(G(A))\Shift{1}$ is the composition
-of $F(X) \to F(G(A)\Shift{1})$ with $\xi_{G(A)}$. Hence using that
-$G$ is the right adjoint of $F$ and our discussion above, we
-conclude the existence of a morphism $X \to G(C)$
+Recall that the arrow \(F(X) \to \Shift{F(G(A))}{1}\) is the composition
+of \(F(X) \to F(\Shift{G(A)}{1})\) with \(\xi_{G(A)}\). Hence using that
+\(G\) is the right adjoint of \(F\) and our discussion above, we
+conclude the existence of a morphism \(X \to G(C)\)
 such that the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: G(A), G(B), X, G(A)[1]; G(A), G(B), G(C), G(A[1])}
   ]
-    \node (n0_0) at (0.00, 1.55) {$G(A)$};
-    \node (n0_1) at (2.18, 1.55) {$G(B)$};
-    \node (n0_2) at (4.36, 1.55) {$X$};
-    \node (n0_3) at (6.76, 1.55) {$G(A)\Shift{1}$};
-    \node (n1_0) at (0.00, 0.00) {$G(A)$};
-    \node (n1_1) at (2.18, 0.00) {$G(B)$};
-    \node (n1_2) at (4.36, 0.00) {$G(C)$};
-    \node (n1_3) at (6.76, 0.00) {$G(A\Shift{1})$};
+    \node (n0_0) at (0.00, 1.55) {\(G(A)\)};
+    \node (n0_1) at (2.18, 1.55) {\(G(B)\)};
+    \node (n0_2) at (4.36, 1.55) {\(X\)};
+    \node (n0_3) at (6.76, 1.55) {\(\Shift{G(A)}{1}\)};
+    \node (n1_0) at (0.00, 0.00) {\(G(A)\)};
+    \node (n1_1) at (2.18, 0.00) {\(G(B)\)};
+    \node (n1_2) at (4.36, 0.00) {\(G(C)\)};
+    \node (n1_3) at (6.76, 0.00) {\(G(\Shift{A}{1})\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n0_2);
@@ -110,42 +110,42 @@ such that the diagram
   \end{tikzpicture}
 \end{diagramdisplay}
 commutes and the right vertical arrow is the morphism constructed above.
-Applying the \term[key=homological]{homological} functor $\Hom_{\Cat{D}'}(W, -)$
-for an object $W$ of $\Cat{D}'$ we deduce from the $5$ lemma that
+Applying the \term[key=homological]{homological} functor \(\Hom_{\Cat{D'}}(W, -)\)
+for an object \(W\) of \(\Cat{D'}\) we deduce from the \(5\) lemma that
 \[
-\Hom_{\Cat{D}'}(W, X) \to \Hom_{\Cat{D}'}(W, G(C))
+\Hom_{\Cat{D'}}(W, X) \to \Hom_{\Cat{D'}}(W, G(C))
 \]
 is a bijection and using the Yoneda lemma once more we conclude that
-$X \to G(C)$ is an isomorphism. Hence we conclude that
-$G(A) \to G(B) \to G(C) \to G(A)\Shift{1}$ is a \term[key=distinguished-triangle]{distinguished triangle}
+\(X \to G(C)\) is an isomorphism. Hence we conclude that
+\(G(A) \to G(B) \to G(C) \to \Shift{G(A)}{1}\) is a \term[key=distinguished-triangle]{distinguished triangle}
 which is what we wanted to show.
 \end{proof}
 
 \begin{lemma}[\StacksTag{09J1}]\label{lemma-fully-faithful-adjoint-kernel-zero}
-Let $\Cat{D}$, $\Cat{D}'$ be \term[key=triangulated-category]{triangulated categories}.
-Let $F \colon \Cat{D} \to \Cat{D}'$ and
-$G \colon \Cat{D}' \to \Cat{D}$ be functors. Assume that
+Let \(\Cat{D}\), \(\Cat{D'}\) be \term[key=triangulated-category]{triangulated categories}.
+Let \(F \colon \Cat{D} \to \Cat{D'}\) and
+\(G \colon \Cat{D'} \to \Cat{D}\) be functors. Assume that
 \begin{enumerate}
-\item $F$ and $G$ are \term[key=exact-functor]{exact functors},
-\item $F$ is fully faithful,
-\item $G$ is a right adjoint to $F$, and
-\item the kernel of $G$ is zero.
+\item\label{lemma-fully-faithful-adjoint-kernel-zero-item-1} \(F\) and \(G\) are \term[key=exact-functor]{exact functors},
+\item\label{lemma-fully-faithful-adjoint-kernel-zero-item-2} \(F\) is fully faithful,
+\item\label{lemma-fully-faithful-adjoint-kernel-zero-item-3} \(G\) is a right adjoint to \(F\), and
+\item\label{lemma-fully-faithful-adjoint-kernel-zero-item-4} the kernel of \(G\) is zero.
 \end{enumerate}
-Then $F$ is an equivalence of categories.
+Then \(F\) is an equivalence of categories.
 \end{lemma}
 
 \begin{proof}
-Since $F$ is fully faithful the adjunction map $\id \to G \CompOp F$
-is an isomorphism (\StacksExtRef{07RB}{Categories, Lemma (Tag~\texttt{07RB})}).
-Let $X$ be an object of $\Cat{D}'$.
+Since \(F\) is fully faithful the adjunction map \(\id \to G \CompOp F\)
+is an isomorphism (\StacksExtCite{07RB}{Categories, Lemma}).
+Let \(X\) be an object of \(\Cat{D'}\).
 Choose a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-F(G(X)) \to X \to Y \to F(G(X))\Shift{1}
+F(G(X)) \to X \to Y \to \Shift{F(G(X))}{1}
 \]
-in $\Cat{D}'$. Applying $G$ and using that $G(F(G(X))) = G(X)$
+in \(\Cat{D'}\). Applying \(G\) and using that \(G(F(G(X))) = G(X)\)
 we find a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-G(X) \to G(X) \to G(Y) \to G(X)\Shift{1}
+G(X) \to G(X) \to G(Y) \to \Shift{G(X)}{1}
 \]
-Hence $G(Y) = 0$. Thus $Y = 0$. Thus $F(G(X)) \to X$ is an isomorphism.
+Hence \(G(Y) = 0\). Thus \(Y = 0\). Thus \(F(G(X)) \to X\) is an isomorphism.
 \end{proof}

@@ -7,47 +7,47 @@ to be given by the maps in the snake lemma without signs we define
 \term[key=distinguished-triangle]{distinguished triangles} in the homotopy category as follows.
 
 \begin{definition}[\StacksTag{014Q}]\label{definition-distinguished-triangle}
-Let $\Cat{A}$ be an additive category.
-A \term[key=triangle]{triangle} $(X, Y, Z, f, g, h)$ of $\HomotCat{\Cat{A}}$ is
-called a \emph{\term[key=distinguished-triangle]{distinguished triangle} of $\HomotCat{\Cat{A}}$}
+Let \(\Cat{A}\) be an additive category.
+A \term[key=triangle]{triangle} \((X, Y, Z, f, g, h)\) of \(\HomotCat{\Cat{A}}\) is
+called a \term[def, key=distinguished-triangle-of-homotopy-category]{distinguished triangle of \(\HomotCat{\Cat{A}}\)}
 if it is isomorphic to the \term[key=triangle]{triangle} associated to
 a \term[key=termwise-split-exact-sequence]{termwise split exact sequence} of complexes, see \RefStmt{Definition}{definition-split-ses}.
-Same definition for $\HomotCat[+]{\Cat{A}}$, $\HomotCat[-]{\Cat{A}}$, and
-$\HomotCat[b]{\Cat{A}}$.
+Same definition for \(\HomotCat[+]{\Cat{A}}\), \(\HomotCat[-]{\Cat{A}}\), and
+\(\HomotCat[b]{\Cat{A}}\).
 \end{definition}
 
 \noindent
 Note that according to \RefStmt{Lemma}{lemma-the-same-up-to-isomorphisms}
-a \term[key=triangle]{triangle} of the form $(\Cplx{K}, \Cplx{L}, \Cplx{C(f)}, f, i, -p)$
+a \term[key=triangle]{triangle} of the form \((\Cplx{K}, \Cplx{L}, \Cplx{\MapCone{f}}, f, i, -p)\)
 is a \term[key=distinguished-triangle]{distinguished triangle}.
 This does indeed lead to a \term[key=triangulated-category]{triangulated category}, see
 \RefStmt{Proposition}{proposition-homotopy-category-triangulated}.
 Before we can prove the proposition we need one more lemma
-in order to be able to prove TR4.
+in order to be able to prove \RefItem{definition-triangulated-category-item-tr4}{TR4}.
 
 \begin{lemma}[\StacksTag{014R}]\label{lemma-two-split-injections}
-Let $\Cat{A}$ be an additive category. Suppose that
-$\alpha \colon \Cplx{A} \to \Cplx{B}$ and $\beta \colon \Cplx{B} \to \Cplx{C}$
+Let \(\Cat{A}\) be an additive category. Suppose that
+\(\alpha \colon \Cplx{A} \to \Cplx{B}\) and \(\beta \colon \Cplx{B} \to \Cplx{C}\)
 are split injections of complexes. Then there exist \term[key=distinguished-triangle]{distinguished triangles}
-$(\Cplx{A}, \Cplx{B}, \Cplx{Q_{1}}, \alpha, p_1, d_1)$,
-$(\Cplx{A}, \Cplx{C}, \Cplx{Q_{2}}, \beta \CompOp \alpha, p_2, d_2)$
+\((\Cplx{A}, \Cplx{B}, \Cplx{Q_{1}}, \alpha, p_1, d_1)\),
+\((\Cplx{A}, \Cplx{C}, \Cplx{Q_{2}}, \beta \CompOp \alpha, p_2, d_2)\)
 and
-$(\Cplx{B}, \Cplx{C}, \Cplx{Q_{3}}, \beta, p_3, d_3)$
-for which TR4 holds.
+\((\Cplx{B}, \Cplx{C}, \Cplx{Q_{3}}, \beta, p_3, d_3)\)
+for which \RefItem{definition-triangulated-category-item-tr4}{TR4} holds.
 \end{lemma}
 
 \begin{proof}
-Say $\pi_1^n \colon B^n \to A^n$, and $\pi_3^n \colon C^n \to B^n$ are the splittings.
-Then also $\Cplx{A} \to \Cplx{C}$ is a split injection with splittings
-$\pi_2^n = \pi_1^n \CompOp \pi_3^n$. Let us write $\Cplx{Q_{1}}$, $\Cplx{Q_{2}}$
-and $\Cplx{Q_{3}}$ for the ``quotient'' complexes. In other words,
-$Q_1^n = \Ker(\pi_1^n)$, $Q_3^n = \Ker(\pi_3^n)$ and
-$Q_2^n = \Ker(\pi_2^n)$. Note that the kernels exist. Then
-$B^n = A^n \DirectSum Q_1^n$ and $C^n = B^n \DirectSum Q_3^n$, where we think of $A^n$
-as a subobject of $B^n$ and so on. This implies
-$C^n = A^n \DirectSum Q_1^n \DirectSum Q_3^n$. Note that
-$\pi_2^n = \pi_1^n \CompOp \pi_3^n$ is zero on both $Q_1^n$ and $Q_3^n$. Hence
-$Q_2^n = Q_1^n \DirectSum Q_3^n$. Consider the commutative diagram
+Say \(\pi_1^n \colon B^n \to A^n\), and \(\pi_3^n \colon C^n \to B^n\) are the splittings.
+Then also \(\Cplx{A} \to \Cplx{C}\) is a split injection with splittings
+\(\pi_2^n = \pi_1^n \CompOp \pi_3^n\). Let us write \(\Cplx{Q_{1}}\), \(\Cplx{Q_{2}}\)
+and \(\Cplx{Q_{3}}\) for the ``quotient'' complexes. In other words,
+\(Q_1^n = \Ker(\pi_1^n)\), \(Q_3^n = \Ker(\pi_3^n)\) and
+\(Q_2^n = \Ker(\pi_2^n)\). Note that the kernels exist. Then
+\(B^n = A^n \DirectSum Q_1^n\) and \(C^n = B^n \DirectSum Q_3^n\), where we think of \(A^n\)
+as a subobject of \(B^n\) and so on. This implies
+\(C^n = A^n \DirectSum Q_1^n \DirectSum Q_3^n\). Note that
+\(\pi_2^n = \pi_1^n \CompOp \pi_3^n\) is zero on both \(Q_1^n\) and \(Q_3^n\). Hence
+\(Q_2^n = Q_1^n \DirectSum Q_3^n\). Consider the commutative diagram
 \[
 \begin{matrix}
 0 & \to & \Cplx{A} & \to & \Cplx{B} & \to & \Cplx{Q_{1}} & \to & 0 \\
@@ -63,114 +63,114 @@ definition. Moreover downward arrows in the diagram above
 are compatible with the chosen splittings and hence
 define \term[key=morphism-of-triangles]{morphisms of triangles}
 \[
-(\Cplx{A} \to \Cplx{B} \to \Cplx{Q_{1}} \to \Cplx{A}\Shift{1})
+(\Cplx{A} \to \Cplx{B} \to \Cplx{Q_{1}} \to \Shift{\Cplx{A}}{1})
 \longrightarrow
-(\Cplx{A} \to \Cplx{C} \to \Cplx{Q_{2}} \to \Cplx{A}\Shift{1})
+(\Cplx{A} \to \Cplx{C} \to \Cplx{Q_{2}} \to \Shift{\Cplx{A}}{1})
 \]
 and
 \[
-(\Cplx{A} \to \Cplx{C} \to \Cplx{Q_{2}} \to \Cplx{A}\Shift{1})
+(\Cplx{A} \to \Cplx{C} \to \Cplx{Q_{2}} \to \Shift{\Cplx{A}}{1})
 \longrightarrow
-(\Cplx{B} \to \Cplx{C} \to \Cplx{Q_{3}} \to \Cplx{B}\Shift{1}).
+(\Cplx{B} \to \Cplx{C} \to \Cplx{Q_{3}} \to \Shift{\Cplx{B}}{1}).
 \]
-Note that the splittings $Q_3^n \to C^n$
+Note that the splittings \(Q_3^n \to C^n\)
 of the bottom split sequence in the diagram provides a splitting
 for the split sequence
-$0 \to \Cplx{Q_{1}} \to \Cplx{Q_{2}} \to \Cplx{Q_{3}} \to 0$
-upon composing with $C^n \to Q_2^n$. It follows easily from this
-that the morphism $\delta \colon \Cplx{Q_{3}} \to \Cplx{Q_{1}}\Shift{1}$
+\(0 \to \Cplx{Q_{1}} \to \Cplx{Q_{2}} \to \Cplx{Q_{3}} \to 0\)
+upon composing with \(C^n \to Q_2^n\). It follows easily from this
+that the morphism \(\delta \colon \Cplx{Q_{3}} \to \Shift{\Cplx{Q_{1}}}{1}\)
 in the corresponding \term[key=distinguished-triangle]{distinguished triangle}
 \[
-(\Cplx{Q_{1}} \to \Cplx{Q_{2}} \to \Cplx{Q_{3}} \to \Cplx{Q_{1}}\Shift{1})
+(\Cplx{Q_{1}} \to \Cplx{Q_{2}} \to \Cplx{Q_{3}} \to \Shift{\Cplx{Q_{1}}}{1})
 \]
-is equal to the composition $\Cplx{Q_{3}} \to \Cplx{B}\Shift{1} \to \Cplx{Q_{1}}\Shift{1}$.
-Hence we get a structure as in the conclusion of axiom TR4.
+is equal to the composition \(\Cplx{Q_{3}} \to \Shift{\Cplx{B}}{1} \to \Shift{\Cplx{Q_{1}}}{1}\).
+Hence we get a structure as in the conclusion of axiom \RefItem{definition-triangulated-category-item-tr4}{TR4}.
 \end{proof}
 
 \begin{proposition}[\StacksTag{014S}]\label{proposition-homotopy-category-triangulated}
-Let $\Cat{A}$ be an additive category.
-The category $\HomotCat{\Cat{A}}$ of complexes up to
+Let \(\Cat{A}\) be an additive category.
+The category \(\HomotCat{\Cat{A}}\) of complexes up to
 homotopy with its natural translation functors
 and \term[key=distinguished-triangle]{distinguished triangles} as defined above
 is a \term[key=triangulated-category]{triangulated category}.
 \end{proposition}
 
 \begin{proof}
-Proof of TR1. By definition every \term[key=triangle]{triangle} isomorphic to a distinguished
-one is distinguished. Also, any \term[key=triangle]{triangle} $(\Cplx{A}, \Cplx{A}, 0, 1, 0, 0)$
-is distinguished since $0 \to \Cplx{A} \to \Cplx{A} \to 0 \to 0$ is
+Proof of \RefItem{definition-triangulated-category-item-tr1}{TR1}. By definition every \term[key=triangle]{triangle} isomorphic to a distinguished
+one is distinguished. Also, any \term[key=triangle]{triangle} \((\Cplx{A}, \Cplx{A}, 0, 1, 0, 0)\)
+is distinguished since \(0 \to \Cplx{A} \to \Cplx{A} \to 0 \to 0\) is
 a termwise split sequence of complexes. Finally, given any morphism of
-complexes $f \colon \Cplx{K} \to \Cplx{L}$ the \term[key=triangle]{triangle}
-$(K, L, C(f), f, i, -p)$ is distinguished by
+complexes \(f \colon \Cplx{K} \to \Cplx{L}\) the \term[key=triangle]{triangle}
+\((K, L, \MapCone{f}, f, i, -p)\) is distinguished by
 \RefStmt{Lemma}{lemma-the-same-up-to-isomorphisms}.
 
 \medskip\noindent
-Proof of TR2. Let $(X, Y, Z, f, g, h)$ be a \term[key=triangle]{triangle}.
-Assume $(Y, Z, X\Shift{1}, g, h, -f\Shift{1})$ is distinguished.
+Proof of \RefItem{definition-triangulated-category-item-tr2}{TR2}. Let \((X, Y, Z, f, g, h)\) be a \term[key=triangle]{triangle}.
+Assume \((Y, Z, \Shift{X}{1}, g, h, -\Shift{f}{1})\) is distinguished.
 Then there exists a termwise split sequence of complexes
-$\Cplx{A} \to \Cplx{B} \to \Cplx{C}$ such that the associated
-\term[key=triangle]{triangle} $(\Cplx{A}, \Cplx{B}, \Cplx{C}, \alpha, \beta, \delta)$
-is isomorphic to $(Y, Z, X\Shift{1}, g, h, -f\Shift{1})$. Rotating back we see
-that $(X, Y, Z, f, g, h)$ is isomorphic to
-$(\Cplx{C}\Shift{-1}, \Cplx{A}, \Cplx{B}, -\delta\Shift{-1}, \alpha, \beta)$.
+\(\Cplx{A} \to \Cplx{B} \to \Cplx{C}\) such that the associated
+\term[key=triangle]{triangle} \((\Cplx{A}, \Cplx{B}, \Cplx{C}, \alpha, \beta, \delta)\)
+is isomorphic to \((Y, Z, \Shift{X}{1}, g, h, -\Shift{f}{1})\). Rotating back we see
+that \((X, Y, Z, f, g, h)\) is isomorphic to
+\((\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{B}, -\delta[-1], \alpha, \beta)\).
 It follows from \RefStmt{Lemma}{lemma-rotate-triangle} that the \term[key=triangle]{triangle}
-$(\Cplx{C}\Shift{-1}, \Cplx{A}, \Cplx{B}, \delta\Shift{-1}, \alpha, \beta)$
+\((\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{B}, \delta[-1], \alpha, \beta)\)
 is isomorphic to
-$(\Cplx{C}\Shift{-1}, \Cplx{A}, \Cplx{C(\delta\Shift{-1})}, \delta\Shift{-1}, i, p)$.
-Precomposing the previous isomorphism of \term[key=triangle]{triangles} with $-1$ on $Y$
-it follows that $(X, Y, Z, f, g, h)$ is isomorphic to
-$(\Cplx{C}\Shift{-1}, \Cplx{A}, \Cplx{C(\delta\Shift{-1})}, \delta\Shift{-1}, i, -p)$.
+\((\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{\MapCone{\delta[-1]}}, \delta[-1], i, p)\).
+Precomposing the previous isomorphism of \term[key=triangle]{triangles} with \(-1\) on \(Y\)
+it follows that \((X, Y, Z, f, g, h)\) is isomorphic to
+\((\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{\MapCone{\delta[-1]}}, \delta[-1], i, -p)\).
 Hence it is distinguished by
 \RefStmt{Lemma}{lemma-the-same-up-to-isomorphisms}.
-On the other hand, suppose that $(X, Y, Z, f, g, h)$ is distinguished.
+On the other hand, suppose that \((X, Y, Z, f, g, h)\) is distinguished.
 By \RefStmt{Lemma}{lemma-the-same-up-to-isomorphisms} this means that it is
 isomorphic to a \term[key=triangle]{triangle} of the form
-$(\Cplx{K}, \Cplx{L}, C(f), f, i, -p)$ for some morphism of
-complexes $f$. Then the rotated \term[key=triangle]{triangle} $(Y, Z, X\Shift{1}, g, h, -f\Shift{1})$ is
-isomorphic to $(\Cplx{L}, C(f), \Cplx{K}\Shift{1}, i, -p, -f\Shift{1})$ which is
-isomorphic to the \term[key=triangle]{triangle} $(\Cplx{L}, C(f), \Cplx{K}\Shift{1}, i, p, f\Shift{1})$.
+\((\Cplx{K}, \Cplx{L}, \MapCone{f}, f, i, -p)\) for some morphism of
+complexes \(f\). Then the rotated \term[key=triangle]{triangle} \((Y, Z, \Shift{X}{1}, g, h, -\Shift{f}{1})\) is
+isomorphic to \((\Cplx{L}, \MapCone{f}, \Shift{\Cplx{K}}{1}, i, -p, -\Shift{f}{1})\) which is
+isomorphic to the \term[key=triangle]{triangle} \((\Cplx{L}, \MapCone{f}, \Shift{\Cplx{K}}{1}, i, p, \Shift{f}{1})\).
 By \RefStmt{Lemma}{lemma-rotate-cone} this \term[key=triangle]{triangle} is distinguished.
-Hence $(Y, Z, X\Shift{1}, g, h, -f\Shift{1})$ is distinguished as desired.
+Hence \((Y, Z, \Shift{X}{1}, g, h, -\Shift{f}{1})\) is distinguished as desired.
 
 \medskip\noindent
-Proof of TR3. Let
-$(X, Y, Z, f, g, h)$ and $(X', Y', Z', f', g', h')$
-be \term[key=distinguished-triangle]{distinguished triangles} of $\HomotCat{\Cat{A}}$
-and let $a \colon X \to X'$ and $b \colon Y \to Y'$ be morphisms
-such that $f' \CompOp a = b \CompOp f$. By
+Proof of \RefItem{definition-triangulated-category-item-tr3}{TR3}. Let
+\((X, Y, Z, f, g, h)\) and \((X', Y', Z', f', g', h')\)
+be \term[key=distinguished-triangle]{distinguished triangles} of \(\HomotCat{\Cat{A}}\)
+and let \(a \colon X \to X'\) and \(b \colon Y \to Y'\) be morphisms
+such that \(f' \CompOp a = b \CompOp f\). By
 \RefStmt{Lemma}{lemma-the-same-up-to-isomorphisms} we may assume that
-$(X, Y, Z, f, g, h) = (X, Y, C(f), f, i, -p)$ and
-$(X', Y', Z', f', g', h') = (X', Y', C(f'), f', i', -p')$.
+\((X, Y, Z, f, g, h) = (X, Y, \MapCone{f}, f, i, -p)\) and
+\((X', Y', Z', f', g', h') = (X', Y', C(f'), f', i', -p')\).
 At this point we simply apply \RefStmt{Lemma}{lemma-functorial-cone}
-to the commutative diagram given by $f, f', a, b$.
+to the commutative diagram given by \(f, f', a, b\).
 
 \medskip\noindent
-Proof of TR4. At this point we know that $\HomotCat{\Cat{A}}$
+Proof of \RefItem{definition-triangulated-category-item-tr4}{TR4}. At this point we know that \(\HomotCat{\Cat{A}}\)
 is a \term[key=pre-triangulated-category]{pre-triangulated category}. Hence we can use
-\RefStmt{Lemma}{lemma-easier-axiom-four}. Let $\Cplx{A} \to \Cplx{B}$
-and $\Cplx{B} \to \Cplx{C}$ be composable morphisms of
-$\HomotCat{\Cat{A}}$. By \RefStmt{Lemma}{lemma-sequence-maps-split} we may assume that
-$\Cplx{A} \to \Cplx{B}$ and $\Cplx{B} \to \Cplx{C}$
+\RefStmt{Lemma}{lemma-easier-axiom-four}. Let \(\Cplx{A} \to \Cplx{B}\)
+and \(\Cplx{B} \to \Cplx{C}\) be composable morphisms of
+\(\HomotCat{\Cat{A}}\). By \RefStmt{Lemma}{lemma-sequence-maps-split} we may assume that
+\(\Cplx{A} \to \Cplx{B}\) and \(\Cplx{B} \to \Cplx{C}\)
 are split injective morphisms. In this case the result follows
 from \RefStmt{Lemma}{lemma-two-split-injections}.
 \end{proof}
 
 \begin{remark}[\StacksTag{05RP}]\label{remark-boundedness-conditions-triangulated}
-Let $\Cat{A}$ be an additive category.
+Let \(\Cat{A}\) be an additive category.
 Exactly the same proof as the proof of
 \RefStmt{Proposition}{proposition-homotopy-category-triangulated}
 shows that the categories
-$\HomotCat[+]{\Cat{A}}$, $\HomotCat[-]{\Cat{A}}$, and $\HomotCat[b]{\Cat{A}}$
+\(\HomotCat[+]{\Cat{A}}\), \(\HomotCat[-]{\Cat{A}}\), and \(\HomotCat[b]{\Cat{A}}\)
 are \term[key=triangulated-category]{triangulated categories}. Namely, the \term[key=cone]{cone} of a morphism between
 bounded (above, below) is bounded (above, below).
 But we prove below that these are \term[key=triangulated-subcategory]{triangulated subcategories}
-of $\HomotCat{\Cat{A}}$ which gives another proof.
+of \(\HomotCat{\Cat{A}}\) which gives another proof.
 \end{remark}
 
 \begin{lemma}[\StacksTag{05RQ}]\label{lemma-bounded-triangulated-subcategories}
-Let $\Cat{A}$ be an additive category. The categories
-$\HomotCat[+]{\Cat{A}}$, $\HomotCat[-]{\Cat{A}}$, and $\HomotCat[b]{\Cat{A}}$
-are full \term[key=triangulated-subcategory]{triangulated subcategories} of $\HomotCat{\Cat{A}}$.
+Let \(\Cat{A}\) be an additive category. The categories
+\(\HomotCat[+]{\Cat{A}}\), \(\HomotCat[-]{\Cat{A}}\), and \(\HomotCat[b]{\Cat{A}}\)
+are full \term[key=triangulated-subcategory]{triangulated subcategories} of \(\HomotCat{\Cat{A}}\).
 \end{lemma}
 
 \begin{proof}
@@ -179,25 +179,25 @@ We use the criterion of
 \RefStmt{Lemma}{lemma-triangulated-subcategory}
 to show that they are \term[key=triangulated-subcategory]{triangulated subcategories}.
 It is clear that each of the categories
-$\HomotCat[+]{\Cat{A}}$, $\HomotCat[-]{\Cat{A}}$, and $\HomotCat[b]{\Cat{A}}$
-is preserved under the shift functors $\Shift{1}, \Shift{-1}$.
-Finally, suppose that $f \colon \Cplx{A} \to \Cplx{B}$ is a morphism
-in $\HomotCat[+]{\Cat{A}}$, $\HomotCat[-]{\Cat{A}}$, or $\HomotCat[b]{\Cat{A}}$.
-Then $(\Cplx{A}, \Cplx{B}, \Cplx{C(f)}, f, i, -p)$ is a distinguished
-\term[key=triangle]{triangle} of $\HomotCat{\Cat{A}}$ with $\Cplx{C(f)} \in \HomotCat[+]{\Cat{A}}$,
-$\HomotCat[-]{\Cat{A}}$, or $\HomotCat[b]{\Cat{A}}$ as is clear from the construction
+\(\HomotCat[+]{\Cat{A}}\), \(\HomotCat[-]{\Cat{A}}\), and \(\HomotCat[b]{\Cat{A}}\)
+is preserved under the shift functors \(\Shift{}{1}, \Shift{}{-1}\).
+Finally, suppose that \(f \colon \Cplx{A} \to \Cplx{B}\) is a morphism
+in \(\HomotCat[+]{\Cat{A}}\), \(\HomotCat[-]{\Cat{A}}\), or \(\HomotCat[b]{\Cat{A}}\).
+Then \((\Cplx{A}, \Cplx{B}, \Cplx{\MapCone{f}}, f, i, -p)\) is a \term[key=distinguished-triangle]{distinguished
+triangle} of \(\HomotCat{\Cat{A}}\) with \(\Cplx{\MapCone{f}} \in \HomotCat[+]{\Cat{A}}\),
+\(\HomotCat[-]{\Cat{A}}\), or \(\HomotCat[b]{\Cat{A}}\) as is clear from the construction
 of the \term[key=cone]{cone}. Thus the lemma is proved. (Alternatively,
-$\Cplx{K} \to \Cplx{L}$ is isomorphic to an \term[key=termwise-split-injection]{termwise split injection}
-of complexes in $\HomotCat[+]{\Cat{A}}$, $\HomotCat[-]{\Cat{A}}$, or
-$\HomotCat[b]{\Cat{A}}$, see
+\(\Cplx{K} \to \Cplx{L}\) is isomorphic to an \term[key=termwise-split-injection]{termwise split injection}
+of complexes in \(\HomotCat[+]{\Cat{A}}\), \(\HomotCat[-]{\Cat{A}}\), or
+\(\HomotCat[b]{\Cat{A}}\), see
 \RefStmt{Lemma}{lemma-make-injective}
 and then one can directly take the associated
 \term[key=distinguished-triangle]{distinguished triangle}.)
 \end{proof}
 
 \begin{lemma}[\StacksTag{014X}]\label{lemma-additive-exact-homotopy-category}
-Let $\Cat{A}$, $\Cat{B}$ be additive categories.
-Let $F \colon \Cat{A} \to \Cat{B}$ be an additive functor.
+Let \(\Cat{A}\), \(\Cat{B}\) be additive categories.
+Let \(F \colon \Cat{A} \to \Cat{B}\) be an additive functor.
 The induced functors
 \[
 \begin{matrix}
@@ -211,78 +211,78 @@ are \term[key=exact-functor]{exact functors} of \term[key=triangulated-category]
 \end{lemma}
 
 \begin{proof}
-Suppose $\Cplx{A} \to \Cplx{B} \to \Cplx{C}$
-is a termwise split sequence of complexes of $\Cat{A}$ with splittings
-$(s^n, \pi^n)$ and associated morphism $\delta \colon \Cplx{C} \to \Cplx{A}\Shift{1}$,
+Suppose \(\Cplx{A} \to \Cplx{B} \to \Cplx{C}\)
+is a termwise split sequence of complexes of \(\Cat{A}\) with splittings
+\((s^n, \pi^n)\) and associated morphism \(\delta \colon \Cplx{C} \to \Shift{\Cplx{A}}{1}\),
 see \RefStmt{Definition}{definition-split-ses}. Then
-$F(\Cplx{A}) \to F(\Cplx{B}) \to F(\Cplx{C})$
+\(F(\Cplx{A}) \to F(\Cplx{B}) \to F(\Cplx{C})\)
 is a termwise split sequence of complexes with splittings
-$(F(s^n), F(\pi^n))$ and associated morphism
-$F(\delta) \colon F(\Cplx{C}) \to F(\Cplx{A})\Shift{1}$.
-Thus $F$ transforms \term[key=distinguished-triangle]{distinguished triangles} into \term[key=distinguished-triangle]{distinguished triangles}.
+\((F(s^n), F(\pi^n))\) and associated morphism
+\(F(\delta) \colon F(\Cplx{C}) \to \Shift{F(\Cplx{A})}{1}\).
+Thus \(F\) transforms \term[key=distinguished-triangle]{distinguished triangles} into \term[key=distinguished-triangle]{distinguished triangles}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0G6C}]\label{lemma-improve-distinguished-triangle-homotopy}
-Let $\Cat{A}$ be an additive category. Let
-$(\Cplx{A}, \Cplx{B}, \Cplx{C}, a, b, c)$ be a \term[key=distinguished-triangle]{distinguished triangle} in
-$\HomotCat{\Cat{A}}$. Then there exists an isomorphic \term[key=distinguished-triangle]{distinguished triangle}
-$(\Cplx{A}, \Cplx{(B')}, \Cplx{C}, a', b', c)$ such that
-$0 \to A^n \to (B')^n \to C^n \to 0$ is a split short exact sequence
-for all $n$.
+Let \(\Cat{A}\) be an additive category. Let
+\((\Cplx{A}, \Cplx{B}, \Cplx{C}, a, b, c)\) be a \term[key=distinguished-triangle]{distinguished triangle} in
+\(\HomotCat{\Cat{A}}\). Then there exists an isomorphic \term[key=distinguished-triangle]{distinguished triangle}
+\((\Cplx{A}, \Cplx{B'}, \Cplx{C}, a', b', c)\) such that
+\(0 \to A^n \to (B')^n \to C^n \to 0\) is a split short exact sequence
+for all \(n\).
 \end{lemma}
 
 \begin{proof}
-We will use that $\HomotCat{\Cat{A}}$ is a \term[key=triangulated-category]{triangulated category} by
+We will use that \(\HomotCat{\Cat{A}}\) is a \term[key=triangulated-category]{triangulated category} by
 \RefStmt{Proposition}{proposition-homotopy-category-triangulated}.
-Let $\Cplx{W}$ be the \term[key=cone]{cone} on $c \colon \Cplx{C} \to \Cplx{A}\Shift{1}$ with its maps
-$i \colon \Cplx{A}\Shift{1} \to \Cplx{W}$ and $p \colon \Cplx{W} \to \Cplx{C}\Shift{1}$. Then
-$(\Cplx{C}, \Cplx{A}\Shift{1}, \Cplx{W}, c, i, -p)$ is a \term[key=distinguished-triangle]{distinguished triangle}
+Let \(\Cplx{W}\) be the \term[key=cone]{cone} on \(c \colon \Cplx{C} \to \Shift{\Cplx{A}}{1}\) with its maps
+\(i \colon \Shift{\Cplx{A}}{1} \to \Cplx{W}\) and \(p \colon \Cplx{W} \to \Shift{\Cplx{C}}{1}\). Then
+\((\Cplx{C}, \Shift{\Cplx{A}}{1}, \Cplx{W}, c, i, -p)\) is a \term[key=distinguished-triangle]{distinguished triangle}
 by \RefStmt{Lemma}{lemma-the-same-up-to-isomorphisms}. Rotating backwards twice
-we see that $(\Cplx{A}, \Cplx{W}\Shift{-1}, \Cplx{C}, -i\Shift{-1}, p\Shift{-1}, c)$
-is a \term[key=distinguished-triangle]{distinguished triangle}. By TR3 there is a morphism of distinguished
-\term[key=triangle]{triangles}
-$(\id, \beta, \id) \colon (\Cplx{A}, \Cplx{B}, \Cplx{C}, a, b, c) \to
-(\Cplx{A}, \Cplx{W}\Shift{-1}, \Cplx{C}, -i\Shift{-1}, p\Shift{-1}, c)$
+we see that \((\Cplx{A}, \Shift{\Cplx{W}}{-1}, \Cplx{C}, -\Shift{i}{-1}, \Shift{p}{-1}, c)\)
+is a \term[key=distinguished-triangle]{distinguished triangle}. By \RefItem{definition-triangulated-category-item-tr3}{TR3} there is a morphism of \term[key=distinguished-triangle]{distinguished
+triangles}
+\((\id, \beta, \id) \colon (\Cplx{A}, \Cplx{B}, \Cplx{C}, a, b, c) \to
+(\Cplx{A}, \Shift{\Cplx{W}}{-1}, \Cplx{C}, -\Shift{i}{-1}, \Shift{p}{-1}, c)\)
 which must be an isomorphism by \RefStmt{Lemma}{lemma-third-isomorphism-triangle}.
 This finishes the proof because
-$0 \to \Cplx{A} \to \Cplx{W}\Shift{-1} \to \Cplx{C} \to 0$
+\(0 \to \Cplx{A} \to \Shift{\Cplx{W}}{-1} \to \Cplx{C} \to 0\)
 is a termwise split short exact sequence of complexes
 by the very construction of \term[key=cone]{cones} in \RefSec{section-cones}.
 \end{proof}
 
 \begin{remark}[\StacksTag{0G6D}]\label{remark-homotopy-double}
-Let $\Cat{A}$ be an additive category with countable direct sums.
-Let $\DoubleComp(\Cat{A})$ denote the category of double complexes
-in $\Cat{A}$, see
-\StacksExtRef{0FNB}{Homology, Section (Tag~\texttt{0FNB})}.
+Let \(\Cat{A}\) be an additive category with countable direct sums.
+Let \(\DoubleComp(\Cat{A})\) denote the category of double complexes
+in \(\Cat{A}\), see
+\StacksExtCite{0FNB}{Homology, Section}.
 We can use this category to construct two \term[key=triangulated-category]{triangulated categories}.
 \begin{enumerate}
-\item We can consider an object $\DblCplx{A}$ of
-$\DoubleComp(\Cat{A})$ as a complex of complexes
+\item\label{remark-homotopy-double-item-1} We can consider an object \(\DblCplx{A}\) of
+\(\DoubleComp(\Cat{A})\) as a complex of complexes
 as follows
 \[
 \ldots \to \SliceCplx*{A}{-1} \to \SliceCplx*{A}{0} \to \SliceCplx*{A}{1} \to \ldots
 \]
-and take the homotopy category $K_{first}(\DoubleComp(\Cat{A}))$
+and take the homotopy category \(K_{first}(\DoubleComp(\Cat{A}))\)
 with the corresponding triangulated structure given by
 \RefStmt{Proposition}{proposition-homotopy-category-triangulated}.
-\StacksExtRef{0G6A}{By Homology, Remark (Tag~\texttt{0G6A})} the functor
+\StacksExtCite{0G6A}{By Homology, Remark} the functor
 \[
 \Tot \colon K_{first}(\DoubleComp(\Cat{A}))
 \longrightarrow
 \HomotCat{\Cat{A}}
 \]
 is an \term[key=exact-functor]{exact functor} of \term[key=triangulated-category]{triangulated categories}.
-\item We can consider an object $\DblCplx{A}$ of
-$\DoubleComp(\Cat{A})$ as a complex of complexes
+\item\label{remark-homotopy-double-item-2} We can consider an object \(\DblCplx{A}\) of
+\(\DoubleComp(\Cat{A})\) as a complex of complexes
 as follows
 \[
 \ldots \to \SliceCplx{A}{-1} \to \SliceCplx{A}{0} \to \SliceCplx{A}{1} \to \ldots
 \]
-and take the homotopy category $K_{second}(\DoubleComp(\Cat{A}))$
+and take the homotopy category \(K_{second}(\DoubleComp(\Cat{A}))\)
 with the corresponding triangulated structure given by
 \RefStmt{Proposition}{proposition-homotopy-category-triangulated}.
-\StacksExtRef{0G6B}{By Homology, Remark (Tag~\texttt{0G6B})} the functor
+\StacksExtCite{0G6B}{By Homology, Remark} the functor
 \[
 \Tot \colon K_{second}(\DoubleComp(\Cat{A}))
 \longrightarrow
@@ -293,8 +293,8 @@ is an \term[key=exact-functor]{exact functor} of \term[key=triangulated-category
 \end{remark}
 
 \begin{remark}[\StacksTag{0G6E}]\label{remark-double-complex-as-tensor-product-of}
-Let $\Cat{A}$, $\Cat{B}$, $\Cat{C}$ be additive categories
-and assume $\Cat{C}$ has countable direct sums. Suppose that
+Let \(\Cat{A}\), \(\Cat{B}\), \(\Cat{C}\) be additive categories
+and assume \(\Cat{C}\) has countable direct sums. Suppose that
 \[
 \Tensor \colon \Cat{A} \times \Cat{B} \longrightarrow \Cat{C},
 \quad
@@ -309,17 +309,17 @@ is a functor which is bilinear on morphisms. This determines a functor
 \longmapsto
 \Cplx{X} \Tensor \Cplx{Y}
 \]
-\StacksExtRef{0A5J}{See
-Homology, Example (Tag~\texttt{0A5J})}.
+\StacksExtCite{0A5J}{See
+Homology, Example}.
 \begin{enumerate}
-\item For a fixed object $\Cplx{X}$ of $\Comp(\Cat{A})$
+\item\label{remark-double-complex-as-tensor-product-of-item-1} For a fixed object \(\Cplx{X}\) of \(\Comp(\Cat{A})\)
 the functor
 \[
 \HomotCat{\Cat{B}} \longrightarrow \HomotCat{\Cat{C}}, \quad
 \Cplx{Y} \longmapsto \Tot(\Cplx{X} \Tensor \Cplx{Y})
 \]
 is an \term[key=exact-functor]{exact functor} of \term[key=triangulated-category]{triangulated categories}.
-\item For a fixed object $\Cplx{Y}$ of $\Comp(\Cat{B})$
+\item\label{remark-double-complex-as-tensor-product-of-item-2} For a fixed object \(\Cplx{Y}\) of \(\Comp(\Cat{B})\)
 the functor
 \[
 \HomotCat{\Cat{A}} \longrightarrow \HomotCat{\Cat{C}}, \quad
@@ -329,10 +329,10 @@ is an \term[key=exact-functor]{exact functor} of \term[key=triangulated-category
 \end{enumerate}
 This follows from \RefStmt{Remark}{remark-homotopy-double} since
 the functors
-$\Comp(\Cat{A}) \to \DoubleComp(\Cat{C})$,
-$\Cplx{Y} \mapsto \Cplx{X} \Tensor \Cplx{Y}$ and
-$\Comp(\Cat{B}) \to \DoubleComp(\Cat{C})$,
-$\Cplx{X} \mapsto \Cplx{X} \Tensor \Cplx{Y}$
+\(\Comp(\Cat{A}) \to \DoubleComp(\Cat{C})\),
+\(\Cplx{Y} \mapsto \Cplx{X} \Tensor \Cplx{Y}\) and
+\(\Comp(\Cat{B}) \to \DoubleComp(\Cat{C})\),
+\(\Cplx{X} \mapsto \Cplx{X} \Tensor \Cplx{Y}\)
 are immediately seen to be compatible with homotopies
 and termwise split short exact sequences and hence induce
 \term[key=exact-functor]{exact functors} of \term[key=triangulated-category]{triangulated categories}
@@ -343,9 +343,9 @@ and termwise split short exact sequences and hence induce
 \]
 Observe that for the first of the two the isomorphism
 \[
-\Tot(\Cplx{X} \Tensor \Cplx{Y}\Shift{1}) \Iso
-\Tot(\Cplx{X} \Tensor \Cplx{Y})\Shift{1}
+\Tot(\Cplx{X} \Tensor \Shift{\Cplx{Y}}{1}) \Iso
+\Shift{\Tot(\Cplx{X} \Tensor \Cplx{Y})}{1}
 \]
 involves signs (this goes back to the signs chosen in
-\StacksExtRef{0FLG}{Homology, Remark (Tag~\texttt{0FLG})}).
+\StacksExtCite{0FLG}{Homology, Remark}).
 \end{remark}

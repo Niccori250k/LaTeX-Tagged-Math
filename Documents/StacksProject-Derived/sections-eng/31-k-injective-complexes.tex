@@ -2,32 +2,32 @@
 \label{section-K-injective}
 
 \noindent
-The following types of complexes can be used to compute right derived
-functors on the unbounded \term[key=derived-category]{derived category}.
+The following types of complexes can be used to compute \term[key=right-derived-functor]{right derived
+functors} on the unbounded \term[key=derived-category]{derived category}.
 
 \begin{definition}[\StacksTag{070H}]\label{definition-K-injective}
-Let $\Cat{A}$ be an abelian category. A complex $\Cplx{I}$
-is \term[def, key=k-injective]{K-injective} if for every \term[key=acyclic]{acyclic} complex $\Cplx{M}$ we
-have $\Hom_{\HomotCat{\Cat{A}}}(\Cplx{M}, \Cplx{I}) = 0$.
+Let \(\Cat{A}\) be an abelian category. A complex \(\Cplx{I}\)
+is \term[def, key=k-injective]{K-injective} if for every \term[key=acyclic]{acyclic} complex \(\Cplx{M}\) we
+have \(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{M}, \Cplx{I}) = 0\).
 \end{definition}
 
 \noindent
 In the situation of the definition we have in fact
-$\Hom_{\HomotCat{\Cat{A}}}(\Cplx{M}\Shift{i}, \Cplx{I}) = 0$ for all $i$
+\(\Hom_{\HomotCat{\Cat{A}}}(\Shift{\Cplx{M}}{i}, \Cplx{I}) = 0\) for all \(i\)
 as the translate of an \term[key=acyclic]{acyclic} complex is \term[key=acyclic]{acyclic}.
 
 \begin{lemma}[\StacksTag{070I}]\label{lemma-K-injective}
-Let $\Cat{A}$ be an abelian category.
-Let $\Cplx{I}$ be a complex. The following are equivalent
+Let \(\Cat{A}\) be an abelian category.
+Let \(\Cplx{I}\) be a complex. The following are equivalent
 \begin{enumerate}
-\item $\Cplx{I}$ is \term[key=k-injective]{K-injective},
-\item for every \term[key=quasi-isomorphism]{quasi-isomorphism} $\Cplx{M} \to \Cplx{N}$ the map
+\item\label{lemma-K-injective-item-1} \(\Cplx{I}\) is \term[key=k-injective]{K-injective},
+\item\label{lemma-K-injective-item-2} for every \term[key=quasi-isomorphism]{quasi-isomorphism} \(\Cplx{M} \to \Cplx{N}\) the map
 \[
 \Hom_{\HomotCat{\Cat{A}}}(\Cplx{N}, \Cplx{I})
 \to \Hom_{\HomotCat{\Cat{A}}}(\Cplx{M}, \Cplx{I})
 \]
 is bijective, and
-\item for every complex $\Cplx{N}$ the map
+\item\label{lemma-K-injective-item-3} for every complex \(\Cplx{N}\) the map
 \[
 \Hom_{\HomotCat{\Cat{A}}}(\Cplx{N}, \Cplx{I})
 \to \Hom_{\DerCat{\Cat{A}}}(\Cplx{N}, \Cplx{I})
@@ -37,41 +37,41 @@ is an isomorphism.
 \end{lemma}
 
 \begin{proof}
-Assume (1). Then (2) holds because the functor
-$\Hom_{\HomotCat{\Cat{A}}}( - , \Cplx{I})$ is \term[key=cohomological]{cohomological}
+Assume \RefItem{lemma-K-injective-item-1}{(1)}. Then \RefItem{lemma-K-injective-item-2}{(2)} holds because the functor
+\(\Hom_{\HomotCat{\Cat{A}}}( - , \Cplx{I})\) is \term[key=cohomological]{cohomological}
 and the \term[key=cone]{cone} on a \term[key=quasi-isomorphism]{quasi-isomorphism} is \term[key=acyclic]{acyclic}.
 
 \medskip\noindent
-Assume (2). A morphism $\Cplx{N} \to \Cplx{I}$ in $\DerCat{\Cat{A}}$
-is of the form $fs^{-1} \colon \Cplx{N} \to \Cplx{I}$ where
-$s \colon \Cplx{M} \to \Cplx{N}$ is a \term[key=quasi-isomorphism]{quasi-isomorphism} and
-$f \colon \Cplx{M} \to \Cplx{I}$ is a map. By (2) this corresponds to
-a unique morphism $\Cplx{N} \to \Cplx{I}$ in $\HomotCat{\Cat{A}}$, i.e.,
+Assume \RefItem{lemma-K-injective-item-2}{(2)}. A morphism \(\Cplx{N} \to \Cplx{I}\) in \(\DerCat{\Cat{A}}\)
+is of the form \(f\Inv{s} \colon \Cplx{N} \to \Cplx{I}\) where
+\(s \colon \Cplx{M} \to \Cplx{N}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism} and
+\(f \colon \Cplx{M} \to \Cplx{I}\) is a map. By \RefItem{lemma-K-injective-item-2}{(2)} this corresponds to
+a unique morphism \(\Cplx{N} \to \Cplx{I}\) in \(\HomotCat{\Cat{A}}\), i.e.,
 (3) holds.
 
 \medskip\noindent
-Assume (3). If $\Cplx{M}$ is \term[key=acyclic]{acyclic} then $\Cplx{M}$ is isomorphic
-to the zero complex in $\DerCat{\Cat{A}}$ hence
-$\Hom_{\DerCat{\Cat{A}}}(\Cplx{M}, \Cplx{I}) = 0$, whence
-$\Hom_{\HomotCat{\Cat{A}}}(\Cplx{M}, \Cplx{I}) = 0$ by (3),
+Assume \RefItem{lemma-K-injective-item-3}{(3)}. If \(\Cplx{M}\) is \term[key=acyclic]{acyclic} then \(\Cplx{M}\) is isomorphic
+to the zero complex in \(\DerCat{\Cat{A}}\) hence
+\(\Hom_{\DerCat{\Cat{A}}}(\Cplx{M}, \Cplx{I}) = 0\), whence
+\(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{M}, \Cplx{I}) = 0\) by \RefItem{lemma-K-injective-item-3}{(3)},
 i.e., (1) holds.
 \end{proof}
 
 \begin{lemma}[\StacksTag{090X}]\label{lemma-triangle-K-injective}
-Let $\Cat{A}$ be an abelian category. Let $(K, L, M, f, g, h)$
-be a \term[key=distinguished-triangle]{distinguished triangle} of $\HomotCat{\Cat{A}}$. If two out of
-$K$, $L$, $M$ are \term[key=k-injective]{K-injective} complexes, then the third is too.
+Let \(\Cat{A}\) be an abelian category. Let \((K, L, M, f, g, h)\)
+be a \term[key=distinguished-triangle]{distinguished triangle} of \(\HomotCat{\Cat{A}}\). If two out of
+\(K\), \(L\), \(M\) are \term[key=k-injective]{K-injective} complexes, then the third is too.
 \end{lemma}
 
 \begin{proof}
 Follows from the definition,
 \RefStmt{Lemma}{lemma-representable-homological}, and
-the fact that $\HomotCat{\Cat{A}}$ is a \term[key=triangulated-category]{triangulated category}
+the fact that \(\HomotCat{\Cat{A}}\) is a \term[key=triangulated-category]{triangulated category}
 (\RefStmt{Proposition}{proposition-homotopy-category-triangulated}).
 \end{proof}
 
 \begin{lemma}[\StacksTag{070J}]\label{lemma-bounded-below-injectives-K-injective}
-Let $\Cat{A}$ be an abelian category. A \term[key=bounded-below]{bounded below} complex of
+Let \(\Cat{A}\) be an abelian category. A \term[key=bounded-below]{bounded below} complex of
 injectives is \term[key=k-injective]{K-injective}.
 \end{lemma}
 
@@ -82,39 +82,39 @@ Follows from
 \end{proof}
 
 \begin{lemma}[\StacksTag{0BK6}]\label{lemma-product-K-injective}
-Let $\Cat{A}$ be an abelian category. Let $T$ be a set and for
-each $t \in T$ let $\Cplx{I_{t}}$ be a \term[key=k-injective]{K-injective} complex. If
-$I^n = \Prod_t I_t^n$ exists for all $n$, then $\Cplx{I}$ is
-a \term[key=k-injective]{K-injective} complex. Moreover, $\Cplx{I}$ represents the
-product of the objects $\Cplx{I_{t}}$ in $\DerCat{\Cat{A}}$.
+Let \(\Cat{A}\) be an abelian category. Let \(T\) be a set and for
+each \(t \in T\) let \(\Cplx{I_{t}}\) be a \term[key=k-injective]{K-injective} complex. If
+\(I^n = \Prod_t I_t^n\) exists for all \(n\), then \(\Cplx{I}\) is
+a \term[key=k-injective]{K-injective} complex. Moreover, \(\Cplx{I}\) represents the
+product of the objects \(\Cplx{I_{t}}\) in \(\DerCat{\Cat{A}}\).
 \end{lemma}
 
 \begin{proof}
-Let $\Cplx{K}$ be an complex. Observe that the complex
+Let \(\Cplx{K}\) be an complex. Observe that the complex
 \[
 C \colon \Prod\nolimits_b \Hom(K^{-b}, I^{b - 1}) \to
 \Prod\nolimits_b \Hom(K^{-b}, I^b) \to
 \Prod\nolimits_b \Hom(K^{-b}, I^{b + 1})
 \]
-has cohomology $\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I})$
+has cohomology \(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I})\)
 in the middle. Similarly, the complex
 \[
 C_t \colon \Prod\nolimits_b \Hom(K^{-b}, I_t^{b - 1}) \to
 \Prod\nolimits_b \Hom(K^{-b}, I_t^b) \to
 \Prod\nolimits_b \Hom(K^{-b}, I_t^{b + 1})
 \]
-computes $\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I_{t}})$.
+computes \(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I_{t}})\).
 Next, observe that we have
 \[
 C = \Prod\nolimits_{t \in T} C_t
 \]
-as complexes of abelian groups by our choice of $I$.
+as complexes of abelian groups by our choice of \(I\).
 Taking products is an \term[key=exact-functor]{exact functor} on the
-category of abelian groups. Hence if $\Cplx{K}$ is \term[key=acyclic]{acyclic}, then
-$\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I_{t}}) = 0$, hence
-$C_t$ is \term[key=acyclic]{acyclic}, hence $C$ is \term[key=acyclic]{acyclic}, hence we get
-$\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I}) = 0$.
-Thus we find that $\Cplx{I}$ is \term[key=k-injective]{K-injective}.
+category of abelian groups. Hence if \(\Cplx{K}\) is \term[key=acyclic]{acyclic}, then
+\(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I_{t}}) = 0\), hence
+\(C_t\) is \term[key=acyclic]{acyclic}, hence \(C\) is \term[key=acyclic]{acyclic}, hence we get
+\(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I}) = 0\).
+Thus we find that \(\Cplx{I}\) is \term[key=k-injective]{K-injective}.
 Having said this, we can use \RefStmt{Lemma}{lemma-K-injective}
 to conclude that
 \[
@@ -122,48 +122,48 @@ to conclude that
 =
 \Prod\nolimits_{t \in T} \Hom_{\DerCat{\Cat{A}}}(\Cplx{K}, \Cplx{I_{t}})
 \]
-and indeed $\Cplx{I}$ represents the product in the \term[key=derived-category]{derived category}.
+and indeed \(\Cplx{I}\) represents the product in the \term[key=derived-category]{derived category}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{070Y}]\label{lemma-K-injective-defined}
-Let $\Cat{A}$ be an abelian category.
-Let $F \colon \HomotCat{\Cat{A}} \to \Cat{D}'$ be an \term[key=exact-functor]{exact functor}
-of \term[key=triangulated-category]{triangulated categories}. Then $\RDer{F}$ is defined at every complex
-in $\HomotCat{\Cat{A}}$ which is \term[key=quasi-isomorphic]{quasi-isomorphic} to a
-\term[key=k-injective]{K-injective} complex. In fact, every \term[key=k-injective]{K-injective} complex computes $\RDer{F}$.
+Let \(\Cat{A}\) be an abelian category.
+Let \(F \colon \HomotCat{\Cat{A}} \to \Cat{D'}\) be an \term[key=exact-functor]{exact functor}
+of \term[key=triangulated-category]{triangulated categories}. Then \(\RDer{F}\) is defined at every complex
+in \(\HomotCat{\Cat{A}}\) which is \term[key=quasi-isomorphic]{quasi-isomorphic} to a
+\term[key=k-injective]{K-injective} complex. In fact, every \term[key=k-injective]{K-injective} complex computes \(\RDer{F}\).
 \end{lemma}
 
 \begin{proof}
 By
 \RefStmt{Lemma}{lemma-derived-inverts}
-it suffices to show that $\RDer{F}$ is defined at a \term[key=k-injective]{K-injective} complex,
-i.e., it suffices to show a \term[key=k-injective]{K-injective} complex $\Cplx{I}$ computes $\RDer{F}$.
-Consider a \term[key=quasi-isomorphism]{quasi-isomorphism} $\Cplx{I} \to \Cplx{N}$. By
+it suffices to show that \(\RDer{F}\) is defined at a \term[key=k-injective]{K-injective} complex,
+i.e., it suffices to show a \term[key=k-injective]{K-injective} complex \(\Cplx{I}\) computes \(\RDer{F}\).
+Consider a \term[key=quasi-isomorphism]{quasi-isomorphism} \(\Cplx{I} \to \Cplx{N}\). By
 \RefStmt{Lemma}{lemma-K-injective} it has a left inverse.
-Thus $\Cplx{I} \to \Cplx{I}$ is a final object of
-$\Cplx{I}/\Qis(\Cat{A})$ and we win.
+Thus \(\Cplx{I} \to \Cplx{I}\) is a final object of
+\(\SliceCat{\Cplx{I}}{\Qis(\Cat{A})}\) and we win.
 \end{proof}
 
 \begin{lemma}[\StacksTag{070K}]\label{lemma-enough-K-injectives-implies}
-Let $\Cat{A}$ be an abelian category.
+Let \(\Cat{A}\) be an abelian category.
 Assume every complex has a \term[key=quasi-isomorphism]{quasi-isomorphism} towards a \term[key=k-injective]{K-injective} complex.
-Then any \term[key=exact-functor]{exact functor} $F \colon \HomotCat{\Cat{A}} \to \Cat{D}'$ of triangulated
-categories has a \term[key=right-derived-functor]{right derived functor}
+Then any \term[key=exact-functor]{exact functor} \(F \colon \HomotCat{\Cat{A}} \to \Cat{D'}\) of \term[key=triangulated-category]{triangulated
+categories} has a \term[key=right-derived-functor]{right derived functor}
 \[
-\RDer{F} \colon \DerCat{\Cat{A}} \longrightarrow \Cat{D}'
+\RDer{F} \colon \DerCat{\Cat{A}} \longrightarrow \Cat{D'}
 \]
-and $\RDer{F}(\Cplx{I}) = F(\Cplx{I})$ for \term[key=k-injective]{K-injective} complexes $\Cplx{I}$.
+and \(\RDer{F}(\Cplx{I}) = F(\Cplx{I})\) for \term[key=k-injective]{K-injective} complexes \(\Cplx{I}\).
 \end{lemma}
 
 \begin{proof}
 To see this we apply
 \RefStmt{Lemma}{lemma-find-existence-computes}
-with $\Cat{I}$ the collection of \term[key=k-injective]{K-injective} complexes. Since (1)
-holds by assumption, it suffices to prove that if $\Cplx{I} \to \Cplx{J}$
+with \(\ObjSet{I}\) the collection of \term[key=k-injective]{K-injective} complexes. Since (1)
+holds by assumption, it suffices to prove that if \(\Cplx{I} \to \Cplx{J}\)
 is a \term[key=quasi-isomorphism]{quasi-isomorphism} of \term[key=k-injective]{K-injective} complexes, then
-$F(\Cplx{I}) \to F(\Cplx{J})$ is an isomorphism. This is clear because
-$\Cplx{I} \to \Cplx{J}$ is a homotopy equivalence, i.e., an
-isomorphism in $\HomotCat{\Cat{A}}$, by
+\(F(\Cplx{I}) \to F(\Cplx{J})\) is an isomorphism. This is clear because
+\(\Cplx{I} \to \Cplx{J}\) is a homotopy equivalence, i.e., an
+isomorphism in \(\HomotCat{\Cat{A}}\), by
 \RefStmt{Lemma}{lemma-K-injective}.
 \end{proof}
 
@@ -176,36 +176,36 @@ The following lemma can be generalized to limits over bigger ordinals.
 The limit of a ``split'' tower of \term[key=k-injective]{K-injective} complexes is \term[key=k-injective]{K-injective}.
 \end{slogan}
 
-Let $\Cat{A}$ be an abelian category. Let
+Let \(\Cat{A}\) be an abelian category. Let
 \[
 \ldots \to \Cplx{I_{3}} \to \Cplx{I_{2}} \to \Cplx{I_{1}}
 \]
 be an inverse system of complexes. Assume
 \begin{enumerate}
-\item each $\Cplx{I_{n}}$ is $K$-injective,
-\item each map $I_{n + 1}^m \to I_n^m$ is a split surjection,
-\item the limits $I^m = \lim I_n^m$ exist.
+\item\label{lemma-limit-K-injectives-item-1} each \(\Cplx{I_{n}}\) is \(K\)-injective,
+\item\label{lemma-limit-K-injectives-item-2} each map \(I_{n + 1}^m \to I_n^m\) is a split surjection,
+\item\label{lemma-limit-K-injectives-item-3} the limits \(I^m = \Lim I_n^m\) exist.
 \end{enumerate}
-Then the complex $\Cplx{I}$ is \term[key=k-injective]{K-injective}.
+Then the complex \(\Cplx{I}\) is \term[key=k-injective]{K-injective}.
 \end{lemma}
 
 \begin{proof}
 We urge the reader to skip the proof of this lemma.
-Let $\Cplx{M}$ be an \term[key=acyclic]{acyclic} complex. Let us abbreviate
-$H_n(a, b) = \Hom_{\Cat{A}}(M^a, I_n^b)$. With this notation
-$\Hom_{\HomotCat{\Cat{A}}}(\Cplx{M}, \Cplx{I})$ is the cohomology
+Let \(\Cplx{M}\) be an \term[key=acyclic]{acyclic} complex. Let us abbreviate
+\(H_n(a, b) = \Hom_{\Cat{A}}(M^a, I_n^b)\). With this notation
+\(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{M}, \Cplx{I})\) is the cohomology
 of the complex
 \[
-\Prod_m \lim\limits_n H_n(m, m - 2)
+\Prod_m \Lim\limits_n H_n(m, m - 2)
 \to
-\Prod_m \lim\limits_n H_n(m, m - 1)
+\Prod_m \Lim\limits_n H_n(m, m - 1)
 \to
-\Prod_m \lim\limits_n H_n(m, m)
+\Prod_m \Lim\limits_n H_n(m, m)
 \to
-\Prod_m \lim\limits_n H_n(m, m + 1)
+\Prod_m \Lim\limits_n H_n(m, m + 1)
 \]
 in the third spot from the left.
-We may exchange the order of $\Prod$ and $\lim$ and each of the complexes
+We may exchange the order of \(\Prod\) and \(\Lim\) and each of the complexes
 \[
 \Prod_m H_n(m, m - 2)
 \to
@@ -215,15 +215,15 @@ We may exchange the order of $\Prod$ and $\lim$ and each of the complexes
 \to
 \Prod_m H_n(m, m + 1)
 \]
-is exact by assumption (1). By assumption (2) the maps in the systems
+is exact by assumption \RefItem{lemma-limit-K-injectives-item-1}{(1)}. By assumption \RefItem{lemma-limit-K-injectives-item-2}{(2)} the maps in the systems
 \[
 \ldots \to
 \Prod_m H_3(m, m - 2) \to
 \Prod_m H_2(m, m - 2) \to
 \Prod_m H_1(m, m - 2)
 \]
-are surjective. \StacksExtRef{070B}{Thus the lemma follows from
-Homology, Lemma (Tag~\texttt{070B})}.
+are surjective. \StacksExtCite{070B}{Thus the lemma follows from
+Homology, Lemma}.
 \end{proof}
 
 \noindent
@@ -235,20 +235,20 @@ Actually, this may not work! See \RefStmt{Lemma}{lemma-difficulty-K-injectives}
 for an explanation.
 
 \begin{lemma}[\StacksTag{08BJ}]\label{lemma-adjoint-preserve-K-injectives}
-Let $\Cat{A}$ and $\Cat{B}$ be abelian categories.
-Let $u \colon \Cat{A} \to \Cat{B}$ and
-$v \colon \Cat{B} \to \Cat{A}$ be additive functors. Assume
+Let \(\Cat{A}\) and \(\Cat{B}\) be abelian categories.
+Let \(u \colon \Cat{A} \to \Cat{B}\) and
+\(v \colon \Cat{B} \to \Cat{A}\) be additive functors. Assume
 \begin{enumerate}
-\item $u$ is right adjoint to $v$, and
-\item $v$ is exact.
+\item\label{lemma-adjoint-preserve-K-injectives-item-1} \(u\) is right adjoint to \(v\), and
+\item\label{lemma-adjoint-preserve-K-injectives-item-2} \(v\) is exact.
 \end{enumerate}
-Then $u$ transforms \term[key=k-injective]{K-injective} complexes into \term[key=k-injective]{K-injective} complexes.
+Then \(u\) transforms \term[key=k-injective]{K-injective} complexes into \term[key=k-injective]{K-injective} complexes.
 \end{lemma}
 
 \begin{proof}
-Let $\Cplx{I}$ be a \term[key=k-injective]{K-injective} complex of $\Cat{A}$.
-Let $\Cplx{M}$ be a \term[key=acyclic]{acyclic} complex of $\Cat{B}$.
-As $v$ is exact we see that $v(\Cplx{M})$ is an \term[key=acyclic]{acyclic} complex.
+Let \(\Cplx{I}\) be a \term[key=k-injective]{K-injective} complex of \(\Cat{A}\).
+Let \(\Cplx{M}\) be a \term[key=acyclic]{acyclic} complex of \(\Cat{B}\).
+As \(v\) is exact we see that \(v(\Cplx{M})\) is an \term[key=acyclic]{acyclic} complex.
 By adjointness we get
 \[
 0 = \Hom_{\HomotCat{\Cat{A}}}(v(\Cplx{M}), \Cplx{I}) =

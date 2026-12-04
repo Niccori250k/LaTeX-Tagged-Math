@@ -5,62 +5,62 @@
 In a \term[key=triangulated-category]{triangulated category} there is a notion of \term[key=derived-limit]{derived limit}.
 
 \begin{definition}[\StacksTag{08TC}]\label{definition-derived-limit}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}.
-Let $(K_n, f_n)$ be an inverse system of objects of $\Cat{D}$.
-We say an object $K$ is a \term[def, key=derived-limit]{derived limit}, or a
-\term[def, key=homotopy-limit]{homotopy limit} of the system $(K_n)$ if
-the product $\Prod K_n$ exists and there is a \term[key=distinguished-triangle]{distinguished triangle}
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}.
+Let \((K_n, f_n)\) be an inverse system of objects of \(\Cat{D}\).
+We say an object \(K\) is a \term[def, key=derived-limit]{derived limit}, or a
+\term[def, key=homotopy-limit]{homotopy limit} of the system \((K_n)\) if
+the product \(\Prod K_n\) exists and there is a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-K \to \Prod K_n \to \Prod K_n \to K\Shift{1}
+K \to \Prod K_n \to \Prod K_n \to \Shift{K}{1}
 \]
-where the map $\Prod K_n \to \Prod K_n$ is given
-by $(k_n) \mapsto (k_n - f_{n + 1}(k_{n + 1}))$. If this is the
-case, then we sometimes indicate this by the notation $K = \Rlim K_n$.
+where the map \(\Prod K_n \to \Prod K_n\) is given
+by \((k_n) \mapsto (k_n - f_{n + 1}(k_{n + 1}))\). If this is the
+case, then we sometimes indicate this by the notation \(K = \Rlim K_n\).
 \end{definition}
 
 \noindent
-By TR3 a \term[key=derived-limit]{derived limit}, if it exists, is unique up to (non-unique)
-isomorphism. Moreover, by TR1 a \term[key=derived-limit]{derived limit} $\Rlim K_n$ exists
-as soon as $\Prod K_n$ exists. The \term[key=derived-category]{derived category} $\DerCat{\textit{Ab}}$
+By \RefItem{definition-triangulated-category-item-tr3}{TR3} a \term[key=derived-limit]{derived limit}, if it exists, is unique up to (non-unique)
+isomorphism. Moreover, by \RefItem{definition-triangulated-category-item-tr1}{TR1} a \term[key=derived-limit]{derived limit} \(\Rlim K_n\) exists
+as soon as \(\Prod K_n\) exists. The \term[key=derived-category]{derived category} \(\DerCat{\AbCat}\)
 of the category of abelian groups is an example of a \term[key=triangulated-category]{triangulated category}
 where all \term[key=derived-limit]{derived limits} exist.
 
 \medskip\noindent
-The nonuniqueness makes it hard to pin down the \term[key=derived-limit]{derived limit}. \StacksExtRef{0919}{In
-More on Algebra, Lemma (Tag~\texttt{0919})}
+The nonuniqueness makes it hard to pin down the \term[key=derived-limit]{derived limit}. \StacksExtCite{0919}{In
+More on Algebra, Lemma}
 the reader finds an exact sequence
 \[
-0 \to R^1\lim \Hom(L, K_n\Shift{-1}) \to \Hom(L, \Rlim K_n)
-\to \lim \Hom(L, K_n) \to 0
+0 \to \Rlim[1] \Hom(L, \Shift{K_n}{-1}) \to \Hom(L, \Rlim K_n)
+\to \Lim \Hom(L, K_n) \to 0
 \]
-describing the $\Hom$s into a \term[key=derived-limit]{derived limit} in terms of the
-usual $\Hom$s.
+describing the \(\Hom\)s into a \term[key=derived-limit]{derived limit} in terms of the
+usual \(\Hom\)s.
 
 \begin{lemma}[\StacksTag{07KC}]\label{lemma-products}
-Let $\Cat{A}$ be an abelian category with exact
+Let \(\Cat{A}\) be an abelian category with exact
 countable products. Then
 \begin{enumerate}
-\item $\DerCat{\Cat{A}}$ has countable products,
-\item countable products $\Prod K_i$ in $\DerCat{\Cat{A}}$ are obtained by
-taking termwise products of any complexes representing the $K_i$, and
-\item $H^p(\Prod K_i) = \Prod H^p(K_i)$.
+\item\label{lemma-products-item-1} \(\DerCat{\Cat{A}}\) has countable products,
+\item\label{lemma-products-item-2} countable products \(\Prod K_i\) in \(\DerCat{\Cat{A}}\) are obtained by
+taking termwise products of any complexes representing the \(K_i\), and
+\item\label{lemma-products-item-3} \(\Cohomology{p}{\Prod K_i} = \Prod \Cohomology{p}{K_i}\).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Let $\Cplx{K_{i}}$ be a complex representing $K_i$ in $\DerCat{\Cat{A}}$.
-Let $\Cplx{L}$ be a complex. Suppose given maps
-$\alpha_i \colon \Cplx{L} \to \Cplx{K_{i}}$ in $\DerCat{\Cat{A}}$.
-This means there exist \term[key=quasi-isomorphism]{quasi-isomorphisms} $s_i \colon \Cplx{K_{i}} \to \Cplx{M_{i}}$
-of complexes and maps of complexes $f_i \colon \Cplx{L} \to \Cplx{M_{i}}$
-such that $\alpha_i = s_i^{-1}f_i$. By assumption the map of complexes
+Let \(\Cplx{K_{i}}\) be a complex representing \(K_i\) in \(\DerCat{\Cat{A}}\).
+Let \(\Cplx{L}\) be a complex. Suppose given maps
+\(\alpha_i \colon \Cplx{L} \to \Cplx{K_{i}}\) in \(\DerCat{\Cat{A}}\).
+This means there exist \term[key=quasi-isomorphism]{quasi-isomorphisms} \(s_i \colon \Cplx{K_{i}} \to \Cplx{M_{i}}\)
+of complexes and maps of complexes \(f_i \colon \Cplx{L} \to \Cplx{M_{i}}\)
+such that \(\alpha_i = \Inv{s_i}f_i\). By assumption the map of complexes
 \[
 s \colon \Prod \Cplx{K_{i}} \longrightarrow \Prod \Cplx{M_{i}}
 \]
-is a \term[key=quasi-isomorphism]{quasi-isomorphism}. Hence setting $f = \Prod f_i$ we see that
-$\alpha = s^{-1}f$ is a map in $\DerCat{\Cat{A}}$ whose composition
-with the projection $\Prod \Cplx{K_{i}} \to \Cplx{K_{i}}$ is $\alpha_i$.
-We omit the verification that $\alpha$ is unique.
+is a \term[key=quasi-isomorphism]{quasi-isomorphism}. Hence setting \(f = \Prod f_i\) we see that
+\(\alpha = \Inv{s}f\) is a map in \(\DerCat{\Cat{A}}\) whose composition
+with the projection \(\Prod \Cplx{K_{i}} \to \Cplx{K_{i}}\) is \(\alpha_i\).
+We omit the verification that \(\alpha\) is unique.
 \end{proof}
 
 \noindent
@@ -71,205 +71,205 @@ should be stated here and proved. However, we do not know any applications
 of these lemmas for now.
 
 \begin{lemma}[\StacksTag{0BK7}]\label{lemma-inverse-limit-bounded-below}
-Let $\Cat{A}$ be an abelian category with countable products and
-enough injectives. Let $(K_n)$ be an inverse system of $\DerCat[+]{\Cat{A}}$.
-Then $\Rlim K_n$ exists.
+Let \(\Cat{A}\) be an abelian category with countable products and
+enough injectives. Let \((K_n)\) be an inverse system of \(\DerCat[+]{\Cat{A}}\).
+Then \(\Rlim K_n\) exists.
 \end{lemma}
 
 \begin{proof}
-It suffices to show that $\Prod K_n$ exists in $\DerCat{\Cat{A}}$.
-For every $n$ we can represent $K_n$ by a \term[key=bounded-below]{bounded below} complex
-$\Cplx{I_{n}}$ of injectives (\RefStmt{Lemma}{lemma-injective-resolutions-exist}).
-Then $\Prod K_n$ is represented by $\Prod \Cplx{I_{n}}$, see
+It suffices to show that \(\Prod K_n\) exists in \(\DerCat{\Cat{A}}\).
+For every \(n\) we can represent \(K_n\) by a \term[key=bounded-below]{bounded below} complex
+\(\Cplx{I_{n}}\) of injectives (\RefStmt{Lemma}{lemma-injective-resolutions-exist}).
+Then \(\Prod K_n\) is represented by \(\Prod \Cplx{I_{n}}\), see
 \RefStmt{Lemma}{lemma-product-K-injective}.
 \end{proof}
 
 \begin{remark}[\StacksTag{0H9J}]\label{remark-functoriality-derived-limit}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}. Let $(K_n)$ and $(L_n)$ be
-inverse systems of objects of $\Cat{D}$ with \term[key=derived-limit]{derived limits} $K$ and $L$.
-Suppose we have a morphism $a \colon (K_n) \to (L_n)$ of pro-objects, see
-\StacksExtRef{0G2W}{Categories, Example (Tag~\texttt{0G2W})}.
-This means we are given maps $a_n \colon K_{m(n)} \to L_n$. We may assume
-$m(1) < m(2) < m(3) < \ldots$ and that the maps $a_n$ are compatible
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Let \((K_n)\) and \((L_n)\) be
+inverse systems of objects of \(\Cat{D}\) with \term[key=derived-limit]{derived limits} \(K\) and \(L\).
+Suppose we have a morphism \(a \colon (K_n) \to (L_n)\) of pro-objects, see
+\StacksExtCite{0G2W}{Categories, Example}.
+This means we are given maps \(a_n \colon K_{m(n)} \to L_n\). We may assume
+\(m(1) < m(2) < m(3) < \ldots\) and that the maps \(a_n\) are compatible
 with the transition maps in the systems. Then we can consider the maps
 \[
 a', a'' \colon \Prod K_n \longrightarrow \Prod L_n
 \]
-defined by the rules $a'((k_n)) = (a_n(k_{m(n)}))$ and
+defined by the rules \(a'((k_n)) = (a_n(k_{m(n)}))\) and
 \[
 a''((k_n)) =
 (a_n(k_{m(n)} + f(k_{m(n) + 1}) + \ldots + f(k_{m(n + 1) - 1})))
 \]
-where each occurence of $f$ denotes a suitable transition map of
-the inverse system $(K_n)$. Then the solid diagram
+where each occurence of \(f\) denotes a suitable transition map of
+the inverse system \((K_n)\). Then the solid diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K, prod K_n, prod K_n; L, prod L_n, prod L_n}
   ]
-    \node (n0_0) at (0.00, 1.75) {$K$};
-    \node (n0_1) at (2.46, 1.75) {$\Prod K_n$};
-    \node (n0_2) at (5.21, 1.75) {$\Prod K_n$};
-    \node (n1_0) at (0.00, 0.00) {$L$};
-    \node (n1_1) at (2.46, 0.00) {$\Prod L_n$};
-    \node (n1_2) at (5.21, 0.00) {$\Prod L_n$};
+    \node (n0_0) at (0.00, 1.75) {\(K\)};
+    \node (n0_1) at (2.46, 1.75) {\(\Prod K_n\)};
+    \node (n0_2) at (5.21, 1.75) {\(\Prod K_n\)};
+    \node (n1_0) at (0.00, 0.00) {\(L\)};
+    \node (n1_1) at (2.46, 0.00) {\(\Prod L_n\)};
+    \node (n1_2) at (5.21, 0.00) {\(\Prod L_n\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->, densely dotted] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n0_2);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$a'$} (n1_1);
-    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {$a''$} (n1_2);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(a'\)} (n1_1);
+    \draw[->] (n0_2) -- node[auto, font=\scriptsize] {\(a''\)} (n1_2);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
   \end{tikzpicture}
 \end{diagramdisplay}
-is commutative and by TR3 we obtain the dotted arrow producing
+is commutative and by \RefItem{definition-triangulated-category-item-tr3}{TR3} we obtain the dotted arrow producing
 a morphism of \term[key=distinguished-triangle]{distinguished triangles}. We warn the reader that
-the map $K \to L$ is not unique. We will see later, that if $a$
-is a pro-isomorphism, then $K \to L$ is an isomorphism, see
-\StacksExtRef{0H9L}{More on Algebra, Lemma (Tag~\texttt{0H9L})}.
+the map \(K \to L\) is not unique. We will see later, that if \(a\)
+is a pro-isomorphism, then \(K \to L\) is an isomorphism, see
+\StacksExtCite{0H9L}{More on Algebra, Lemma}.
 \end{remark}
 
 \begin{remark}[\StacksTag{0H72}]\label{remark-map-into-derived-limit-truncations}
-Let $\Cat{A}$ be an abelian category. Let $\Cplx{K}$ be a
-complex of $\Cat{A}$. Then $\TruncGe{-n}\Cplx{K}$ is an
+Let \(\Cat{A}\) be an abelian category. Let \(\Cplx{K}\) be a
+complex of \(\Cat{A}\). Then \(\TruncGe{-n}\Cplx{K}\) is an
 inverse system of complexes and which in particular determines
-an inverse system in $\DerCat{\Cat{A}}$. Let us assume that
-$\Rlim \TruncGe{-n}\Cplx{K}$ exists. Then the canonical maps
-$c_n \colon \Cplx{K} \to \TruncGe{-n}\Cplx{K}$ are compatible with the
-transition maps of our inverse system. By the defining distinguished
-\term[key=triangle]{triangle} of \RefStmt{Definition}{definition-derived-limit} and
+an inverse system in \(\DerCat{\Cat{A}}\). Let us assume that
+\(\Rlim \TruncGe{-n}\Cplx{K}\) exists. Then the canonical maps
+\(c_n \colon \Cplx{K} \to \TruncGe{-n}\Cplx{K}\) are compatible with the
+transition maps of our inverse system. By the defining \term[key=distinguished-triangle]{distinguished
+triangle} of \RefStmt{Definition}{definition-derived-limit} and
 \RefStmt{Lemma}{lemma-representable-homological}
 we conclude there exists a morphism
 \[
 c \colon \Cplx{K} \longrightarrow \Rlim \TruncGe{-n}\Cplx{K}
 \]
-in $\DerCat{\Cat{A}}$ such that the composition of $c$ with the projection
-$\Rlim \TruncGe{-n}\Cplx{K} \to \TruncGe{-m}\Cplx{K}$ is equal to $c_m$.
-Now the morphism $c$ may not be unique, but we claim that whether or not
-$c$ is an isomorphism is independent of the choice of $c$ (and of our choice
-of the \term[key=homotopy-limit]{homotopy limit}). Namely, for $i \in \Integer$ and for $m > -i$
+in \(\DerCat{\Cat{A}}\) such that the composition of \(c\) with the projection
+\(\Rlim \TruncGe{-n}\Cplx{K} \to \TruncGe{-m}\Cplx{K}\) is equal to \(c_m\).
+Now the morphism \(c\) may not be unique, but we claim that whether or not
+\(c\) is an isomorphism is independent of the choice of \(c\) (and of our choice
+of the \term[key=homotopy-limit]{homotopy limit}). Namely, for \(i \in \Integer\) and for \(m > -i\)
 the composition
 \[
-H^i(\Cplx{K}) \overto{H^i(c)} H^i(\Rlim \TruncGe{-n}\Cplx{K})
-\to H^i(\TruncGe{-m}\Cplx{K}) = H^i(\Cplx{K})
+\Cohomology{i}{\Cplx{K}} \overto{\Cohomology{i}{c}} \Cohomology{i}{\Rlim \TruncGe{-n}\Cplx{K}}
+\to \Cohomology{i}{\TruncGe{-m}\Cplx{K}} = \Cohomology{i}{\Cplx{K}}
 \]
-is the identity. Hence $H^i(c)$ is an isomorphism if and only if the
-second map is an isomorphism. This is independent of $c$ and also
+is the identity. Hence \(\Cohomology{i}{c}\) is an isomorphism if and only if the
+second map is an isomorphism. This is independent of \(c\) and also
 independent of the choice of the \term[key=homotopy-limit]{homotopy limit} (as any two choices
 are isomorphic).
 \end{remark}
 
 \begin{lemma}[\StacksTag{070M}]\label{lemma-difficulty-K-injectives}
-Let $\Cat{A}$ be an abelian category with countable products and
-enough injectives. Let $\Cplx{K}$ be a complex. Let $\Cplx{I_{n}}$ be
+Let \(\Cat{A}\) be an abelian category with countable products and
+enough injectives. Let \(\Cplx{K}\) be a complex. Let \(\Cplx{I_{n}}\) be
 the inverse system of \term[key=bounded-below]{bounded below} complexes of injectives produced by
 \RefStmt{Lemma}{lemma-special-inverse-system}. Then
-$\Cplx{I} = \lim \Cplx{I_{n}}$ exists, is \term[key=k-injective]{K-injective}, represents
-$\Rlim \TruncGe{-n}\Cplx{K}$ in $\DerCat{\Cat{A}}$,
+\(\Cplx{I} = \Lim \Cplx{I_{n}}\) exists, is \term[key=k-injective]{K-injective}, represents
+\(\Rlim \TruncGe{-n}\Cplx{K}\) in \(\DerCat{\Cat{A}}\),
 and the following are equivalent
 \begin{enumerate}
-\item the map $\Cplx{K} \to \Cplx{I}$ (see proof) is a \term[key=quasi-isomorphism]{quasi-isomorphism},
-\item the map $\Cplx{K} \to \Rlim \TruncGe{-n}\Cplx{K}$
+\item\label{lemma-difficulty-K-injectives-item-1} the map \(\Cplx{K} \to \Cplx{I}\) (see proof) is a \term[key=quasi-isomorphism]{quasi-isomorphism},
+\item\label{lemma-difficulty-K-injectives-item-2} the map \(\Cplx{K} \to \Rlim \TruncGe{-n}\Cplx{K}\)
 of \RefStmt{Remark}{remark-map-into-derived-limit-truncations}
-is an isomorphism in $\DerCat{\Cat{A}}$.
+is an isomorphism in \(\DerCat{\Cat{A}}\).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-The statement of the lemma makes sense as $\Rlim \TruncGe{-n}\Cplx{K}$
+The statement of the lemma makes sense as \(\Rlim \TruncGe{-n}\Cplx{K}\)
 exists by \RefStmt{Lemma}{lemma-inverse-limit-bounded-below}.
-Each complex $\Cplx{I_{n}}$ is \term[key=k-injective]{K-injective} by
+Each complex \(\Cplx{I_{n}}\) is \term[key=k-injective]{K-injective} by
 \RefStmt{Lemma}{lemma-bounded-below-injectives-K-injective}.
-Choose direct sum decompositions $I_{n + 1}^p = C_{n + 1}^p \DirectSum I_n^p$
-for all $n \geq 1$. Set $C_1^p = I_1^p$. The complex
-$\Cplx{I} = \lim \Cplx{I_{n}}$ exists because we can take
-$I^p = \Prod_{n \geq 1} C_n^p$. Fix $p \in \Integer$.
+Choose direct sum decompositions \(I_{n + 1}^p = C_{n + 1}^p \DirectSum I_n^p\)
+for all \(n \geq 1\). Set \(C_1^p = I_1^p\). The complex
+\(\Cplx{I} = \Lim \Cplx{I_{n}}\) exists because we can take
+\(I^p = \Prod_{n \geq 1} C_n^p\). Fix \(p \in \Integer\).
 We claim there is a split short exact sequence
 \[
 0 \to I^p \to \Prod I_n^p \to \Prod I_n^p \to 0
 \]
-of objects of $\Cat{A}$. Here the first map is given by
-the projection maps $I^p \to I_n^p$ and the second map
-by $(x_n) \mapsto (x_n - f^p_{n + 1}(x_{n + 1}))$ where
-$f^p_n \colon I_n^p \to I_{n - 1}^p$ are the transition maps.
-The splitting comes from the map $\Prod I_n^p \to \Prod C_n^p = I^p$.
+of objects of \(\Cat{A}\). Here the first map is given by
+the projection maps \(I^p \to I_n^p\) and the second map
+by \((x_n) \mapsto (x_n - f^p_{n + 1}(x_{n + 1}))\) where
+\(f^p_n \colon I_n^p \to I_{n - 1}^p\) are the transition maps.
+The splitting comes from the map \(\Prod I_n^p \to \Prod C_n^p = I^p\).
 We obtain a termwise split short exact sequence of complexes
 \[
 0 \to \Cplx{I} \to \Prod \Cplx{I_{n}} \to \Prod \Cplx{I_{n}} \to 0
 \]
-Hence a corresponding \term[key=distinguished-triangle]{distinguished triangle} in $\HomotCat{\Cat{A}}$
-and $\DerCat{\Cat{A}}$. By \RefStmt{Lemma}{lemma-product-K-injective}
+Hence a corresponding \term[key=distinguished-triangle]{distinguished triangle} in \(\HomotCat{\Cat{A}}\)
+and \(\DerCat{\Cat{A}}\). By \RefStmt{Lemma}{lemma-product-K-injective}
 the products are \term[key=k-injective]{K-injective} and represent the corresponding
-products in $\DerCat{\Cat{A}}$.
-It follows that $\Cplx{I}$ represents $\Rlim \Cplx{I_{n}}$
+products in \(\DerCat{\Cat{A}}\).
+It follows that \(\Cplx{I}\) represents \(\Rlim \Cplx{I_{n}}\)
 (\RefStmt{Definition}{definition-derived-limit}).
-Since $\Rlim \Cplx{I_{n}} \Iso \Rlim \TruncGe{-n}\Cplx{K}$
-as \term[key=derived-limit]{derived limits} are defined on the level of the derived
-category, we see that $\Cplx{I}$ represents $\Rlim \TruncGe{-n}\Cplx{K}$.
-Moreover, the complex $\Cplx{I}$ is \term[key=k-injective]{K-injective} by
+Since \(\Rlim \Cplx{I_{n}} \Iso \Rlim \TruncGe{-n}\Cplx{K}\)
+as \term[key=derived-limit]{derived limits} are defined on the level of the \term[key=derived-category]{derived
+category}, we see that \(\Cplx{I}\) represents \(\Rlim \TruncGe{-n}\Cplx{K}\).
+Moreover, the complex \(\Cplx{I}\) is \term[key=k-injective]{K-injective} by
 \RefStmt{Lemma}{lemma-triangle-K-injective}.
 By the commutative diagram of \RefStmt{Lemma}{lemma-special-inverse-system}
-and since $K^i = (\TruncGe{-n}\Cplx{K})^i$
-for $n \gg 0$ we see that we get a unique map
-$\gamma \colon \Cplx{K} \to \Cplx{I}$ such that the diagrams
+and since \(K^i = (\TruncGe{-n}\Cplx{K})^i\)
+for \(n \gg 0\) we see that we get a unique map
+\(\gamma \colon \Cplx{K} \to \Cplx{I}\) such that the diagrams
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K^*, tau_>= -n K^*; I^*, I_n}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\Cplx{K}$};
-    \node (n0_1) at (2.82, 1.75) {$\TruncGe{-n} \Cplx{K}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{I}$};
-    \node (n1_1) at (2.82, 0.00) {$\Cplx{I_{n}}$};
+    \node (n0_0) at (0.00, 1.75) {\(\Cplx{K}\)};
+    \node (n0_1) at (2.82, 1.75) {\(\TruncGe{-n} \Cplx{K}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{I}\)};
+    \node (n1_1) at (2.82, 0.00) {\(\Cplx{I_{n}}\)};
     \draw[->] (n0_0) -- (n0_1);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$\gamma$} (n1_0);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(\gamma\)} (n1_0);
     \draw[->] (n0_1) -- (n1_1);
     \draw[->] (n1_0) -- (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-commute. It follows that $\gamma$ is a map of complexes which represents
-the map $c \colon \Cplx{K} \to \Rlim \TruncGe{-n}\Cplx{K}$ of
+commute. It follows that \(\gamma\) is a map of complexes which represents
+the map \(c \colon \Cplx{K} \to \Rlim \TruncGe{-n}\Cplx{K}\) of
 \RefStmt{Remark}{remark-map-into-derived-limit-truncations}
-in $\DerCat{\Cat{A}}$. In other words, the diagram
+in \(\DerCat{\Cat{A}}\). In other words, the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K^* c, Rlim tau_>= -n K^*; I^* ~=, Rlim I_n}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\Cplx{K} c$};
-    \node (n0_1) at (3.34, 1.75) {$\Rlim \TruncGe{-n} \Cplx{K}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{I} {\Iso}$};
-    \node (n1_1) at (3.34, 0.00) {$\Rlim \Cplx{I_{n}}$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$-$} (n0_1);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$\gamma$} (n1_0);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$\Iso$} (n1_1);
-    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$-$} (n1_1);
+    \node (n0_0) at (0.00, 1.75) {\(\Cplx{K} c\)};
+    \node (n0_1) at (3.34, 1.75) {\(\Rlim \TruncGe{-n} \Cplx{K}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{I} {\Iso}\)};
+    \node (n1_1) at (3.34, 0.00) {\(\Rlim \Cplx{I_{n}}\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(-\)} (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(\gamma\)} (n1_0);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(\Iso\)} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {\(-\)} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-is commutative in $\DerCat{\Cat{A}}$. The lemma follows.
+is commutative in \(\DerCat{\Cat{A}}\). The lemma follows.
 \end{proof}
 
 \begin{lemma}[\StacksTag{090Y}]\label{lemma-enough-K-injectives-Ab4-star}
-Let $\Cat{A}$ be an abelian category having enough injectives
+Let \(\Cat{A}\) be an abelian category having enough injectives
 and exact countable products. Then for every complex
 there is a \term[key=quasi-isomorphism]{quasi-isomorphism} to a \term[key=k-injective]{K-injective} complex.
 \end{lemma}
 
 \begin{proof}
 By \RefStmt{Lemma}{lemma-difficulty-K-injectives} it suffices to show that
-$K \to \Rlim\TruncGe{-n}K$ is an isomorphism for all $K$ in $\DerCat{\Cat{A}}$.
+\(K \to \Rlim\TruncGe{-n}K\) is an isomorphism for all \(K\) in \(\DerCat{\Cat{A}}\).
 Consider the defining \term[key=distinguished-triangle]{distinguished triangle}
 \[
 \Rlim\TruncGe{-n}K \to
 \Prod \TruncGe{-n}K \to
-\Prod \TruncGe{-n}K \to
-(\Rlim\TruncGe{-n}K)\Shift{1}
+\Prod \TruncGe{-n}K \Shift{\to
+(\Rlim\TruncGe{-n}K)}{1}
 \]
 By \RefStmt{Lemma}{lemma-products} we have
 \[
-H^p(\Prod \TruncGe{-n}K) = \Prod\nolimits_{p \geq -n} H^p(K)
+\Cohomology{p}{\Prod \TruncGe{-n}K} = \Prod\nolimits_{p \geq -n} \Cohomology{p}{K}
 \]
 It follows in a straightforward manner from the long exact cohomology
 sequence of the displayed \term[key=distinguished-triangle]{distinguished triangle}
-that $H^p(\Rlim \TruncGe{-n}K) = H^p(K)$.
+that \(\Cohomology{p}{\Rlim \TruncGe{-n}K} = \Cohomology{p}{K}\).
 \end{proof}

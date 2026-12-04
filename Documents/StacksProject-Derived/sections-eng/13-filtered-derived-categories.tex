@@ -3,10 +3,10 @@
 
 \noindent
 A reference for this section is \cite[I, Chapter V]{cotangent}. Let
-$\Cat{A}$ be an abelian category. In this section we will define the
-\term[key=filtered-derived-category]{filtered derived category} $\FiltDerCat{\Cat{A}}$ of $\Cat{A}$.
+\(\Cat{A}\) be an abelian category. In this section we will define the
+\term[key=filtered-derived-category]{filtered derived category} \(\FiltDerCat{\Cat{A}}\) of \(\Cat{A}\).
 In short, we will define it as the \term[key=derived-category]{derived category}
-of the exact category of objects of $\Cat{A}$ endowed with a finite
+of the exact category of objects of \(\Cat{A}\) endowed with a finite
 filtration. (Thus our construction is a special case of a
 more general construction of the \term[key=derived-category]{derived category} of an
 exact category, see for example \cite{Buhler}, \cite{Keller}.)
@@ -19,43 +19,43 @@ harder and it allows us to apply the discussion to the spectral sequences of
 \RefStmt{Remark}{remark-functorial-ss}.
 
 \medskip\noindent
-\StacksExtRef{0120}{We will use the notation regarding filtered objects introduced in
-Homology, Section (Tag~\texttt{0120})}.
-The category of filtered objects of $\Cat{A}$ is
-denoted $\Fil(\Cat{A})$.
+\StacksExtCite{0120}{We will use the notation regarding filtered objects introduced in
+Homology, Section}.
+The category of filtered objects of \(\Cat{A}\) is
+denoted \(\Fil(\Cat{A})\).
 All filtrations will be decreasing by fiat.
 
 \begin{definition}[\StacksTag{05RY}]\label{definition-finite-filtered}
-Let $\Cat{A}$ be an abelian category. The
-\emph{category of finite filtered objects of $\Cat{A}$}
+Let \(\Cat{A}\) be an abelian category. The
+\term[def, key=filtered-objects-category]{category of finite filtered objects} of \(\Cat{A}\)
 is the category of filtered objects
-$(A, F)$ of $\Cat{A}$ whose filtration $F$ is finite.
-We denote it $\Fil^f(\Cat{A})$.
+\((A, F)\) of \(\Cat{A}\) whose filtration \(F\) is finite.
+We denote it \(\Fil^f(\Cat{A})\).
 \end{definition}
 
 \noindent
-Thus $\Fil^f(\Cat{A})$ is a full subcategory of
-$\Fil(\Cat{A})$. For each $p \in \Integer$ there is
+Thus \(\Fil^f(\Cat{A})\) is a full subcategory of
+\(\Fil(\Cat{A})\). For each \(p \in \Integer\) there is
 a functor
-$\gr^p \colon \Fil^f(\Cat{A}) \to \Cat{A}$.
+\(\gr^p \colon \Fil^f(\Cat{A}) \to \Cat{A}\).
 There is a functor
 \[
 \gr = \BigDirectSum\nolimits_{p \in \Integer} \gr^p \colon \Fil^f(\Cat{A}) \to \Gr(\Cat{A})
 \]
-where $\Gr(\Cat{A})$ is the category of graded objects of
-$\Cat{A}$, see \StacksExtRef{0125}{Homology, Definition (Tag~\texttt{0125})}.
+where \(\Gr(\Cat{A})\) is the category of graded objects of
+\(\Cat{A}\), see \StacksExtCite{0125}{Homology, Definition}.
 Finally, there is a functor
 \[
 (\Forget F) \colon \Fil^f(\Cat{A}) \longrightarrow \Cat{A}
 \]
-which associates to the filtered object $(A, F)$ the underlying object
-of $\Cat{A}$.
-The category $\Fil^f(\Cat{A})$ is an additive category, but not
+which associates to the filtered object \((A, F)\) the underlying object
+of \(\Cat{A}\).
+The category \(\Fil^f(\Cat{A})\) is an additive category, but not
 abelian in general, see
-\StacksExtRef{0108}{Homology, Example (Tag~\texttt{0108})}.
+\StacksExtCite{0108}{Homology, Example}.
 
 \medskip\noindent
-Because the functors $\gr^p$, $\gr$, $(\Forget F)$
+Because the functors \(\gr^p\), \(\gr\), \((\Forget F)\)
 are additive they induce \term[key=exact-functor]{exact functors} of \term[key=triangulated-category]{triangulated categories}
 \[
 \gr^p, (\Forget F) \colon \HomotCat{\Fil^f(\Cat{A})}
@@ -72,94 +72,94 @@ By analogy with the case of the homotopy category of an abelian category
 we make the following definitions.
 
 \begin{definition}[\StacksTag{05RZ}]\label{definition-filtered-acyclic}
-Let $\Cat{A}$ be an abelian category.
+Let \(\Cat{A}\) be an abelian category.
 \begin{enumerate}
-\item Let $\alpha \colon \Cplx{K} \to \Cplx{L}$ be a morphism of
-$\HomotCat{\Fil^f(\Cat{A})}$. We say that
-$\alpha$ is a \term[def, key=filtered-quasi-isomorphism]{filtered quasi-isomorphism} if
-the morphism $\gr(\alpha)$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
-\item Let $\Cplx{K}$ be an object of $\HomotCat{\Fil^f(\Cat{A})}$.
-We say that $\Cplx{K}$ is \term[def, key=filtered-acyclic]{filtered acyclic} if
-the complex $\gr(\Cplx{K})$ is \term[key=acyclic]{acyclic}.
+\item\label{definition-filtered-acyclic-item-1} Let \(\alpha \colon \Cplx{K} \to \Cplx{L}\) be a morphism of
+\(\HomotCat{\Fil^f(\Cat{A})}\). We say that
+\(\alpha\) is a \term[def, key=filtered-quasi-isomorphism]{filtered quasi-isomorphism} if
+the morphism \(\gr(\alpha)\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
+\item\label{definition-filtered-acyclic-item-2} Let \(\Cplx{K}\) be an object of \(\HomotCat{\Fil^f(\Cat{A})}\).
+We say that \(\Cplx{K}\) is \term[def, key=filtered-acyclic]{filtered acyclic} if
+the complex \(\gr(\Cplx{K})\) is \term[key=acyclic]{acyclic}.
 \end{enumerate}
 \end{definition}
 
 \noindent
-Note that $\alpha \colon \Cplx{K} \to \Cplx{L}$ is a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphism}
-if and only if each $\gr^p(\alpha)$ is a \term[key=quasi-isomorphism]{quasi-isomorphism}. Similarly
-a complex $\Cplx{K}$ is \term[key=filtered-acyclic]{filtered acyclic} if and only if each
-$\gr^p(\Cplx{K})$ is \term[key=acyclic]{acyclic}.
+Note that \(\alpha \colon \Cplx{K} \to \Cplx{L}\) is a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphism}
+if and only if each \(\gr^p(\alpha)\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}. Similarly
+a complex \(\Cplx{K}\) is \term[key=filtered-acyclic]{filtered acyclic} if and only if each
+\(\gr^p(\Cplx{K})\) is \term[key=acyclic]{acyclic}.
 
 \begin{lemma}[\StacksTag{05S0}]\label{lemma-filtered-cohomology-homological}
-Let $\Cat{A}$ be an abelian category.
+Let \(\Cat{A}\) be an abelian category.
 \begin{enumerate}
-\item The functor
-$\HomotCat{\Fil^f(\Cat{A})} \longrightarrow \Gr(\Cat{A})$,
-$\Cplx{K} \longmapsto H^0(\gr(\Cplx{K}))$
+\item\label{lemma-filtered-cohomology-homological-item-1} The functor
+\(\HomotCat{\Fil^f(\Cat{A})} \longrightarrow \Gr(\Cat{A})\),
+\(\Cplx{K} \longmapsto \Cohomology{0}{\gr(\Cplx{K})}\)
 is \term[key=homological]{homological}.
-\item The functor
-$\HomotCat{\Fil^f(\Cat{A})} \rightarrow \Cat{A}$,
-$\Cplx{K} \longmapsto H^0(\gr^p(\Cplx{K}))$
+\item\label{lemma-filtered-cohomology-homological-item-2} The functor
+\(\HomotCat{\Fil^f(\Cat{A})} \rightarrow \Cat{A}\),
+\(\Cplx{K} \longmapsto \Cohomology{0}{\gr^p(\Cplx{K})}\)
 is \term[key=homological]{homological}.
-\item The functor
-$\HomotCat{\Fil^f(\Cat{A})} \longrightarrow \Cat{A}$,
-$\Cplx{K} \longmapsto H^0((\Forget F)\Cplx{K})$
+\item\label{lemma-filtered-cohomology-homological-item-3} The functor
+\(\HomotCat{\Fil^f(\Cat{A})} \longrightarrow \Cat{A}\),
+\(\Cplx{K} \longmapsto \Cohomology{0}{(\Forget F)\Cplx{K}}\)
 is \term[key=homological]{homological}.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 This follows from the fact that
-$H^0 \colon \HomotCat{\Cat{A}} \to \Cat{A}$ is \term[key=homological]{homological}, see
+\(\Cohomology{0}{} \colon \HomotCat{\Cat{A}} \to \Cat{A}\) is \term[key=homological]{homological}, see
 \RefStmt{Lemma}{lemma-cohomology-homological}
-and the fact that the functors $\gr, \gr^p, (\Forget F)$
+and the fact that the functors \(\gr, \gr^p, (\Forget F)\)
 are \term[key=exact-functor]{exact functors} of \term[key=triangulated-category]{triangulated categories}. See
 \RefStmt{Lemma}{lemma-exact-compose-homological-functor}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05S1}]\label{lemma-filtered-acyclic}
-Let $\Cat{A}$ be an abelian category. The full subcategory
-$\FAc(\Cat{A})$ of $\HomotCat{\Fil^f(\Cat{A})}$
+Let \(\Cat{A}\) be an abelian category. The full subcategory
+\(\FAc(\Cat{A})\) of \(\HomotCat{\Fil^f(\Cat{A})}\)
 consisting of \term[key=filtered-acyclic]{filtered acyclic} complexes is a strictly full \term[key=saturated]{saturated}
-\term[key=triangulated-subcategory]{triangulated subcategory} of $\HomotCat{\Fil^f(\Cat{A})}$.
+\term[key=triangulated-subcategory]{triangulated subcategory} of \(\HomotCat{\Fil^f(\Cat{A})}\).
 The corresponding \term[key=saturated]{saturated} multiplicative system (see
 \RefStmt{Lemma}{lemma-operations})
-of $\HomotCat{\Fil^f(\Cat{A})}$ is the set
-$\FQis(\Cat{A})$ of \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphisms}.
+of \(\HomotCat{\Fil^f(\Cat{A})}\) is the set
+\(\FQis(\Cat{A})\) of \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphisms}.
 In particular, the kernel of the localization
 functor
 \[
 Q \colon \HomotCat{\Fil^f(\Cat{A})}
 \longrightarrow
-\FQis(\Cat{A})^{-1}\HomotCat{\Fil^f(\Cat{A})}
+\LocCat{\FQis(\Cat{A})}{\HomotCat{\Fil^f(\Cat{A})}}
 \]
-is $\FAc(\Cat{A})$ and the functor $H^0 \CompOp \gr$
-factors through $Q$.
+is \(\FAc(\Cat{A})\) and the functor \(\Cohomology{0}{} \CompOp \gr\)
+factors through \(Q\).
 \end{lemma}
 
 \begin{proof}
-We know that $H^0 \CompOp \gr$ is a \term[key=homological]{homological} functor by
+We know that \(\Cohomology{0}{} \CompOp \gr\) is a \term[key=homological]{homological} functor by
 \RefStmt{Lemma}{lemma-filtered-cohomology-homological}.
 Thus this lemma is a special case of
 \RefStmt{Lemma}{lemma-acyclic-general}.
 \end{proof}
 
 \begin{definition}[\StacksTag{05S2}]\label{definition-filtered-derived}
-Let $\Cat{A}$ be an abelian category.
-Let $\FAc(\Cat{A})$ and $\FQis(\Cat{A})$
+Let \(\Cat{A}\) be an abelian category.
+Let \(\FAc(\Cat{A})\) and \(\FQis(\Cat{A})\)
 be as in
 \RefStmt{Lemma}{lemma-filtered-acyclic}.
-The \term[def, key=filtered-derived-category]{filtered derived category} of $\Cat{A}$
+The \term[def, key=filtered-derived-category]{filtered derived category} of \(\Cat{A}\)
 is the \term[key=triangulated-category]{triangulated category}
 \[
 \FiltDerCat{\Cat{A}} =
-\HomotCat{\Fil^f(\Cat{A})}/\FAc(\Cat{A}) =
-\FQis(\Cat{A})^{-1} \HomotCat{\Fil^f(\Cat{A})}.
+\QuotCat{\HomotCat{\Fil^f(\Cat{A})}}{\FAc(\Cat{A})} =
+\LocCat{\FQis(\Cat{A})}{\HomotCat{\Fil^f(\Cat{A})}}.
 \]
 \end{definition}
 
 \begin{lemma}[\StacksTag{05S3}]\label{lemma-filtered-derived-functors}
-The functors $\gr^p, \gr, (\Forget F)$ induce
+The functors \(\gr^p, \gr, (\Forget F)\) induce
 canonical \term[key=exact-functor]{exact functors}
 \[
 \gr^p, (\Forget F)\colon \FiltDerCat{\Cat{A}}
@@ -180,137 +180,137 @@ This follows from the universal property of localization, see
 \RefStmt{Lemma}{lemma-universal-property-localization},
 provided we can show that a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphism} is turned
 into a \term[key=quasi-isomorphism]{quasi-isomorphism} by each of the functors
-$\gr^p, \gr, (\Forget F)$. This is true by definition
+\(\gr^p, \gr, (\Forget F)\). This is true by definition
 for the first two. For the last one the statement we have to do a little
-bit of work. Let $f \colon \Cplx{K} \to \Cplx{L}$ be a filtered
-\term[key=quasi-isomorphism]{quasi-isomorphism} in $\HomotCat{\Fil^f(\Cat{A})}$.
-Choose a \term[key=distinguished-triangle]{distinguished triangle} $(\Cplx{K}, \Cplx{L}, \Cplx{M}, f, g, h)$
-which contains $f$. Then $\Cplx{M}$ is \term[key=filtered-acyclic]{filtered acyclic}, see
+bit of work. Let \(f \colon \Cplx{K} \to \Cplx{L}\) be a \term[key=filtered-quasi-isomorphism]{filtered
+quasi-isomorphism} in \(\HomotCat{\Fil^f(\Cat{A})}\).
+Choose a \term[key=distinguished-triangle]{distinguished triangle} \((\Cplx{K}, \Cplx{L}, \Cplx{M}, f, g, h)\)
+which contains \(f\). Then \(\Cplx{M}\) is \term[key=filtered-acyclic]{filtered acyclic}, see
 \RefStmt{Lemma}{lemma-filtered-acyclic}.
-Hence by the corresponding lemma for $\HomotCat{\Cat{A}}$ it suffices
+Hence by the corresponding lemma for \(\HomotCat{\Cat{A}}\) it suffices
 to show that a \term[key=filtered-acyclic]{filtered acyclic} complex is an \term[key=acyclic]{acyclic} complex if
 we forget the filtration.
-\StacksExtRef{05QH}{This follows from
-Homology, Lemma (Tag~\texttt{05QH})}.
+\StacksExtCite{05QH}{This follows from
+Homology, Lemma}.
 \end{proof}
 
 \begin{definition}[\StacksTag{05S4}]\label{definition-filtered-derived-bounded}
-Let $\Cat{A}$ be an abelian category.
-The \term[def, key=bounded-filtered-derived-category]{bounded filtered derived category} $\FiltDerCat[b]{\Cat{A}}$ is
-the full subcategory of $\FiltDerCat{\Cat{A}}$ with objects those $X$
-such that $\gr(X) \in \DerCat[b]{\Cat{A}}$.
+Let \(\Cat{A}\) be an abelian category.
+The \term[def, key=bounded-filtered-derived-category]{bounded filtered derived category} \(\FiltDerCat[b]{\Cat{A}}\) is
+the full subcategory of \(\FiltDerCat{\Cat{A}}\) with objects those \(X\)
+such that \(\gr(X) \in \DerCat[b]{\Cat{A}}\).
 Similarly for the \term[key=bounded-below]{bounded below} \term[key=filtered-derived-category]{filtered derived category}
-$\FiltDerCat[+]{\Cat{A}}$ and the \term[key=bounded-above]{bounded above} \term[key=filtered-derived-category]{filtered derived category}
-$\FiltDerCat[-]{\Cat{A}}$.
+\(\FiltDerCat[+]{\Cat{A}}\) and the \term[key=bounded-above]{bounded above} \term[key=filtered-derived-category]{filtered derived category}
+\(\FiltDerCat[-]{\Cat{A}}\).
 \end{definition}
 
 \begin{lemma}[\StacksTag{05S5}]\label{lemma-filtered-complex-cohomology-bounded}
-Let $\Cat{A}$ be an abelian category.
-Let $\Cplx{K} \in \HomotCat{\Fil^f(\Cat{A})}$.
+Let \(\Cat{A}\) be an abelian category.
+Let \(\Cplx{K} \in \HomotCat{\Fil^f(\Cat{A})}\).
 \begin{enumerate}
-\item If $H^n(\gr(\Cplx{K})) = 0$ for all $n < a$, then there exists
-a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphism} $\Cplx{K} \to \Cplx{L}$ with
-$L^n = 0$ for all $n < a$.
-\item If $H^n(\gr(\Cplx{K})) = 0$ for all $n > b$, then there exists
-a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphism} $\Cplx{M} \to \Cplx{K}$ with
-$M^n = 0$ for all $n > b$.
-\item If $H^n(\gr(\Cplx{K})) = 0$ for all $|n| \gg 0$, then there
+\item\label{lemma-filtered-complex-cohomology-bounded-item-1} If \(\Cohomology{n}{\gr(\Cplx{K})} = 0\) for all \(n < a\), then there exists
+a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphism} \(\Cplx{K} \to \Cplx{L}\) with
+\(L^n = 0\) for all \(n < a\).
+\item\label{lemma-filtered-complex-cohomology-bounded-item-2} If \(\Cohomology{n}{\gr(\Cplx{K})} = 0\) for all \(n > b\), then there exists
+a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphism} \(\Cplx{M} \to \Cplx{K}\) with
+\(M^n = 0\) for all \(n > b\).
+\item\label{lemma-filtered-complex-cohomology-bounded-item-3} If \(\Cohomology{n}{\gr(\Cplx{K})} = 0\) for all \(\Abs{n} \gg 0\), then there
 exists a commutative diagram of morphisms of complexes
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K^*, L^*; M^*, N^*}
   ]
-    \node (n0_0) at (0.00, 1.55) {$\Cplx{K}$};
-    \node (n0_1) at (2.15, 1.55) {$\Cplx{L}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{M}$};
-    \node (n1_1) at (2.15, 0.00) {$\Cplx{N}$};
+    \node (n0_0) at (0.00, 1.55) {\(\Cplx{K}\)};
+    \node (n0_1) at (2.15, 1.55) {\(\Cplx{L}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{M}\)};
+    \node (n1_1) at (2.15, 0.00) {\(\Cplx{N}\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n1_0) -- (n0_0);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n0_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-where all the arrows are \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphisms}, $\Cplx{L}$
-\term[key=bounded-below]{bounded below}, $\Cplx{M}$ \term[key=bounded-above]{bounded above}, and $\Cplx{N}$ a bounded
+where all the arrows are \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphisms}, \(\Cplx{L}\)
+\term[key=bounded-below]{bounded below}, \(\Cplx{M}\) \term[key=bounded-above]{bounded above}, and \(\Cplx{N}\) a bounded
 complex.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Suppose that $H^n(\gr(\Cplx{K})) = 0$ for all $n < a$. \StacksExtRef{05QH}{By
-Homology, Lemma (Tag~\texttt{05QH})}
+Suppose that \(\Cohomology{n}{\gr(\Cplx{K})} = 0\) for all \(n < a\). \StacksExtCite{05QH}{By
+Homology, Lemma}
 the sequence
 \[
 K^{a - 2} \overto{d^{a - 2}} K^{a - 1} \overto{d^{a - 1}} K^a
 \]
-is an exact sequence of objects of $\Cat{A}$ and the morphisms
-$d^{a - 2}$ and $d^{a - 1}$ are strict. Hence
-$\Coim(d^{a - 1}) = \ImOp(d^{a - 1})$ in $\Fil^f(\Cat{A})$
-and the map $\gr(\ImOp(d^{a - 1})) \to \gr(K^a)$
+is an exact sequence of objects of \(\Cat{A}\) and the morphisms
+\(d^{a - 2}\) and \(d^{a - 1}\) are strict. Hence
+\(\Coim(d^{a - 1}) = \ImOp(d^{a - 1})\) in \(\Fil^f(\Cat{A})\)
+and the map \(\gr(\ImOp(d^{a - 1})) \to \gr(K^a)\)
 is injective with image equal to the image of
-$\gr(K^{a - 1}) \to \gr(K^a)$, see
-\StacksExtRef{0127}{Homology, Lemma (Tag~\texttt{0127})}.
-This means that the map $\Cplx{K} \to \TruncGe{a}\Cplx{K}$
+\(\gr(K^{a - 1}) \to \gr(K^a)\), see
+\StacksExtCite{0127}{Homology, Lemma}.
+This means that the map \(\Cplx{K} \to \TruncGe{a}\Cplx{K}\)
 into the truncation
 \[
 \TruncGe{a}\Cplx{K} =
-(\ldots \to 0 \to K^a/\ImOp(d^{a - 1}) \to K^{a + 1} \to \ldots)
+(\ldots \to 0 \to \Quot{K^a}{\ImOp(d^{a - 1})} \to K^{a + 1} \to \ldots)
 \]
-is a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphism}. This proves (1). The proof of (2)
-is dual to the proof of (1). Part (3) follows formally from (1) and (2).
+is a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphism}. This proves \RefItem{lemma-filtered-complex-cohomology-bounded-item-1}{(1)}. The proof of \RefItem{lemma-filtered-complex-cohomology-bounded-item-2}{(2)}
+is dual to the proof of \RefItem{lemma-filtered-complex-cohomology-bounded-item-1}{(1)}. Part \RefItem{lemma-filtered-complex-cohomology-bounded-item-3}{(3)} follows formally from \RefItem{lemma-filtered-complex-cohomology-bounded-item-1}{(1)} and \RefItem{lemma-filtered-complex-cohomology-bounded-item-2}{(2)}.
 \end{proof}
 
 \noindent
 To state the following lemma denote
-$\FAc^{+}(\Cat{A})$, $\FAc^{-}(\Cat{A})$,
-resp.\ $\FAc^b(\Cat{A})$ the intersection of
-$\HomotCat[+]{\Fil^f\Cat{A}}$, $\HomotCat[-]{\Fil^f\Cat{A}}$,
-resp.\ $\HomotCat[b]{\Fil^f\Cat{A}}$ with $\FAc(\Cat{A})$.
-Denote $\FQis^{+}(\Cat{A})$, $\FQis^{-}(\Cat{A})$,
-resp.\ $\FQis^b(\Cat{A})$ the intersection of
-$\HomotCat[+]{\Fil^f\Cat{A}}$, $\HomotCat[-]{\Fil^f\Cat{A}}$,
-resp.\ $\HomotCat[b]{\Fil^f\Cat{A}}$ with $\FQis(\Cat{A})$.
+\(\FAc^{+}(\Cat{A})\), \(\FAc^{-}(\Cat{A})\),
+resp.\ \(\FAc^b(\Cat{A})\) the intersection of
+\(\HomotCat[+]{\Fil^f\Cat{A}}\), \(\HomotCat[-]{\Fil^f\Cat{A}}\),
+resp.\ \(\HomotCat[b]{\Fil^f\Cat{A}}\) with \(\FAc(\Cat{A})\).
+Denote \(\FQis^{+}(\Cat{A})\), \(\FQis^{-}(\Cat{A})\),
+resp.\ \(\FQis^b(\Cat{A})\) the intersection of
+\(\HomotCat[+]{\Fil^f\Cat{A}}\), \(\HomotCat[-]{\Fil^f\Cat{A}}\),
+resp.\ \(\HomotCat[b]{\Fil^f\Cat{A}}\) with \(\FQis(\Cat{A})\).
 
 \begin{lemma}[\StacksTag{05S6}]\label{lemma-filtered-bounded-derived}
-Let $\Cat{A}$ be an abelian category. The subcategories
-$\FAc^{+}(\Cat{A})$, $\FAc^{-}(\Cat{A})$,
-resp.\ $\FAc^b(\Cat{A})$
+Let \(\Cat{A}\) be an abelian category. The subcategories
+\(\FAc^{+}(\Cat{A})\), \(\FAc^{-}(\Cat{A})\),
+resp.\ \(\FAc^b(\Cat{A})\)
 are strictly full \term[key=saturated]{saturated} \term[key=triangulated-subcategory]{triangulated subcategories}
-of $\HomotCat[+]{\Fil^f\Cat{A}}$, $\HomotCat[-]{\Fil^f\Cat{A}}$,
-resp.\ $\HomotCat[b]{\Fil^f\Cat{A}}$.
+of \(\HomotCat[+]{\Fil^f\Cat{A}}\), \(\HomotCat[-]{\Fil^f\Cat{A}}\),
+resp.\ \(\HomotCat[b]{\Fil^f\Cat{A}}\).
 The corresponding \term[key=saturated]{saturated} multiplicative systems (see
 \RefStmt{Lemma}{lemma-operations})
-are the sets $\FQis^{+}(\Cat{A})$, $\FQis^{-}(\Cat{A})$,
-resp.\ $\FQis^b(\Cat{A})$.
+are the sets \(\FQis^{+}(\Cat{A})\), \(\FQis^{-}(\Cat{A})\),
+resp.\ \(\FQis^b(\Cat{A})\).
 \begin{enumerate}
-\item The kernel of the functor
-$\HomotCat[+]{\Fil^f\Cat{A}} \to \FiltDerCat[+]{\Cat{A}}$
-is $\FAc^{+}(\Cat{A})$ and this induces an equivalence
+\item\label{lemma-filtered-bounded-derived-item-1} The kernel of the functor
+\(\HomotCat[+]{\Fil^f\Cat{A}} \to \FiltDerCat[+]{\Cat{A}}\)
+is \(\FAc^{+}(\Cat{A})\) and this induces an equivalence
 of \term[key=triangulated-category]{triangulated categories}
 \[
-\HomotCat[+]{\Fil^f\Cat{A}}/\FAc^{+}(\Cat{A}) =
-\FQis^{+}(\Cat{A})^{-1}\HomotCat[+]{\Fil^f\Cat{A}}
+\QuotCat{\HomotCat[+]{\Fil^f\Cat{A}}}{\FAc^{+}(\Cat{A})} =
+\LocCat{\FQis^{+}(\Cat{A})}{\HomotCat[+]{\Fil^f\Cat{A}}}
 \longrightarrow
 \FiltDerCat[+]{\Cat{A}}
 \]
-\item The kernel of the functor
-$\HomotCat[-]{\Fil^f\Cat{A}} \to \FiltDerCat[-]{\Cat{A}}$
-is $\FAc^{-}(\Cat{A})$ and this induces an equivalence
+\item\label{lemma-filtered-bounded-derived-item-2} The kernel of the functor
+\(\HomotCat[-]{\Fil^f\Cat{A}} \to \FiltDerCat[-]{\Cat{A}}\)
+is \(\FAc^{-}(\Cat{A})\) and this induces an equivalence
 of \term[key=triangulated-category]{triangulated categories}
 \[
-\HomotCat[-]{\Fil^f\Cat{A}}/\FAc^{-}(\Cat{A}) =
-\FQis^{-}(\Cat{A})^{-1}\HomotCat[-]{\Fil^f\Cat{A}}
+\QuotCat{\HomotCat[-]{\Fil^f\Cat{A}}}{\FAc^{-}(\Cat{A})} =
+\LocCat{\FQis^{-}(\Cat{A})}{\HomotCat[-]{\Fil^f\Cat{A}}}
 \longrightarrow
 \FiltDerCat[-]{\Cat{A}}
 \]
-\item The kernel of the functor
-$\HomotCat[b]{\Fil^f\Cat{A}} \to \FiltDerCat[b]{\Cat{A}}$
-is $\FAc^b(\Cat{A})$ and this induces an equivalence
+\item\label{lemma-filtered-bounded-derived-item-3} The kernel of the functor
+\(\HomotCat[b]{\Fil^f\Cat{A}} \to \FiltDerCat[b]{\Cat{A}}\)
+is \(\FAc^b(\Cat{A})\) and this induces an equivalence
 of \term[key=triangulated-category]{triangulated categories}
 \[
-\HomotCat[b]{\Fil^f\Cat{A}}/\FAc^b(\Cat{A}) =
-\FQis^b(\Cat{A})^{-1}\HomotCat[b]{\Fil^f\Cat{A}}
+\QuotCat{\HomotCat[b]{\Fil^f\Cat{A}}}{\FAc^b(\Cat{A})} =
+\LocCat{\FQis^b(\Cat{A})}{\HomotCat[b]{\Fil^f\Cat{A}}}
 \longrightarrow
 \FiltDerCat[b]{\Cat{A}}
 \]

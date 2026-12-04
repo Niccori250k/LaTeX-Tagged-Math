@@ -12,61 +12,61 @@ for other versions, please see \cite{Franke}, \cite{Neeman}, and \cite{Krause}.
 Weak version of \cite[Theorem A]{Krause}
 \end{reference}
 
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category} with direct sums.
-Suppose given a set $\Cat{E}$ of objects of $\Cat{D}$ such that
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category} with direct sums.
+Suppose given a set \(\ObjSet{E}\) of objects of \(\Cat{D}\) such that
 \begin{enumerate}
-\item if $X$ is a nonzero object of $\Cat{D}$, then there exists
-an $E \in \Cat{E}$ and a nonzero map $E \to X$, and
-\item given objects $X_n$, $n \in \Natural$ of $\Cat{D}$,
-$E \in \Cat{E}$, and $\alpha \colon E \to \BigDirectSum X_n$,
-there exist $E_n \in \Cat{E}$ and $\beta_n \colon E_n \to X_n$ and a morphism
-$\gamma \colon E \to \BigDirectSum E_n$ such that
-$\alpha = (\BigDirectSum \beta_n) \CompOp \gamma$.
+\item\label{lemma-brown-bis-item-1} if \(X\) is a nonzero object of \(\Cat{D}\), then there exists
+an \(E \in \ObjSet{E}\) and a nonzero map \(E \to X\), and
+\item\label{lemma-brown-bis-item-2} given objects \(X_n\), \(n \in \Natural\) of \(\Cat{D}\),
+\(E \in \ObjSet{E}\), and \(\alpha \colon E \to \BigDirectSum X_n\),
+there exist \(E_n \in \ObjSet{E}\) and \(\beta_n \colon E_n \to X_n\) and a morphism
+\(\gamma \colon E \to \BigDirectSum E_n\) such that
+\(\alpha = (\BigDirectSum \beta_n) \CompOp \gamma\).
 \end{enumerate}
-Let $H \colon \Cat{D} \to \textit{Ab}$ be a contravariant \term[key=cohomological]{cohomological} functor
-which transforms direct sums into products. Then $H$ is representable.
+Let \(H \colon \Cat{D} \to \AbCat\) be a contravariant \term[key=cohomological]{cohomological} functor
+which transforms direct sums into products. Then \(H\) is representable.
 \end{lemma}
 
 \begin{proof}
 This proof is very similar to the proof of \RefStmt{Lemma}{lemma-brown}.
-We may replace $\Cat{E}$ by
-$\bigcup_{i \in \Integer} \Cat{E}\Shift{i}$ and assume
-that $\Cat{E}$ is preserved by shifts.
-Consider pairs $(E, a)$ where $E \in \Cat{E}$ and $a \in H(E)$ and set
+We may replace \(\ObjSet{E}\) by
+\(\BigUnion_{i \in \Integer} \Shift{\ObjSet{E}}{i}\) and assume
+that \(\ObjSet{E}\) is preserved by shifts.
+Consider pairs \((E, a)\) where \(E \in \ObjSet{E}\) and \(a \in H(E)\) and set
 \[
 X_1 = \BigDirectSum\nolimits_{(E, a)} E
 \]
-Since $H(X_1) = \Prod_{(E, a)} H(E)$ we see that $(a)_{(E, a)}$
-defines an element $a_1 \in H(X_1)$. Set $H_1 = \Hom_{\Cat{D}}(- , X_1)$.
-By Yoneda's lemma (\StacksExtRef{001P}{Categories, Lemma (Tag~\texttt{001P})})
-the element $a_1$ defines a natural transformation $H_1 \to H$.
+Since \(H(X_1) = \Prod_{(E, a)} H(E)\) we see that \((a)_{(E, a)}\)
+defines an element \(a_1 \in H(X_1)\). Set \(H_1 = \Hom_{\Cat{D}}(- , X_1)\).
+By Yoneda's lemma (\StacksExtCite{001P}{Categories, Lemma})
+the element \(a_1\) defines a natural transformation \(H_1 \to H\).
 
 \medskip\noindent
-We are going to inductively construct $X_n$ and transformations
-$a_n \colon H_n \to H$ where $H_n = \Hom_{\Cat{D}}(-, X_n)$.
+We are going to inductively construct \(X_n\) and transformations
+\(a_n \colon H_n \to H\) where \(H_n = \Hom_{\Cat{D}}(-, X_n)\).
 Namely, we apply the procedure
-above to the functor $\Ker(H_n \to H)$ to get an object
+above to the functor \(\Ker(H_n \to H)\) to get an object
 \[
 K_{n + 1} = \BigDirectSum\nolimits_{(E, k),\ k \in \Ker(H_n(E) \to H(E))} E
 \]
-and a transformation $\Hom_{\Cat{D}}(-, K_{n + 1}) \to \Ker(H_n \to H)$.
-By Yoneda's lemma the composition $\Hom_{\Cat{D}}(-, K_{n + 1}) \to H_n$
-gives a morphism $K_{n + 1} \to X_n$. We choose
+and a transformation \(\Hom_{\Cat{D}}(-, K_{n + 1}) \to \Ker(H_n \to H)\).
+By Yoneda's lemma the composition \(\Hom_{\Cat{D}}(-, K_{n + 1}) \to H_n\)
+gives a morphism \(K_{n + 1} \to X_n\). We choose
 a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-K_{n + 1} \to X_n \to X_{n + 1} \to K_{n + 1}\Shift{1}
+K_{n + 1} \to X_n \to X_{n + 1} \to \Shift{K_{n + 1}}{1}
 \]
-in $\Cat{D}$. The element $a_n \in H(X_n)$ maps to zero
-in $H(K_{n + 1})$ by construction. Since $H$ is \term[key=cohomological]{cohomological}
-we can lift it to an element $a_{n + 1} \in H(X_{n + 1})$.
+in \(\Cat{D}\). The element \(a_n \in H(X_n)\) maps to zero
+in \(H(K_{n + 1})\) by construction. Since \(H\) is \term[key=cohomological]{cohomological}
+we can lift it to an element \(a_{n + 1} \in H(X_{n + 1})\).
 
 \medskip\noindent
-Set $X = \HoColim X_n$. Applying $H$
+Set \(X = \HoColim X_n\). Applying \(H\)
 to the defining \term[key=distinguished-triangle]{distinguished triangle}
 \[
 \BigDirectSum X_n \to
 \BigDirectSum X_n \to X \to
-\BigDirectSum X_n\Shift{1}
+\BigDirectSum \Shift{X_n}{1}
 \]
 we obtain an exact sequence
 \[
@@ -74,32 +74,32 @@ we obtain an exact sequence
 \Prod H(X_n) \leftarrow
 H(X)
 \]
-Thus there exists an element $a \in H(X)$ mapping to $(a_n)$
-in $\Prod H(X_n)$. Hence a natural transformation
-$\Hom_{\Cat{D}}(- , X) \to H$ such that
+Thus there exists an element \(a \in H(X)\) mapping to \((a_n)\)
+in \(\Prod H(X_n)\). Hence a natural transformation
+\(\Hom_{\Cat{D}}(- , X) \to H\) such that
 \[
 \Hom_{\Cat{D}}(-, X_1) \to
 \Hom_{\Cat{D}}(-, X_2) \to
 \Hom_{\Cat{D}}(-, X_3) \to \ldots \to
 \Hom_{\Cat{D}}(-, X) \to H
 \]
-commutes. We claim that $\Hom_{\Cat{D}}(-, X) \to H(-)$ is an isomorphism.
+commutes. We claim that \(\Hom_{\Cat{D}}(-, X) \to H(-)\) is an isomorphism.
 
 \medskip\noindent
-Let $E \in \Cat{E}$. Let us show that
+Let \(E \in \ObjSet{E}\). Let us show that
 \[
 \Hom_{\Cat{D}}(E, \BigDirectSum X_n) \to  \Hom_{\Cat{D}}(E, \BigDirectSum X_n)
 \]
-is injective. Namely, let $\alpha \colon E \to \BigDirectSum X_n$. Then
-by assumption (2) we obtain a factorization
-$\alpha = (\BigDirectSum \beta_n) \CompOp \gamma$.
-Since $E_n \to X_n \to X_{n + 1}$ is zero by construction, we see that
-the composition $\BigDirectSum E_n \to \BigDirectSum X_n \to \BigDirectSum X_n$
-is equal to $\BigDirectSum \beta_n$. Hence also the composition
-$E \to \BigDirectSum X_n \to \BigDirectSum X_n$ is equal to $\alpha$.
+is injective. Namely, let \(\alpha \colon E \to \BigDirectSum X_n\). Then
+by assumption \RefItem{lemma-brown-bis-item-2}{(2)} we obtain a factorization
+\(\alpha = (\BigDirectSum \beta_n) \CompOp \gamma\).
+Since \(E_n \to X_n \to X_{n + 1}\) is zero by construction, we see that
+the composition \(\BigDirectSum E_n \to \BigDirectSum X_n \to \BigDirectSum X_n\)
+is equal to \(\BigDirectSum \beta_n\). Hence also the composition
+\(E \to \BigDirectSum X_n \to \BigDirectSum X_n\) is equal to \(\alpha\).
 This proves the stated injectivity and hence also
 \[
-\Hom_{\Cat{D}}(E, \BigDirectSum X_n\Shift{1}) \to \Hom_{\Cat{D}}(E, \BigDirectSum X_n\Shift{1})
+\Hom_{\Cat{D}}(E, \BigDirectSum \Shift{X_n}{1}) \to \Hom_{\Cat{D}}(E, \BigDirectSum \Shift{X_n}{1})
 \]
 is injective. It follows that we have an exact sequence
 \[
@@ -107,90 +107,90 @@ is injective. It follows that we have an exact sequence
 \Hom_{\Cat{D}}(E, \BigDirectSum X_n) \to
 \Hom_{\Cat{D}}(E, X) \to 0
 \]
-for all $E \in \Cat{E}$.
+for all \(E \in \ObjSet{E}\).
 
 \medskip\noindent
-Let $E \in \Cat{E}$ and let $f \colon E \to X$ be a morphism.
-By the previous paragraph, we may choose $\alpha \colon E \to \BigDirectSum X_n$
-lifting $f$. Then by assumption (2) we obtain a factorization
-$\alpha = (\BigDirectSum \beta_n) \CompOp \gamma$.
-For each $n$ there is a morphism $\delta_n \colon E_n \to X_1$ such that
-$\delta_n$ and $\beta_n$ map to the same element of $H(E_n)$. Then
+Let \(E \in \ObjSet{E}\) and let \(f \colon E \to X\) be a morphism.
+By the previous paragraph, we may choose \(\alpha \colon E \to \BigDirectSum X_n\)
+lifting \(f\). Then by assumption \RefItem{lemma-brown-bis-item-2}{(2)} we obtain a factorization
+\(\alpha = (\BigDirectSum \beta_n) \CompOp \gamma\).
+For each \(n\) there is a morphism \(\delta_n \colon E_n \to X_1\) such that
+\(\delta_n\) and \(\beta_n\) map to the same element of \(H(E_n)\). Then
 the compositions
 \[
 E_n \to X_n \to X_{n + 1}
 \quad\text{and}\quad
 E_n \to X_1 \to X_{n + 1}
 \]
-are equal by construction of $X_n \to X_{n + 1}$. It follows that
+are equal by construction of \(X_n \to X_{n + 1}\). It follows that
 \[
 \BigDirectSum E_n \to \BigDirectSum X_n \to X
 \quad\text{and}\quad
 \BigDirectSum E_n \to \BigDirectSum X_1 \to X
 \]
-are the same too. Observing that $\BigDirectSum X_1 \to X$ factors
-as $\BigDirectSum X_1 \to X_1 \to X$, we conclude that
+are the same too. Observing that \(\BigDirectSum X_1 \to X\) factors
+as \(\BigDirectSum X_1 \to X_1 \to X\), we conclude that
 \[
 \Hom_{\Cat{D}}(E, X_1) \to \Hom_{\Cat{D}}(E, X)
 \]
 is surjective. Since by construction the map
-$\Hom_{\Cat{D}}(E, X_1) \to H(E)$ is surjective and by
+\(\Hom_{\Cat{D}}(E, X_1) \to H(E)\) is surjective and by
 construction the kernel of this map is annihilated by
-$\Hom_{\Cat{D}}(E, X_1) \to \Hom_{\Cat{D}}(E, X)$
-we conclude that $\Hom_{\Cat{D}}(E, X) \to H(E)$ is
-a bijection for all $E \in \Cat{E}$.
+\(\Hom_{\Cat{D}}(E, X_1) \to \Hom_{\Cat{D}}(E, X)\)
+we conclude that \(\Hom_{\Cat{D}}(E, X) \to H(E)\) is
+a bijection for all \(E \in \ObjSet{E}\).
 
 \medskip\noindent
 To finish the proof, consider the subcategory
 \[
-\Cat{D}' =
-\{Y \in \Ob(\Cat{D}) \mid \Hom_{\Cat{D}}(Y\Shift{n}, X) \to H(Y\Shift{n})
-\text{ is an isomorphism for all }n\}
+\Cat{D'} =
+\SetBuilder{Y \in \Ob(\Cat{D})}{\Hom_{\Cat{D}}(\Shift{Y}{n}, X) \to H(\Shift{Y}{n})
+\text{ is an isomorphism for all }n}
 \]
-As $\Hom_{\Cat{D}}(-, X) \to H$ is a transformation between
+As \(\Hom_{\Cat{D}}(-, X) \to H\) is a transformation between
 \term[key=cohomological]{cohomological} functors,
-the subcategory $\Cat{D}'$ is a strictly full, \term[key=saturated]{saturated}, triangulated
-subcategory of $\Cat{D}$ (details omitted; see proof of
+the subcategory \(\Cat{D'}\) is a strictly full, \term[key=saturated]{saturated}, \term[key=triangulated-subcategory]{triangulated
+subcategory} of \(\Cat{D}\) (details omitted; see proof of
 \RefStmt{Lemma}{lemma-homological-functor-kernel}). Moreover, as both
-$H$ and $\Hom_{\Cat{D}}(-, X)$ transform direct sums into products,
-we see that direct sums of objects of $\Cat{D}'$ are in $\Cat{D}'$.
-Thus \term[key=derived-colimit]{derived colimits} of objects of $\Cat{D}'$ are in $\Cat{D}'$.
-Since $\Cat{E}$ is preserved by shifts, we conclude that
-$\Cat{E} \subset \Ob(\Cat{D}')$ by the result of the
+\(H\) and \(\Hom_{\Cat{D}}(-, X)\) transform direct sums into products,
+we see that direct sums of objects of \(\Cat{D'}\) are in \(\Cat{D'}\).
+Thus \term[key=derived-colimit]{derived colimits} of objects of \(\Cat{D'}\) are in \(\Cat{D'}\).
+Since \(\ObjSet{E}\) is preserved by shifts, we conclude that
+\(\ObjSet{E} \subset \Ob(\Cat{D'})\) by the result of the
 previous paragraph. To finish the proof we have to show that
-$\Cat{D}' = \Cat{D}$.
+\(\Cat{D'} = \Cat{D}\).
 
 \medskip\noindent
-Let $Y$ be an object of $\Cat{D}$ and set $H(-) = \Hom_{\Cat{D}}(-, Y)$.
-Then $H$ is a \term[key=cohomological]{cohomological} functor which transforms direct sums into products.
+Let \(Y\) be an object of \(\Cat{D}\) and set \(H(-) = \Hom_{\Cat{D}}(-, Y)\).
+Then \(H\) is a \term[key=cohomological]{cohomological} functor which transforms direct sums into products.
 By the construction in the first part of the proof we obtain a morphism
-$\colim X_n = X \to Y$ such that
-$\Hom_{\Cat{D}}(E, X) \to \Hom_{\Cat{D}}(E, Y)$ is bijective for all
-$E \in \Cat{E}$. Then assumption (1) tells us that $X \to Y$ is an
-isomorphism! On the other hand, by construction $X_1, X_2, \ldots$
-are in $\Cat{D}'$ and so is $X$. Thus $Y \in \Cat{D}'$ and
+\(\colim X_n = X \to Y\) such that
+\(\Hom_{\Cat{D}}(E, X) \to \Hom_{\Cat{D}}(E, Y)\) is bijective for all
+\(E \in \ObjSet{E}\). Then assumption \RefItem{lemma-brown-bis-item-1}{(1)} tells us that \(X \to Y\) is an
+isomorphism! On the other hand, by construction \(X_1, X_2, \ldots\)
+are in \(\Cat{D'}\) and so is \(X\). Thus \(Y \in \Cat{D'}\) and
 the proof is complete.
 \end{proof}
 
 \begin{proposition}[\StacksTag{0GYH}]\label{proposition-brown-bis}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category} with direct sums.
-Assume there exists a set $\Cat{E}$ of objects of $\Cat{D}$
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category} with direct sums.
+Assume there exists a set \(\ObjSet{E}\) of objects of \(\Cat{D}\)
 satisfying conditions (1) and (2) of \RefStmt{Lemma}{lemma-brown-bis}.
-Let $F \colon \Cat{D} \to \Cat{D}'$ be an \term[key=exact-functor]{exact functor} of triangulated
-categories which transforms direct sums into direct sums.
-Then $F$ has an exact right adjoint.
+Let \(F \colon \Cat{D} \to \Cat{D'}\) be an \term[key=exact-functor]{exact functor} of \term[key=triangulated-category]{triangulated
+categories} which transforms direct sums into direct sums.
+Then \(F\) has an exact right adjoint.
 \end{proposition}
 
 \begin{proof}
-For an object $Y$ of $\Cat{D}'$ consider the contravariant functor
+For an object \(Y\) of \(\Cat{D'}\) consider the contravariant functor
 \[
-\Cat{D} \to \textit{Ab},\quad W \mapsto \Hom_{\Cat{D}'}(F(W), Y)
+\Cat{D} \to \AbCat,\quad W \mapsto \Hom_{\Cat{D'}}(F(W), Y)
 \]
-This is a \term[key=cohomological]{cohomological} functor as $F$ is exact and transforms direct sums
-into products as $F$ transforms direct sums into direct sums. Thus by
-\RefStmt{Lemma}{lemma-brown-bis} we find an object $X$ of $\Cat{D}$ such that
-$\Hom_{\Cat{D}}(W, X) = \Hom_{\Cat{D}'}(F(W), Y)$.
-\StacksExtRef{0A8B}{The existence of the adjoint follows from
-Categories, Lemma (Tag~\texttt{0A8B})}.
+This is a \term[key=cohomological]{cohomological} functor as \(F\) is exact and transforms direct sums
+into products as \(F\) transforms direct sums into direct sums. Thus by
+\RefStmt{Lemma}{lemma-brown-bis} we find an object \(X\) of \(\Cat{D}\) such that
+\(\Hom_{\Cat{D}}(W, X) = \Hom_{\Cat{D'}}(F(W), Y)\).
+\StacksExtCite{0A8B}{The existence of the adjoint follows from
+Categories, Lemma}.
 Exactness follows from \RefStmt{Lemma}{lemma-adjoint-is-exact}.
 \end{proof}

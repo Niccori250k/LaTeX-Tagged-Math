@@ -39,7 +39,7 @@
 \RequirePackage[french,english]{babel}
 \RequirePackage[autostyle=true]{csquotes}
 \PassOptionsToPackage{style=alphabetic,sorting=nyt}{biblatex}
-\RequirePackage[biblatex,typearea,div=9,theorems=none,termlinks=norm,diagrams=true]{mathpaper}
+\RequirePackage[biblatex,typearea,div=9,theorems=none,termlinks=norm,diagrams=true,set-sep=mid]{mathpaper}
 \emergencystretch=3em
 
 % ============================================================================
@@ -60,6 +60,21 @@
 \newtheorem{remarks}[theorem]{Remarks}
 
 \RegisterTermScopeEnv{situation, remarks, slogan, reference}
+
+\SetTermClickable{bounded-complex}{false}
+\SetTermClickable{special-direct-system}{false}
+\SetTermClickable{exact-resolution-functor}{false}
+\SetTermClickable{equivalent-extensions}{false}
+\SetTermClickable{k0-class}{false}
+\SetTermClickable{triangulated-generator}{false}
+\SetTermClickable{kernel-of-functor}{false}
+\SetTermClickable{everywhere-defined}{false}
+\SetTermClickable{computes-derived}{false}
+\SetTermClickable{special-functor}{false}
+\SetTermClickable{compatible-multiplicative-system}{false}
+\SetTermClickable{distinguished-triangle-of-homotopy-category}{false}
+\SetTermClickable{termwise-split-triangle}{false}
+\SetTermClickable{ith-extension-group}{false}
 
 \renewcommand{\theHtheorem}{\arabic{section}.\arabic{theorem}}
 
@@ -89,14 +104,19 @@
 }
 
 % ============================================================================
-% 5. Full-Text Cross-References & Clickable Stacks Tag Links
+% 5. Full-Text Cross-References, Back-Linked Items & Stacks Tag Links
 % ============================================================================
 \NewDocumentCommand{\RefStmt}{m m}{\hyperref[#2]{#1~\ref*{#2}}}
 \NewDocumentCommand{\RefSec}{m}{\hyperref[#1]{Section~\ref*{#1}}}
 \NewDocumentCommand{\RefEq}{m}{\hyperref[#1]{(\ref*{#1})}}
+\NewDocumentCommand{\RefItem}{m m}{\hyperref[#1]{#2}}
 \NewDocumentCommand{\StacksTag}{m}{\href{https://stacks.math.columbia.edu/tag/#1}{\texttt{#1}}}
 \NewDocumentCommand{\StacksExtRef}{m m}{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
 \NewDocumentCommand{\StacksExtTag}{m}{\href{https://stacks.math.columbia.edu/tag/#1}{Tag~\texttt{#1}}}
+\NewDocumentCommand{\StacksExtCite}{m m}{\href{https://stacks.math.columbia.edu/tag/#1}{#2 (Tag~\texttt{#1})}}
+\NewDocumentCommand{\StacksExtParen}{m}{\href{https://stacks.math.columbia.edu/tag/#1}{(Tag~\texttt{#1})}}
+\NewDocumentCommand{\SourceFile}{m}{\texttt{#1}}
+\NewDocumentCommand{\CommitHash}{m}{\texttt{#1}}
 
 % ============================================================================
 % 6. Page Style (oneside with clean alternating running heads)
@@ -123,9 +143,26 @@
 % ============================================================================
 \AddToHook{package/hyperref/after}{%
   \pdfstringdefDisableCommands{%
+    \def\RefItem#1#2{#2}%
     \def\StacksTag#1{#1}%
     \def\StacksExtRef#1#2{#2}%
     \def\StacksExtTag#1{Tag #1}%
+    \def\StacksExtCite#1#2{#2 (Tag #1)}%
+    \def\StacksExtParen#1{(Tag #1)}%
+    \def\SourceFile#1{#1}%
+    \def\CommitHash#1{#1}%
+    \def\ObjSet#1{#1}%
+    \def\TriSet#1{#1}%
+    \def\RingSheaf{O}%
+    \def\AbCat{Ab}%
+    \def\ModCat{Mod}%
+    \def\PModCat{PMod}%
+    \def\CoCh{CoCh}%
+    \def\MapCone#1{C(#1)}%
+    \def\AddHull{add}%
+    \def\SmdHull{smd}%
+    \def\ExtProd{*}%
+    \def\ExtPow#1#2{#1^{*#2}}%
     \def\SliceCplx#1#2{#1^{#2,•}}%
     \def\DoubleComp{DoubleComp}%
     \def\Fil{Fil}%
@@ -148,6 +185,54 @@
 % ============================================================================
 % 8. Derived-Category Chapter-Specific Semantic MathML 4 Intent Macros
 % ============================================================================
+\ExplSyntaxOn
+\cs_new_protected:Npn \sp_objset_render:n #1
+  {
+    \MmlIntentGroup{class-of-objects}{\symcal{\tl_head:n{#1}}\tl_tail:n{#1}}
+  }
+\cs_new_protected:Npn \sp_triset_render:n #1
+  {
+    \MmlIntentGroup{distinguished-triangles-class}{\symcal{\tl_head:n{#1}}\tl_tail:n{#1}}
+  }
+\NewDocumentCommand{\ObjSet}{m}{\sp_objset_render:n{#1}}
+\NewDocumentCommand{\TriSet}{m}{\sp_triset_render:n{#1}}
+\ExplSyntaxOff
+
+\NewDocumentCommand{\RingSheaf}{o}{%
+  \IfValueTF{#1}%
+    {\MmlIntentGroup{sheaf-of-rings-on($x)}{\symcal{O}_{\MmlArg{x}{#1}}}}%
+    {\MmlIntent{sheaf-of-rings}{\symcal{O}}}%
+}
+\NewDocumentCommand{\AbCat}{}{\MmlIntent{category-of-abelian-groups}{\operatorname{\symit{Ab}}}}
+\NewDocumentCommand{\ModCat}{o}{%
+  \IfValueTF{#1}%
+    {\MmlIntent{category-of-modules($r)}{\operatorname{\symit{Mod}}(\MmlArg{r}{#1})}}%
+    {\MmlIntent{category-of-modules}{\operatorname{\symit{Mod}}}}%
+}
+\NewDocumentCommand{\PModCat}{o}{%
+  \IfValueTF{#1}%
+    {\MmlIntent{category-of-presheaves-of-modules($r)}{\operatorname{\symit{PMod}}(\MmlArg{r}{#1})}}%
+    {\MmlIntent{category-of-presheaves-of-modules}{\operatorname{\symit{PMod}}}}%
+}
+\NewDocumentCommand{\CoCh}{}{\MmlIntent{category-of-cochain-complexes}{\operatorname{CoCh}}}
+\NewDocumentCommand{\MapCone}{m}{\MmlIntent{mapping-cone($f)}{C(\MmlArg{f}{#1})}}
+\NewDocumentCommand{\ShiftRange}{s m m m}{%
+  \IfBooleanTF{#1}%
+    {\MmlIntent{shift-range($x,$a,$b)}{(\MmlArg{x}{#2})[\MmlArg{a}{#3}, \MmlArg{b}{#4}]}}%
+    {\MmlIntent{shift-range($x,$a,$b)}{\MmlArg{x}{#2}[\MmlArg{a}{#3}, \MmlArg{b}{#4}]}}%
+}
+\NewDocumentCommand{\AddHull}{}{\MmlIntent{additive-closure}{\operatorname{add}}}
+\NewDocumentCommand{\SmdHull}{}{\MmlIntent{direct-summand-closure}{\operatorname{smd}}}
+\NewDocumentCommand{\TriHull}{o m}{%
+  \IfValueTF{#1}%
+    {\MmlIntentGroup{triangulated-hull-step($n,$x)}{\langle \MmlArg{x}{#2} \rangle_{\MmlArg{n}{#1}}}}%
+    {\MmlIntent{triangulated-hull($x)}{\langle \MmlArg{x}{#2} \rangle}}%
+}
+\NewDocumentCommand{\ExtProd}{}{\mathbin{\MmlIntent{extension-closure}{\star}}}
+\NewDocumentCommand{\ExtPow}{m m}{%
+  \MmlIntentGroup{iterated-extension-closure($x,$n)}{{\MmlArg{x}{#1}}^{\star \MmlArg{n}{#2}}}%
+}
+
 \NewDocumentCommand{\SliceCplx}{s m m}{%
   \IfBooleanTF{#1}%
     {\MmlIntentGroup{chain-complex-column-slice($x,$q)}{{\MmlArg{x}{#2}}^{\bullet,\MmlArg{q}{#3}}}}%

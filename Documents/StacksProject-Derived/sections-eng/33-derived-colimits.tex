@@ -5,217 +5,217 @@
 In a \term[key=triangulated-category]{triangulated category} there is a notion of \term[key=derived-colimit]{derived colimit}.
 
 \begin{definition}[\StacksTag{090Z}]\label{definition-derived-colimit}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}.
-Let $(K_n, f_n)$ be a system of objects of $\Cat{D}$.
-We say an object $K$ is a \term[def, key=derived-colimit]{derived colimit}, or a
-\term[def, key=homotopy-colimit]{homotopy colimit} of the system $(K_n)$ if
-the direct sum $\BigDirectSum K_n$ exists and there is a \term[key=distinguished-triangle]{distinguished triangle}
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}.
+Let \((K_n, f_n)\) be a system of objects of \(\Cat{D}\).
+We say an object \(K\) is a \term[def, key=derived-colimit]{derived colimit}, or a
+\term[def, key=homotopy-colimit]{homotopy colimit} of the system \((K_n)\) if
+the direct sum \(\BigDirectSum K_n\) exists and there is a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-\BigDirectSum K_n \to \BigDirectSum K_n \to K \to \BigDirectSum K_n\Shift{1}
+\BigDirectSum K_n \to \BigDirectSum K_n \to K \to \BigDirectSum \Shift{K_n}{1}
 \]
-where the map $\BigDirectSum K_n \to \BigDirectSum K_n$ is given
-by $1 - f_n$ in degree $n$. If this is the
+where the map \(\BigDirectSum K_n \to \BigDirectSum K_n\) is given
+by \(1 - f_n\) in degree \(n\). If this is the
 case, then we sometimes indicate this by the notation
-$K = \HoColim K_n$.
+\(K = \HoColim K_n\).
 \end{definition}
 
 \noindent
-By TR3 a \term[key=derived-colimit]{derived colimit}, if it exists, is unique up to (non-unique)
-isomorphism. Moreover, by TR1 a \term[key=derived-colimit]{derived colimit} of $K_n$ exists
-as soon as $\BigDirectSum K_n$ exists. The \term[key=derived-category]{derived category} $\DerCat{\textit{Ab}}$
-of the category of abelian groups is an example of a triangulated
-category where all \term[key=homotopy-colimit]{homotopy colimits} exist.
+By \RefItem{definition-triangulated-category-item-tr3}{TR3} a \term[key=derived-colimit]{derived colimit}, if it exists, is unique up to (non-unique)
+isomorphism. Moreover, by \RefItem{definition-triangulated-category-item-tr1}{TR1} a \term[key=derived-colimit]{derived colimit} of \(K_n\) exists
+as soon as \(\BigDirectSum K_n\) exists. The \term[key=derived-category]{derived category} \(\DerCat{\AbCat}\)
+of the category of abelian groups is an example of a \term[key=triangulated-category]{triangulated
+category} where all \term[key=homotopy-colimit]{homotopy colimits} exist.
 
 \medskip\noindent
-The nonuniqueness makes it hard to pin down the \term[key=derived-colimit]{derived colimit}. \StacksExtRef{0CQX}{In
-More on Algebra, Lemma (Tag~\texttt{0CQX})}
+The nonuniqueness makes it hard to pin down the \term[key=derived-colimit]{derived colimit}. \StacksExtCite{0CQX}{In
+More on Algebra, Lemma}
 the reader finds an exact sequence
 \[
-0 \to R^1\lim \Hom(K_n, L\Shift{-1}) \to \Hom(\HoColim K_n, L)
-\to \lim \Hom(K_n, L) \to 0
+0 \to \Rlim[1] \Hom(K_n, \Shift{L}{-1}) \to \Hom(\HoColim K_n, L)
+\to \Lim \Hom(K_n, L) \to 0
 \]
-describing the $\Hom$s out of a \term[key=homotopy-colimit]{homotopy colimit} in terms of the
-usual $\Hom$s.
+describing the \(\Hom\)s out of a \term[key=homotopy-colimit]{homotopy colimit} in terms of the
+usual \(\Hom\)s.
 
 \begin{remark}[\StacksTag{0CRH}]\label{remark-uniqueness-derived-colimit}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}.
-Let $(K_n, f_n)$ be a system of objects of $\Cat{D}$.
-We may think of a \term[key=derived-colimit]{derived colimit} as an object $K$
-of $\Cat{D}$ endowed with morphisms $i_n \colon K_n \to K$
-such that $i_{n + 1} \CompOp f_n = i_n$ and such that there
-exists a morphism $c \colon K \to \BigDirectSum K_n\Shift{1}$ with the property that
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}.
+Let \((K_n, f_n)\) be a system of objects of \(\Cat{D}\).
+We may think of a \term[key=derived-colimit]{derived colimit} as an object \(K\)
+of \(\Cat{D}\) endowed with morphisms \(i_n \colon K_n \to K\)
+such that \(i_{n + 1} \CompOp f_n = i_n\) and such that there
+exists a morphism \(c \colon K \to \BigDirectSum \Shift{K_n}{1}\) with the property that
 \[
 \BigDirectSum K_n \overto{1 - f_n} \BigDirectSum K_n \overto{i_n}
-K \overto{c} \BigDirectSum K_n\Shift{1}
+K \overto{c} \BigDirectSum \Shift{K_n}{1}
 \]
-is a \term[key=distinguished-triangle]{distinguished triangle}. If $(K', i'_n, c')$ is a second
+is a \term[key=distinguished-triangle]{distinguished triangle}. If \((K', i'_n, c')\) is a second
 \term[key=derived-colimit]{derived colimit}, then there exists an isomorphism
-$\varphi \colon K \to K'$ such that $\varphi \CompOp i_n = i'_n$ and
-$c' \CompOp \varphi = c$. The existence of $\varphi$ is
-TR3 and the fact that $\varphi$ is an isomorphism is
+\(\varphi \colon K \to K'\) such that \(\varphi \CompOp i_n = i'_n\) and
+\(c' \CompOp \varphi = c\). The existence of \(\varphi\) is
+\RefItem{definition-triangulated-category-item-tr3}{TR3} and the fact that \(\varphi\) is an isomorphism is
 \RefStmt{Lemma}{lemma-third-isomorphism-triangle}.
 \end{remark}
 
 \begin{remark}[\StacksTag{0CRI}]\label{remark-functoriality-derived-colimit}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}.
-Let $(a_n) \colon (K_n, f_n) \to (L_n, g_n)$ be a morphism of systems
-of objects of $\Cat{D}$. Let $(K, i_n, c)$ be a derived
-colimit of the first system and let $(L, j_n, d)$ be a derived
-colimit of the second system with notation as in
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}.
+Let \((a_n) \colon (K_n, f_n) \to (L_n, g_n)\) be a morphism of systems
+of objects of \(\Cat{D}\). Let \((K, i_n, c)\) be a \term[key=derived-colimit]{derived
+colimit} of the first system and let \((L, j_n, d)\) be a \term[key=derived-colimit]{derived
+colimit} of the second system with notation as in
 \RefStmt{Remark}{remark-uniqueness-derived-colimit}.
-Then there exists a morphism $a \colon K \to L$
-such that $a \CompOp i_n = j_n$ and $d \CompOp a = (a_n\Shift{1}) \CompOp c$.
-This follows from TR3 applied to the defining distinguished
-\term[key=triangle]{triangles}.
+Then there exists a morphism \(a \colon K \to L\)
+such that \(a \CompOp i_n = j_n\) and \(d \CompOp a = (\Shift{a_n}{1}) \CompOp c\).
+This follows from \RefItem{definition-triangulated-category-item-tr3}{TR3} applied to the defining \term[key=distinguished-triangle]{distinguished
+triangles}.
 \end{remark}
 
 \begin{lemma}[\StacksTag{0CRJ}]\label{lemma-hocolim-subsequence}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category}.
-Let $(K_n, f_n)$ be a system of objects of $\Cat{D}$.
-Let $n_1 < n_2 < n_3 < \ldots$ be a sequence of integers.
-Assume $\BigDirectSum K_n$ and $\BigDirectSum K_{n_i}$ exist.
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}.
+Let \((K_n, f_n)\) be a system of objects of \(\Cat{D}\).
+Let \(n_1 < n_2 < n_3 < \ldots\) be a sequence of integers.
+Assume \(\BigDirectSum K_n\) and \(\BigDirectSum K_{n_i}\) exist.
 Then there exists an isomorphism
-$\HoColim K_{n_i} \to \HoColim K_n$
+\(\HoColim K_{n_i} \to \HoColim K_n\)
 such that
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K_n_i, hocolim K_n_i; K_n_i, hocolim K_n}
   ]
-    \node (n0_0) at (0.00, 1.75) {$K_{n_i}$};
-    \node (n0_1) at (2.90, 1.75) {$\HoColim K_{n_i}$};
-    \node (n1_0) at (0.00, 0.00) {$K_{n_i}$};
-    \node (n1_1) at (2.90, 0.00) {$\HoColim K_n$};
+    \node (n0_0) at (0.00, 1.75) {\(K_{n_i}\)};
+    \node (n0_1) at (2.90, 1.75) {\(\HoColim K_{n_i}\)};
+    \node (n1_0) at (0.00, 0.00) {\(K_{n_i}\)};
+    \node (n1_1) at (2.90, 0.00) {\(\HoColim K_n\)};
     \draw[->] (n0_0) -- (n0_1);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$\id$} (n1_0);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(\id\)} (n1_0);
     \draw[->] (n0_1) -- (n1_1);
     \draw[->] (n1_0) -- (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-commutes for all $i$.
+commutes for all \(i\).
 \end{lemma}
 
 \begin{proof}
-Let $g_i \colon K_{n_i} \to K_{n_{i + 1}}$ be the composition
-$f_{n_{i + 1} - 1} \CompOp \ldots \CompOp f_{n_i}$.
+Let \(g_i \colon K_{n_i} \to K_{n_{i + 1}}\) be the composition
+\(f_{n_{i + 1} - 1} \CompOp \ldots \CompOp f_{n_i}\).
 We construct commutative diagrams
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: sum _i K_n_i, sum _i K_n_i; sum _n K_n, sum _n K_n}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\BigDirectSum\nolimits_i K_{n_i}$};
-    \node (n0_1) at (3.84, 1.75) {$\BigDirectSum\nolimits_i K_{n_i}$};
-    \node (n1_0) at (0.00, 0.00) {$\BigDirectSum\nolimits_n K_n$};
-    \node (n1_1) at (3.84, 0.00) {$\BigDirectSum\nolimits_n K_n$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$1 - g_i$} (n0_1);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$b$} (n1_0);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$a$} (n1_1);
-    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$1 - f_n$} (n1_1);
+    \node (n0_0) at (0.00, 1.75) {\(\BigDirectSum\nolimits_i K_{n_i}\)};
+    \node (n0_1) at (3.84, 1.75) {\(\BigDirectSum\nolimits_i K_{n_i}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\BigDirectSum\nolimits_n K_n\)};
+    \node (n1_1) at (3.84, 0.00) {\(\BigDirectSum\nolimits_n K_n\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(1 - g_i\)} (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(b\)} (n1_0);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(a\)} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {\(1 - f_n\)} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-as follows. Let $a_i = a|_{K_{n_i}}$ be the inclusion of $K_{n_i}$
-into the direct sum. In other words, $a$ is the natural inclusion.
-Let $b_i = b|_{K_{n_i}}$ be the map
+as follows. Let \(a_i = a\rest{K_{n_i}}\) be the inclusion of \(K_{n_i}\)
+into the direct sum. In other words, \(a\) is the natural inclusion.
+Let \(b_i = b\rest{K_{n_i}}\) be the map
 \[
 K_{n_i}
 \overto{1,\ f_{n_i},\ f_{n_i + 1} \CompOp f_{n_i},
 \ \ldots,\ f_{n_{i + 1} - 2} \CompOp \ldots \CompOp f_{n_i}}
 K_{n_i} \DirectSum K_{n_i + 1} \DirectSum \ldots \DirectSum K_{n_{i + 1} - 1}
 \]
-If $n_{i - 1} < j \leq n_i$, then we let $c_j = c|_{K_j}$
+If \(n_{i - 1} < j \leq n_i\), then we let \(c_j = c\rest{K_j}\)
 be the map
 \[
 K_j \overto{f_{n_i - 1} \CompOp \ldots \CompOp f_j} K_{n_i}
 \]
-We let $d_j = d|_{K_j}$ be zero if $j \not = n_i$ for any $i$
-and we let $d_{n_i}$ be the natural inclusion of $K_{n_i}$
-into the direct sum. In other words, $d$ is the natural projection.
-By TR3 these diagrams define morphisms
+We let \(d_j = d\rest{K_j}\) be zero if \(j \not = n_i\) for any \(i\)
+and we let \(d_{n_i}\) be the natural inclusion of \(K_{n_i}\)
+into the direct sum. In other words, \(d\) is the natural projection.
+By \RefItem{definition-triangulated-category-item-tr3}{TR3} these diagrams define morphisms
 \[
 \varphi \colon \HoColim K_{n_i} \to \HoColim K_n
 \quad\text{and}\quad
 \psi \colon \HoColim K_n \to \HoColim K_{n_i}
 \]
-Since $c \CompOp a$ and $d \CompOp b$ are the identity maps we see that
-$\varphi \CompOp \psi$ is an isomorphism by
+Since \(c \CompOp a\) and \(d \CompOp b\) are the identity maps we see that
+\(\varphi \CompOp \psi\) is an isomorphism by
 \RefStmt{Lemma}{lemma-third-isomorphism-triangle}.
-The other way around we get the morphisms $a \CompOp c$ and $b \CompOp d$.
+The other way around we get the morphisms \(a \CompOp c\) and \(b \CompOp d\).
 Consider the morphism
-$h = (h_j) \colon \BigDirectSum K_n \to \BigDirectSum K_n$ given by
-the rule: for $n_{i - 1} < j < n_i$ we set
+\(h = (h_j) \colon \BigDirectSum K_n \to \BigDirectSum K_n\) given by
+the rule: for \(n_{i - 1} < j < n_i\) we set
 \[
 h_j \colon K_j
 \overto{1,\ f_j,\ f_{j + 1} \CompOp f_j,
 \ \ldots,\ f_{n_i - 1} \CompOp \ldots \CompOp f_j}
 K_j \DirectSum \ldots \DirectSum K_{n_i}
 \]
-Then the reader verifies that $(1 - f) \CompOp h = \id - a \CompOp c$
-and $h \CompOp (1 - f) = \id - b \CompOp d$. This means that
-$\id - \psi \CompOp \varphi$ has square zero by
+Then the reader verifies that \((1 - f) \CompOp h = \id - a \CompOp c\)
+and \(h \CompOp (1 - f) = \id - b \CompOp d\). This means that
+\(\id - \psi \CompOp \varphi\) has square zero by
 \RefStmt{Lemma}{lemma-third-map-square-zero} (small argument omitted).
-In other words, $\psi \CompOp \varphi$ differs from the identity
+In other words, \(\psi \CompOp \varphi\) differs from the identity
 by a nilpotent endomorphism, hence is an isomorphism. Thus
-$\varphi$ and $\psi$ are isomorphisms as desired.
+\(\varphi\) and \(\psi\) are isomorphisms as desired.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0A5L}]\label{lemma-direct-sums}
-Let $\Cat{A}$ be an abelian category.
-If $\Cat{A}$ has exact countable direct sums, then
-$\DerCat{\Cat{A}}$ has countable direct sums. In fact given
-a collection of complexes $\Cplx{K_{i}}$ indexed by a countable
-index set $I$ the termwise direct sum $\BigDirectSum \Cplx{K_{i}}$
-is the direct sum of $\Cplx{K_{i}}$ in $\DerCat{\Cat{A}}$.
+Let \(\Cat{A}\) be an abelian category.
+If \(\Cat{A}\) has exact countable direct sums, then
+\(\DerCat{\Cat{A}}\) has countable direct sums. In fact given
+a collection of complexes \(\Cplx{K_{i}}\) indexed by a countable
+index set \(I\) the termwise direct sum \(\BigDirectSum \Cplx{K_{i}}\)
+is the direct sum of \(\Cplx{K_{i}}\) in \(\DerCat{\Cat{A}}\).
 \end{lemma}
 
 \begin{proof}
-Let $\Cplx{L}$ be a complex. Suppose given maps
-$\alpha_i \colon \Cplx{K_{i}} \to \Cplx{L}$ in $\DerCat{\Cat{A}}$.
+Let \(\Cplx{L}\) be a complex. Suppose given maps
+\(\alpha_i \colon \Cplx{K_{i}} \to \Cplx{L}\) in \(\DerCat{\Cat{A}}\).
 This means there exist \term[key=quasi-isomorphism]{quasi-isomorphisms}
-$s_i \colon \Cplx{M_{i}} \to \Cplx{K_{i}}$
-of complexes and maps of complexes $f_i \colon \Cplx{M_{i}} \to \Cplx{L}$
-such that $\alpha_i = f_is_i^{-1}$. By assumption the map of complexes
+\(s_i \colon \Cplx{M_{i}} \to \Cplx{K_{i}}\)
+of complexes and maps of complexes \(f_i \colon \Cplx{M_{i}} \to \Cplx{L}\)
+such that \(\alpha_i = f_i\Inv{s_i}\). By assumption the map of complexes
 \[
 s \colon \BigDirectSum \Cplx{M_{i}} \longrightarrow \BigDirectSum \Cplx{K_{i}}
 \]
-is a \term[key=quasi-isomorphism]{quasi-isomorphism}. Hence setting $f = \BigDirectSum f_i$ we see that
-$\alpha = fs^{-1}$ is a map in $\DerCat{\Cat{A}}$ whose composition
-with the coprojection $\Cplx{K_{i}} \to \BigDirectSum \Cplx{K_{i}}$ is $\alpha_i$.
-We omit the verification that $\alpha$ is unique.
+is a \term[key=quasi-isomorphism]{quasi-isomorphism}. Hence setting \(f = \BigDirectSum f_i\) we see that
+\(\alpha = f\Inv{s}\) is a map in \(\DerCat{\Cat{A}}\) whose composition
+with the coprojection \(\Cplx{K_{i}} \to \BigDirectSum \Cplx{K_{i}}\) is \(\alpha_i\).
+We omit the verification that \(\alpha\) is unique.
 \end{proof}
 
 \begin{lemma}[\StacksTag{093W}]\label{lemma-compute-colimit}
-Let $\Cat{A}$ be an abelian category. Assume colimits over $\Natural$
+Let \(\Cat{A}\) be an abelian category. Assume colimits over \(\Natural\)
 exist and are exact. Then countable direct sums exists and are exact.
-Moreover, if $(A_n, f_n)$ is a system over $\Natural$, then there is
+Moreover, if \((A_n, f_n)\) is a system over \(\Natural\), then there is
 a short exact sequence
 \[
 0 \to \BigDirectSum A_n \to \BigDirectSum A_n \to \colim A_n \to 0
 \]
-where the first map in degree $n$ is given by $1 - f_n$.
+where the first map in degree \(n\) is given by \(1 - f_n\).
 \end{lemma}
 
 \begin{proof}
 The first statement follows from
-$\BigDirectSum A_n = \colim (A_1 \DirectSum \ldots \DirectSum A_n)$.
-For the second, note that for each $n$ we have the short exact sequence
+\(\BigDirectSum A_n = \colim (A_1 \DirectSum \ldots \DirectSum A_n)\).
+For the second, note that for each \(n\) we have the short exact sequence
 \[
 0 \to
 A_1 \DirectSum \ldots \DirectSum A_{n - 1} \to
 A_1 \DirectSum \ldots \DirectSum A_n \to A_n \to 0
 \]
-where the first map is given by the maps $1 - f_i$ and the
+where the first map is given by the maps \(1 - f_i\) and the
 second map is the sum of the transition maps.
 Take the colimit to get the sequence of the lemma.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0949}]\label{lemma-colim-hocolim}
-Let $\Cat{A}$ be an abelian category. Let $\Cplx{L_{n}}$
-be a system of complexes of $\Cat{A}$. Assume
-colimits over $\Natural$ exist and are exact in $\Cat{A}$.
+Let \(\Cat{A}\) be an abelian category. Let \(\Cplx{L_{n}}\)
+be a system of complexes of \(\Cat{A}\). Assume
+colimits over \(\Natural\) exist and are exact in \(\Cat{A}\).
 Then the termwise
-colimit $\Cplx{L} = \colim \Cplx{L_{n}}$ is a \term[key=homotopy-colimit]{homotopy colimit} of the
-system in $\DerCat{\Cat{A}}$.
+colimit \(\Cplx{L} = \colim \Cplx{L_{n}}\) is a \term[key=homotopy-colimit]{homotopy colimit} of the
+system in \(\DerCat{\Cat{A}}\).
 \end{lemma}
 
 \begin{proof}
@@ -224,7 +224,7 @@ We have an exact sequence of complexes
 0 \to \BigDirectSum \Cplx{L_{n}} \to \BigDirectSum \Cplx{L_{n}} \to \Cplx{L} \to 0
 \]
 by \RefStmt{Lemma}{lemma-compute-colimit}.
-The direct sums are direct sums in $\DerCat{\Cat{A}}$ by
+The direct sums are direct sums in \(\DerCat{\Cat{A}}\) by
 \RefStmt{Lemma}{lemma-direct-sums}.
 Thus the result follows from the definition
 of \term[key=derived-colimit]{derived colimits} in
@@ -235,43 +235,43 @@ gives a \term[key=distinguished-triangle]{distinguished triangle}
 \end{proof}
 
 \begin{lemma}[\StacksTag{0CRK}]\label{lemma-cohomology-of-hocolim}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category} having countable
-direct sums. Let $\Cat{A}$ be an abelian category with exact
-colimits over $\Natural$.
-Let $H \colon \Cat{D} \to \Cat{A}$ be a \term[key=homological]{homological} functor
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category} having countable
+direct sums. Let \(\Cat{A}\) be an abelian category with exact
+colimits over \(\Natural\).
+Let \(H \colon \Cat{D} \to \Cat{A}\) be a \term[key=homological]{homological} functor
 commuting with countable direct sums.
-Then $H(\HoColim K_n) = \colim H(K_n)$
-for any system of objects of $\Cat{D}$.
+Then \(H(\HoColim K_n) = \colim H(K_n)\)
+for any system of objects of \(\Cat{D}\).
 \end{lemma}
 
 \begin{proof}
-Write $K = \HoColim K_n$. Apply $H$ to the defining
+Write \(K = \HoColim K_n\). Apply \(H\) to the defining
 \term[key=distinguished-triangle]{distinguished triangle} to get
 \[
 \BigDirectSum H(K_n) \to \BigDirectSum H(K_n)
 \to H(K) \to
-\BigDirectSum H(K_n\Shift{1}) \to \BigDirectSum H(K_n\Shift{1})
+\BigDirectSum H(\Shift{K_n}{1}) \to \BigDirectSum H(\Shift{K_n}{1})
 \]
-where the first map is given by $1 - H(f_n)$ and the last map
-is given by $1 - H(f_n\Shift{1})$.
+where the first map is given by \(1 - H(f_n)\) and the last map
+is given by \(1 - H(\Shift{f_n}{1})\).
 Apply \RefStmt{Lemma}{lemma-compute-colimit} to see that this proves the lemma.
 \end{proof}
 
 \noindent
-The following lemma tells us that taking maps out of a compact
-object (to be defined later) commutes with \term[key=derived-colimit]{derived colimits}.
+The following lemma tells us that taking maps out of a \term[key=compact-object]{compact
+object} (to be defined later) commutes with \term[key=derived-colimit]{derived colimits}.
 
 \begin{lemma}[\StacksTag{094A}]\label{lemma-commutes-with-countable-sums}
-Let $\Cat{D}$ be a \term[key=triangulated-category]{triangulated category} with countable direct sums.
-Let $K \in \Cat{D}$ be an object such that for every
-countable set of objects $E_n \in \Cat{D}$ the canonical map
+Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category} with countable direct sums.
+Let \(K \in \Cat{D}\) be an object such that for every
+countable set of objects \(E_n \in \Cat{D}\) the canonical map
 \[
 \BigDirectSum \Hom_{\Cat{D}}(K, E_n)
 \longrightarrow
 \Hom_{\Cat{D}}(K, \BigDirectSum E_n)
 \]
-is a bijection. Then, given any system $L_n$ of $\Cat{D}$ over
-$\Natural$ whose \term[key=derived-colimit]{derived colimit} $L = \HoColim L_n$
+is a bijection. Then, given any system \(L_n\) of \(\Cat{D}\) over
+\(\Natural\) whose \term[key=derived-colimit]{derived colimit} \(L = \HoColim L_n\)
 exists we have that
 \[
 \colim \Hom_{\Cat{D}}(K, L_n) \longrightarrow \Hom_{\Cat{D}}(K, L)

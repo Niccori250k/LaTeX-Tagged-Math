@@ -2,24 +2,24 @@
 \label{section-cones}
 
 \noindent
-Let $\Cat{A}$ be an additive category, and let
-$\HomotCat{\Cat{A}}$ denote the \term[key=category-of-complexes]{category of complexes} of
-$\Cat{A}$ with morphisms given by morphisms of
+Let \(\Cat{A}\) be an additive category, and let
+\(\HomotCat{\Cat{A}}\) denote the \term[key=category-of-complexes]{category of complexes} of
+\(\Cat{A}\) with morphisms given by morphisms of
 complexes up to homotopy. Note that the shift functors
-$\Shift{n}$ on complexes, see
-\StacksExtRef{011G}{Homology, Definition (Tag~\texttt{011G})},
-give rise to functors $\Shift{n} \colon \HomotCat{\Cat{A}} \to \HomotCat{\Cat{A}}$
-such that $\Shift{n} \CompOp \Shift{m} = \Shift{n + m}$ and $\Shift{0} = \id$.
+\(\Shift{}{n}\) on complexes, see
+\StacksExtCite{011G}{Homology, Definition},
+give rise to functors \(\Shift{}{n} \colon \HomotCat{\Cat{A}} \to \HomotCat{\Cat{A}}\)
+such that \(\Shift{}{n} \CompOp \Shift{}{m} = \Shift{}{n + m}\) and \(\Shift{}{0} = \id\).
 
 \begin{definition}[\StacksTag{014E}]\label{definition-cone}
-Let $\Cat{A}$ be an additive category.
-Let $f \colon \Cplx{K} \to \Cplx{L}$ be a morphism of
-complexes of $\Cat{A}$. The \term[def, key=cone]{cone} of $f$
-is the complex $\Cplx{C(f)}$ given by
-$C(f)^n = L^n \DirectSum K^{n + 1}$ and
+Let \(\Cat{A}\) be an additive category.
+Let \(f \colon \Cplx{K} \to \Cplx{L}\) be a morphism of
+complexes of \(\Cat{A}\). The \term[def, key=cone]{cone} of \(f\)
+is the complex \(\Cplx{\MapCone{f}}\) given by
+\(\MapCone{f}^n = L^n \DirectSum K^{n + 1}\) and
 differential
 \[
-d_{C(f)}^n =
+d_{\MapCone{f}}^n =
 \left(
 \begin{matrix}
 d^n_L & f^{n + 1} \\
@@ -28,14 +28,14 @@ d^n_L & f^{n + 1} \\
 \right)
 \]
 It comes equipped with canonical morphisms of complexes
-$i \colon \Cplx{L} \to \Cplx{C(f)}$ and $p \colon \Cplx{C(f)} \to \Cplx{K}\Shift{1}$
-induced by the obvious maps $L^n \to C(f)^n \to K^{n + 1}$.
+\(i \colon \Cplx{L} \to \Cplx{\MapCone{f}}\) and \(p \colon \Cplx{\MapCone{f}} \to \Shift{\Cplx{K}}{1}\)
+induced by the obvious maps \(L^n \to \MapCone{f}^n \to K^{n + 1}\).
 \end{definition}
 
 \noindent
-In other words $(K, L, C(f), f, i, p)$ forms a \term[key=triangle]{triangle}:
+In other words \((K, L, \MapCone{f}, f, i, p)\) forms a \term[key=triangle]{triangle}:
 \[
-\Cplx{K} \to \Cplx{L} \to \Cplx{C(f)} \to \Cplx{K}\Shift{1}
+\Cplx{K} \to \Cplx{L} \to \Cplx{\MapCone{f}} \to \Shift{\Cplx{K}}{1}
 \]
 The formation of this \term[key=triangle]{triangle} is
 functorial in the following sense.
@@ -47,30 +47,30 @@ Suppose that
     mathdiagram,
     alt={Commutative diagram with rows: K_1, L_1; K_2, L_2}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\Cplx{K_{1}}$};
-    \node (n0_1) at (2.25, 1.75) {$\Cplx{L_{1}}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{K_{2}}$};
-    \node (n1_1) at (2.25, 0.00) {$\Cplx{L_{2}}$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f_1$} (n0_1);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$a$} (n1_0);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$b$} (n1_1);
-    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$f_2$} (n1_1);
+    \node (n0_0) at (0.00, 1.75) {\(\Cplx{K_{1}}\)};
+    \node (n0_1) at (2.25, 1.75) {\(\Cplx{L_{1}}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{K_{2}}\)};
+    \node (n1_1) at (2.25, 0.00) {\(\Cplx{L_{2}}\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(f_1\)} (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(a\)} (n1_0);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(b\)} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {\(f_2\)} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
 is a diagram of morphisms of complexes which is commutative
 up to homotopy. Then there exists a morphism
-$c \colon \Cplx{C(f_1)} \to \Cplx{C(f_2)}$ which gives rise to
+\(c \colon \Cplx{\MapCone{f_1}} \to \Cplx{\MapCone{f_2}}\) which gives rise to
 a \term[key=morphism-of-triangles]{morphism of triangles}
-$(a, b, c) \colon (\Cplx{K_{1}}, \Cplx{L_{1}}, \Cplx{C(f_1)}, f_1, i_1, p_1)
+\((a, b, c) \colon (\Cplx{K_{1}}, \Cplx{L_{1}}, \Cplx{\MapCone{f_1}}, f_1, i_1, p_1)
 \to
-(\Cplx{K_{2}}, \Cplx{L_{2}}, \Cplx{C(f_2)}, f_2, i_2, p_2)$
-of $\HomotCat{\Cat{A}}$.
+(\Cplx{K_{2}}, \Cplx{L_{2}}, \Cplx{\MapCone{f_2}}, f_2, i_2, p_2)\)
+of \(\HomotCat{\Cat{A}}\).
 \end{lemma}
 
 \begin{proof}
-Let $h^n \colon K_1^n \to L_2^{n - 1}$ be a family of morphisms such that
-$b \CompOp f_1 - f_2 \CompOp a= d \CompOp h + h \CompOp d$.
-Define $c^n$ by the matrix
+Let \(h^n \colon K_1^n \to L_2^{n - 1}\) be a family of morphisms such that
+\(b \CompOp f_1 - f_2 \CompOp a= d \CompOp h + h \CompOp d\).
+Define \(c^n\) by the matrix
 \[
 c^n =
 \left(
@@ -80,24 +80,24 @@ b^n & h^{n + 1} \\
 \end{matrix}
 \right) \colon L_1^n \DirectSum K_1^{n + 1} \to L_2^n \DirectSum K_2^{n + 1}
 \]
-A matrix computation show that $c$ is a morphism of complexes.
-It is trivial that $c \CompOp i_1 = i_2 \CompOp b$, and it is
-trivial also to check that $p_2 \CompOp c = a \CompOp p_1$.
+A matrix computation show that \(c\) is a morphism of complexes.
+It is trivial that \(c \CompOp i_1 = i_2 \CompOp b\), and it is
+trivial also to check that \(p_2 \CompOp c = a \CompOp p_1\).
 \end{proof}
 
 \noindent
-Note that the morphism $c \colon \Cplx{C(f_1)} \to \Cplx{C(f_2)}$
+Note that the morphism \(c \colon \Cplx{\MapCone{f_1}} \to \Cplx{\MapCone{f_2}}\)
 constructed in the
 proof of \RefStmt{Lemma}{lemma-functorial-cone} in general depends on the
-chosen homotopy $h$ between $f_2 \CompOp a$ and $b \CompOp f_1$.
+chosen homotopy \(h\) between \(f_2 \CompOp a\) and \(b \CompOp f_1\).
 
 \begin{lemma}[\StacksTag{08RI}]\label{lemma-map-from-cone}
-Suppose that $f\colon \Cplx{K} \to \Cplx{L}$ and $g \colon \Cplx{L} \to \Cplx{M}$
-are morphisms of complexes such that $g \CompOp f$ is homotopic to zero.
+Suppose that \(f\colon \Cplx{K} \to \Cplx{L}\) and \(g \colon \Cplx{L} \to \Cplx{M}\)
+are morphisms of complexes such that \(g \CompOp f\) is homotopic to zero.
 Then
 \begin{enumerate}
-\item $g$ factors through a morphism $\Cplx{C(f)} \to \Cplx{M}$, and
-\item $f$ factors through a morphism $\Cplx{K} \to \Cplx{C(g)}\Shift{-1}$.
+\item\label{lemma-map-from-cone-item-1} \(g\) factors through a morphism \(\Cplx{\MapCone{f}} \to \Cplx{M}\), and
+\item\label{lemma-map-from-cone-item-2} \(f\) factors through a morphism \(\Cplx{K} \to \Shift{\Cplx{\MapCone{g}}}{-1}\).
 \end{enumerate}
 \end{lemma}
 
@@ -108,74 +108,74 @@ The assumptions say that the diagram
     mathdiagram,
     alt={Commutative diagram with rows: K^*, L^*; 0, M^*}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\Cplx{K}$};
-    \node (n0_1) at (2.15, 1.75) {$\Cplx{L}$};
-    \node (n1_0) at (0.00, 0.00) {$0$};
-    \node (n1_1) at (2.15, 0.00) {$\Cplx{M}$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f$} (n0_1);
+    \node (n0_0) at (0.00, 1.75) {\(\Cplx{K}\)};
+    \node (n0_1) at (2.15, 1.75) {\(\Cplx{L}\)};
+    \node (n1_0) at (0.00, 0.00) {\(0\)};
+    \node (n1_1) at (2.15, 0.00) {\(\Cplx{M}\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(f\)} (n0_1);
     \draw[->] (n0_0) -- (n1_0);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$g$} (n1_1);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(g\)} (n1_1);
     \draw[->] (n1_0) -- (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
 commutes up to homotopy.
-Since the \term[key=cone]{cone} on $0 \to \Cplx{M}$ is $\Cplx{M}$ the
-map $\Cplx{C(f)} \to C(0 \to \Cplx{M}) = \Cplx{M}$
+Since the \term[key=cone]{cone} on \(0 \to \Cplx{M}\) is \(\Cplx{M}\) the
+map \(\Cplx{\MapCone{f}} \to C(0 \to \Cplx{M}) = \Cplx{M}\)
 of \RefStmt{Lemma}{lemma-functorial-cone}
-is the map in (1). The \term[key=cone]{cone} on $\Cplx{K} \to 0$ is
-$\Cplx{K}\Shift{1}$ and applying \RefStmt{Lemma}{lemma-functorial-cone}
-gives a map $\Cplx{K}\Shift{1} \to \Cplx{C(g)}$. Applying
-$\Shift{-1}$ we obtain the map in (2).
+is the map in \RefItem{lemma-map-from-cone-item-1}{(1)}. The \term[key=cone]{cone} on \(\Cplx{K} \to 0\) is
+\(\Shift{\Cplx{K}}{1}\) and applying \RefStmt{Lemma}{lemma-functorial-cone}
+gives a map \(\Shift{\Cplx{K}}{1} \to \Cplx{\MapCone{g}}\). Applying
+\(\Shift{}{-1}\) we obtain the map in \RefItem{lemma-map-from-cone-item-2}{(2)}.
 \end{proof}
 
 \noindent
-Note that the morphisms $\Cplx{C(f)} \to \Cplx{M}$ and
-$\Cplx{K} \to \Cplx{C(g)}\Shift{-1}$ constructed in the proof
+Note that the morphisms \(\Cplx{\MapCone{f}} \to \Cplx{M}\) and
+\(\Cplx{K} \to \Shift{\Cplx{\MapCone{g}}}{-1}\) constructed in the proof
 of \RefStmt{Lemma}{lemma-map-from-cone} in general depend on the
 chosen homotopy.
 
 \begin{definition}[\StacksTag{014G}]\label{definition-termwise-split-map}
-Let $\Cat{A}$ be an additive category.
-A \term[def, key=termwise-split-injection]{termwise split injection} $\alpha \colon \Cplx{A} \to \Cplx{B}$
-is a morphism of complexes such that each $A^n \to B^n$
+Let \(\Cat{A}\) be an additive category.
+A \term[def, key=termwise-split-injection]{termwise split injection} \(\alpha \colon \Cplx{A} \to \Cplx{B}\)
+is a morphism of complexes such that each \(A^n \to B^n\)
 is isomorphic to the inclusion of a direct summand.
-A \term[def, key=termwise-split-surjection]{termwise split surjection} $\beta \colon \Cplx{B} \to \Cplx{C}$
-is a morphism of complexes such that each $B^n \to C^n$
+A \term[def, key=termwise-split-surjection]{termwise split surjection} \(\beta \colon \Cplx{B} \to \Cplx{C}\)
+is a morphism of complexes such that each \(B^n \to C^n\)
 is isomorphic to the projection onto a direct summand.
 \end{definition}
 
 \begin{lemma}[\StacksTag{014H}]\label{lemma-make-commute-map}
-Let $\Cat{A}$ be an additive category.
+Let \(\Cat{A}\) be an additive category.
 Let
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: A^*, B^*; C^*, D^*}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\Cplx{A}$};
-    \node (n0_1) at (2.15, 1.75) {$\Cplx{B}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{C}$};
-    \node (n1_1) at (2.15, 0.00) {$\Cplx{D}$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$f$} (n0_1);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$a$} (n1_0);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$b$} (n1_1);
-    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {$g$} (n1_1);
+    \node (n0_0) at (0.00, 1.75) {\(\Cplx{A}\)};
+    \node (n0_1) at (2.15, 1.75) {\(\Cplx{B}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{C}\)};
+    \node (n1_1) at (2.15, 0.00) {\(\Cplx{D}\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(f\)} (n0_1);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(a\)} (n1_0);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(b\)} (n1_1);
+    \draw[->] (n1_0) -- node[auto, font=\scriptsize] {\(g\)} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
 be a diagram of morphisms of complexes commuting up to homotopy.
-If $f$ is a \term[key=termwise-split-injection]{termwise split injection}, then $b$ is homotopic to a
+If \(f\) is a \term[key=termwise-split-injection]{termwise split injection}, then \(b\) is homotopic to a
 morphism which makes the diagram commute.
-If $g$ is a \term[key=termwise-split-surjection]{termwise split surjection}, then $a$ is homotopic to a
+If \(g\) is a \term[key=termwise-split-surjection]{termwise split surjection}, then \(a\) is homotopic to a
 morphism which makes the diagram commute.
 \end{lemma}
 
 \begin{proof}
-Let $h^n \colon A^n \to D^{n - 1}$ be a collection of morphisms
-such that $bf - ga = dh + hd$. Suppose that $\pi^n \colon B^n \to A^n$
-are morphisms splitting the morphisms $f^n$.
-Take $b' = b - dh\pi - h\pi d$.
-Suppose $s^n \colon D^n \to C^n$ are morphisms splitting the morphisms
-$g^n \colon C^n \to D^n$. Take $a' = a + dsh + shd$.
+Let \(h^n \colon A^n \to D^{n - 1}\) be a collection of morphisms
+such that \(bf - ga = dh + hd\). Suppose that \(\pi^n \colon B^n \to A^n\)
+are morphisms splitting the morphisms \(f^n\).
+Take \(b' = b - dh\pi - h\pi d\).
+Suppose \(s^n \colon D^n \to C^n\) are morphisms splitting the morphisms
+\(g^n \colon C^n \to D^n\). Take \(a' = a + dsh + shd\).
 Computations omitted.
 \end{proof}
 
@@ -185,34 +185,34 @@ by a morphism where in each degree the map is the injection of a
 direct summand.
 
 \begin{lemma}[\StacksTag{013N}]\label{lemma-make-injective}
-Let $\Cat{A}$ be an additive category.
-Let $\alpha \colon \Cplx{K} \to \Cplx{L}$ be a morphism
-of complexes of $\Cat{A}$.
+Let \(\Cat{A}\) be an additive category.
+Let \(\alpha \colon \Cplx{K} \to \Cplx{L}\) be a morphism
+of complexes of \(\Cat{A}\).
 There exists a factorization
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K^*, ~L, L^*}
   ]
-    \node (n0_0) at (0.00, 0.00) {$\Cplx{K}$};
-    \node (n0_1) at (2.55, 0.00) {$\Cplx{\tilde{L}}$};
-    \node (n0_2) at (4.70, 0.00) {$\Cplx{L}$};
-    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$\tilde \alpha$} (n0_1);
-    \draw[->] (n0_0) to[bend right=24] node[auto, swap, font=\scriptsize] {$\alpha$} (n0_2);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$\pi$} (n0_2);
+    \node (n0_0) at (0.00, 0.00) {\(\Cplx{K}\)};
+    \node (n0_1) at (2.55, 0.00) {\(\Cplx{\tilde{L}}\)};
+    \node (n0_2) at (4.70, 0.00) {\(\Cplx{L}\)};
+    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {\(\tilde \alpha\)} (n0_1);
+    \draw[->] (n0_0) to[bend right=24] node[auto, swap, font=\scriptsize] {\(\alpha\)} (n0_2);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(\pi\)} (n0_2);
   \end{tikzpicture}
 \end{diagramdisplay}
 such that
 \begin{enumerate}
-\item $\tilde \alpha$ is a \term[key=termwise-split-injection]{termwise split injection} (see
+\item\label{lemma-make-injective-item-1} \(\tilde \alpha\) is a \term[key=termwise-split-injection]{termwise split injection} (see
 \RefStmt{Definition}{definition-termwise-split-map}),
-\item there is a map of complexes $s \colon \Cplx{L} \to \Cplx{\tilde{L}}$
-such that $\pi \CompOp s = \id_{\Cplx{L}}$ and such that
-$s \CompOp \pi$ is homotopic to $\id_{\Cplx{\tilde{L}}}$.
+\item\label{lemma-make-injective-item-2} there is a map of complexes \(s \colon \Cplx{L} \to \Cplx{\tilde{L}}\)
+such that \(\pi \CompOp s = \id_{\Cplx{L}}\) and such that
+\(s \CompOp \pi\) is homotopic to \(\id_{\Cplx{\tilde{L}}}\).
 \end{enumerate}
-Moreover, if both $\Cplx{K}$ and $\Cplx{L}$ are in
-$\HomotCat[+]{\Cat{A}}$, $\HomotCat[-]{\Cat{A}}$, or $\HomotCat[b]{\Cat{A}}$,
-then so is $\Cplx{\tilde{L}}$.
+Moreover, if both \(\Cplx{K}\) and \(\Cplx{L}\) are in
+\(\HomotCat[+]{\Cat{A}}\), \(\HomotCat[-]{\Cat{A}}\), or \(\HomotCat[b]{\Cat{A}}\),
+then so is \(\Cplx{\tilde{L}}\).
 \end{lemma}
 
 \begin{proof}
@@ -231,7 +231,7 @@ d^n_L & 0 & 0 \\
 \end{matrix}
 \right)
 \]
-In other words, $\Cplx{\tilde{L}} = \Cplx{L} \DirectSum C(1_{\Cplx{K}})$.
+In other words, \(\Cplx{\tilde{L}} = \Cplx{L} \DirectSum \MapCone{1_{\Cplx{K}}}\).
 Moreover, we set
 \[
 \tilde \alpha =
@@ -255,7 +255,7 @@ of complexes. We define
 \end{matrix}
 \right)
 \]
-so that clearly $\pi \CompOp \tilde \alpha = \alpha$. We set
+so that clearly \(\pi \CompOp \tilde \alpha = \alpha\). We set
 \[
 s =
 \left(
@@ -266,10 +266,10 @@ s =
 \end{matrix}
 \right)
 \]
-so that $\pi \CompOp s = \id_{\Cplx{L}}$. Finally,
-let $h^n \colon \tilde L^n \to \tilde L^{n - 1}$ be the map
-which maps the summand $K^n$ of $\tilde L^n$ via the identity morphism
-to the summand $K^n$ of $\tilde L^{n - 1}$. Then it is a trivial matter
+so that \(\pi \CompOp s = \id_{\Cplx{L}}\). Finally,
+let \(h^n \colon \tilde L^n \to \tilde L^{n - 1}\) be the map
+which maps the summand \(K^n\) of \(\tilde L^n\) via the identity morphism
+to the summand \(K^n\) of \(\tilde L^{n - 1}\). Then it is a trivial matter
 (see computations in remark below) to prove that
 \[
 \id_{\Cplx{\tilde{L}}} - s \CompOp \pi
@@ -282,46 +282,46 @@ which finishes the proof of the lemma.
 \begin{remark}[\StacksTag{013O}]\label{remark-compute-modules}
 To see the last displayed equality in the proof above we can argue
 with elements as follows. We have
-$s\pi(l, k, k^{+}) = (l, 0, 0)$.
+\(s\pi(l, k, k^{+}) = (l, 0, 0)\).
 Hence the morphism of the left hand side maps
-$(l, k, k^{+})$ to $(0, k, k^{+})$.
-On the other hand $h(l, k, k^{+}) = (0, 0, k)$ and
-$d(l, k, k^{+}) = (dl, dk + k^{+}, -dk^{+})$.
-Hence $(dh + hd)(l, k, k^{+}) =
+\((l, k, k^{+})\) to \((0, k, k^{+})\).
+On the other hand \(h(l, k, k^{+}) = (0, 0, k)\) and
+\(d(l, k, k^{+}) = (dl, dk + k^{+}, -dk^{+})\).
+Hence \((dh + hd)(l, k, k^{+}) =
 d(0, 0, k) + h(dl, dk + k^{+}, -dk^{+}) =
-(0, k, -dk) + (0, 0, dk + k^{+}) = (0, k, k^{+})$
+(0, k, -dk) + (0, 0, dk + k^{+}) = (0, k, k^{+})\)
 as desired.
 \end{remark}
 
 \begin{lemma}[\StacksTag{0642}]\label{lemma-make-surjective}
-Let $\Cat{A}$ be an additive category.
-Let $\alpha \colon \Cplx{K} \to \Cplx{L}$ be a morphism
-of complexes of $\Cat{A}$.
+Let \(\Cat{A}\) be an additive category.
+Let \(\alpha \colon \Cplx{K} \to \Cplx{L}\) be a morphism
+of complexes of \(\Cat{A}\).
 There exists a factorization
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: K^*, ~K, L^*}
   ]
-    \node (n0_0) at (0.00, 0.00) {$\Cplx{K}$};
-    \node (n0_1) at (2.15, 0.00) {$\Cplx{\tilde{K}}$};
-    \node (n0_2) at (4.70, 0.00) {$\Cplx{L}$};
-    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {$i$} (n0_1);
-    \draw[->] (n0_0) to[bend right=24] node[auto, swap, font=\scriptsize] {$\alpha$} (n0_2);
-    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {$\tilde \alpha$} (n0_2);
+    \node (n0_0) at (0.00, 0.00) {\(\Cplx{K}\)};
+    \node (n0_1) at (2.15, 0.00) {\(\Cplx{\tilde{K}}\)};
+    \node (n0_2) at (4.70, 0.00) {\(\Cplx{L}\)};
+    \draw[->] (n0_0) -- node[auto, font=\scriptsize] {\(i\)} (n0_1);
+    \draw[->] (n0_0) to[bend right=24] node[auto, swap, font=\scriptsize] {\(\alpha\)} (n0_2);
+    \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(\tilde \alpha\)} (n0_2);
   \end{tikzpicture}
 \end{diagramdisplay}
 such that
 \begin{enumerate}
-\item $\tilde \alpha$ is a \term[key=termwise-split-surjection]{termwise split surjection} (see
+\item\label{lemma-make-surjective-item-1} \(\tilde \alpha\) is a \term[key=termwise-split-surjection]{termwise split surjection} (see
 \RefStmt{Definition}{definition-termwise-split-map}),
-\item there is a map of complexes $s \colon \Cplx{\tilde{K}} \to \Cplx{K}$
-such that $s \CompOp i = \id_{\Cplx{K}}$ and such that
-$i \CompOp s$ is homotopic to $\id_{\Cplx{\tilde{K}}}$.
+\item\label{lemma-make-surjective-item-2} there is a map of complexes \(s \colon \Cplx{\tilde{K}} \to \Cplx{K}\)
+such that \(s \CompOp i = \id_{\Cplx{K}}\) and such that
+\(i \CompOp s\) is homotopic to \(\id_{\Cplx{\tilde{K}}}\).
 \end{enumerate}
-Moreover, if both $\Cplx{K}$ and $\Cplx{L}$ are in
-$\HomotCat[+]{\Cat{A}}$, $\HomotCat[-]{\Cat{A}}$, or $\HomotCat[b]{\Cat{A}}$,
-then so is $\Cplx{\tilde{K}}$.
+Moreover, if both \(\Cplx{K}\) and \(\Cplx{L}\) are in
+\(\HomotCat[+]{\Cat{A}}\), \(\HomotCat[-]{\Cat{A}}\), or \(\HomotCat[b]{\Cat{A}}\),
+then so is \(\Cplx{\tilde{K}}\).
 \end{lemma}
 
 \begin{proof}
@@ -341,7 +341,7 @@ d^n_K & 0 & 0 \\
 \end{matrix}
 \right)
 \]
-in other words $\Cplx{\tilde{K}} = \Cplx{K} \DirectSum C(1_{\Cplx{L}\Shift{-1}})$.
+in other words \(\Cplx{\tilde{K}} = \Cplx{K} \DirectSum \MapCone{1_{\Shift{\Cplx{L}}{-1}}}\).
 Moreover, we set
 \[
 \tilde \alpha =
@@ -365,7 +365,7 @@ i =
 \end{matrix}
 \right)
 \]
-so that clearly $\tilde \alpha \CompOp i = \alpha$. We set
+so that clearly \(\tilde \alpha \CompOp i = \alpha\). We set
 \[
 s =
 \left(
@@ -376,10 +376,10 @@ s =
 \end{matrix}
 \right)
 \]
-so that $s \CompOp i = \id_{\Cplx{K}}$. Finally,
-let $h^n \colon \tilde K^n \to \tilde K^{n - 1}$ be the map
-which maps the summand $L^{n - 1}$ of $\tilde K^n$ via the identity morphism
-to the summand $L^{n - 1}$ of $\tilde K^{n - 1}$. Then it is a trivial matter
+so that \(s \CompOp i = \id_{\Cplx{K}}\). Finally,
+let \(h^n \colon \tilde K^n \to \tilde K^{n - 1}\) be the map
+which maps the summand \(L^{n - 1}\) of \(\tilde K^n\) via the identity morphism
+to the summand \(L^{n - 1}\) of \(\tilde K^{n - 1}\). Then it is a trivial matter
 to prove that
 \[
 \id_{\Cplx{\tilde{K}}} - i \CompOp s
@@ -390,8 +390,8 @@ which finishes the proof of the lemma.
 \end{proof}
 
 \begin{definition}[\StacksTag{014I}]\label{definition-split-ses}
-Let $\Cat{A}$ be an additive category.
-A \term[def, key=termwise-split-exact-sequence]{termwise split exact sequence} of complexes of $\Cat{A}$
+Let \(\Cat{A}\) be an additive category.
+A \term[def, key=termwise-split-exact-sequence]{termwise split exact sequence} of complexes of \(\Cat{A}\)
 is a complex of complexes
 \[
 0 \to
@@ -400,34 +400,33 @@ is a complex of complexes
 \Cplx{C} \to 0
 \]
 together with given direct sum decompositions
-$B^n = A^n \DirectSum C^n$
-compatible with $\alpha^n$ and $\beta^n$.
-We often write $s^n \colon C^n \to B^n$ and $\pi^n \colon B^n \to A^n$
+\(B^n = A^n \DirectSum C^n\)
+compatible with \(\alpha^n\) and \(\beta^n\).
+We often write \(s^n \colon C^n \to B^n\) and \(\pi^n \colon B^n \to A^n\)
 for the maps induced by the direct sum decompositions.
-\StacksExtRef{011J}{According to
-Homology, Lemma (Tag~\texttt{011J})}
+\StacksExtCite{011J}{According to
+Homology, Lemma}
 we get an associated morphism of complexes
 \[
-\delta \colon \Cplx{C} \longrightarrow \Cplx{A}\Shift{1}
+\delta \colon \Cplx{C} \longrightarrow \Shift{\Cplx{A}}{1}
 \]
-which in degree $n$ is the map $\pi^{n + 1} \CompOp d_B^n \CompOp s^n$.
+which in degree \(n\) is the map \(\pi^{n + 1} \CompOp d_B^n \CompOp s^n\).
 In other words
-$(\Cplx{A}, \Cplx{B}, \Cplx{C}, \alpha, \beta, \delta)$
+\((\Cplx{A}, \Cplx{B}, \Cplx{C}, \alpha, \beta, \delta)\)
 forms a \term[key=triangle]{triangle}
 \[
-\Cplx{A} \to \Cplx{B} \to \Cplx{C} \to \Cplx{A}\Shift{1}
+\Cplx{A} \to \Cplx{B} \to \Cplx{C} \to \Shift{\Cplx{A}}{1}
 \]
-This will be the \emph{triangle associated to the termwise
-split sequence of complexes}.
+This will be the \term[def, key=termwise-split-triangle]{triangle associated to the termwise split sequence of complexes}.
 \end{definition}
 
 \begin{lemma}[\StacksTag{05SS}]\label{lemma-triangle-independent-splittings}
-Let $\Cat{A}$ be an additive category. Let
-$0 \to \Cplx{A} \to \Cplx{B} \to \Cplx{C} \to 0$
+Let \(\Cat{A}\) be an additive category. Let
+\(0 \to \Cplx{A} \to \Cplx{B} \to \Cplx{C} \to 0\)
 be \term[key=termwise-split-exact-sequence]{termwise split exact sequences} as in
 \RefStmt{Definition}{definition-split-ses}.
-Let $(\pi')^n$, $(s')^n$ be a second collection of splittings.
-Denote $\delta' \colon \Cplx{C} \longrightarrow \Cplx{A}\Shift{1}$ the
+Let \((\pi')^n\), \((s')^n\) be a second collection of splittings.
+Denote \(\delta' \colon \Cplx{C} \longrightarrow \Shift{\Cplx{A}}{1}\) the
 morphism associated to this second set of splittings.
 Then
 \[
@@ -435,236 +434,236 @@ Then
 \longrightarrow
 (\Cplx{A}, \Cplx{B}, \Cplx{C}, \alpha, \beta, \delta')
 \]
-is an isomorphism of \term[key=triangle]{triangles} in $\HomotCat{\Cat{A}}$.
+is an isomorphism of \term[key=triangle]{triangles} in \(\HomotCat{\Cat{A}}\).
 \end{lemma}
 
 \begin{proof}
-The statement simply means that $\delta$ and $\delta'$ are
-homotopic maps of complexes. \StacksExtRef{011L}{This is
-Homology, Lemma (Tag~\texttt{011L})}.
+The statement simply means that \(\delta\) and \(\delta'\) are
+homotopic maps of complexes. \StacksExtCite{011L}{This is
+Homology, Lemma}.
 \end{proof}
 
 \begin{remark}[\StacksTag{014J}]\label{remark-make-commute}
-Let $\Cat{A}$ be an additive category.
-Let $0 \to \Cplx{A_{i}} \to \Cplx{B_{i}} \to \Cplx{C_{i}} \to 0$, $i = 1, 2$
+Let \(\Cat{A}\) be an additive category.
+Let \(0 \to \Cplx{A_{i}} \to \Cplx{B_{i}} \to \Cplx{C_{i}} \to 0\), \(i = 1, 2\)
 be \term[key=termwise-split-exact-sequence]{termwise split exact sequences}. Suppose that
-$a \colon \Cplx{A_{1}} \to \Cplx{A_{2}}$,
-$b \colon \Cplx{B_{1}} \to \Cplx{B_{2}}$, and
-$c \colon \Cplx{C_{1}} \to \Cplx{C_{2}}$ are morphisms of complexes
+\(a \colon \Cplx{A_{1}} \to \Cplx{A_{2}}\),
+\(b \colon \Cplx{B_{1}} \to \Cplx{B_{2}}\), and
+\(c \colon \Cplx{C_{1}} \to \Cplx{C_{2}}\) are morphisms of complexes
 such that
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: A_1, B_1, C_1; A_2, B_2, C_2}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\Cplx{A_{1}}$};
-    \node (n0_1) at (2.15, 1.75) {$\Cplx{B_{1}}$};
-    \node (n0_2) at (4.30, 1.75) {$\Cplx{C_{1}}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{A_{2}}$};
-    \node (n1_1) at (2.15, 0.00) {$\Cplx{B_{2}}$};
-    \node (n1_2) at (4.30, 0.00) {$\Cplx{C_{2}}$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$a$} (n1_0);
+    \node (n0_0) at (0.00, 1.75) {\(\Cplx{A_{1}}\)};
+    \node (n0_1) at (2.15, 1.75) {\(\Cplx{B_{1}}\)};
+    \node (n0_2) at (4.30, 1.75) {\(\Cplx{C_{1}}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{A_{2}}\)};
+    \node (n1_1) at (2.15, 0.00) {\(\Cplx{B_{2}}\)};
+    \node (n1_2) at (4.30, 0.00) {\(\Cplx{C_{2}}\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(a\)} (n1_0);
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n0_2);
-    \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {$b$} (n1_1);
-    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {$c$} (n1_2);
+    \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {\(b\)} (n1_1);
+    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {\(c\)} (n1_2);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
   \end{tikzpicture}
 \end{diagramdisplay}
-commutes in $\HomotCat{\Cat{A}}$. In general, there does \textbf{not} exist
-a morphism $b' \colon \Cplx{B_{1}} \to \Cplx{B_{2}}$ which is homotopic to $b$
+commutes in \(\HomotCat{\Cat{A}}\). In general, there does \strong{not} exist
+a morphism \(b' \colon \Cplx{B_{1}} \to \Cplx{B_{2}}\) which is homotopic to \(b\)
 such that the diagram above commutes in the \term[key=category-of-complexes]{category of complexes}.
 Namely, consider
-Examples, Equation \StacksExtRef{087K}{(Tag~\texttt{087K})}.
+Examples, Equation \StacksExtParen{087K}.
 If we could replace the middle map there by a homotopic one such that
 the diagram commutes, then we would have additivity of traces which we do not.
 \end{remark}
 
 \begin{lemma}[\StacksTag{086L}]\label{lemma-nilpotent}
-Let $\Cat{A}$ be an additive category.
-Let $0 \to \Cplx{A_{i}} \to \Cplx{B_{i}} \to \Cplx{C_{i}} \to 0$, $i = 1, 2, 3$
+Let \(\Cat{A}\) be an additive category.
+Let \(0 \to \Cplx{A_{i}} \to \Cplx{B_{i}} \to \Cplx{C_{i}} \to 0\), \(i = 1, 2, 3\)
 be \term[key=termwise-split-exact-sequence]{termwise split exact sequences} of complexes. Let
-$b \colon \Cplx{B_{1}} \to \Cplx{B_{2}}$ and $b' \colon \Cplx{B_{2}} \to \Cplx{B_{3}}$
+\(b \colon \Cplx{B_{1}} \to \Cplx{B_{2}}\) and \(b' \colon \Cplx{B_{2}} \to \Cplx{B_{3}}\)
 be morphisms of complexes such that
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
     alt={Commutative diagram with rows: A_1, B_1, C_1; A_2, B_2, C_2}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\Cplx{A_{1}}$};
-    \node (n0_1) at (2.15, 1.75) {$\Cplx{B_{1}}$};
-    \node (n0_2) at (4.30, 1.75) {$\Cplx{C_{1}}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{A_{2}}$};
-    \node (n1_1) at (2.15, 0.00) {$\Cplx{B_{2}}$};
-    \node (n1_2) at (4.30, 0.00) {$\Cplx{C_{2}}$};
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$0$} (n1_0);
+    \node (n0_0) at (0.00, 1.75) {\(\Cplx{A_{1}}\)};
+    \node (n0_1) at (2.15, 1.75) {\(\Cplx{B_{1}}\)};
+    \node (n0_2) at (4.30, 1.75) {\(\Cplx{C_{1}}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{A_{2}}\)};
+    \node (n1_1) at (2.15, 0.00) {\(\Cplx{B_{2}}\)};
+    \node (n1_2) at (4.30, 0.00) {\(\Cplx{C_{2}}\)};
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(0\)} (n1_0);
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n0_2);
-    \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {$b$} (n1_1);
-    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {$0$} (n1_2);
+    \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {\(b\)} (n1_1);
+    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {\(0\)} (n1_2);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
   \end{tikzpicture}
 \end{diagramdisplay}
-commute in $\HomotCat{\Cat{A}}$. Then $b' \CompOp b = 0$ in $\HomotCat{\Cat{A}}$.
+commute in \(\HomotCat{\Cat{A}}\). Then \(b' \CompOp b = 0\) in \(\HomotCat{\Cat{A}}\).
 \end{lemma}
 
 \begin{proof}
-By \RefStmt{Lemma}{lemma-make-commute-map} we can replace $b$ and $b'$ by homotopic
+By \RefStmt{Lemma}{lemma-make-commute-map} we can replace \(b\) and \(b'\) by homotopic
 maps such that the right square of the left diagram commutes and the
 left square of the right diagram commutes. In other words, we have
-$\ImOp(b^n) \subset \ImOp(A_2^n \to B_2^n)$ and
-$\Ker((b')^n) \supset \ImOp(A_2^n \to B_2^n)$.
-Then $b' \CompOp b = 0$ as a map of complexes.
+\(\ImOp(b^n) \subset \ImOp(A_2^n \to B_2^n)\) and
+\(\Ker((b')^n) \supset \ImOp(A_2^n \to B_2^n)\).
+Then \(b' \CompOp b = 0\) as a map of complexes.
 \end{proof}
 
 \begin{lemma}[\StacksTag{014K}]\label{lemma-third-isomorphism}
-Let $\Cat{A}$ be an additive category.
-Let $f_1 \colon \Cplx{K_{1}} \to \Cplx{L_{1}}$ and
-$f_2 \colon \Cplx{K_{2}} \to \Cplx{L_{2}}$ be morphisms of complexes.
+Let \(\Cat{A}\) be an additive category.
+Let \(f_1 \colon \Cplx{K_{1}} \to \Cplx{L_{1}}\) and
+\(f_2 \colon \Cplx{K_{2}} \to \Cplx{L_{2}}\) be morphisms of complexes.
 Let
 \[
-(a, b, c) \colon (\Cplx{K_{1}}, \Cplx{L_{1}}, \Cplx{C(f_1)}, f_1, i_1, p_1)
+(a, b, c) \colon (\Cplx{K_{1}}, \Cplx{L_{1}}, \Cplx{\MapCone{f_1}}, f_1, i_1, p_1)
 \longrightarrow
-(\Cplx{K_{2}}, \Cplx{L_{2}}, \Cplx{C(f_2)}, f_2, i_2, p_2)
+(\Cplx{K_{2}}, \Cplx{L_{2}}, \Cplx{\MapCone{f_2}}, f_2, i_2, p_2)
 \]
-be any \term[key=morphism-of-triangles]{morphism of triangles} of $\HomotCat{\Cat{A}}$.
-If $a$ and $b$ are homotopy equivalences then so is $c$.
+be any \term[key=morphism-of-triangles]{morphism of triangles} of \(\HomotCat{\Cat{A}}\).
+If \(a\) and \(b\) are homotopy equivalences then so is \(c\).
 \end{lemma}
 
 \begin{proof}
-Let $a^{-1} \colon \Cplx{K_{2}} \to \Cplx{K_{1}}$ be a morphism of complexes which
-is inverse to $a$ in $\HomotCat{\Cat{A}}$.
-Let $b^{-1} \colon \Cplx{L_{2}} \to \Cplx{L_{1}}$ be a morphism of complexes which
-is inverse to $b$ in $\HomotCat{\Cat{A}}$.
-Let $c' \colon \Cplx{C(f_2)} \to \Cplx{C(f_1)}$
+Let \(\Inv{a} \colon \Cplx{K_{2}} \to \Cplx{K_{1}}\) be a morphism of complexes which
+is inverse to \(a\) in \(\HomotCat{\Cat{A}}\).
+Let \(\Inv{b} \colon \Cplx{L_{2}} \to \Cplx{L_{1}}\) be a morphism of complexes which
+is inverse to \(b\) in \(\HomotCat{\Cat{A}}\).
+Let \(c' \colon \Cplx{\MapCone{f_2}} \to \Cplx{\MapCone{f_1}}\)
 be the morphism from \RefStmt{Lemma}{lemma-functorial-cone} applied
-to $f_1 \CompOp a^{-1} = b^{-1} \CompOp f_2$. If we can show that
-$c \CompOp c'$ and $c' \CompOp c$ are isomorphisms in $\HomotCat{\Cat{A}}$
+to \(f_1 \CompOp \Inv{a} = \Inv{b} \CompOp f_2\). If we can show that
+\(c \CompOp c'\) and \(c' \CompOp c\) are isomorphisms in \(\HomotCat{\Cat{A}}\)
 then we win. Hence it suffices to prove the following: Given
 a \term[key=morphism-of-triangles]{morphism of triangles}
-$(1, 1, c) \colon (\Cplx{K}, \Cplx{L}, \Cplx{C(f)}, f, i, p)$
-in $\HomotCat{\Cat{A}}$ the morphism $c$ is an isomorphism in $\HomotCat{\Cat{A}}$.
+\((1, 1, c) \colon (\Cplx{K}, \Cplx{L}, \Cplx{\MapCone{f}}, f, i, p)\)
+in \(\HomotCat{\Cat{A}}\) the morphism \(c\) is an isomorphism in \(\HomotCat{\Cat{A}}\).
 By assumption the two squares in the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
-    alt={Commutative diagram with rows: L^*, C(f)^*, K^*[1]; L^*, C(f)^*, K^*[1]}
+    alt={Commutative diagram with rows: L^*, C(f), K^*[1]; L^*, C(f), K^*[1]}
   ]
-    \node (n0_0) at (0.00, 1.75) {$\Cplx{L}$};
-    \node (n0_1) at (2.31, 1.75) {$\Cplx{C(f)}$};
-    \node (n0_2) at (4.78, 1.75) {$\Cplx{K}\Shift{1}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{L}$};
-    \node (n1_1) at (2.31, 0.00) {$\Cplx{C(f)}$};
-    \node (n1_2) at (4.78, 0.00) {$\Cplx{K}\Shift{1}$};
+    \node (n0_0) at (0.00, 1.75) {\(\Cplx{L}\)};
+    \node (n0_1) at (2.17, 1.75) {\(\Cplx{\MapCone{f}}\)};
+    \node (n0_2) at (4.49, 1.75) {\(\Shift{\Cplx{K}}{1}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{L}\)};
+    \node (n1_1) at (2.17, 0.00) {\(\Cplx{\MapCone{f}}\)};
+    \node (n1_2) at (4.49, 0.00) {\(\Shift{\Cplx{K}}{1}\)};
     \draw[->] (n0_0) -- (n0_1);
-    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {$1$} (n1_0);
+    \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(1\)} (n1_0);
     \draw[->] (n0_1) -- (n0_2);
-    \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {$c$} (n1_1);
-    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {$1$} (n1_2);
+    \draw[->] (n0_1) -- node[auto, swap, font=\scriptsize] {\(c\)} (n1_1);
+    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {\(1\)} (n1_2);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
   \end{tikzpicture}
 \end{diagramdisplay}
-commute up to homotopy. By construction of $\Cplx{C(f)}$ the rows
+commute up to homotopy. By construction of \(\Cplx{\MapCone{f}}\) the rows
 form termwise split sequences of complexes. Thus we see that
-$(c - 1)^2 = 0$ in $\HomotCat{\Cat{A}}$ by \RefStmt{Lemma}{lemma-nilpotent}.
-Hence $c$ is an isomorphism in $\HomotCat{\Cat{A}}$ with inverse $2 - c$.
+\((c - 1)^2 = 0\) in \(\HomotCat{\Cat{A}}\) by \RefStmt{Lemma}{lemma-nilpotent}.
+Hence \(c\) is an isomorphism in \(\HomotCat{\Cat{A}}\) with inverse \(2 - c\).
 \end{proof}
 
 \noindent
-Hence if $a$ and $b$ are homotopy equivalences then
+Hence if \(a\) and \(b\) are homotopy equivalences then
 the resulting \term[key=morphism-of-triangles]{morphism of triangles} is an isomorphism of \term[key=triangle]{triangles}
-in $\HomotCat{\Cat{A}}$.
-It turns out that the collection of \term[key=triangle]{triangles} of $\HomotCat{\Cat{A}}$
-given by \term[key=cone]{cones} and the collection of \term[key=triangle]{triangles} of $\HomotCat{\Cat{A}}$
+in \(\HomotCat{\Cat{A}}\).
+It turns out that the collection of \term[key=triangle]{triangles} of \(\HomotCat{\Cat{A}}\)
+given by \term[key=cone]{cones} and the collection of \term[key=triangle]{triangles} of \(\HomotCat{\Cat{A}}\)
 given by termwise split sequences of complexes are the same
 up to isomorphisms, at least up to sign!
 
 \begin{lemma}[\StacksTag{014L}]\label{lemma-the-same-up-to-isomorphisms}
-Let $\Cat{A}$ be an additive category.
+Let \(\Cat{A}\) be an additive category.
 \begin{enumerate}
-\item Given a termwise split sequence of complexes
-$(\alpha \colon \Cplx{A} \to \Cplx{B},
-\beta \colon \Cplx{B} \to \Cplx{C}, s^n, \pi^n)$
-there exists a homotopy equivalence $\Cplx{C(\alpha)} \to \Cplx{C}$
+\item\label{lemma-the-same-up-to-isomorphisms-item-1} Given a termwise split sequence of complexes
+\((\alpha \colon \Cplx{A} \to \Cplx{B},
+\beta \colon \Cplx{B} \to \Cplx{C}, s^n, \pi^n)\)
+there exists a homotopy equivalence \(\Cplx{\MapCone{\alpha}} \to \Cplx{C}\)
 such that the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
-    alt={Commutative diagram with rows: A^*, B^*, C(alpha)^*, A^*[1]; A^*, B^*, C^*, A^*[1]}
+    alt={Commutative diagram with rows: A^*, B^*, C(alpha), A^*[1]; A^*, B^*, C^*, A^*[1]}
   ]
-    \node (n0_0) at (0.00, 1.55) {$\Cplx{A}$};
-    \node (n0_1) at (2.15, 1.55) {$\Cplx{B}$};
-    \node (n0_2) at (4.75, 1.55) {$\Cplx{C(\alpha)}$};
-    \node (n0_3) at (7.81, 1.55) {$\Cplx{A}\Shift{1}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{A}$};
-    \node (n1_1) at (2.15, 0.00) {$\Cplx{B}$};
-    \node (n1_2) at (4.75, 0.00) {$\Cplx{C}$};
-    \node (n1_3) at (7.81, 0.00) {$\Cplx{A}\Shift{1}$};
+    \node (n0_0) at (0.00, 1.55) {\(\Cplx{A}\)};
+    \node (n0_1) at (2.15, 1.55) {\(\Cplx{B}\)};
+    \node (n0_2) at (4.61, 1.55) {\(\Cplx{\MapCone{\alpha}}\)};
+    \node (n0_3) at (7.52, 1.55) {\(\Shift{\Cplx{A}}{1}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{A}\)};
+    \node (n1_1) at (2.15, 0.00) {\(\Cplx{B}\)};
+    \node (n1_2) at (4.61, 0.00) {\(\Cplx{C}\)};
+    \node (n1_3) at (7.52, 0.00) {\(\Shift{\Cplx{A}}{1}\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n1_1);
     \draw[->] (n0_1) -- (n0_2);
-    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {$-p$} (n0_3);
+    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {\(-p\)} (n0_3);
     \draw[->] (n0_2) -- (n1_2);
     \draw[->] (n0_3) -- (n1_3);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
-    \draw[->] (n1_2) -- node[auto, font=\scriptsize] {$\delta$} (n1_3);
+    \draw[->] (n1_2) -- node[auto, font=\scriptsize] {\(\delta\)} (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-defines an isomorphism of \term[key=triangle]{triangles} in $\HomotCat{\Cat{A}}$.
-\item Given a morphism of complexes $f \colon \Cplx{K} \to \Cplx{L}$
+defines an isomorphism of \term[key=triangle]{triangles} in \(\HomotCat{\Cat{A}}\).
+\item\label{lemma-the-same-up-to-isomorphisms-item-2} Given a morphism of complexes \(f \colon \Cplx{K} \to \Cplx{L}\)
 there exists an isomorphism of \term[key=triangle]{triangles}
 \begin{diagramdisplay}
   \begin{tikzpicture}[
     mathdiagram,
-    alt={Commutative diagram with rows: K^*, ~L, M^*, K^*[1]; K^*, L^*, C(f)^*, K^*[1]}
+    alt={Commutative diagram with rows: K^*, ~L, M^*, K^*[1]; K^*, L^*, C(f), K^*[1]}
   ]
-    \node (n0_0) at (0.00, 1.55) {$\Cplx{K}$};
-    \node (n0_1) at (2.15, 1.55) {$\Cplx{\tilde{L}}$};
-    \node (n0_2) at (4.46, 1.55) {$\Cplx{M}$};
-    \node (n0_3) at (7.23, 1.55) {$\Cplx{K}\Shift{1}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{K}$};
-    \node (n1_1) at (2.15, 0.00) {$\Cplx{L}$};
-    \node (n1_2) at (4.46, 0.00) {$\Cplx{C(f)}$};
-    \node (n1_3) at (7.23, 0.00) {$\Cplx{K}\Shift{1}$};
+    \node (n0_0) at (0.00, 1.55) {\(\Cplx{K}\)};
+    \node (n0_1) at (2.15, 1.55) {\(\Cplx{\tilde{L}}\)};
+    \node (n0_2) at (4.31, 1.55) {\(\Cplx{M}\)};
+    \node (n0_3) at (6.94, 1.55) {\(\Shift{\Cplx{K}}{1}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{K}\)};
+    \node (n1_1) at (2.15, 0.00) {\(\Cplx{L}\)};
+    \node (n1_2) at (4.31, 0.00) {\(\Cplx{\MapCone{f}}\)};
+    \node (n1_3) at (6.94, 0.00) {\(\Shift{\Cplx{K}}{1}\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_0) -- (n1_0);
     \draw[->] (n0_1) -- (n1_1);
     \draw[->] (n0_1) -- (n0_2);
-    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {$\delta$} (n0_3);
+    \draw[->] (n0_2) -- node[auto, swap, font=\scriptsize] {\(\delta\)} (n0_3);
     \draw[->] (n0_2) -- (n1_2);
     \draw[->] (n0_3) -- (n1_3);
     \draw[->] (n1_0) -- (n1_1);
     \draw[->] (n1_1) -- (n1_2);
-    \draw[->] (n1_2) -- node[auto, font=\scriptsize] {$-p$} (n1_3);
+    \draw[->] (n1_2) -- node[auto, font=\scriptsize] {\(-p\)} (n1_3);
   \end{tikzpicture}
 \end{diagramdisplay}
 where the upper \term[key=triangle]{triangle} is the \term[key=triangle]{triangle} associated to a
-\term[key=termwise-split-exact-sequence]{termwise split exact sequence} $\Cplx{K} \to \Cplx{\tilde{L}} \to \Cplx{M}$.
+\term[key=termwise-split-exact-sequence]{termwise split exact sequence} \(\Cplx{K} \to \Cplx{\tilde{L}} \to \Cplx{M}\).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Proof of (1). We have $C(\alpha)^n = B^n \DirectSum A^{n + 1}$
-and we simply define $C(\alpha)^n \to C^n$ via the projection
-onto $B^n$ followed by $\beta^n$. This defines
+Proof of \RefItem{lemma-the-same-up-to-isomorphisms-item-1}{(1)}. We have \(\MapCone{\alpha}^n = B^n \DirectSum A^{n + 1}\)
+and we simply define \(\MapCone{\alpha}^n \to C^n\) via the projection
+onto \(B^n\) followed by \(\beta^n\). This defines
 a morphism of complexes because the compositions
-$A^{n + 1} \to B^{n + 1} \to C^{n + 1}$ are zero.
+\(A^{n + 1} \to B^{n + 1} \to C^{n + 1}\) are zero.
 To get a homotopy inverse we take
-$\Cplx{C} \to \Cplx{C(\alpha)}$ given by
-$(s^n , -\delta^n)$ in degree $n$. This is a morphism of complexes
-because the morphism $\delta^n$ can be characterized as the
-unique morphism $C^n \to A^{n + 1}$ such that
-$d \CompOp s^n - s^{n + 1} \CompOp d = \alpha \CompOp \delta^n$,
+\(\Cplx{C} \to \Cplx{\MapCone{\alpha}}\) given by
+\((s^n , -\delta^n)\) in degree \(n\). This is a morphism of complexes
+because the morphism \(\delta^n\) can be characterized as the
+unique morphism \(C^n \to A^{n + 1}\) such that
+\(d \CompOp s^n - s^{n + 1} \CompOp d = \alpha \CompOp \delta^n\),
 see proof of
-\StacksExtRef{011J}{Homology, Lemma (Tag~\texttt{011J})}.
+\StacksExtCite{011J}{Homology, Lemma}.
 The composition
-$\Cplx{C} \to \Cplx{C(\alpha)} \to \Cplx{C}$ is the identity.
-The composition $\Cplx{C(\alpha)} \to \Cplx{C} \to \Cplx{C(\alpha)}$
+\(\Cplx{C} \to \Cplx{\MapCone{\alpha}} \to \Cplx{C}\) is the identity.
+The composition \(\Cplx{\MapCone{\alpha}} \to \Cplx{C} \to \Cplx{\MapCone{\alpha}}\)
 is equal to the morphism
 \[
 \left(
@@ -675,7 +674,7 @@ s^n \CompOp \beta^n & 0 \\
 \right)
 \]
 To see that this is homotopic to the identity map
-use the homotopy $h^n \colon C(\alpha)^n \to C(\alpha)^{n - 1}$
+use the homotopy \(h^n \colon \MapCone{\alpha}^n \to \MapCone{\alpha}^{n - 1}\)
 given by the matrix
 \[
 \left(
@@ -683,8 +682,8 @@ given by the matrix
 0 & 0 \\
 \pi^n & 0
 \end{matrix}
-\right) \colon C(\alpha)^n = B^n \DirectSum A^{n + 1} \to
-B^{n - 1} \DirectSum A^n = C(\alpha)^{n - 1}
+\right) \colon \MapCone{\alpha}^n = B^n \DirectSum A^{n + 1} \to
+B^{n - 1} \DirectSum A^n = \MapCone{\alpha}^{n - 1}
 \]
 It is trivial to verify that
 \[
@@ -733,35 +732,35 @@ d & \alpha^{n + 1} \\
 \end{matrix}
 \right)
 \]
-To finish the proof of (1) we have to show that the morphisms
-$-p \colon \Cplx{C(\alpha)} \to \Cplx{A}\Shift{1}$ (see
+To finish the proof of \RefItem{lemma-the-same-up-to-isomorphisms-item-1}{(1)} we have to show that the morphisms
+\(-p \colon \Cplx{\MapCone{\alpha}} \to \Shift{\Cplx{A}}{1}\) (see
 \RefStmt{Definition}{definition-cone})
-and  $\Cplx{C(\alpha)} \to \Cplx{C} \to \Cplx{A}\Shift{1}$ agree up
+and  \(\Cplx{\MapCone{\alpha}} \to \Cplx{C} \to \Shift{\Cplx{A}}{1}\) agree up
 to homotopy. This is clear from the above. Namely, we can use the homotopy
-inverse $(s, -\delta) \colon \Cplx{C} \to \Cplx{C(\alpha)}$
+inverse \((s, -\delta) \colon \Cplx{C} \to \Cplx{\MapCone{\alpha}}\)
 and check instead that the two maps
-$\Cplx{C} \to \Cplx{A}\Shift{1}$ agree. And note that
-$p \CompOp (s, -\delta) = -\delta$ as desired.
+\(\Cplx{C} \to \Shift{\Cplx{A}}{1}\) agree. And note that
+\(p \CompOp (s, -\delta) = -\delta\) as desired.
 
 \medskip\noindent
-Proof of (2). We let $\tilde f \colon \Cplx{K} \to \Cplx{\tilde{L}}$,
-$s \colon \Cplx{L} \to \Cplx{\tilde{L}}$
-and $\pi \colon \Cplx{\tilde{L}} \to \Cplx{L}$ be as in
+Proof of \RefItem{lemma-the-same-up-to-isomorphisms-item-2}{(2)}. We let \(\tilde f \colon \Cplx{K} \to \Cplx{\tilde{L}}\),
+\(s \colon \Cplx{L} \to \Cplx{\tilde{L}}\)
+and \(\pi \colon \Cplx{\tilde{L}} \to \Cplx{L}\) be as in
 \RefStmt{Lemma}{lemma-make-injective}. By
 \RefStmt{Lemma}{lemma-functorial-cone} and \RefStmt{Lemma}{lemma-third-isomorphism}
-the \term[key=triangle]{triangles} $(\Cplx{K}, \Cplx{L}, C(f), i, p)$ and
-$(\Cplx{K}, \Cplx{\tilde{L}}, C(\tilde f), \tilde i, \tilde p)$
+the \term[key=triangle]{triangles} \((\Cplx{K}, \Cplx{L}, \MapCone{f}, i, p)\) and
+\((\Cplx{K}, \Cplx{\tilde{L}}, \MapCone{\tilde f}, \tilde i, \tilde p)\)
 are isomorphic. Note that we can compose isomorphisms of
-\term[key=triangle]{triangles}. Thus we may replace $\Cplx{L}$ by
-$\Cplx{\tilde{L}}$ and $f$ by $\tilde f$. In other words
-we may assume that $f$ is a \term[key=termwise-split-injection]{termwise split injection}.
-In this case the result follows from part (1).
+\term[key=triangle]{triangles}. Thus we may replace \(\Cplx{L}\) by
+\(\Cplx{\tilde{L}}\) and \(f\) by \(\tilde f\). In other words
+we may assume that \(f\) is a \term[key=termwise-split-injection]{termwise split injection}.
+In this case the result follows from part \RefItem{lemma-the-same-up-to-isomorphisms-item-1}{(1)}.
 \end{proof}
 
 
 \begin{lemma}[\StacksTag{014M}]\label{lemma-sequence-maps-split}
-Let $\Cat{A}$ be an additive category.
-Let $\Cplx{A_{1}} \to \Cplx{A_{2}} \to \ldots \to \Cplx{A_{n}}$
+Let \(\Cat{A}\) be an additive category.
+Let \(\Cplx{A_{1}} \to \Cplx{A_{2}} \to \ldots \to \Cplx{A_{n}}\)
 be a sequence of composable morphisms of complexes.
 There exists a commutative diagram
 \begin{diagramdisplay}
@@ -769,14 +768,14 @@ There exists a commutative diagram
     mathdiagram,
     alt={Commutative diagram with rows: A_1, A_2, ..., A_n; B_1, B_2, ..., B_n}
   ]
-    \node (n0_0) at (0.00, 1.55) {$\Cplx{A_{1}}$};
-    \node (n0_1) at (2.15, 1.55) {$\Cplx{A_{2}}$};
-    \node (n0_2) at (4.30, 1.55) {$\ldots$};
-    \node (n0_3) at (6.45, 1.55) {$\Cplx{A_{n}}$};
-    \node (n1_0) at (0.00, 0.00) {$\Cplx{B_{1}}$};
-    \node (n1_1) at (2.15, 0.00) {$\Cplx{B_{2}}$};
-    \node (n1_2) at (4.30, 0.00) {$\ldots$};
-    \node (n1_3) at (6.45, 0.00) {$\Cplx{B_{n}}$};
+    \node (n0_0) at (0.00, 1.55) {\(\Cplx{A_{1}}\)};
+    \node (n0_1) at (2.15, 1.55) {\(\Cplx{A_{2}}\)};
+    \node (n0_2) at (4.30, 1.55) {\(\ldots\)};
+    \node (n0_3) at (6.45, 1.55) {\(\Cplx{A_{n}}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\Cplx{B_{1}}\)};
+    \node (n1_1) at (2.15, 0.00) {\(\Cplx{B_{2}}\)};
+    \node (n1_2) at (4.30, 0.00) {\(\ldots\)};
+    \node (n1_3) at (6.45, 0.00) {\(\Cplx{B_{n}}\)};
     \draw[->] (n0_0) -- (n0_1);
     \draw[->] (n0_1) -- (n0_2);
     \draw[->] (n0_2) -- (n0_3);
@@ -788,39 +787,39 @@ There exists a commutative diagram
     \draw[->] (n1_3) -- (n0_3);
   \end{tikzpicture}
 \end{diagramdisplay}
-such that each morphism $\Cplx{B_{i}} \to \Cplx{B_{i + 1}}$
-is a \term[key=termwise-split-injection]{termwise split injection} and each $\Cplx{B_{i}} \to \Cplx{A_{i}}$
-is a homotopy equivalence. Moreover, if all $\Cplx{A_{i}}$ are in
-$\HomotCat[+]{\Cat{A}}$, $\HomotCat[-]{\Cat{A}}$, or $\HomotCat[b]{\Cat{A}}$,
-then so are the $\Cplx{B_{i}}$.
+such that each morphism \(\Cplx{B_{i}} \to \Cplx{B_{i + 1}}\)
+is a \term[key=termwise-split-injection]{termwise split injection} and each \(\Cplx{B_{i}} \to \Cplx{A_{i}}\)
+is a homotopy equivalence. Moreover, if all \(\Cplx{A_{i}}\) are in
+\(\HomotCat[+]{\Cat{A}}\), \(\HomotCat[-]{\Cat{A}}\), or \(\HomotCat[b]{\Cat{A}}\),
+then so are the \(\Cplx{B_{i}}\).
 \end{lemma}
 
 \begin{proof}
-The case $n = 1$ is without content.
-\RefStmt{Lemma}{lemma-make-injective} is the case $n = 2$.
+The case \(n = 1\) is without content.
+\RefStmt{Lemma}{lemma-make-injective} is the case \(n = 2\).
 Suppose we have constructed the diagram
-except for $\Cplx{B_{n}}$. Apply \RefStmt{Lemma}{lemma-make-injective} to
-the composition $\Cplx{B_{n - 1}} \to \Cplx{A_{n - 1}} \to \Cplx{A_{n}}$.
+except for \(\Cplx{B_{n}}\). Apply \RefStmt{Lemma}{lemma-make-injective} to
+the composition \(\Cplx{B_{n - 1}} \to \Cplx{A_{n - 1}} \to \Cplx{A_{n}}\).
 The result is a factorization
-$\Cplx{B_{n - 1}} \to \Cplx{B_{n}} \to \Cplx{A_{n}}$
+\(\Cplx{B_{n - 1}} \to \Cplx{B_{n}} \to \Cplx{A_{n}}\)
 as desired.
 \end{proof}
 
 \begin{lemma}[\StacksTag{014N}]\label{lemma-rotate-triangle}
-Let $\Cat{A}$ be an additive category. Let
-$(\alpha \colon \Cplx{A} \to \Cplx{B}, \beta \colon \Cplx{B} \to \Cplx{C}, s^n,
-\pi^n)$ be a termwise split sequence of complexes.
-Let $(\Cplx{A}, \Cplx{B}, \Cplx{C}, \alpha, \beta, \delta)$
+Let \(\Cat{A}\) be an additive category. Let
+\((\alpha \colon \Cplx{A} \to \Cplx{B}, \beta \colon \Cplx{B} \to \Cplx{C}, s^n,
+\pi^n)\) be a termwise split sequence of complexes.
+Let \((\Cplx{A}, \Cplx{B}, \Cplx{C}, \alpha, \beta, \delta)\)
 be the associated \term[key=triangle]{triangle}.
 Then the \term[key=triangle]{triangle}
-$(\Cplx{C}\Shift{-1}, \Cplx{A}, \Cplx{B}, \delta\Shift{-1}, \alpha, \beta)$
+\((\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{B}, \delta[-1], \alpha, \beta)\)
 is isomorphic to the \term[key=triangle]{triangle}
-$(\Cplx{C}\Shift{-1}, \Cplx{A}, \Cplx{C(\delta\Shift{-1})}, \delta\Shift{-1}, i, p)$.
+\((\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{\MapCone{\delta[-1]}}, \delta[-1], i, p)\).
 \end{lemma}
 
 \begin{proof}
-We write $B^n = A^n \DirectSum C^n$ and we identify $\alpha^n$ and $\beta^n$
-with the natural inclusion and projection maps. By construction of $\delta$ we
+We write \(B^n = A^n \DirectSum C^n\) and we identify \(\alpha^n\) and \(\beta^n\)
+with the natural inclusion and projection maps. By construction of \(\delta\) we
 have
 \[
 d_B^n =
@@ -831,20 +830,20 @@ d_A^n & \delta^n \\
 \end{matrix}
 \right)
 \]
-On the other hand the \term[key=cone]{cone} of $\delta\Shift{-1} \colon \Cplx{C}\Shift{-1} \to \Cplx{A}$
-is given as $C(\delta\Shift{-1})^n = A^n \DirectSum C^n$ with differential identical
+On the other hand the \term[key=cone]{cone} of \(\delta[-1] \colon \Shift{\Cplx{C}}{-1} \to \Cplx{A}\)
+is given as \(\MapCone{\delta[-1]}^n = A^n \DirectSum C^n\) with differential identical
 with the matrix above! Whence the lemma.
 \end{proof}
 
 \begin{lemma}[\StacksTag{014O}]\label{lemma-rotate-cone}
-Let $\Cat{A}$ be an additive category.
-Let $f \colon \Cplx{K} \to \Cplx{L}$ be a morphism of complexes.
-The \term[key=triangle]{triangle} $(\Cplx{L}, \Cplx{C(f)}, \Cplx{K}\Shift{1}, i, p, f\Shift{1})$ is
+Let \(\Cat{A}\) be an additive category.
+Let \(f \colon \Cplx{K} \to \Cplx{L}\) be a morphism of complexes.
+The \term[key=triangle]{triangle} \((\Cplx{L}, \Cplx{\MapCone{f}}, \Shift{\Cplx{K}}{1}, i, p, \Shift{f}{1})\) is
 the \term[key=triangle]{triangle} associated to the termwise split sequence
 \[
-0 \to \Cplx{L} \to \Cplx{C(f)} \to \Cplx{K}\Shift{1} \to 0
+0 \to \Cplx{L} \to \Cplx{\MapCone{f}} \to \Shift{\Cplx{K}}{1} \to 0
 \]
-coming from the definition of the \term[key=cone]{cone} of $f$.
+coming from the definition of the \term[key=cone]{cone} of \(f\).
 \end{lemma}
 
 \begin{proof}

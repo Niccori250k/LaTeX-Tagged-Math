@@ -83,7 +83,11 @@ a \term[key=distinguished-triangle]{distinguished triangle}. Any \term[key=trian
 For any morphism \(f \colon X \to Y\) of \(\Cat{D}\) there exists a
 \term[key=distinguished-triangle]{distinguished triangle} of the form \((X, Y, Z, f, g, h)\).
 \item[TR2]\StacksAnchor{definition-triangulated-category-item-tr2} The \term[key=triangle]{triangle} \((X, Y, Z, f, g, h)\) is distinguished
-if and only if the \term[key=triangle]{triangle} \((Y, Z, \Shift{X}{1}, g, h, -\Shift{f}{1})\) is.
+if and only if the \term[key=triangle]{triangle}
+\[
+(Y, Z, \Shift{X}{1}, g, h, -\Shift{f}{1})
+\]
+is.
 \item[TR3]\StacksAnchor{definition-triangulated-category-item-tr3} Given a solid diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -127,9 +131,14 @@ that
 \term[key=distinguished-triangle]{distinguished triangle},
 \item\label{definition-triangulated-category-item-tr4-b} the triple \((\id_X, g, a)\) is
 a \term[key=morphism-of-triangles]{morphism of triangles}
-\((X, Y, Q_1, f, p_1, d_1) \to (X, Z, Q_2, g \CompOp f, p_2, d_2)\), and
+\[
+(X, Y, Q_1, f, p_1, d_1) \longrightarrow (X, Z, Q_2, g \CompOp f, p_2, d_2),
+\]
+and
 \item\label{definition-triangulated-category-item-tr4-c} the triple \((f, \id_Z, b)\) is a \term[key=morphism-of-triangles]{morphism of triangles}
-\((X, Z, Q_2, g \CompOp f, p_2, d_2) \to (Y, Z, Q_3, g, p_3, d_3)\).
+\[
+(X, Z, Q_2, g \CompOp f, p_2, d_2) \longrightarrow (Y, Z, Q_3, g, p_3, d_3).
+\]
 \end{enumerate}
 \end{enumerate}
 We will call \((\Cat{D}, \Shift{}{}, \TriSet{T})\) a
@@ -151,14 +160,14 @@ The sign in \RefItem{definition-triangulated-category-item-tr2}{TR2} means that 
 then in the long sequence
 \begin{equation}
 \label{equation-rotate}
-\ldots \to
+\ldots \longrightarrow
 \Shift{Z}{-1} \overto{-\Shift{h}{-1}}
 X \overto{f}
 Y \overto{g}
 Z \overto{h}
 \Shift{X}{1} \overto{-\Shift{f}{1}}
 \Shift{Y}{1} \overto{-\Shift{g}{1}}
-\Shift{Z}{1} \to \ldots
+\Shift{Z}{1} \longrightarrow \ldots
 \end{equation}
 each four term sequence gives a \term[key=distinguished-triangle]{distinguished triangle}.
 
@@ -255,7 +264,7 @@ An additive functor \(H \colon \Cat{D} \to \Cat{A}\) is called
 \term[def, key=homological]{homological} if for every \term[key=distinguished-triangle]{distinguished triangle}
 \((X, Y, Z, f, g, h)\) the sequence
 \[
-H(X) \to H(Y) \to H(Z)
+H(X) \longrightarrow H(Y) \longrightarrow H(Z)
 \]
 is exact in the abelian category \(\Cat{A}\). An additive functor
 \(H \colon \OppCat{\Cat{D}} \to \Cat{A}\) is called \term[def, key=cohomological]{cohomological}
@@ -286,16 +295,22 @@ A \term[def, key=delta-functor]{\(\delta\)-functor} from \(\Cat{A}\) to \(\Cat{D
 given by a functor \(G \colon \Cat{A} \to \Cat{D}\) and
 a rule which assigns to every short exact sequence
 \[
-0 \to A \overto{a} B \overto{b} C \to 0
+0 \longrightarrow A \overto{a} B \overto{b} C \longrightarrow 0
 \]
-a morphism \(\delta = \delta_{A \to B \to C} \colon G(C) \to \Shift{G(A)}{1}\)
+a morphism
+\[
+\delta = \delta_{A \to B \to C} \colon G(C) \longrightarrow \Shift{G(A)}{1}
+\]
 such that
 \begin{enumerate}
 \item\label{definition-delta-functor-item-1} the \term[key=triangle]{triangle}
 \((G(A), G(B), G(C), G(a), G(b), \delta_{A \to B \to C})\)
 is a \term[key=distinguished-triangle]{distinguished triangle} of \(\Cat{D}\)
 for any short exact sequence as above, and
-\item\label{definition-delta-functor-item-2} for every morphism \((A \to B \to C) \to (A' \to B' \to C')\)
+\item\label{definition-delta-functor-item-2} for every morphism
+\[
+(A \longrightarrow B \longrightarrow C) \longrightarrow (A' \longrightarrow B' \longrightarrow C')
+\]
 of short exact sequences the diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[

@@ -27,8 +27,8 @@ Now, every morphism \(f \colon \Shift{X}{1} \to \Shift{G(A)}{1}\) is of the form
 \(h \colon F(X) \to A\) and in turn \(\Shift{h}{1} \CompOp \xi_X\) is adjoint to a unique
 \(i \colon \Shift{X}{1} \to G(\Shift{A}{1})\). The rule sending \(f\) to \(i\) gives a bijection between
 \(\Mor_{\Cat{D}}(\Shift{X}{1}, \Shift{G(A)}{1})\) and \(\Mor_{\Cat{D}}(\Shift{X}{1}, G(\Shift{A}{1}))\).
-\StacksExtCite{0036}{That this bijection is given by the morphism above follows from
-the discussion in Categories, Section}
+That this bijection is given by the morphism above follows from
+the discussion in \StacksExtCite{0036}[Categories]{Section}
 and the following calculation
 \begin{align*}
 \Shift{\epsilon_A}{1} \CompOp \xi_{G(A)} \CompOp F(f)
@@ -46,12 +46,19 @@ inverse of the isomorphisms \(\Shift{G(A)}{1} \to G(\Shift{A}{1})\). These isomo
 are functorial in \(A\) (details omitted).
 
 \medskip\noindent
-Let \(A \to B \to C \to \Shift{A}{1}\) be a \term[key=distinguished-triangle]{distinguished triangle} in \(\Cat{D'}\).
+Let
+\[
+A \longrightarrow B \longrightarrow C \longrightarrow \Shift{A}{1}
+\]
+be a \term[key=distinguished-triangle]{distinguished triangle} in \(\Cat{D'}\).
 Choose a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-G(A) \to G(B) \to X \to \Shift{G(A)}{1}
+G(A) \longrightarrow G(B) \longrightarrow X \longrightarrow \Shift{G(A)}{1}
 \]
-in \(\Cat{D}\). Then \(F(G(A)) \to F(G(B)) \to F(X) \to \Shift{F(G(A))}{1}\)
+in \(\Cat{D}\). Then
+\[
+F(G(A)) \longrightarrow F(G(B)) \longrightarrow F(X) \longrightarrow \Shift{F(G(A))}{1}
+\]
 is a \term[key=distinguished-triangle]{distinguished triangle} in \(\Cat{D'}\). By \RefItem{definition-triangulated-category-item-tr3}{TR3} we can choose
 a morphism of \term[key=distinguished-triangle]{distinguished triangles}
 \begin{diagramdisplay}
@@ -113,11 +120,14 @@ commutes and the right vertical arrow is the morphism constructed above.
 Applying the \term[key=homological]{homological} functor \(\Hom_{\Cat{D'}}(W, -)\)
 for an object \(W\) of \(\Cat{D'}\) we deduce from the \(5\) lemma that
 \[
-\Hom_{\Cat{D'}}(W, X) \to \Hom_{\Cat{D'}}(W, G(C))
+\Hom_{\Cat{D'}}(W, X) \longrightarrow \Hom_{\Cat{D'}}(W, G(C))
 \]
 is a bijection and using the Yoneda lemma once more we conclude that
 \(X \to G(C)\) is an isomorphism. Hence we conclude that
-\(G(A) \to G(B) \to G(C) \to \Shift{G(A)}{1}\) is a \term[key=distinguished-triangle]{distinguished triangle}
+\[
+G(A) \longrightarrow G(B) \longrightarrow G(C) \longrightarrow \Shift{G(A)}{1}
+\]
+is a \term[key=distinguished-triangle]{distinguished triangle}
 which is what we wanted to show.
 \end{proof}
 
@@ -136,16 +146,16 @@ Then \(F\) is an equivalence of categories.
 
 \begin{proof}
 Since \(F\) is fully faithful the adjunction map \(\id \to G \CompOp F\)
-is an isomorphism (\StacksExtCite{07RB}{Categories, Lemma}).
+is an isomorphism (\StacksExtCite{07RB}[Categories]{Lemma}).
 Let \(X\) be an object of \(\Cat{D'}\).
 Choose a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-F(G(X)) \to X \to Y \to \Shift{F(G(X))}{1}
+F(G(X)) \longrightarrow X \longrightarrow Y \longrightarrow \Shift{F(G(X))}{1}
 \]
 in \(\Cat{D'}\). Applying \(G\) and using that \(G(F(G(X))) = G(X)\)
 we find a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-G(X) \to G(X) \to G(Y) \to \Shift{G(X)}{1}
+G(X) \longrightarrow G(X) \longrightarrow G(Y) \longrightarrow \Shift{G(X)}{1}
 \]
 Hence \(G(Y) = 0\). Thus \(Y = 0\). Thus \(F(G(X)) \to X\) is an isomorphism.
 \end{proof}

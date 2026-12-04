@@ -37,15 +37,13 @@ There exists a \term[key=cartan-eilenberg-resolution]{Cartan-Eilenberg resolutio
 Suppose that \(K^p = 0\) for \(p < n\). Decompose \(\Cplx{K}\) into
 short exact sequences as follows: Set \(Z^p = \Ker(d^p)\),
 \(B^p = \ImOp(d^{p - 1})\), \(\Cohomology{p}{} = \Quot{Z^p}{B^p}\), and consider
-\[
-\begin{matrix}
-0 \to Z^n \to K^n \to B^{n + 1} \to 0 \\
-0 \to B^{n + 1} \to Z^{n + 1} \to \Cohomology{n + 1}{} \to 0 \\
-0 \to Z^{n + 1} \to K^{n + 1} \to B^{n + 2} \to 0 \\
-0 \to B^{n + 2} \to Z^{n + 2} \to \Cohomology{n + 2}{} \to 0 \\
+\begin{gather*}
+0 \longrightarrow Z^n \longrightarrow K^n \longrightarrow B^{n + 1} \longrightarrow 0 \\
+0 \longrightarrow B^{n + 1} \longrightarrow Z^{n + 1} \longrightarrow \Cohomology{n + 1}{} \longrightarrow 0 \\
+0 \longrightarrow Z^{n + 1} \longrightarrow K^{n + 1} \longrightarrow B^{n + 2} \longrightarrow 0 \\
+0 \longrightarrow B^{n + 2} \longrightarrow Z^{n + 2} \longrightarrow \Cohomology{n + 2}{} \longrightarrow 0 \\
 \ldots
-\end{matrix}
-\]
+\end{gather*}
 Set \(I^{p, q} = 0\) for \(p < n\). Inductively we choose
 \term[key=injective-resolution]{injective resolutions} as follows:
 \begin{enumerate}
@@ -56,24 +54,33 @@ with \(J_Z^{n, m} = 0\) for \(m < 0\), see
 resolutions} \(K^n \to \SliceCplx{I}{n}\), \(B^{n + 1} \to \SliceCplx{J_{B}}{n + 1}\)
 with \(I^{n, m} = 0\) for \(m < 0\) and \(J_B^{n + 1, m} = 0\) for \(m < 0\),
 and an exact sequence of complexes
-\(0 \to \SliceCplx{J_{Z}}{n} \to \SliceCplx{I}{n} \to \SliceCplx{J_{B}}{n + 1} \to 0\)
+\[
+0 \longrightarrow \SliceCplx{J_{Z}}{n} \longrightarrow \SliceCplx{I}{n} \longrightarrow \SliceCplx{J_{B}}{n + 1} \longrightarrow 0
+\]
 compatible with the short exact sequence
-\(0 \to Z^n \to K^n \to B^{n + 1} \to 0\).
+\[
+0 \longrightarrow Z^n \longrightarrow K^n \longrightarrow B^{n + 1} \longrightarrow 0.
+\]
 \item\label{proof-lemma-cartan-eilenberg-item-3} Using \RefStmt{Lemma}{lemma-injective-resolution-ses} choose \term[key=injective-resolution]{injective
 resolutions} \(Z^{n + 1} \to \SliceCplx{J_{Z}}{n + 1}\),
 \(\Cohomology{n + 1}{} \to \SliceCplx{J_{H}}{n + 1}\)
 with \(J_Z^{n + 1, m} = 0\) for \(m < 0\) and \(J_H^{n + 1, m} = 0\) for \(m < 0\)
 and an exact sequence of complexes
-\(0 \to \SliceCplx{J_{B}}{n + 1} \to \SliceCplx{J_{Z}}{n + 1}
-\to \SliceCplx{J_{H}}{n + 1} \to 0\)
+\[
+0 \longrightarrow \SliceCplx{J_{B}}{n + 1} \longrightarrow \SliceCplx{J_{Z}}{n + 1} \longrightarrow \SliceCplx{J_{H}}{n + 1} \longrightarrow 0
+\]
 compatible with the short exact sequence
-\(0 \to B^{n + 1} \to Z^{n + 1} \to \Cohomology{n + 1}{} \to 0\).
+\[
+0 \longrightarrow B^{n + 1} \longrightarrow Z^{n + 1} \longrightarrow \Cohomology{n + 1}{} \longrightarrow 0.
+\]
 \item\label{proof-lemma-cartan-eilenberg-item-4} Etc.
 \end{enumerate}
 Taking as maps \(\Cplx{d_{1}} \colon \SliceCplx{I}{p} \to \SliceCplx{I}{p + 1}\)
 the compositions
-\(\SliceCplx{I}{p} \to \SliceCplx{J_{B}}{p + 1} \to
-\SliceCplx{J_{Z}}{p + 1} \to \SliceCplx{I}{p + 1}\) everything is clear.
+\[
+\SliceCplx{I}{p} \longrightarrow \SliceCplx{J_{B}}{p + 1} \longrightarrow \SliceCplx{J_{Z}}{p + 1} \longrightarrow \SliceCplx{I}{p + 1}
+\]
+everything is clear.
 \end{proof}
 
 \begin{lemma}[\StacksTag{015J}]\label{lemma-two-ss-complex-functor}
@@ -106,8 +113,8 @@ with value \(F(\SliceCplx{I}{p})\).
 \item\label{proof-lemma-two-ss-complex-functor-item-2} As \(\Cohomology[I]{p}{\DblCplx{I}}\) is an \term[key=injective-resolution]{injective resolution} of
 \(\Cohomology{p}{\Cplx{K}}\) the derived functor \(\RDer{F}\) is defined at \(\Shift{\Cohomology{p}{\Cplx{K}}}{0}\)
 with value \(F(\Cohomology[I]{p}{\DblCplx{I}})\).
-\item\label{proof-lemma-two-ss-complex-functor-item-3} \StacksExtCite{0133}{By
-Homology, Lemma}
+\item\label{proof-lemma-two-ss-complex-functor-item-3} By
+\StacksExtCite{0133}[Homology]{Lemma}
 the total complex \(\Tot(\DblCplx{I})\)
 is an \term[key=injective-resolution]{injective resolution} of
 \(\Cplx{K}\). Hence \(\RDer{F}\) is defined at \(\Cplx{K}\) with value
@@ -115,14 +122,15 @@ is an \term[key=injective-resolution]{injective resolution} of
 \end{enumerate}
 Consider the two spectral sequences associated to the double complex
 \(\DblCplx{L} = F(\DblCplx{I})\), see
-\StacksExtCite{0130}{Homology, Lemma}.
+\StacksExtCite{0130}[Homology]{Lemma}.
 These are both bounded, converge to \(\Cohomology{*}{\Tot(\DblCplx{L})}\),
 and induce finite filtrations on \(\Cohomology{n}{\Tot(\DblCplx{L})}\), see
-\StacksExtCite{0132}{Homology, Lemma}.
+\StacksExtCite{0132}[Homology]{Lemma}.
 Since
-\(\Tot(\DblCplx{L}) =
-\Tot(F(\DblCplx{I})) =
-F(\Tot(\DblCplx{I}))\) computes
+\[
+\Tot(\DblCplx{L}) = \Tot(F(\DblCplx{I})) = F(\Tot(\DblCplx{I}))
+\]
+computes
 \(\RDer{F}(\Cplx{K})\) we find the final assertion of the lemma holds true.
 
 \medskip\noindent
@@ -138,14 +146,18 @@ and the fact that \(\RDer[q]{F}\) is a functor.
 
 \medskip\noindent
 Computation of the second spectral sequence. We have
-\({}''E_1^{p, q} = \Cohomology{q}{\SliceCplx*{L}{p}} = \Cohomology{q}{F(\SliceCplx*{I}{p})}\).
+\[
+{}''E_1^{p, q} = \Cohomology{q}{\SliceCplx*{L}{p}} = \Cohomology{q}{F(\SliceCplx*{I}{p})}.
+\]
 Note that the complex \(\SliceCplx*{I}{p}\) is \term[key=bounded-below]{bounded below},
 consists of injectives, and moreover each kernel, image, and
 cohomology group of the differentials is an injective object
 of \(\Cat{A}\). Hence we can split the differentials, i.e.,
 each differential is a split surjection onto a direct summand.
 It follows that the same is true after applying \(F\). Hence
-\({}''E_1^{p, q} = F(\Cohomology{q}{\SliceCplx*{I}{p}}) = F(\Cohomology[I]{q}{\SliceCplx*{I}{p}})\).
+\[
+{}''E_1^{p, q} = F(\Cohomology{q}{\SliceCplx*{I}{p}}) = F(\Cohomology[I]{q}{\SliceCplx*{I}{p}}).
+\]
 The differentials on this are \((-1)^q\) times \(F\) applied to
 the differential of the complex \(\Cohomology[I]{p}{\DblCplx{I}}\)
 which is an \term[key=injective-resolution]{injective resolution} of \(\Cohomology{p}{\Cplx{K}}\). Hence the

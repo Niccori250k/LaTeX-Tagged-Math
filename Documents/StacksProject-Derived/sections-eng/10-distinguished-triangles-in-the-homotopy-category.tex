@@ -29,10 +29,11 @@ in order to be able to prove \RefItem{definition-triangulated-category-item-tr4}
 Let \(\Cat{A}\) be an additive category. Suppose that
 \(\alpha \colon \Cplx{A} \to \Cplx{B}\) and \(\beta \colon \Cplx{B} \to \Cplx{C}\)
 are split injections of complexes. Then there exist \term[key=distinguished-triangle]{distinguished triangles}
-\((\Cplx{A}, \Cplx{B}, \Cplx{Q_{1}}, \alpha, p_1, d_1)\),
-\((\Cplx{A}, \Cplx{C}, \Cplx{Q_{2}}, \beta \CompOp \alpha, p_2, d_2)\)
-and
-\((\Cplx{B}, \Cplx{C}, \Cplx{Q_{3}}, \beta, p_3, d_3)\)
+\begin{align*}
+& (\Cplx{A}, \Cplx{B}, \Cplx{Q_{1}}, \alpha, p_1, d_1), \\
+& (\Cplx{A}, \Cplx{C}, \Cplx{Q_{2}}, \beta \CompOp \alpha, p_2, d_2), \\
+& (\Cplx{B}, \Cplx{C}, \Cplx{Q_{3}}, \beta, p_3, d_3)
+\end{align*}
 for which \RefItem{definition-triangulated-category-item-tr4}{TR4} holds.
 \end{lemma}
 
@@ -48,42 +49,78 @@ as a subobject of \(B^n\) and so on. This implies
 \(C^n = A^n \DirectSum Q_1^n \DirectSum Q_3^n\). Note that
 \(\pi_2^n = \pi_1^n \CompOp \pi_3^n\) is zero on both \(Q_1^n\) and \(Q_3^n\). Hence
 \(Q_2^n = Q_1^n \DirectSum Q_3^n\). Consider the commutative diagram
-\[
-\begin{matrix}
-0 & \to & \Cplx{A} & \to & \Cplx{B} & \to & \Cplx{Q_{1}} & \to & 0 \\
-  &     & \downarrow &     & \downarrow &     & \downarrow  & \\
-0 & \to & \Cplx{A} & \to & \Cplx{C} & \to & \Cplx{Q_{2}} & \to & 0 \\
-  &     & \downarrow &     & \downarrow &     & \downarrow  & \\
-0 & \to & \Cplx{B} & \to & \Cplx{C} & \to & \Cplx{Q_{3}} & \to & 0
-\end{matrix}
-\]
+\begin{diagramdisplay}
+  \begin{tikzpicture}[
+    mathdiagram,
+    alt={Commutative diagram of three short exact sequences: 0 -> A^bullet -> B^bullet -> Q_1^bullet -> 0; 0 -> A^bullet -> C^bullet -> Q_2^bullet -> 0; 0 -> B^bullet -> C^bullet -> Q_3^bullet -> 0 with vertical downward maps on the middle three columns}
+  ]
+    \node (n0_0) at (0.00, 3.00) {\(0\)};
+    \node (n0_1) at (1.80, 3.00) {\(\Cplx{A}\)};
+    \node (n0_2) at (3.60, 3.00) {\(\Cplx{B}\)};
+    \node (n0_3) at (5.40, 3.00) {\(\Cplx{Q_{1}}\)};
+    \node (n0_4) at (7.20, 3.00) {\(0\)};
+    \node (n1_0) at (0.00, 1.50) {\(0\)};
+    \node (n1_1) at (1.80, 1.50) {\(\Cplx{A}\)};
+    \node (n1_2) at (3.60, 1.50) {\(\Cplx{C}\)};
+    \node (n1_3) at (5.40, 1.50) {\(\Cplx{Q_{2}}\)};
+    \node (n1_4) at (7.20, 1.50) {\(0\)};
+    \node (n2_0) at (0.00, 0.00) {\(0\)};
+    \node (n2_1) at (1.80, 0.00) {\(\Cplx{B}\)};
+    \node (n2_2) at (3.60, 0.00) {\(\Cplx{C}\)};
+    \node (n2_3) at (5.40, 0.00) {\(\Cplx{Q_{3}}\)};
+    \node (n2_4) at (7.20, 0.00) {\(0\)};
+    \draw[->] (n0_0) -- (n0_1);
+    \draw[->] (n0_1) -- (n0_2);
+    \draw[->] (n0_2) -- (n0_3);
+    \draw[->] (n0_3) -- (n0_4);
+    \draw[->] (n1_0) -- (n1_1);
+    \draw[->] (n1_1) -- (n1_2);
+    \draw[->] (n1_2) -- (n1_3);
+    \draw[->] (n1_3) -- (n1_4);
+    \draw[->] (n2_0) -- (n2_1);
+    \draw[->] (n2_1) -- (n2_2);
+    \draw[->] (n2_2) -- (n2_3);
+    \draw[->] (n2_3) -- (n2_4);
+    \draw[->] (n0_1) -- (n1_1);
+    \draw[->] (n1_1) -- (n2_1);
+    \draw[->] (n0_2) -- (n1_2);
+    \draw[->] (n1_2) -- (n2_2);
+    \draw[->] (n0_3) -- (n1_3);
+    \draw[->] (n1_3) -- (n2_3);
+  \end{tikzpicture}
+\end{diagramdisplay}
 The rows of this diagram are \term[key=termwise-split-exact-sequence]{termwise split exact sequences}, and
 hence determine \term[key=distinguished-triangle]{distinguished triangles} by
 definition. Moreover downward arrows in the diagram above
 are compatible with the chosen splittings and hence
 define \term[key=morphism-of-triangles]{morphisms of triangles}
 \[
-(\Cplx{A} \to \Cplx{B} \to \Cplx{Q_{1}} \to \Shift{\Cplx{A}}{1})
+(\Cplx{A} \longrightarrow \Cplx{B} \longrightarrow \Cplx{Q_{1}} \longrightarrow \Shift{\Cplx{A}}{1})
 \longrightarrow
-(\Cplx{A} \to \Cplx{C} \to \Cplx{Q_{2}} \to \Shift{\Cplx{A}}{1})
+(\Cplx{A} \longrightarrow \Cplx{C} \longrightarrow \Cplx{Q_{2}} \longrightarrow \Shift{\Cplx{A}}{1})
 \]
 and
 \[
-(\Cplx{A} \to \Cplx{C} \to \Cplx{Q_{2}} \to \Shift{\Cplx{A}}{1})
+(\Cplx{A} \longrightarrow \Cplx{C} \longrightarrow \Cplx{Q_{2}} \longrightarrow \Shift{\Cplx{A}}{1})
 \longrightarrow
-(\Cplx{B} \to \Cplx{C} \to \Cplx{Q_{3}} \to \Shift{\Cplx{B}}{1}).
+(\Cplx{B} \longrightarrow \Cplx{C} \longrightarrow \Cplx{Q_{3}} \longrightarrow \Shift{\Cplx{B}}{1}).
 \]
 Note that the splittings \(Q_3^n \to C^n\)
 of the bottom split sequence in the diagram provides a splitting
 for the split sequence
-\(0 \to \Cplx{Q_{1}} \to \Cplx{Q_{2}} \to \Cplx{Q_{3}} \to 0\)
+\[
+0 \longrightarrow \Cplx{Q_{1}} \longrightarrow \Cplx{Q_{2}} \longrightarrow \Cplx{Q_{3}} \longrightarrow 0
+\]
 upon composing with \(C^n \to Q_2^n\). It follows easily from this
 that the morphism \(\delta \colon \Cplx{Q_{3}} \to \Shift{\Cplx{Q_{1}}}{1}\)
 in the corresponding \term[key=distinguished-triangle]{distinguished triangle}
 \[
-(\Cplx{Q_{1}} \to \Cplx{Q_{2}} \to \Cplx{Q_{3}} \to \Shift{\Cplx{Q_{1}}}{1})
+(\Cplx{Q_{1}} \longrightarrow \Cplx{Q_{2}} \longrightarrow \Cplx{Q_{3}} \longrightarrow \Shift{\Cplx{Q_{1}}}{1})
 \]
-is equal to the composition \(\Cplx{Q_{3}} \to \Shift{\Cplx{B}}{1} \to \Shift{\Cplx{Q_{1}}}{1}\).
+is equal to the composition
+\[
+\Cplx{Q_{3}} \longrightarrow \Shift{\Cplx{B}}{1} \longrightarrow \Shift{\Cplx{Q_{1}}}{1}.
+\]
 Hence we get a structure as in the conclusion of axiom \RefItem{definition-triangulated-category-item-tr4}{TR4}.
 \end{proof}
 
@@ -98,7 +135,11 @@ is a \term[key=triangulated-category]{triangulated category}.
 \begin{proof}
 Proof of \RefItem{definition-triangulated-category-item-tr1}{TR1}. By definition every \term[key=triangle]{triangle} isomorphic to a distinguished
 one is distinguished. Also, any \term[key=triangle]{triangle} \((\Cplx{A}, \Cplx{A}, 0, 1, 0, 0)\)
-is distinguished since \(0 \to \Cplx{A} \to \Cplx{A} \to 0 \to 0\) is
+is distinguished since
+\[
+0 \longrightarrow \Cplx{A} \longrightarrow \Cplx{A} \longrightarrow 0 \longrightarrow 0
+\]
+is
 a termwise split sequence of complexes. Finally, given any morphism of
 complexes \(f \colon \Cplx{K} \to \Cplx{L}\) the \term[key=triangle]{triangle}
 \((K, L, \MapCone{f}, f, i, -p)\) is distinguished by
@@ -112,14 +153,22 @@ Then there exists a termwise split sequence of complexes
 \term[key=triangle]{triangle} \((\Cplx{A}, \Cplx{B}, \Cplx{C}, \alpha, \beta, \delta)\)
 is isomorphic to \((Y, Z, \Shift{X}{1}, g, h, -\Shift{f}{1})\). Rotating back we see
 that \((X, Y, Z, f, g, h)\) is isomorphic to
-\((\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{B}, -\delta[-1], \alpha, \beta)\).
+\[
+(\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{B}, -\delta[-1], \alpha, \beta).
+\]
 It follows from \RefStmt{Lemma}{lemma-rotate-triangle} that the \term[key=triangle]{triangle}
-\((\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{B}, \delta[-1], \alpha, \beta)\)
+\[
+(\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{B}, \delta[-1], \alpha, \beta)
+\]
 is isomorphic to
-\((\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{\MapCone{\delta[-1]}}, \delta[-1], i, p)\).
+\[
+(\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{\MapCone{\delta[-1]}}, \delta[-1], i, p).
+\]
 Precomposing the previous isomorphism of \term[key=triangle]{triangles} with \(-1\) on \(Y\)
 it follows that \((X, Y, Z, f, g, h)\) is isomorphic to
-\((\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{\MapCone{\delta[-1]}}, \delta[-1], i, -p)\).
+\[
+(\Shift{\Cplx{C}}{-1}, \Cplx{A}, \Cplx{\MapCone{\delta[-1]}}, \delta[-1], i, -p).
+\]
 Hence it is distinguished by
 \RefStmt{Lemma}{lemma-the-same-up-to-isomorphisms}.
 On the other hand, suppose that \((X, Y, Z, f, g, h)\) is distinguished.
@@ -127,8 +176,15 @@ By \RefStmt{Lemma}{lemma-the-same-up-to-isomorphisms} this means that it is
 isomorphic to a \term[key=triangle]{triangle} of the form
 \((\Cplx{K}, \Cplx{L}, \MapCone{f}, f, i, -p)\) for some morphism of
 complexes \(f\). Then the rotated \term[key=triangle]{triangle} \((Y, Z, \Shift{X}{1}, g, h, -\Shift{f}{1})\) is
-isomorphic to \((\Cplx{L}, \MapCone{f}, \Shift{\Cplx{K}}{1}, i, -p, -\Shift{f}{1})\) which is
-isomorphic to the \term[key=triangle]{triangle} \((\Cplx{L}, \MapCone{f}, \Shift{\Cplx{K}}{1}, i, p, \Shift{f}{1})\).
+isomorphic to
+\[
+(\Cplx{L}, \MapCone{f}, \Shift{\Cplx{K}}{1}, i, -p, -\Shift{f}{1})
+\]
+which is
+isomorphic to the \term[key=triangle]{triangle}
+\[
+(\Cplx{L}, \MapCone{f}, \Shift{\Cplx{K}}{1}, i, p, \Shift{f}{1}).
+\]
 By \RefStmt{Lemma}{lemma-rotate-cone} this \term[key=triangle]{triangle} is distinguished.
 Hence \((Y, Z, \Shift{X}{1}, g, h, -\Shift{f}{1})\) is distinguished as desired.
 
@@ -140,7 +196,9 @@ and let \(a \colon X \to X'\) and \(b \colon Y \to Y'\) be morphisms
 such that \(f' \CompOp a = b \CompOp f\). By
 \RefStmt{Lemma}{lemma-the-same-up-to-isomorphisms} we may assume that
 \((X, Y, Z, f, g, h) = (X, Y, \MapCone{f}, f, i, -p)\) and
-\((X', Y', Z', f', g', h') = (X', Y', C(f'), f', i', -p')\).
+\[
+(X', Y', Z', f', g', h') = (X', Y', \MapCone{f'}, f', i', -p').
+\]
 At this point we simply apply \RefStmt{Lemma}{lemma-functorial-cone}
 to the commutative diagram given by \(f, f', a, b\).
 
@@ -199,14 +257,12 @@ and then one can directly take the associated
 Let \(\Cat{A}\), \(\Cat{B}\) be additive categories.
 Let \(F \colon \Cat{A} \to \Cat{B}\) be an additive functor.
 The induced functors
-\[
-\begin{matrix}
-F \colon \HomotCat{\Cat{A}} \longrightarrow \HomotCat{\Cat{B}} \\
-F \colon \HomotCat[+]{\Cat{A}} \longrightarrow \HomotCat[+]{\Cat{B}} \\
-F \colon \HomotCat[-]{\Cat{A}} \longrightarrow \HomotCat[-]{\Cat{B}} \\
-F \colon \HomotCat[b]{\Cat{A}} \longrightarrow \HomotCat[b]{\Cat{B}}
-\end{matrix}
-\]
+\begin{align*}
+F &\colon \HomotCat{\Cat{A}} \longrightarrow \HomotCat{\Cat{B}} \\
+F &\colon \HomotCat[+]{\Cat{A}} \longrightarrow \HomotCat[+]{\Cat{B}} \\
+F &\colon \HomotCat[-]{\Cat{A}} \longrightarrow \HomotCat[-]{\Cat{B}} \\
+F &\colon \HomotCat[b]{\Cat{A}} \longrightarrow \HomotCat[b]{\Cat{B}}
+\end{align*}
 are \term[key=exact-functor]{exact functors} of \term[key=triangulated-category]{triangulated categories}.
 \end{lemma}
 
@@ -227,7 +283,10 @@ Let \(\Cat{A}\) be an additive category. Let
 \((\Cplx{A}, \Cplx{B}, \Cplx{C}, a, b, c)\) be a \term[key=distinguished-triangle]{distinguished triangle} in
 \(\HomotCat{\Cat{A}}\). Then there exists an isomorphic \term[key=distinguished-triangle]{distinguished triangle}
 \((\Cplx{A}, \Cplx{B'}, \Cplx{C}, a', b', c)\) such that
-\(0 \to A^n \to (B')^n \to C^n \to 0\) is a split short exact sequence
+\[
+0 \longrightarrow A^n \longrightarrow (B')^n \longrightarrow C^n \longrightarrow 0
+\]
+is a split short exact sequence
 for all \(n\).
 \end{lemma}
 
@@ -238,14 +297,20 @@ Let \(\Cplx{W}\) be the \term[key=cone]{cone} on \(c \colon \Cplx{C} \to \Shift{
 \(i \colon \Shift{\Cplx{A}}{1} \to \Cplx{W}\) and \(p \colon \Cplx{W} \to \Shift{\Cplx{C}}{1}\). Then
 \((\Cplx{C}, \Shift{\Cplx{A}}{1}, \Cplx{W}, c, i, -p)\) is a \term[key=distinguished-triangle]{distinguished triangle}
 by \RefStmt{Lemma}{lemma-the-same-up-to-isomorphisms}. Rotating backwards twice
-we see that \((\Cplx{A}, \Shift{\Cplx{W}}{-1}, \Cplx{C}, -\Shift{i}{-1}, \Shift{p}{-1}, c)\)
+we see that
+\[
+(\Cplx{A}, \Shift{\Cplx{W}}{-1}, \Cplx{C}, -\Shift{i}{-1}, \Shift{p}{-1}, c)
+\]
 is a \term[key=distinguished-triangle]{distinguished triangle}. By \RefItem{definition-triangulated-category-item-tr3}{TR3} there is a morphism of \term[key=distinguished-triangle]{distinguished
 triangles}
-\((\id, \beta, \id) \colon (\Cplx{A}, \Cplx{B}, \Cplx{C}, a, b, c) \to
-(\Cplx{A}, \Shift{\Cplx{W}}{-1}, \Cplx{C}, -\Shift{i}{-1}, \Shift{p}{-1}, c)\)
+\[
+(\id, \beta, \id) \colon (\Cplx{A}, \Cplx{B}, \Cplx{C}, a, b, c) \longrightarrow (\Cplx{A}, \Shift{\Cplx{W}}{-1}, \Cplx{C}, -\Shift{i}{-1}, \Shift{p}{-1}, c)
+\]
 which must be an isomorphism by \RefStmt{Lemma}{lemma-third-isomorphism-triangle}.
 This finishes the proof because
-\(0 \to \Cplx{A} \to \Shift{\Cplx{W}}{-1} \to \Cplx{C} \to 0\)
+\[
+0 \longrightarrow \Cplx{A} \longrightarrow \Shift{\Cplx{W}}{-1} \longrightarrow \Cplx{C} \longrightarrow 0
+\]
 is a termwise split short exact sequence of complexes
 by the very construction of \term[key=cone]{cones} in \RefSec{section-cones}.
 \end{proof}
@@ -254,21 +319,21 @@ by the very construction of \term[key=cone]{cones} in \RefSec{section-cones}.
 Let \(\Cat{A}\) be an additive category with countable direct sums.
 Let \(\DoubleComp(\Cat{A})\) denote the category of double complexes
 in \(\Cat{A}\), see
-\StacksExtCite{0FNB}{Homology, Section}.
+\StacksExtCite{0FNB}[Homology]{Section}.
 We can use this category to construct two \term[key=triangulated-category]{triangulated categories}.
 \begin{enumerate}
 \item\label{remark-homotopy-double-item-1} We can consider an object \(\DblCplx{A}\) of
 \(\DoubleComp(\Cat{A})\) as a complex of complexes
 as follows
 \[
-\ldots \to \SliceCplx*{A}{-1} \to \SliceCplx*{A}{0} \to \SliceCplx*{A}{1} \to \ldots
+\ldots \longrightarrow \SliceCplx*{A}{-1} \longrightarrow \SliceCplx*{A}{0} \longrightarrow \SliceCplx*{A}{1} \longrightarrow \ldots
 \]
-and take the homotopy category \(K_{first}(\DoubleComp(\Cat{A}))\)
+and take the homotopy category \(K_{\text{first}}(\DoubleComp(\Cat{A}))\)
 with the corresponding triangulated structure given by
 \RefStmt{Proposition}{proposition-homotopy-category-triangulated}.
-\StacksExtCite{0G6A}{By Homology, Remark} the functor
+By \StacksExtCite{0G6A}[Homology]{Remark} the functor
 \[
-\Tot \colon K_{first}(\DoubleComp(\Cat{A}))
+\Tot \colon K_{\text{first}}(\DoubleComp(\Cat{A}))
 \longrightarrow
 \HomotCat{\Cat{A}}
 \]
@@ -277,14 +342,14 @@ is an \term[key=exact-functor]{exact functor} of \term[key=triangulated-category
 \(\DoubleComp(\Cat{A})\) as a complex of complexes
 as follows
 \[
-\ldots \to \SliceCplx{A}{-1} \to \SliceCplx{A}{0} \to \SliceCplx{A}{1} \to \ldots
+\ldots \longrightarrow \SliceCplx{A}{-1} \longrightarrow \SliceCplx{A}{0} \longrightarrow \SliceCplx{A}{1} \longrightarrow \ldots
 \]
-and take the homotopy category \(K_{second}(\DoubleComp(\Cat{A}))\)
+and take the homotopy category \(K_{\text{second}}(\DoubleComp(\Cat{A}))\)
 with the corresponding triangulated structure given by
 \RefStmt{Proposition}{proposition-homotopy-category-triangulated}.
-\StacksExtCite{0G6B}{By Homology, Remark} the functor
+By \StacksExtCite{0G6B}[Homology]{Remark} the functor
 \[
-\Tot \colon K_{second}(\DoubleComp(\Cat{A}))
+\Tot \colon K_{\text{second}}(\DoubleComp(\Cat{A}))
 \longrightarrow
 \HomotCat{\Cat{A}}
 \]
@@ -309,8 +374,8 @@ is a functor which is bilinear on morphisms. This determines a functor
 \longmapsto
 \Cplx{X} \Tensor \Cplx{Y}
 \]
-\StacksExtCite{0A5J}{See
-Homology, Example}.
+See
+\StacksExtCite{0A5J}[Homology]{Example}.
 \begin{enumerate}
 \item\label{remark-double-complex-as-tensor-product-of-item-1} For a fixed object \(\Cplx{X}\) of \(\Comp(\Cat{A})\)
 the functor
@@ -337,9 +402,9 @@ are immediately seen to be compatible with homotopies
 and termwise split short exact sequences and hence induce
 \term[key=exact-functor]{exact functors} of \term[key=triangulated-category]{triangulated categories}
 \[
-\HomotCat{\Cat{B}} \to K_{first}(\DoubleComp(\Cat{C}))
+\HomotCat{\Cat{B}} \longrightarrow K_{\text{first}}(\DoubleComp(\Cat{C}))
 \quad\text{and}\quad
-\HomotCat{\Cat{A}} \to K_{second}(\DoubleComp(\Cat{C}))
+\HomotCat{\Cat{A}} \longrightarrow K_{\text{second}}(\DoubleComp(\Cat{C}))
 \]
 Observe that for the first of the two the isomorphism
 \[
@@ -347,5 +412,5 @@ Observe that for the first of the two the isomorphism
 \Shift{\Tot(\Cplx{X} \Tensor \Cplx{Y})}{1}
 \]
 involves signs (this goes back to the signs chosen in
-\StacksExtCite{0FLG}{Homology, Remark}).
+\StacksExtCite{0FLG}[Homology]{Remark}).
 \end{remark}

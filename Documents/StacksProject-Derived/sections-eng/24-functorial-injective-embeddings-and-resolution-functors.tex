@@ -24,17 +24,23 @@ There is an obvious functor
 \[
 s \colon \InjRes(\Cat{A}) \longrightarrow \Comp^{+}(\Cat{A})
 \]
-defined by \((\alpha \colon \Cplx{K} \to \Cplx{I}) \mapsto \Cplx{K}\).
+defined by
+\[
+(\alpha \colon \Cplx{K} \longrightarrow \Cplx{I}) \longmapsto \Cplx{K}.
+\]
 There is also a functor
 \[
 t \colon \InjRes(\Cat{A}) \longrightarrow \HomotCat[+]{\Cat{I}}
 \]
-defined by \((\alpha \colon \Cplx{K} \to \Cplx{I}) \mapsto \Cplx{I}\).
+defined by
+\[
+(\alpha \colon \Cplx{K} \longrightarrow \Cplx{I}) \longmapsto \Cplx{I}.
+\]
 
 \begin{lemma}[\StacksTag{0141}]\label{lemma-functorial-injective-resolutions}
 Let \(\Cat{A}\) be an abelian category.
 Assume \(\Cat{A}\) has functorial injective embeddings, see
-\StacksExtCite{0139}{Homology, Definition}.
+\StacksExtCite{0139}[Homology]{Definition}.
 \begin{enumerate}
 \item\label{lemma-functorial-injective-resolutions-item-1} There exists a functor
 \(inj \colon \Comp^{+}(\Cat{A}) \to \InjRes(\Cat{A})\)
@@ -48,7 +54,7 @@ such that \(s \CompOp inj = \id\) we obtain a \term[key=resolution-functor]{reso
 
 \begin{proof}
 Let \(A \mapsto (A \to J(A))\) be a functorial injective embedding, see
-\StacksExtCite{0139}{Homology, Definition}.
+\StacksExtCite{0139}[Homology]{Definition}.
 We first note that we may assume \(J(0) = 0\). Namely, if not then
 for any object \(A\) we have \(0 \to A \to 0\) which gives
 a direct sum decomposition \(J(A) = J(0) \DirectSum \Ker(J(A) \to J(0))\).
@@ -77,8 +83,8 @@ As our third step we take \(I^{p, 2} = J(\Coker(I^{p, 0} \to I^{p, 1}))\).
 And so on and so forth.
 
 \medskip\noindent
-\StacksExtCite{0133}{At this point we can apply
-Homology, Lemma}
+At this point we can apply
+\StacksExtCite{0133}[Homology]{Lemma}
 to get that the map
 \[
 \alpha \colon \Cplx{K} \longrightarrow \Tot(\DblCplx{I})
@@ -92,7 +98,7 @@ Suppose we have a functor \(inj\) such that \(s \CompOp inj = \id\).
 For every object \(\Cplx{K}\) of \(\Comp^{+}(\Cat{A})\)
 we can write
 \[
-inj(\Cplx{K}) = (i_{\Cplx{K}} \colon \Cplx{K} \to j(\Cplx{K}))
+inj(\Cplx{K}) = (i_{\Cplx{K}} \colon \Cplx{K} \longrightarrow j(\Cplx{K}))
 \]
 This provides us with a \term[key=resolution-functor]{resolution functor} as in
 \RefStmt{Definition}{definition-localization-functor}.
@@ -100,9 +106,12 @@ This provides us with a \term[key=resolution-functor]{resolution functor} as in
 
 \begin{remark}[\StacksTag{05TL}]\label{remark-match}
 Suppose \(inj\) is a functor such that \(s \CompOp inj = \id\)
-as in part (2) of
+as in part \RefItem{lemma-functorial-injective-resolutions-item-2}{(2)} of
 \RefStmt{Lemma}{lemma-functorial-injective-resolutions}.
-Write \(inj(\Cplx{K}) = (i_{\Cplx{K}} \colon \Cplx{K} \to j(\Cplx{K}))\)
+Write
+\[
+inj(\Cplx{K}) = (i_{\Cplx{K}} \colon \Cplx{K} \longrightarrow j(\Cplx{K}))
+\]
 as in the proof of that lemma.
 Suppose \(\alpha \colon \Cplx{K} \to \Cplx{L}\) is a map
 of \term[key=bounded-below]{bounded below} complexes. Consider the map
@@ -157,7 +166,7 @@ Let \(\ModCat[\RingSheaf[X]]\) be the category of \(\RingSheaf[X]\)-modules
 on a ringed space \((X, \RingSheaf[X])\) (or more generally on a
 ringed site). We will see later that \(\ModCat[\RingSheaf[X]]\) has enough
 injectives and in fact functorial injective embeddings, see
-\StacksExtCite{01DU}{Injectives, Theorem}.
+\StacksExtCite{01DU}[Injectives]{Theorem}.
 Note that the proof of \RefStmt{Lemma}{lemma-into-derived-category} does
 not apply to \(\ModCat[\RingSheaf[X]]\). But the proof of
 \RefStmt{Lemma}{lemma-functorial-injective-resolutions} does apply

@@ -20,7 +20,7 @@ Let \(\Cat{A} \subset \Cat{D}\)
 be a full subcategory invariant under all shifts.
 Consider a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-X \to Y \to Z \to \Shift{X}{1}
+X \longrightarrow Y \longrightarrow Z \longrightarrow \Shift{X}{1}
 \]
 of \(\Cat{D}\). The following are equivalent
 \begin{enumerate}
@@ -36,14 +36,14 @@ as in \RefEq{equation-long-exact-cohomology-sequence}.
 Assume \RefItem{lemma-pre-prepare-adjoint-item-1}{(1)} and let \(A \in \Ob(\Cat{A})\).
 Then we consider the exact sequence
 \[
-\Hom(\Shift{A}{1}, Z) \to \Hom(A, X) \to \Hom(A, Y) \to \Hom(A, Z)
+\Hom(\Shift{A}{1}, Z) \longrightarrow \Hom(A, X) \longrightarrow \Hom(A, Y) \longrightarrow \Hom(A, Z)
 \]
 Since \(\Shift{A}{1} \in \Ob(\Cat{A})\)
 we see that the first and last groups are zero.
 Thus we get \RefItem{lemma-pre-prepare-adjoint-item-2}{(2)}. Assume \RefItem{lemma-pre-prepare-adjoint-item-2}{(2)} and let \(A \in \Ob(\Cat{A})\).
 Then we consider the exact sequence
 \[
-\Hom(A, X) \to \Hom(A, Y) \to \Hom(A, Z) \to \Hom(\Shift{A}{-1}, X) \to \Hom(\Shift{A}{-1}, Y)
+\Hom(A, X) \longrightarrow \Hom(A, Y) \longrightarrow \Hom(A, Z) \longrightarrow \Hom(\Shift{A}{-1}, X) \longrightarrow \Hom(\Shift{A}{-1}, Y)
 \]
 and we conclude that \(\Hom(A, Z) = 0\) as desired.
 \end{proof}
@@ -54,7 +54,7 @@ Let \(\Cat{B} \subset \Cat{D}\)
 be a full subcategory invariant under all shifts.
 Consider a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-X \to Y \to Z \to \Shift{X}{1}
+X \longrightarrow Y \longrightarrow Z \longrightarrow \Shift{X}{1}
 \]
 of \(\Cat{D}\). The following are equivalent
 \begin{enumerate}
@@ -81,7 +81,7 @@ It is immediate from the definitions that the orthogonals are preserved
 under taking shifts, direct sums, and direct summands.
 Consider a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-X \to Y \to Z \to \Shift{X}{1}
+X \longrightarrow Y \longrightarrow Z \longrightarrow \Shift{X}{1}
 \]
 of \(\Cat{D}\). By \RefStmt{Lemma}{lemma-triangulated-subcategory} it
 suffices to show that if \(X\) and \(Y\) are in \(\OrthRight{\Cat{A}}\), then
@@ -93,22 +93,33 @@ suffices to show that if \(X\) and \(Y\) are in \(\OrthRight{\Cat{A}}\), then
 Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Let \(\Cat{A}\)
 be a full \term[key=triangulated-subcategory]{triangulated subcategory} of \(\Cat{D}\). For an object \(X\)
 of \(\Cat{D}\) consider the property \(P(X)\): there exists a
-\term[key=distinguished-triangle]{distinguished triangle} \(A \to X \to B \to \Shift{A}{1}\)
+\term[key=distinguished-triangle]{distinguished triangle}
+\[
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}
+\]
 in \(\Cat{D}\) with \(A\) in \(\Cat{A}\) and \(B\) in \(\OrthRight{\Cat{A}}\).
 \begin{enumerate}
-\item\label{lemma-prepare-adjoint-item-1} If \(X_1 \to X_2 \to X_3 \to \Shift{X_1}{1}\) is a \term[key=distinguished-triangle]{distinguished triangle}
+\item\label{lemma-prepare-adjoint-item-1} If
+\[
+X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow \Shift{X_1}{1}
+\]
+is a \term[key=distinguished-triangle]{distinguished triangle}
 and \(P\) holds for two out of three, then it holds for the third.
 \item\label{lemma-prepare-adjoint-item-2} If \(P\) holds for \(X_1\) and \(X_2\), then it holds for \(X_1 \DirectSum X_2\).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Let \(X_1 \to X_2 \to X_3 \to \Shift{X_1}{1}\) be a \term[key=distinguished-triangle]{distinguished triangle}
+Let
+\[
+X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow \Shift{X_1}{1}
+\]
+be a \term[key=distinguished-triangle]{distinguished triangle}
 and assume \(P\) holds for \(X_1\) and \(X_2\). Choose \term[key=distinguished-triangle]{distinguished triangles}
 \[
-A_1 \to X_1 \to B_1 \to \Shift{A_1}{1}
+A_1 \longrightarrow X_1 \longrightarrow B_1 \longrightarrow \Shift{A_1}{1}
 \quad\text{and}\quad
-A_2 \to X_2 \to B_2 \to \Shift{A_2}{1}
+A_2 \longrightarrow X_2 \longrightarrow B_2 \longrightarrow \Shift{A_2}{1}
 \]
 as in condition \(P\). Since
 \(\Hom(A_1, A_2) = \Hom(A_1, X_2)\) by \RefStmt{Lemma}{lemma-pre-prepare-adjoint}
@@ -179,7 +190,10 @@ commutes. Choose an extension of this to a diagram
 as in \RefStmt{Proposition}{proposition-9}. By \RefItem{definition-triangulated-category-item-tr3}{TR3} we see that
 \(Q_1 \Iso B_1\) and \(Q_2 \Iso B_2\) and hence
 \(Q_1, Q_2 \in \Ob(\OrthRight{\Cat{A}})\).
-As \(Q_1 \to Q_2 \to Q_3 \to \Shift{Q_1}{1}\)
+As
+\[
+Q_1 \longrightarrow Q_2 \longrightarrow Q_3 \longrightarrow \Shift{Q_1}{1}
+\]
 is a \term[key=distinguished-triangle]{distinguished triangle} we see that \(Q_3 \in \Ob(\OrthRight{\Cat{A}})\)
 by \RefStmt{Lemma}{lemma-orthogonal-triangulated}.
 Since \(\Cat{A}\) is a full \term[key=triangulated-subcategory]{triangulated subcategory}, we see that
@@ -193,10 +207,17 @@ via \RefStmt{Lemma}{lemma-split}.
 Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Let \(\Cat{B}\)
 be a full \term[key=triangulated-subcategory]{triangulated subcategory} of \(\Cat{D}\). For an object \(X\)
 of \(\Cat{D}\) consider the property \(P(X)\): there exists a
-\term[key=distinguished-triangle]{distinguished triangle} \(A \to X \to B \to \Shift{A}{1}\)
+\term[key=distinguished-triangle]{distinguished triangle}
+\[
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}
+\]
 in \(\Cat{D}\) with \(B\) in \(\Cat{B}\) and \(A\) in \(\OrthLeft{\Cat{B}}\).
 \begin{enumerate}
-\item\label{lemma-prepare-adjoint-dual-item-1} If \(X_1 \to X_2 \to X_3 \to \Shift{X_1}{1}\) is a \term[key=distinguished-triangle]{distinguished triangle}
+\item\label{lemma-prepare-adjoint-dual-item-1} If
+\[
+X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow \Shift{X_1}{1}
+\]
+is a \term[key=distinguished-triangle]{distinguished triangle}
 and \(P\) holds for two out of three, then it holds for the third.
 \item\label{lemma-prepare-adjoint-dual-item-2} If \(P\) holds for \(X_1\) and \(X_2\), then it holds for \(X_1 \DirectSum X_2\).
 \end{enumerate}
@@ -216,7 +237,7 @@ has a right adjoint, and
 \item\label{lemma-right-adjoint-item-2} for every \(X\) in \(\Cat{D}\) there exists a \term[key=distinguished-triangle]{distinguished
 triangle}
 \[
-A \to X \to B \to \Shift{A}{1}
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}
 \]
 in \(\Cat{D}\) with \(A \in \Ob(\Cat{A})\) and
 \(B \in \Ob(\OrthRight{\Cat{A}})\).
@@ -231,7 +252,10 @@ is strictly full in \(\Cat{D}\), then
 Assume \RefItem{lemma-right-adjoint-item-1}{(1)} and denote \(v \colon \Cat{D} \to \Cat{A}\) the right adjoint.
 Let \(X \in \Ob(\Cat{D})\). Set \(A = v(X)\). We may extend the
 adjunction mapping \(A \to X\) to a \term[key=distinguished-triangle]{distinguished triangle}
-\(A \to X \to B \to \Shift{A}{1}\). Since
+\[
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}.
+\]
+Since
 \[
 \Hom_{\Cat{A}}(A', A) =
 \Hom_{\Cat{A}}(A', v(X)) =
@@ -242,9 +266,17 @@ by \RefStmt{Lemma}{lemma-pre-prepare-adjoint}.
 
 \medskip\noindent
 Assume \RefItem{lemma-right-adjoint-item-2}{(2)}. We will construct the adjoint \(v\) explicitly.
-Let \(X \in \Ob(\Cat{D})\). Choose \(A \to X \to B \to \Shift{A}{1}\) as in \RefItem{lemma-right-adjoint-item-2}{(2)}.
+Let \(X \in \Ob(\Cat{D})\). Choose
+\[
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}
+\]
+as in \RefItem{lemma-right-adjoint-item-2}{(2)}.
 Set \(v(X) = A\). Let \(f \colon X \to Y\) be a morphism in \(\Cat{D}\).
-Choose \(A' \to Y \to B' \to \Shift{A'}{1}\) as in \RefItem{lemma-right-adjoint-item-2}{(2)}. Since
+Choose
+\[
+A' \longrightarrow Y \longrightarrow B' \longrightarrow \Shift{A'}{1}
+\]
+as in \RefItem{lemma-right-adjoint-item-2}{(2)}. Since
 \(\Hom(A, A') = \Hom(A, Y)\) by \RefStmt{Lemma}{lemma-pre-prepare-adjoint}
 there is a unique morphism \(f' \colon A \to A'\) such that the diagram
 \begin{diagramdisplay}
@@ -276,7 +308,10 @@ details omitted. Assume \(\Cat{A}\) is strictly full. If we show that
 Since the incusion \(\Cat{A} \subset \OrthLeft{(\OrthRight{\Cat{A}})}\)
 is clear it suffices to prove the other inclusion.
 Let \(X\) be an object of \(\OrthLeft{(\OrthRight{\Cat{A}})}\).
-Choose a \term[key=distinguished-triangle]{distinguished triangle} \(A \to X \to B \to \Shift{A}{1}\)
+Choose a \term[key=distinguished-triangle]{distinguished triangle}
+\[
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}
+\]
 as in \RefItem{lemma-right-adjoint-item-2}{(2)}. As \(\Hom(X, B) = 0\) by assumption we see that
 \(A \Iso X \DirectSum \Shift{B}{-1}\) by \RefStmt{Lemma}{lemma-split}.
 Since \(\Hom(A, \Shift{B}{-1}) = 0\) as \(B \in \OrthRight{\Cat{A}}\)
@@ -293,7 +328,7 @@ has a left adjoint, and
 \item\label{lemma-left-adjoint-item-2} for every \(X\) in \(\Cat{D}\) there exists a \term[key=distinguished-triangle]{distinguished
 triangle}
 \[
-A \to X \to B \to \Shift{A}{1}
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}
 \]
 in \(\Cat{D}\) with \(B \in \Ob(\Cat{B})\) and
 \(A \in \Ob(\OrthLeft{\Cat{B}})\).
@@ -324,13 +359,18 @@ Let \(\Cat{A}\) be a \term[key=right-admissible]{right admissible} subcategory o
 category} \(\Cat{D}\). Then we observe that for \(X \in \Cat{D}\)
 the \term[key=distinguished-triangle]{distinguished triangle}
 \[
-A \to X \to B \to \Shift{A}{1}
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}
 \]
 with \(A \in \Cat{A}\) and \(B \in \OrthRight{\Cat{A}}\)
 is canonical in the following sense: for any other \term[key=distinguished-triangle]{distinguished triangle}
-\(A' \to X \to B' \to \Shift{A'}{1}\) with \(A' \in \Cat{A}\) and
+\[
+A' \longrightarrow X \longrightarrow B' \longrightarrow \Shift{A'}{1}
+\]
+with \(A' \in \Cat{A}\) and
 \(B' \in \OrthRight{\Cat{A}}\) there is an isomorphism
-\((\alpha, \id_X, \beta) \colon (A, X, B) \to (A', X, B')\)
+\[
+(\alpha, \id_X, \beta) \colon (A, X, B) \longrightarrow (A', X, B')
+\]
 of \term[key=triangle]{triangles}. The following proposition summarizes what was said above.
 
 \begin{proposition}[\StacksTag{0H0P}]\label{proposition-summarize-admissible}
@@ -342,7 +382,10 @@ be subcategories. The following are equivalent
 \item\label{proposition-summarize-admissible-item-2} \(\Cat{B}\) is \term[key=left-admissible]{left admissible} and \(\Cat{A} = \OrthLeft{\Cat{B}}\),
 \item\label{proposition-summarize-admissible-item-3} \(\Hom(A, B) = 0\) for all \(A \in \Cat{A}\) and \(B \in \Cat{B}\)
 and for every \(X\) in \(\Cat{D}\) there exists a \term[key=distinguished-triangle]{distinguished triangle}
-\(A \to X \to B \to \Shift{A}{1}\) in \(\Cat{D}\) with \(A \in \Cat{A}\) and
+\[
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}
+\]
+in \(\Cat{D}\) with \(A \in \Cat{A}\) and
 \(B \in \Cat{B}\).
 \end{enumerate}
 If this is true, then
@@ -350,13 +393,20 @@ If this is true, then
 \(\Cat{B} \to \QuotCat{\Cat{D}}{\Cat{A}}\) are equivalences
 of \term[key=triangulated-category]{triangulated categories},
 the right adjoint to the inclusion functor \(\Cat{A} \to \Cat{D}\)
-is \(\Cat{D} \to \QuotCat{\Cat{D}}{\Cat{B}} \to \Cat{A}\), and
+is
+\[
+\Cat{D} \longrightarrow \QuotCat{\Cat{D}}{\Cat{B}} \longrightarrow \Cat{A},
+\]
+and
 the left adjoint to the inclusion functor \(\Cat{B} \to \Cat{D}\)
-is \(\Cat{D} \to \QuotCat{\Cat{D}}{\Cat{A}} \to \Cat{B}\).
+is
+\[
+\Cat{D} \longrightarrow \QuotCat{\Cat{D}}{\Cat{A}} \longrightarrow \Cat{B}.
+\]
 \end{proposition}
 
 \begin{proof}
-The equivalence between \RefItem{proposition-summarize-admissible-item-1}{(1)}, (2), and \RefItem{proposition-summarize-admissible-item-3}{(3)} follows in a straightforward manner
+The equivalence between \RefItem{proposition-summarize-admissible-item-1}{(1)}, \RefItem{proposition-summarize-admissible-item-2}{(2)}, and \RefItem{proposition-summarize-admissible-item-3}{(3)} follows in a straightforward manner
 from \RefStmt{Lemma}{lemma-right-adjoint} and \RefStmt{Lemma}{lemma-left-adjoint} (small
 detail omitted). Denote \(v \colon \Cat{D} \to \Cat{A}\) the right
 adjoint of the inclusion functor \(i \colon \Cat{A} \to \Cat{D}\).
@@ -365,13 +415,16 @@ Thus \(v\) factors over a functor
 \(\overline{v} \colon \QuotCat{\Cat{D}}{\Cat{B}} \to \Cat{A}\)
 by the universal property of the quotient. Since
 \(v \CompOp i = \id_{\Cat{A}}\) by
-\StacksExtCite{07RB}{Categories, Lemma}
+\StacksExtCite{07RB}[Categories]{Lemma}
 we see that \(\overline{v}\) is a left quasi-inverse to
 \(\overline{i} \colon \Cat{A} \to \QuotCat{\Cat{D}}{\Cat{B}}\).
 We claim also the composition \(\overline{i} \CompOp \overline{v}\)
 is isomorphic to \(\id_{\QuotCat{\Cat{D}}{\Cat{B}}}\).
 Namely, suppose we have \(X\) fitting into a \term[key=distinguished-triangle]{distinguished triangle}
-\(A \to X \to B \to \Shift{A}{1}\) as in \RefItem{proposition-summarize-admissible-item-3}{(3)}. Then \(v(X) = A\) as was seen
+\[
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}
+\]
+as in \RefItem{proposition-summarize-admissible-item-3}{(3)}. Then \(v(X) = A\) as was seen
 in the proof of \RefStmt{Lemma}{lemma-right-adjoint}.
 Viewing \(X\) as an object of \(\QuotCat{\Cat{D}}{\Cat{B}}\)
 we have \(\overline{i}(\overline{v}(X)) = A\) and there
@@ -381,6 +434,9 @@ in \(\QuotCat{\Cat{D}}{\Cat{B}}\). Thus we find that indeed
 is an equivalence. To show that
 \(\Cat{B} \to \QuotCat{\Cat{D}}{\Cat{A}}\) is an equivalence and
 the left adjoint to the inclusion functor \(\Cat{B} \to \Cat{D}\)
-is \(\Cat{D} \to \QuotCat{\Cat{D}}{\Cat{A}} \to \Cat{B}\)
+is
+\[
+\Cat{D} \longrightarrow \QuotCat{\Cat{D}}{\Cat{A}} \longrightarrow \Cat{B}
+\]
 is dual to what we just said.
 \end{proof}

@@ -58,19 +58,29 @@ By induction it suffices, given
 
 \medskip\noindent
 Choose a \term[key=distinguished-triangle]{distinguished triangle}
-\(\Cplx{P_{n}} \to \TruncLe{n + 1}\Cplx{K} \to \Cplx{C} \to \Shift{\Cplx{P_{n}}}{1}\)
+\[
+\Cplx{P_{n}} \longrightarrow \TruncLe{n + 1}\Cplx{K} \longrightarrow \Cplx{C} \longrightarrow \Shift{\Cplx{P_{n}}}{1}
+\]
 in \(\HomotCat{\Cat{A}}\). Applying
 \RefStmt{Lemma}{lemma-subcategory-left-resolution} we choose a
 map of complexes \(\Cplx{Q} \to \Cplx{C}\)
 which is a \term[key=quasi-isomorphism]{quasi-isomorphism} such that the terms of \(\Cplx{Q}\)
 are in \(\ObjSet{P}\). By the axioms of \term[key=triangulated-category]{triangulated categories}
-we may fit the composition \(\Cplx{Q} \to \Cplx{C} \to \Shift{\Cplx{P_{n}}}{1}\) into
+we may fit the composition
+\[
+\Cplx{Q} \longrightarrow \Cplx{C} \longrightarrow \Shift{\Cplx{P_{n}}}{1}
+\]
+into
 a \term[key=distinguished-triangle]{distinguished triangle}
-\(\Cplx{P_{n}} \to \Cplx{P_{n + 1}} \to \Cplx{Q} \to \Shift{\Cplx{P_{n}}}{1}\)
+\[
+\Cplx{P_{n}} \longrightarrow \Cplx{P_{n + 1}} \longrightarrow \Cplx{Q} \longrightarrow \Shift{\Cplx{P_{n}}}{1}
+\]
 in \(\HomotCat{\Cat{A}}\).
 By \RefStmt{Lemma}{lemma-improve-distinguished-triangle-homotopy}
 we may and do assume
-\(0 \to \Cplx{P_{n}} \to \Cplx{P_{n + 1}} \to \Cplx{Q} \to 0\)
+\[
+0 \longrightarrow \Cplx{P_{n}} \longrightarrow \Cplx{P_{n + 1}} \longrightarrow \Cplx{Q} \longrightarrow 0
+\]
 is a termwise split short exact sequence. This implies that
 the terms of \(\Cplx{P_{n + 1}}\) are in \(\ObjSet{P}\) and that
 \(\Cplx{P_{n}} \to \Cplx{P_{n + 1}}\) is a \term[key=termwise-split-injection]{termwise split injection}
@@ -134,7 +144,7 @@ on terms in all degrees except possibly \(n\) and \(n + 1\). Choose
 an object \(P \in \ObjSet{P}\) and a surjection \(q \colon P \to K^n\).
 Consider the map
 \[
-g \colon \Cplx{P} = (\ldots \to 0 \to P \overto{1} P \to 0 \to \ldots)
+g \colon \Cplx{P} = (\ldots \longrightarrow 0 \longrightarrow P \overto{1} P \longrightarrow 0 \longrightarrow \ldots)
 \longrightarrow
 \TruncLe{n + 1}\Cplx{K}
 \]
@@ -148,7 +158,9 @@ However, since \(f\) is a \term[key=quasi-isomorphism]{quasi-isomorphism} we kno
 \(\Cohomology{n + 1}{f}\) is surjective. Hence after replacing 
 \(f \colon \Cplx{P_{n + 1}} \to \TruncLe{n + 1}\Cplx{K}\)
 by
-\(f \DirectSum g \colon \Cplx{P_{n + 1}} \DirectSum \Cplx{P} \to \TruncLe{n + 1}\Cplx{K}\)
+\[
+f \DirectSum g \colon \Cplx{P_{n + 1}} \DirectSum \Cplx{P} \longrightarrow \TruncLe{n + 1}\Cplx{K}
+\]
 we win.
 \end{proof}
 
@@ -267,7 +279,10 @@ complex \(\Cplx{R}\) whose terms are in \(\ObjSet{P}\) and a \term[key=quasi-iso
 of the first paragraph of the proof we see that
 \(F(\Cplx{R}) \to F(\Cplx{P_{n}})\) and \(F(\Cplx{R}) \to F(\Cplx{Q_{n}})\)
 are \term[key=quasi-isomorphism]{quasi-isomorphisms}. Thus we obtain an isomorphism
-\(\Cohomology{i}{F(\Cplx{P_{n}})} \to \Cohomology{i}{F(\Cplx{Q_{n}})}\) fitting into the commutative
+\[
+\Cohomology{i}{F(\Cplx{P_{n}})} \longrightarrow \Cohomology{i}{F(\Cplx{Q_{n}})}
+\]
+fitting into the commutative
 diagram
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -292,7 +307,10 @@ as \(n\) varies. Since by \RefItem{proposition-left-derived-exists-item-4}{(4)} 
 \Cohomology{i}{\colim F(\Cplx{P_{n}})} = \colim \Cohomology{i}{F(\Cplx{P_{n}})}
 \]
 and similarly for \(\Cplx{Q}\) we conclude that
-\(\Cohomology{i}{\alpha} \colon \Cohomology{i}{}(F(\Cplx{P}) \to \Cohomology{i}{}(F(\Cplx{Q})\) is an isomorphism
+\[
+\Cohomology{i}{\alpha} \colon \Cohomology{i}{F(\Cplx{P})} \longrightarrow \Cohomology{i}{F(\Cplx{Q})}
+\]
+is an isomorphism
 and the claim follows.
 \end{proof}
 

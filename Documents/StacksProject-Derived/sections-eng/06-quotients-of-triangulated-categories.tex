@@ -6,7 +6,7 @@ Given a \term[key=triangulated-category]{triangulated category} and a \term[key=
 construct another \term[key=triangulated-category]{triangulated category} by taking the ``quotient''.
 The construction uses a localization. This is similar to the quotient
 of an abelian category by a Serre subcategory, see
-\StacksExtCite{02MN}{Homology, Section}.
+\StacksExtCite{02MN}[Homology]{Section}.
 Before we do the actual construction we briefly discuss kernels
 of \term[key=exact-functor]{exact functors}.
 
@@ -97,9 +97,9 @@ to see that \(\Cat{D'}\) is a \term[key=pre-triangulated-subcategory]{pre-triang
 a \term[key=triangulated-subcategory]{triangulated subcategory} if \(\Cat{D}\) is a \term[key=triangulated-category]{triangulated category}).
 The assertion of being \term[key=saturated]{saturated} follows from
 \begin{align*}
-H(\Shift*{X \DirectSum Y}{n}) = 0 & \Rightarrow H(\Shift{X}{n} \DirectSum \Shift{Y}{n}) = 0 \\
-& \Rightarrow H(\Shift{X}{n}) \DirectSum H(\Shift{Y}{n}) = 0 \\
-& \Rightarrow H(\Shift{X}{n}) = H(\Shift{Y}{n}) = 0
+H(\Shift*{X \DirectSum Y}{n}) = 0 & \Longrightarrow H(\Shift{X}{n} \DirectSum \Shift{Y}{n}) = 0 \\
+& \Longrightarrow H(\Shift{X}{n}) \DirectSum H(\Shift{Y}{n}) = 0 \\
+& \Longrightarrow H(\Shift{X}{n}) = H(\Shift{Y}{n}) = 0
 \end{align*}
 for all \(n \in \Integer\).
 \end{proof}
@@ -109,16 +109,14 @@ Let \(H \colon \Cat{D} \to \Cat{A}\) be a \term[key=homological]{homological} fu
 a \term[key=pre-triangulated-category]{pre-triangulated category} into an abelian category.
 Let \(\Cat{D_H^{+}}, \Cat{D_H^{-}}, \Cat{D_H^b}\)
 be the full subcategory of \(\Cat{D}\) with objects
-\[
-\begin{matrix}
-\Ob(\Cat{D_H^{+}}) =
+\begin{align*}
+\Ob(\Cat{D_H^{+}}) &=
 \SetBuilder{X \in \Ob(\Cat{D})}{H(\Shift{X}{n}) = 0\text{ for all }n \ll 0} \\
-\Ob(\Cat{D_H^{-}}) =
+\Ob(\Cat{D_H^{-}}) &=
 \SetBuilder{X \in \Ob(\Cat{D})}{H(\Shift{X}{n}) = 0\text{ for all }n \gg 0} \\
-\Ob(\Cat{D_H^b}) =
+\Ob(\Cat{D_H^b}) &=
 \SetBuilder{X \in \Ob(\Cat{D})}{H(\Shift{X}{n}) = 0\text{ for all }\Abs{n} \gg 0}
-\end{matrix}
-\]
+\end{align*}
 Each of these is a strictly full \term[key=saturated]{saturated} \term[key=pre-triangulated-subcategory]{pre-triangulated subcategory}
 of \(\Cat{D}\). If \(\Cat{D}\) is a \term[key=triangulated-category]{triangulated category}, then
 each is a \term[key=triangulated-subcategory]{triangulated subcategory}.
@@ -137,9 +135,9 @@ to see that \(\Cat{D_H^{+}}\) is a \term[key=pre-triangulated-subcategory]{pre-t
 (respectively a \term[key=triangulated-subcategory]{triangulated subcategory} if \(\Cat{D}\) is a
 \term[key=triangulated-category]{triangulated category}). The assertion of being \term[key=saturated]{saturated} follows from
 \begin{align*}
-H(\Shift*{X \DirectSum Y}{n}) = 0 & \Rightarrow H(\Shift{X}{n} \DirectSum \Shift{Y}{n}) = 0 \\
-& \Rightarrow H(\Shift{X}{n}) \DirectSum H(\Shift{Y}{n}) = 0 \\
-& \Rightarrow H(\Shift{X}{n}) = H(\Shift{Y}{n}) = 0
+H(\Shift*{X \DirectSum Y}{n}) = 0 & \Longrightarrow H(\Shift{X}{n} \DirectSum \Shift{Y}{n}) = 0 \\
+& \Longrightarrow H(\Shift{X}{n}) \DirectSum H(\Shift{Y}{n}) = 0 \\
+& \Longrightarrow H(\Shift{X}{n}) = H(\Shift{Y}{n}) = 0
 \end{align*}
 for all \(n \in \Integer\).
 \end{proof}
@@ -169,12 +167,12 @@ subcategory}. Set
 \begin{equation}
 \label{equation-multiplicative-system}
 S =
-\SetDesc{\begin{matrix}
-f \in \Arrows(\Cat{D})
+\SetDesc{\begin{aligned}
+& f \in \Arrows(\Cat{D})
 \text{ such that there exists a distinguished triangle }\\
-(X, Y, Z, f, g, h) \text{ of }\Cat{D}\text{ with }
+& (X, Y, Z, f, g, h) \text{ of }\Cat{D}\text{ with }
 Z\text{ isomorphic to an object of }\Cat{D'}
-\end{matrix}}
+\end{aligned}}
 \end{equation}
 Then \(S\) is a multiplicative system compatible with the triangulated
 structure on \(\Cat{D}\). In this situation the following are equivalent
@@ -342,7 +340,11 @@ The objects \(Q_{12}\) and \(Q_{23}\) are isomorphic to objects of
 \(\Cat{D'}\) as \(W \to Y\) and \(X \to Z\) are assumed in \(S\).
 Hence also \(\Shift{s}{1}t\) is an element of \(S\) as \(S\) is closed under compositions
 and shifts.
-Note that \(\Shift{s}{1}t = 0\) as \(\Shift{Y}{1} \to \Shift{Q_2}{1} \to \Shift{X}{2}\) is zero, see
+Note that \(\Shift{s}{1}t = 0\) as
+\[
+\Shift{Y}{1} \longrightarrow \Shift{Q_2}{1} \longrightarrow \Shift{X}{2}
+\]
+is zero, see
 \RefStmt{Lemma}{lemma-composition-zero}.
 Hence \(\Shift{Q_3}{1} \DirectSum \Shift{Q_1}{2}\) is isomorphic to an object of
 \(\Cat{D'}\), see \RefStmt{Lemma}{lemma-split}.
@@ -417,11 +419,11 @@ The kernel of the \term[key=quotient-functor]{quotient functor}
 is the strictly full subcategory of \(\Cat{D}\) whose objects are
 \[
 \Ob(\Ker(Q)) =
-\SetDesc{\begin{matrix}
-Z \in \Ob(\Cat{D})
+\SetDesc{\begin{aligned}
+& Z \in \Ob(\Cat{D})
 \text{ such that there exists a }Z' \in \Ob(\Cat{D}) \\
-\text{ such that }Z \DirectSum Z'\text{ is isomorphic to an object of }\Cat{B}
-\end{matrix}}
+& \text{such that }Z \DirectSum Z'\text{ is isomorphic to an object of }\Cat{B}
+\end{aligned}}
 \]
 In other words it is the smallest strictly full \term[key=saturated]{saturated} \term[key=triangulated-subcategory]{triangulated
 subcategory} of \(\Cat{D}\) containing \(\Cat{B}\).
@@ -432,7 +434,7 @@ First note that the kernel is automatically a strictly full
 \term[key=triangulated-subcategory]{triangulated subcategory} containing summands of any of its objects, see
 \RefStmt{Lemma}{lemma-triangle-functor-kernel}.
 The description of its objects follows from the definitions and
-\RefStmt{Lemma}{lemma-kernel-localization} part (4).
+\RefStmt{Lemma}{lemma-kernel-localization} part \RefItem{lemma-kernel-localization-item-4}{(4)}.
 \end{proof}
 
 \noindent
@@ -446,18 +448,20 @@ compatible with the triangulated structure, and
 \(\Cat{B} \subset \Cat{D}\).
 \end{enumerate}
 Namely, the constructions are given by
-\(S \mapsto \Cat{B}(S) = \Ker(Q \colon \Cat{D} \to \LocCat{S}{\Cat{D}})\)
+\[
+S \longmapsto \Cat{B}(S) = \Ker(Q \colon \Cat{D} \longrightarrow \LocCat{S}{\Cat{D}})
+\]
 and \(\Cat{B} \mapsto S(\Cat{B})\)
 where \(S(\Cat{B})\) is the multiplicative set of
 \RefEq{equation-multiplicative-system}, i.e.,
 \[
 S(\Cat{B}) =
-\SetDesc{\begin{matrix}
-f \in \Arrows(\Cat{D})
+\SetDesc{\begin{aligned}
+& f \in \Arrows(\Cat{D})
 \text{ such that there exists a distinguished triangle }\\
-(X, Y, Z, f, g, h) \text{ of }\Cat{D}\text{ with }
+& (X, Y, Z, f, g, h) \text{ of }\Cat{D}\text{ with }
 Z\text{ isomorphic to an object of }\Cat{B}
-\end{matrix}}
+\end{aligned}}
 \]
 Note that it is not the case that these operations are mutually inverse.
 
@@ -481,8 +485,9 @@ subcategories} of \(\Cat{D}\).
 
 \begin{proof}
 First, let's start with a full \term[key=triangulated-subcategory]{triangulated subcategory} \(\Cat{B}\). Then
-\(\Cat{B}(S(\Cat{B})) =
-\Ker(Q \colon \Cat{D} \to \QuotCat{\Cat{D}}{\Cat{B}})\)
+\[
+\Cat{B}(S(\Cat{B})) = \Ker(Q \colon \Cat{D} \longrightarrow \QuotCat{\Cat{D}}{\Cat{B}})
+\]
 and hence \RefItem{lemma-operations-item-2}{(2)} is the content of
 \RefStmt{Lemma}{lemma-kernel-quotient}.
 
@@ -496,18 +501,18 @@ in the localized category)
 \begin{align*}
 S(\Cat{B}(S))
 & =
-\SetDesc{\begin{matrix}
-f \in \Arrows(\Cat{D})
+\SetDesc{\begin{aligned}
+& f \in \Arrows(\Cat{D})
 \text{ such that there exists a distinguished}\\
-\text{triangle }(X, Y, Z, f, g, h) \text{ of }\Cat{D}\text{ with }Q(Z) = 0
-\end{matrix}}.
+& \text{triangle }(X, Y, Z, f, g, h) \text{ of }\Cat{D}\text{ with }Q(Z) = 0
+\end{aligned}}.
 \\
 & =
 \SetBuilder{f \in \Arrows(\Cat{D})}{Q(f)\text{ is an isomorphism}} \\
 & = \hat S = S'
 \end{align*}
 in the notation of
-\StacksExtCite{05Q9}{Categories, Lemma}.
+\StacksExtCite{05Q9}[Categories]{Lemma}.
 The final statement of that lemma finishes the proof.
 \end{proof}
 
@@ -537,11 +542,11 @@ triangulated structure by
 Recall that the multiplicative system corresponding to
 \(\Ker(H)\) is the set
 \[
-\SetDesc{\begin{matrix}
-f \in \Arrows(\Cat{D})
+\SetDesc{\begin{aligned}
+& f \in \Arrows(\Cat{D})
 \text{ such that there exists a distinguished triangle }\\
-(X, Y, Z, f, g, h)\text{ with } \Cohomology{i}{Z} = 0 \text{ for all }i
-\end{matrix}}.
+& (X, Y, Z, f, g, h)\text{ with } \Cohomology{i}{Z} = 0 \text{ for all }i
+\end{aligned}}.
 \]
 By the long exact cohomology sequence, see
 \RefEq{equation-long-exact-cohomology-sequence},

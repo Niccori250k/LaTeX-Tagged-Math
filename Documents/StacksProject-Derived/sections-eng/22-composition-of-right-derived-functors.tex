@@ -8,7 +8,9 @@ Let \(F \colon \Cat{A} \to \Cat{B}\) and \(G \colon \Cat{B} \to \Cat{C}\)
 be left \term[key=exact-functor]{exact functors}. Assume that the \term[key=right-derived-functor]{right derived functors}
 \(\RDer{F} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\),
 \(\RDer{G} \colon \DerCat[+]{\Cat{B}} \to \DerCat[+]{\Cat{C}}\), and
-\(\RDer{(G \CompOp F)} \colon \DerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{C}}\)
+\[
+\RDer{(G \CompOp F)} \colon \DerCat[+]{\Cat{A}} \longrightarrow \DerCat[+]{\Cat{C}}
+\]
 are everywhere defined. Then there exists a canonical transformation
 \[
 t \colon \RDer{(G \CompOp F)} \longrightarrow \RDer{G} \CompOp \RDer{F}
@@ -44,7 +46,7 @@ by the maps
 \[
 \RDer{(G \CompOp F)}(\Cplx{A}) =
 (G \CompOp F)(\Cplx{I}) =
-G(F(\Cplx{I}))) \to
+G(F(\Cplx{I}))) \longrightarrow
 \RDer{G}(F(\Cplx{I})) =
 \RDer{G}(\RDer{F}(\Cplx{A}))
 \]
@@ -54,7 +56,7 @@ where the arrow is an isomorphism by
 
 \begin{lemma}[Grothendieck spectral sequence; \StacksTag{015N}]\label{lemma-grothendieck-spectral-sequence}
 With assumptions as in \RefStmt{Lemma}{lemma-compose-derived-functors}
-and assuming the equivalent conditions (1) and (2) hold.
+and assuming the equivalent conditions \RefItem{lemma-compose-derived-functors-item-1}{(1)} and \RefItem{lemma-compose-derived-functors-item-2}{(2)} hold.
 Let \(X\) be an object of \(\DerCat[+]{\Cat{A}}\).
 There exists a spectral sequence \((E_r, d_r)_{r \geq 0}\)
 consisting of bigraded objects \(E_r\) of \(\Cat{C}\) with

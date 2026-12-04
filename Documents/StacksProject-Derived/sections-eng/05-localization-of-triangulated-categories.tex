@@ -55,7 +55,7 @@ Let \(S \subset \Arrows(\Cat{D})\).
 \item\label{lemma-localization-conditions-item-1} If \(S\) contains all identities and \RefItem{definition-localization-item-ms6}{MS6} holds
 (\RefStmt{Definition}{definition-localization}),
 then every isomorphism of \(\Cat{D}\) is in \(S\).
-\item\label{lemma-localization-conditions-item-2} If \StacksExtRef{04VC}{MS1}, \RefItem{definition-localization-item-ms5}{MS5} (\StacksExtCite{04VC}{Categories, Definition}) and \RefItem{definition-localization-item-ms6}{MS6} hold,
+\item\label{lemma-localization-conditions-item-2} If \StacksExtRef{04VC}{MS1}, \RefItem{definition-localization-item-ms5}{MS5} (\StacksExtCite{04VC}[Categories]{Definition}) and \RefItem{definition-localization-item-ms6}{MS6} hold,
 then \StacksExtRef{04VC}{MS2} holds.
 \end{enumerate}
 \end{lemma}
@@ -135,7 +135,7 @@ suppose \RefItem{definition-localization-item-ms5}{MS5} holds, we have \(s \in S
 This isn't immediate because \(\Shift{\Shift{s}{-1}}{1}\) is not equal to \(s\), only
 isomorphic to \(s\) as an arrow of \(\Cat{D}\). Still, this does imply that
 \(\Shift{\Shift{s}{-1}}{1} = f \CompOp s \CompOp g\) for isomorphisms \(f\), \(g\). By
-\RefStmt{Lemma}{lemma-localization-conditions} (1) we find \(f, g \in S\),
+\RefStmt{Lemma}{lemma-localization-conditions} \RefItem{lemma-localization-conditions-item-1}{(1)} we find \(f, g \in S\),
 hence \(\Shift{\Shift{s}{-1}}{1} \in S\) by \StacksExtRef{04VC}{MS1}, hence \(\Shift{s}{-1} \in S\) by \RefItem{definition-localization-item-ms5}{MS5}.
 We leave a complete proof to the reader as an exercise.
 \end{remark}
@@ -147,14 +147,14 @@ Let \(F \colon \Cat{D} \to \Cat{D'}\) be an \term[key=exact-functor]{exact funct
 S = \SetBuilder{f \in \Arrows(\Cat{D})}{F(f)\text{ is an isomorphism}}
 \]
 Then \(S\) is a \term[key=saturated]{saturated} (see
-\StacksExtCite{05Q8}{Categories, Definition})
+\StacksExtCite{05Q8}[Categories]{Definition})
 multiplicative system compatible with the
 triangulated structure on \(\Cat{D}\).
 \end{lemma}
 
 \begin{proof}
 We have to prove axioms \StacksExtRef{04VC}{MS1} -- \RefItem{definition-localization-item-ms6}{MS6}, see
-\StacksExtCite{04VC}{Categories, Definition} and
+\StacksExtCite{04VC}[Categories]{Definition} and
 \StacksExtTag{05Q8}
 and
 \RefStmt{Definition}{definition-localization}.
@@ -209,14 +209,14 @@ Let \(H \colon \Cat{D} \to \Cat{A}\) be a \term[key=homological]{homological} fu
 S = \SetBuilder{f \in \Arrows(\Cat{D})}{\Cohomology{i}{f}\text{ is an isomorphism for all }i \in \Integer}
 \]
 Then \(S\) is a \term[key=saturated]{saturated} (see
-\StacksExtCite{05Q8}{Categories, Definition})
+\StacksExtCite{05Q8}[Categories]{Definition})
 multiplicative system compatible with the
 triangulated structure on \(\Cat{D}\).
 \end{lemma}
 
 \begin{proof}
 We have to prove axioms \StacksExtRef{04VC}{MS1} -- \RefItem{definition-localization-item-ms6}{MS6}, see
-\StacksExtCite{04VC}{Categories, Definition} and
+\StacksExtCite{04VC}[Categories]{Definition} and
 \StacksExtTag{05Q8}
 and
 \RefStmt{Definition}{definition-localization}.
@@ -278,9 +278,11 @@ Moreover, if \(\Cat{D}\) is a \term[key=triangulated-category]{triangulated cate
 \begin{proof}
 We have seen that \(\LocCat{S}{\Cat{D}}\) is an additive category
 and that the localization functor \(Q\) is additive in
-\StacksExtCite{05QE}{Homology, Lemma}.
+\StacksExtCite{05QE}[Homology]{Lemma}.
 It follows from \RefItem{definition-localization-item-ms5}{MS5} that there is a unique additive auto-equivalence
-\(\Shift{}{1} \colon \LocCat{S}{\Cat{D}} \to \LocCat{S}{\Cat{D}}\)
+\[
+\Shift{}{1} \colon \LocCat{S}{\Cat{D}} \longrightarrow \LocCat{S}{\Cat{D}}
+\]
 such that \(Q \CompOp \Shift{}{1} = \Shift{}{1} \CompOp Q\) (equality of functors);
 we omit the details. We say a \term[key=triangle]{triangle} of \(\LocCat{S}{\Cat{D}}\)
 is distinguished if it is isomorphic to the image of a
@@ -319,8 +321,7 @@ triangles} \((X, Y, Z, f, g, h)\) and \((X', Y', Z', f', g', h')\) of
     \draw[->] (n1_0) -- node[auto, font=\scriptsize] {\(Q(f')\)} (n1_1);
   \end{tikzpicture}
 \end{diagramdisplay}
-in \(\LocCat{S}{\Cat{D}}\). \StacksExtCite{05Q3}{Now we apply
-Categories, Lemma}
+in \(\LocCat{S}{\Cat{D}}\). Now we apply \StacksExtCite{05Q3}[Categories]{Lemma}
 to find a morphism \(f'' \colon X'' \to Y''\) in \(\Cat{D}\) and a commutative
 diagram
 \begin{diagramdisplay}
@@ -431,13 +432,13 @@ system compatible with the triangulated structure. Let
 an abelian category \(\Cat{A}\) such that \(H(s)\) is an isomorphism for
 all \(s \in S\), then the unique factorization
 \(H' \colon \LocCat{S}{\Cat{D}} \to \Cat{A}\) such that \(H = H' \CompOp Q\) (see
-\StacksExtCite{04VG}{Categories, Lemma})
+\StacksExtCite{04VG}[Categories]{Lemma})
 is a \term[key=homological]{homological} functor too.
 \item\label{lemma-universal-property-localization-item-2} If \(F \colon \Cat{D} \to \Cat{D'}\) is an \term[key=exact-functor]{exact functor} into
 a \term[key=pre-triangulated-category]{pre-triangulated category} \(\Cat{D'}\) such that \(F(s)\) is an isomorphism
 for all \(s \in S\), then the unique factorization
 \(F' \colon \LocCat{S}{\Cat{D}} \to \Cat{D'}\) such that \(F = F' \CompOp Q\) (see
-\StacksExtCite{04VG}{Categories, Lemma})
+\StacksExtCite{04VG}[Categories]{Lemma})
 is an \term[key=exact-functor]{exact functor} too.
 \end{enumerate}
 \end{lemma}
@@ -467,7 +468,7 @@ Consider the \term[key=quotient-functor]{quotient functor} \(Q \colon \Cat{D} \t
 of \RefStmt{Proposition}{proposition-construct-localization}.
 Since \(S\) is \term[key=saturated]{saturated} we have that a morphism \(f \colon X \to Y\) is in
 \(S\) if and only if \(Q(f)\) is invertible, see
-\StacksExtCite{05Q9}{Categories, Lemma}.
+\StacksExtCite{05Q9}[Categories]{Lemma}.
 Thus \(S'\) is the collection of arrows which are turned into isomorphisms
 by the composition \(\Cat{D'} \to \Cat{D} \to \LocCat{S}{\Cat{D}}\).
 Hence \(S'\) is is a \term[key=saturated]{saturated} multiplicative system compatible with the
@@ -475,7 +476,7 @@ triangulated structure by \RefStmt{Lemma}{lemma-triangle-functor-localize}.
 By \RefStmt{Lemma}{lemma-universal-property-localization} we obtain the
 \term[key=exact-functor]{exact functor} \(\LocCat*{S'}{\Cat{D'}} \to \LocCat{S}{\Cat{D}}\) of \term[key=pre-triangulated-category]{pre-triangulated
 categories}. By assumption this functor is essentially surjective.
-Let \(X', Y'\) be objects of \(\Cat{D'}\). \StacksExtCite{05Q4}{By Categories, Remark} we have
+Let \(X', Y'\) be objects of \(\Cat{D'}\). By \StacksExtCite{05Q4}[Categories]{Remark} we have
 \[
 \Mor_{\LocCat{S}{\Cat{D}}}(X', Y') =
 \colim_{s \colon X \to X'\text{ in }S} \Mor_{\Cat{D}}(X, Y')
@@ -519,9 +520,12 @@ such that \(f \in S\).
 \end{lemma}
 
 \begin{proof}
-The equivalence of \RefItem{lemma-kernel-localization-item-1}{(1)}, (2), and \RefItem{lemma-kernel-localization-item-3}{(3)} is
-\StacksExtCite{05QF}{Homology, Lemma}.
-If \RefItem{lemma-kernel-localization-item-2}{(2)} holds, then \((\Shift{Z'}{-1}, \Shift{Z'}{-1} \DirectSum Z, Z, (1, 0), (0, 1), 0)\)
+The equivalence of \RefItem{lemma-kernel-localization-item-1}{(1)}, \RefItem{lemma-kernel-localization-item-2}{(2)}, and \RefItem{lemma-kernel-localization-item-3}{(3)} is
+\StacksExtCite{05QF}[Homology]{Lemma}.
+If \RefItem{lemma-kernel-localization-item-2}{(2)} holds, then
+\[
+(\Shift{Z'}{-1}, \Shift{Z'}{-1} \DirectSum Z, Z, (1, 0), (0, 1), 0)
+\]
 is a \term[key=distinguished-triangle]{distinguished triangle} (see
 \RefStmt{Lemma}{lemma-split})
 with ``\(0 \in S\)''. By rotating we conclude that \RefItem{lemma-kernel-localization-item-4}{(4)} holds.
@@ -530,11 +534,10 @@ then \(Q(f)\) is an isomorphism hence \(Q(Z \DirectSum Z') = 0\) hence \(Q(Z) = 
 Thus \RefItem{lemma-kernel-localization-item-1}{(1)} -- \RefItem{lemma-kernel-localization-item-4}{(4)} are all equivalent.
 
 \medskip\noindent
-Next, assume that \(S\) is \term[key=saturated]{saturated}. Note that each of \RefItem{lemma-kernel-localization-item-5}{(5)}, (6), (7)
+Next, assume that \(S\) is \term[key=saturated]{saturated}. Note that each of \RefItem{lemma-kernel-localization-item-5}{(5)}, \RefItem{lemma-kernel-localization-item-6}{(6)}, \RefItem{lemma-kernel-localization-item-7}{(7)}
 implies one of the equivalent conditions \RefItem{lemma-kernel-localization-item-1}{(1)} -- \RefItem{lemma-kernel-localization-item-4}{(4)}. Suppose that
 \(Q(Z) = 0\). Then \(0 \to Z\) is a morphism of \(\Cat{D}\) which becomes
-an isomorphism in \(\LocCat{S}{\Cat{D}}\). \StacksExtCite{05Q9}{According to
-Categories, Lemma}
+an isomorphism in \(\LocCat{S}{\Cat{D}}\). According to \StacksExtCite{05Q9}[Categories]{Lemma}
 the fact that \(S\) is \term[key=saturated]{saturated} implies that \(0 \to Z\) is in \(S\).
 Hence \RefItem{lemma-kernel-localization-item-1}{(1)} \(\Rightarrow\) \RefItem{lemma-kernel-localization-item-5}{(5)}. Dually \RefItem{lemma-kernel-localization-item-1}{(1)} \(\Rightarrow\) \RefItem{lemma-kernel-localization-item-6}{(6)}.
 Finally, if \(0 \to Z\) is in \(S\), then the \term[key=triangle]{triangle}
@@ -550,7 +553,7 @@ Let \((X, Y, Z, f, g, h)\) be a \term[key=distinguished-triangle]{distinguished 
 Consider the category of \term[key=morphism-of-triangles]{morphisms of triangles}
 \[
 \Cat{I} =
-\SetBuilder{(s, s', s'') \colon (X, Y, Z, f, g, h) \to (X', Y', Z', f', g', h')}{s, s', s'' \in S}
+\SetBuilder{(s, s', s'') \colon (X, Y, Z, f, g, h) \longrightarrow (X', Y', Z', f', g', h')}{s, s', s'' \in S}
 \]
 Then \(\Cat{I}\) is a filtered category and the functors
 \(\Cat{I} \to \SliceCat{X}{S}\), \(\Cat{I} \to \SliceCat{Y}{S}\), and \(\Cat{I} \to \SliceCat{Z}{S}\)
@@ -583,12 +586,16 @@ this implies the same thing is true for the functors
 Suppose given objects \(s_1 \colon X \to X_1 \) and \(s_2 \colon X \to X_2\) in
 \(\SliceCat{X}{S}\) and a morphism \(a \colon X_1 \to X_2\) in \(\SliceCat{X}{S}\). Since \(S\) is \term[key=saturated]{saturated},
 we see that \(a \in S\), see
-\StacksExtCite{05Q9}{Categories, Lemma}.
+\StacksExtCite{05Q9}[Categories]{Lemma}.
 By the argument of the previous paragraph we can complete
 \(s_1 \colon X \to X_1\) to an object
-\((s_1, s'_1, s''_1) \colon (X, Y, Z, f, g, h) \to (X_1, Y_1, Z_1, f_1, g_1, h_1)\)
+\[
+(s_1, s'_1, s''_1) \colon (X, Y, Z, f, g, h) \longrightarrow (X_1, Y_1, Z_1, f_1, g_1, h_1)
+\]
 in \(\Cat{I}\). Then we can repeat and find
-\((a, b, c) \colon (X_1, Y_1, Z_1, f_1, g_1, h_1) \to (X_2, Y_2, Z_2, f_2, g_2, h_2)\)
+\[
+(a, b, c) \colon (X_1, Y_1, Z_1, f_1, g_1, h_1) \longrightarrow (X_2, Y_2, Z_2, f_2, g_2, h_2)
+\]
 with \(a, b, c \in S\) completing the given \(a \colon X_1 \to X_2\).
 But then \((a, b, c)\) is a morphism in \(\Cat{I}\).
 In this way we conclude that the functor \(\Cat{I} \to \SliceCat{X}{S}\) is
@@ -599,24 +606,30 @@ this implies the same thing is true for the functors
 \medskip\noindent
 The category \(\Cat{I}\) is nonempty as the identity provides an object.
 This proves the condition (1) of the definition of a filtered category, see
-\StacksExtCite{002V}{Categories, Definition}.
+\StacksExtCite{002V}[Categories]{Definition}.
 
 \medskip\noindent
 We check condition (2) of
-\StacksExtCite{002V}{Categories, Definition}
+\StacksExtCite{002V}[Categories]{Definition}
 for the category \(\Cat{I}\). Suppose given objects
-\((s_1, s'_1, s''_1) \colon (X, Y, Z, f, g, h) \to (X_1, Y_1, Z_1, f_1, g_1, h_1)\)
+\[
+(s_1, s'_1, s''_1) \colon (X, Y, Z, f, g, h) \longrightarrow (X_1, Y_1, Z_1, f_1, g_1, h_1)
+\]
 and
-\((s_2, s'_2, s''_2) \colon (X, Y, Z, f, g, h) \to (X_2, Y_2, Z_2, f_2, g_2, h_2)\)
+\[
+(s_2, s'_2, s''_2) \colon (X, Y, Z, f, g, h) \longrightarrow (X_2, Y_2, Z_2, f_2, g_2, h_2)
+\]
 in \(\Cat{I}\). We want to find an object of \(\Cat{I}\)
 which is the target of an arrow from both
 \((X_1, Y_1, Z_1, f_1, g_1, h_1)\) and \((X_2, Y_2, Z_2, f_2, g_2, h_2)\).
-\StacksExtCite{05Q0}{By Categories, Remark}
+By \StacksExtCite{05Q0}[Categories]{Remark}
 the categories \(\SliceCat{X}{S}\), \(\SliceCat{Y}{S}\), \(\SliceCat{Z}{S}\) are filtered.
 Thus we can find \(X \to X_3\) in \(\SliceCat{X}{S}\) and morphisms
 \(s \colon X_2 \to X_3\) and \(a \colon X_1 \to X_3\). By the above we can find a morphism
-\((s, s', s'') \colon (X_2, Y_2, Z_2, f_2, g_2, h_2) \to
-(X_3, Y_3, Z_3, f_3, g_3, h_3)\) with \(s', s'' \in S\).
+\[
+(s, s', s'') \colon (X_2, Y_2, Z_2, f_2, g_2, h_2) \longrightarrow (X_3, Y_3, Z_3, f_3, g_3, h_3)
+\]
+with \(s', s'' \in S\).
 After replacing \((X_2, Y_2, Z_2)\) by \((X_3, Y_3, Z_3)\) we may
 assume that there exists a morphism \(a \colon X_1 \to X_2\) in \(\SliceCat{X}{S}\).
 Repeating the argument for \(Y\) and \(Z\) (by rotating as above)
@@ -636,45 +649,70 @@ of triangles}. This proves condition (2).
 
 \medskip\noindent
 Next we check condition (3) of
-\StacksExtCite{002V}{Categories, Definition}.
-Suppose \((s_1, s_1', s_1'') \colon (X, Y, Z) \to (X_1, Y_1, Z_1)\) and
-\((s_2, s_2', s_2'') \colon (X, Y, Z) \to (X_2, Y_2, Z_2)\)
+\StacksExtCite{002V}[Categories]{Definition}.
+Suppose
+\[
+(s_1, s_1', s_1'') \colon (X, Y, Z) \longrightarrow (X_1, Y_1, Z_1)
+\]
+and
+\[
+(s_2, s_2', s_2'') \colon (X, Y, Z) \longrightarrow (X_2, Y_2, Z_2)
+\]
 are objects of \(\Cat{I}\), and suppose \((a, b, c), (a', b', c')\)
 are two morphisms between them. Since \(a \CompOp s_1 = a' \CompOp s_1\)
 there exists a morphism \(s_3 \colon X_2 \to X_3\) such that
 \(s_3 \CompOp a = s_3 \CompOp a'\). Using the surjectivity statement
 we can complete this to a \term[key=morphism-of-triangles]{morphism of triangles}
-\((s_3, s_3', s_3'') \colon (X_2, Y_2, Z_2) \to (X_3, Y_3, Z_3)\)
+\[
+(s_3, s_3', s_3'') \colon (X_2, Y_2, Z_2) \longrightarrow (X_3, Y_3, Z_3)
+\]
 with \(s_3, s_3', s_3'' \in S\). Thus
-\((s_3 \CompOp s_2, s_3' \CompOp s_2', s_3'' \CompOp s_2'') \colon (X, Y, Z) \to (X_3, Y_3, Z_3)\) is also an object of \(\Cat{I}\)
+\[
+(s_3 \CompOp s_2, s_3' \CompOp s_2', s_3'' \CompOp s_2'') \colon (X, Y, Z) \longrightarrow (X_3, Y_3, Z_3)
+\]
+is also an object of \(\Cat{I}\)
 and after composing the maps \((a, b, c), (a', b', c')\) with
 \((s_3, s_3', s_3'')\) we obtain \(a = a'\). By rotating we may do the
 same to get \(b = b'\) and \(c = c'\).
 
 \medskip\noindent
 Finally, we check that \(\Cat{I} \to \SliceCat{X}{S}\) is cofinal, see
-\StacksExtCite{04E6}{Categories, Definition}.
+\StacksExtCite{04E6}[Categories]{Definition}.
 The first condition is true as the functor is surjective.
 Suppose that we have an object \(s \colon X \to X'\) in \(\SliceCat{X}{S}\) and
 two objects
-\((s_1, s'_1, s''_1) \colon (X, Y, Z, f, g, h) \to (X_1, Y_1, Z_1, f_1, g_1, h_1)\)
+\[
+(s_1, s'_1, s''_1) \colon (X, Y, Z, f, g, h) \longrightarrow (X_1, Y_1, Z_1, f_1, g_1, h_1)
+\]
 and
-\((s_2, s'_2, s''_2) \colon (X, Y, Z, f, g, h) \to (X_2, Y_2, Z_2, f_2, g_2, h_2)\)
+\[
+(s_2, s'_2, s''_2) \colon (X, Y, Z, f, g, h) \longrightarrow (X_2, Y_2, Z_2, f_2, g_2, h_2)
+\]
 in \(\Cat{I}\) as well as morphisms \(t_1 \colon X' \to X_1\) and
 \(t_2 \colon X' \to X_2\) in \(\SliceCat{X}{S}\). By property (2) of \(\Cat{I}\)
 proved above we can find morphisms
-\((s_3, s'_3, s''_3) \colon (X_1, Y_1, Z_1, f_1, g_1, h_1) \to
-(X_3, Y_3, Z_3, f_3, g_3, h_3)\)
+\[
+(s_3, s'_3, s''_3) \colon (X_1, Y_1, Z_1, f_1, g_1, h_1) \longrightarrow (X_3, Y_3, Z_3, f_3, g_3, h_3)
+\]
 and
-\((s_4, s'_4, s''_4) \colon (X_2, Y_2, Z_2, f_2, g_2, h_2) \to
-(X_3, Y_3, Z_3, f_3, g_3, h_3)\) in \(\Cat{I}\).
+\[
+(s_4, s'_4, s''_4) \colon (X_2, Y_2, Z_2, f_2, g_2, h_2) \longrightarrow (X_3, Y_3, Z_3, f_3, g_3, h_3)
+\]
+in \(\Cat{I}\).
 We would be done if the compositions
 \(X' \to X_1 \to X_3\) and \(X' \to X_2 \to X_3\) were equal
 (see displayed equation in 
-\StacksExtCite{04E6}{Categories, Definition}).
+\StacksExtCite{04E6}[Categories]{Definition}).
 If not, then, because \(\SliceCat{X}{S}\) is filtered, we can choose
 a morphism \(X_3 \to X_4\) in \(\SliceCat{X}{S}\) such that the compositions
-\(X' \to X_1 \to X_3 \to X_4\) and \(X' \to X_2 \to X_3 \to X_4\) are equal.
+\[
+X' \longrightarrow X_1 \longrightarrow X_3 \longrightarrow X_4
+\]
+and
+\[
+X' \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_4
+\]
+are equal.
 Then we finally complete \(X_3 \to X_4\) to a morphism
 \((X_3, Y_3, Z_3) \to (X_4, Y_4, Z_4)\) in \(\Cat{I}\)
 and compose with that morphism to see that the result is true.

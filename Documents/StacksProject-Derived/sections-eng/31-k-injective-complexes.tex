@@ -24,13 +24,13 @@ Let \(\Cplx{I}\) be a complex. The following are equivalent
 \item\label{lemma-K-injective-item-2} for every \term[key=quasi-isomorphism]{quasi-isomorphism} \(\Cplx{M} \to \Cplx{N}\) the map
 \[
 \Hom_{\HomotCat{\Cat{A}}}(\Cplx{N}, \Cplx{I})
-\to \Hom_{\HomotCat{\Cat{A}}}(\Cplx{M}, \Cplx{I})
+\longrightarrow \Hom_{\HomotCat{\Cat{A}}}(\Cplx{M}, \Cplx{I})
 \]
 is bijective, and
 \item\label{lemma-K-injective-item-3} for every complex \(\Cplx{N}\) the map
 \[
 \Hom_{\HomotCat{\Cat{A}}}(\Cplx{N}, \Cplx{I})
-\to \Hom_{\DerCat{\Cat{A}}}(\Cplx{N}, \Cplx{I})
+\longrightarrow \Hom_{\DerCat{\Cat{A}}}(\Cplx{N}, \Cplx{I})
 \]
 is an isomorphism.
 \end{enumerate}
@@ -47,14 +47,14 @@ is of the form \(f\Inv{s} \colon \Cplx{N} \to \Cplx{I}\) where
 \(s \colon \Cplx{M} \to \Cplx{N}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism} and
 \(f \colon \Cplx{M} \to \Cplx{I}\) is a map. By \RefItem{lemma-K-injective-item-2}{(2)} this corresponds to
 a unique morphism \(\Cplx{N} \to \Cplx{I}\) in \(\HomotCat{\Cat{A}}\), i.e.,
-(3) holds.
+\RefItem{lemma-K-injective-item-3}{(3)} holds.
 
 \medskip\noindent
 Assume \RefItem{lemma-K-injective-item-3}{(3)}. If \(\Cplx{M}\) is \term[key=acyclic]{acyclic} then \(\Cplx{M}\) is isomorphic
 to the zero complex in \(\DerCat{\Cat{A}}\) hence
 \(\Hom_{\DerCat{\Cat{A}}}(\Cplx{M}, \Cplx{I}) = 0\), whence
 \(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{M}, \Cplx{I}) = 0\) by \RefItem{lemma-K-injective-item-3}{(3)},
-i.e., (1) holds.
+i.e., \RefItem{lemma-K-injective-item-1}{(1)} holds.
 \end{proof}
 
 \begin{lemma}[\StacksTag{090X}]\label{lemma-triangle-K-injective}
@@ -92,21 +92,21 @@ product of the objects \(\Cplx{I_{t}}\) in \(\DerCat{\Cat{A}}\).
 \begin{proof}
 Let \(\Cplx{K}\) be an complex. Observe that the complex
 \[
-C \colon \Prod\nolimits_b \Hom(K^{-b}, I^{b - 1}) \to
-\Prod\nolimits_b \Hom(K^{-b}, I^b) \to
-\Prod\nolimits_b \Hom(K^{-b}, I^{b + 1})
+C \colon \Prod_b \Hom(K^{-b}, I^{b - 1}) \longrightarrow
+\Prod_b \Hom(K^{-b}, I^b) \longrightarrow
+\Prod_b \Hom(K^{-b}, I^{b + 1})
 \]
 has cohomology \(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I})\)
 in the middle. Similarly, the complex
 \[
-C_t \colon \Prod\nolimits_b \Hom(K^{-b}, I_t^{b - 1}) \to
-\Prod\nolimits_b \Hom(K^{-b}, I_t^b) \to
-\Prod\nolimits_b \Hom(K^{-b}, I_t^{b + 1})
+C_t \colon \Prod_b \Hom(K^{-b}, I_t^{b - 1}) \longrightarrow
+\Prod_b \Hom(K^{-b}, I_t^b) \longrightarrow
+\Prod_b \Hom(K^{-b}, I_t^{b + 1})
 \]
 computes \(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I_{t}})\).
 Next, observe that we have
 \[
-C = \Prod\nolimits_{t \in T} C_t
+C = \Prod_{t \in T} C_t
 \]
 as complexes of abelian groups by our choice of \(I\).
 Taking products is an \term[key=exact-functor]{exact functor} on the
@@ -120,7 +120,7 @@ to conclude that
 \[
 \Hom_{\DerCat{\Cat{A}}}(\Cplx{K}, \Cplx{I})
 =
-\Prod\nolimits_{t \in T} \Hom_{\DerCat{\Cat{A}}}(\Cplx{K}, \Cplx{I_{t}})
+\Prod_{t \in T} \Hom_{\DerCat{\Cat{A}}}(\Cplx{K}, \Cplx{I_{t}})
 \]
 and indeed \(\Cplx{I}\) represents the product in the \term[key=derived-category]{derived category}.
 \end{proof}
@@ -158,7 +158,7 @@ and \(\RDer{F}(\Cplx{I}) = F(\Cplx{I})\) for \term[key=k-injective]{K-injective}
 \begin{proof}
 To see this we apply
 \RefStmt{Lemma}{lemma-find-existence-computes}
-with \(\ObjSet{I}\) the collection of \term[key=k-injective]{K-injective} complexes. Since (1)
+with \(\ObjSet{I}\) the collection of \term[key=k-injective]{K-injective} complexes. Since \RefItem{lemma-find-existence-computes-item-1}{(1)}
 holds by assumption, it suffices to prove that if \(\Cplx{I} \to \Cplx{J}\)
 is a \term[key=quasi-isomorphism]{quasi-isomorphism} of \term[key=k-injective]{K-injective} complexes, then
 \(F(\Cplx{I}) \to F(\Cplx{J})\) is an isomorphism. This is clear because
@@ -178,7 +178,7 @@ The limit of a ``split'' tower of \term[key=k-injective]{K-injective} complexes 
 
 Let \(\Cat{A}\) be an abelian category. Let
 \[
-\ldots \to \Cplx{I_{3}} \to \Cplx{I_{2}} \to \Cplx{I_{1}}
+\ldots \longrightarrow \Cplx{I_{3}} \longrightarrow \Cplx{I_{2}} \longrightarrow \Cplx{I_{1}}
 \]
 be an inverse system of complexes. Assume
 \begin{enumerate}
@@ -197,33 +197,33 @@ Let \(\Cplx{M}\) be an \term[key=acyclic]{acyclic} complex. Let us abbreviate
 of the complex
 \[
 \Prod_m \Lim\limits_n H_n(m, m - 2)
-\to
+\longrightarrow
 \Prod_m \Lim\limits_n H_n(m, m - 1)
-\to
+\longrightarrow
 \Prod_m \Lim\limits_n H_n(m, m)
-\to
+\longrightarrow
 \Prod_m \Lim\limits_n H_n(m, m + 1)
 \]
 in the third spot from the left.
 We may exchange the order of \(\Prod\) and \(\Lim\) and each of the complexes
 \[
 \Prod_m H_n(m, m - 2)
-\to
+\longrightarrow
 \Prod_m H_n(m, m - 1)
-\to
+\longrightarrow
 \Prod_m H_n(m, m)
-\to
+\longrightarrow
 \Prod_m H_n(m, m + 1)
 \]
 is exact by assumption \RefItem{lemma-limit-K-injectives-item-1}{(1)}. By assumption \RefItem{lemma-limit-K-injectives-item-2}{(2)} the maps in the systems
 \[
-\ldots \to
-\Prod_m H_3(m, m - 2) \to
-\Prod_m H_2(m, m - 2) \to
+\ldots \longrightarrow
+\Prod_m H_3(m, m - 2) \longrightarrow
+\Prod_m H_2(m, m - 2) \longrightarrow
 \Prod_m H_1(m, m - 2)
 \]
-are surjective. \StacksExtCite{070B}{Thus the lemma follows from
-Homology, Lemma}.
+are surjective. Thus the lemma follows from
+\StacksExtCite{070B}[Homology]{Lemma}.
 \end{proof}
 
 \noindent

@@ -11,7 +11,7 @@ We say an object \(K\) is a \term[def, key=derived-colimit]{derived colimit}, or
 \term[def, key=homotopy-colimit]{homotopy colimit} of the system \((K_n)\) if
 the direct sum \(\BigDirectSum K_n\) exists and there is a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-\BigDirectSum K_n \to \BigDirectSum K_n \to K \to \BigDirectSum \Shift{K_n}{1}
+\BigDirectSum K_n \longrightarrow \BigDirectSum K_n \longrightarrow K \longrightarrow \BigDirectSum \Shift{K_n}{1}
 \]
 where the map \(\BigDirectSum K_n \to \BigDirectSum K_n\) is given
 by \(1 - f_n\) in degree \(n\). If this is the
@@ -27,12 +27,12 @@ of the category of abelian groups is an example of a \term[key=triangulated-cate
 category} where all \term[key=homotopy-colimit]{homotopy colimits} exist.
 
 \medskip\noindent
-The nonuniqueness makes it hard to pin down the \term[key=derived-colimit]{derived colimit}. \StacksExtCite{0CQX}{In
-More on Algebra, Lemma}
+The nonuniqueness makes it hard to pin down the \term[key=derived-colimit]{derived colimit}. In
+\StacksExtCite{0CQX}[More on Algebra]{Lemma}
 the reader finds an exact sequence
 \[
-0 \to \Rlim[1] \Hom(K_n, \Shift{L}{-1}) \to \Hom(\HoColim K_n, L)
-\to \Lim \Hom(K_n, L) \to 0
+0 \longrightarrow \Rlim[1] \Hom(K_n, \Shift{L}{-1}) \longrightarrow \Hom(\HoColim K_n, L)
+\longrightarrow \Lim \Hom(K_n, L) \longrightarrow 0
 \]
 describing the \(\Hom\)s out of a \term[key=homotopy-colimit]{homotopy colimit} in terms of the
 usual \(\Hom\)s.
@@ -104,10 +104,10 @@ We construct commutative diagrams
     mathdiagram,
     alt={Commutative diagram with rows: sum _i K_n_i, sum _i K_n_i; sum _n K_n, sum _n K_n}
   ]
-    \node (n0_0) at (0.00, 1.75) {\(\BigDirectSum\nolimits_i K_{n_i}\)};
-    \node (n0_1) at (3.84, 1.75) {\(\BigDirectSum\nolimits_i K_{n_i}\)};
-    \node (n1_0) at (0.00, 0.00) {\(\BigDirectSum\nolimits_n K_n\)};
-    \node (n1_1) at (3.84, 0.00) {\(\BigDirectSum\nolimits_n K_n\)};
+    \node (n0_0) at (0.00, 1.75) {\(\BigDirectSum_i K_{n_i}\)};
+    \node (n0_1) at (3.84, 1.75) {\(\BigDirectSum_i K_{n_i}\)};
+    \node (n1_0) at (0.00, 0.00) {\(\BigDirectSum_n K_n\)};
+    \node (n1_1) at (3.84, 0.00) {\(\BigDirectSum_n K_n\)};
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(1 - g_i\)} (n0_1);
     \draw[->] (n0_0) -- node[auto, swap, font=\scriptsize] {\(b\)} (n1_0);
     \draw[->] (n0_1) -- node[auto, font=\scriptsize] {\(a\)} (n1_1);
@@ -133,9 +133,9 @@ and we let \(d_{n_i}\) be the natural inclusion of \(K_{n_i}\)
 into the direct sum. In other words, \(d\) is the natural projection.
 By \RefItem{definition-triangulated-category-item-tr3}{TR3} these diagrams define morphisms
 \[
-\varphi \colon \HoColim K_{n_i} \to \HoColim K_n
+\varphi \colon \HoColim K_{n_i} \longrightarrow \HoColim K_n
 \quad\text{and}\quad
-\psi \colon \HoColim K_n \to \HoColim K_{n_i}
+\psi \colon \HoColim K_n \longrightarrow \HoColim K_{n_i}
 \]
 Since \(c \CompOp a\) and \(d \CompOp b\) are the identity maps we see that
 \(\varphi \CompOp \psi\) is an isomorphism by
@@ -190,19 +190,21 @@ exist and are exact. Then countable direct sums exists and are exact.
 Moreover, if \((A_n, f_n)\) is a system over \(\Natural\), then there is
 a short exact sequence
 \[
-0 \to \BigDirectSum A_n \to \BigDirectSum A_n \to \colim A_n \to 0
+0 \longrightarrow \BigDirectSum A_n \longrightarrow \BigDirectSum A_n \longrightarrow \colim A_n \longrightarrow 0
 \]
 where the first map in degree \(n\) is given by \(1 - f_n\).
 \end{lemma}
 
 \begin{proof}
 The first statement follows from
-\(\BigDirectSum A_n = \colim (A_1 \DirectSum \ldots \DirectSum A_n)\).
+\[
+\BigDirectSum A_n = \colim (A_1 \DirectSum \ldots \DirectSum A_n).
+\]
 For the second, note that for each \(n\) we have the short exact sequence
 \[
-0 \to
-A_1 \DirectSum \ldots \DirectSum A_{n - 1} \to
-A_1 \DirectSum \ldots \DirectSum A_n \to A_n \to 0
+0 \longrightarrow
+A_1 \DirectSum \ldots \DirectSum A_{n - 1} \longrightarrow
+A_1 \DirectSum \ldots \DirectSum A_n \longrightarrow A_n \longrightarrow 0
 \]
 where the first map is given by the maps \(1 - f_i\) and the
 second map is the sum of the transition maps.
@@ -221,7 +223,7 @@ system in \(\DerCat{\Cat{A}}\).
 \begin{proof}
 We have an exact sequence of complexes
 \[
-0 \to \BigDirectSum \Cplx{L_{n}} \to \BigDirectSum \Cplx{L_{n}} \to \Cplx{L} \to 0
+0 \longrightarrow \BigDirectSum \Cplx{L_{n}} \longrightarrow \BigDirectSum \Cplx{L_{n}} \longrightarrow \Cplx{L} \longrightarrow 0
 \]
 by \RefStmt{Lemma}{lemma-compute-colimit}.
 The direct sums are direct sums in \(\DerCat{\Cat{A}}\) by
@@ -248,9 +250,9 @@ for any system of objects of \(\Cat{D}\).
 Write \(K = \HoColim K_n\). Apply \(H\) to the defining
 \term[key=distinguished-triangle]{distinguished triangle} to get
 \[
-\BigDirectSum H(K_n) \to \BigDirectSum H(K_n)
-\to H(K) \to
-\BigDirectSum H(\Shift{K_n}{1}) \to \BigDirectSum H(\Shift{K_n}{1})
+\BigDirectSum H(K_n) \longrightarrow \BigDirectSum H(K_n)
+\longrightarrow H(K) \longrightarrow
+\BigDirectSum H(\Shift{K_n}{1}) \longrightarrow \BigDirectSum H(\Shift{K_n}{1})
 \]
 where the first map is given by \(1 - H(f_n)\) and the last map
 is given by \(1 - H(\Shift{f_n}{1})\).

@@ -8,7 +8,7 @@ categories}.
 \begin{lemma}[\StacksTag{0G39}]\label{lemma-essentially-constant}
 Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Let \((A_i)\) be an inverse system
 in \(\Cat{D}\). Then \((A_i)\) is essentially constant (see
-\StacksExtCite{05PU}{Categories, Definition})
+\StacksExtCite{05PU}[Categories]{Definition})
 if and only if there exists an \(i\) and for all \(j \geq i\) a direct sum
 decomposition \(A_j = A \DirectSum Z_j\) such that
 (a) the maps \(A_{j'} \to A_j\) are compatible with the direct sum
@@ -21,7 +21,10 @@ Assume \((A_i)\) is essentially constant with value \(A\). Then \(A = \Lim A_i\)
 and there exists an \(i\) and a morphism \(A_i \to A\) such that (1)
 the composition \(A \to A_i \to A\) is the identity on \(A\) and (2) for all
 \(j \geq i\) there exists a \(j' \geq j\) such that \(A_{j'} \to A_j\) factors as
-\(A_{j'} \to A_i \to A \to A_j\). From (1) we conclude that for \(j \geq i\)
+\[
+A_{j'} \longrightarrow A_i \longrightarrow A \longrightarrow A_j.
+\]
+From (1) we conclude that for \(j \geq i\)
 the maps \(A \to A_j\) and \(A_j \to A_i \to A\) compose to the identity on \(A\).
 It follows that \(A_j \to A\) has a kernel \(Z_j\) and that
 the map \(A \DirectSum Z_j \to A_j\) is an isomorphism, see
@@ -34,12 +37,16 @@ From (2) we conclude that for all \(j\) there is a \(j' \geq j\) such that
 \begin{lemma}[\StacksTag{0G3A}]\label{lemma-essentially-constant-2-out-of-3}
 Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Let
 \[
-A_n \to B_n \to C_n \to \Shift{A_n}{1}
+A_n \longrightarrow B_n \longrightarrow C_n \longrightarrow \Shift{A_n}{1}
 \]
 be an inverse system of \term[key=distinguished-triangle]{distinguished triangles} in \(\Cat{D}\).
 If \((A_n)\) and \((C_n)\) are essentially constant, then
 \((B_n)\) is essentially constant and their values fit into
-a \term[key=distinguished-triangle]{distinguished triangle} \(A \to B \to C \to \Shift{A}{1}\) such that for
+a \term[key=distinguished-triangle]{distinguished triangle}
+\[
+A \longrightarrow B \longrightarrow C \longrightarrow \Shift{A}{1}
+\]
+such that for
 some \(n \geq 1\) there is a map
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -76,18 +83,18 @@ After renumbering we may assume that \(A_n = A \DirectSum A'_n\) and
 which are essentially zero, see \RefStmt{Lemma}{lemma-essentially-constant}.
 In particular, the morphism
 \[
-C \DirectSum C'_n \Shift{\to (A \DirectSum A'_n)}{1}
+C \DirectSum C'_n \Shift{\longrightarrow (A \DirectSum A'_n)}{1}
 \]
 maps the summand \(C\) into the summand \(\Shift{A}{1}\) for all \(n\) by a map
 \(\delta \colon C \to \Shift{A}{1}\) which is independent of \(n\). Choose a \term[key=distinguished-triangle]{distinguished
 triangle}
 \[
-A \to B \to C \overto{\delta} \Shift{A}{1}
+A \longrightarrow B \longrightarrow C \overto{\delta} \Shift{A}{1}
 \]
 Next, choose a morphism of \term[key=distinguished-triangle]{distinguished triangles}
 \[
-(A_1 \to B_1 \to C_1 \to \Shift{A_1}{1}) \to
-(A \to B \to C \to \Shift{A}{1})
+(A_1 \longrightarrow B_1 \longrightarrow C_1 \longrightarrow \Shift{A_1}{1}) \longrightarrow
+(A \longrightarrow B \longrightarrow C \longrightarrow \Shift{A}{1})
 \]
 which is possible by \RefItem{definition-triangulated-category-item-tr3}{TR3}. For any object \(D\) of \(\Cat{D}\) this induces
 a commutative diagram
@@ -125,10 +132,10 @@ to the left and right of those. Thus by the 5-lemma we conclude that
 the middle arrow is an isomorphism. It follows that
 \((B_n)\) is isomorphic to the constant inverse system with value \(B\)
 by the discussion in
-\StacksExtCite{0G2X}{Categories, Remark}.
+\StacksExtCite{0G2X}[Categories]{Remark}.
 Since this is equivalent to \((B_n)\) being essentially constant
 with value \(B\) by
-\StacksExtCite{05PX}{Categories, Remark}
+\StacksExtCite{05PX}[Categories]{Remark}
 the proof is complete.
 \end{proof}
 
@@ -150,7 +157,7 @@ value \(A\) satisfies that \(\Cohomology{i}{A}\) is the value of the constant sy
 By \RefStmt{Remark}{remark-truncation-distinguished-triangle} we obtain
 an inverse system of \term[key=distinguished-triangle]{distinguished triangles}
 \[
-\TruncLe{a}A_n \to A_n \to \TruncGe{a + 1}A_n \Shift{\to (\TruncLe{a}A_n)}{1}
+\TruncLe{a}A_n \longrightarrow A_n \longrightarrow \TruncGe{a + 1}A_n \Shift{\longrightarrow (\TruncLe{a}A_n)}{1}
 \]
 Of course we have \(\TruncLe{a}A_n = \Shift{\Cohomology{a}{A_n}}{-a}\) in \(\DerCat{\Cat{A}}\).
 Thus by assumption these form an essentially constant system.
@@ -165,7 +172,7 @@ the statement on cohomologies (hint: use the final part of
 \begin{lemma}[\StacksTag{0G3C}]\label{lemma-pro-isomorphism}
 Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Let
 \[
-A_n \to B_n \to C_n \to \Shift{A_n}{1}
+A_n \longrightarrow B_n \longrightarrow C_n \longrightarrow \Shift{A_n}{1}
 \]
 be an inverse system of \term[key=distinguished-triangle]{distinguished triangles}. If the system \(C_n\)
 is pro-zero (essentially constant with value \(0\)), then the maps
@@ -175,25 +182,23 @@ and the pro-object \((B_n)\).
 
 \begin{proof}
 For any object \(X\) of \(\Cat{D}\) consider the exact sequence
-\[
-\colim \Hom(C_n, X) \to
-\colim \Hom(B_n, X) \to
-\colim \Hom(A_n, X) \to
-\colim \Hom(\Shift{C_n}{-1}, X) \to
-\]
+\begin{align*}
+&\colim \Hom(C_n, X) \longrightarrow \colim \Hom(B_n, X) \\
+&\qquad \longrightarrow \colim \Hom(A_n, X) \longrightarrow \colim \Hom(\Shift{C_n}{-1}, X) \longrightarrow
+\end{align*}
 Exactness follows from \RefStmt{Lemma}{lemma-representable-homological}
 combined with
-\StacksExtCite{00DB}{Algebra, Lemma}.
+\StacksExtCite{00DB}[Algebra]{Lemma}.
 By assumption the first and last term are zero. Hence the map
 \(\colim \Hom(B_n, X) \to \colim \Hom(A_n, X)\) is an isomorphism
-for all \(X\). \StacksExtCite{0G2X}{The lemma follows from this and
-Categories, Remark}.
+for all \(X\). The lemma follows from this and
+\StacksExtCite{0G2X}[Categories]{Remark}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{0G3D}]\label{lemma-pro-isomorphism-bis}
 Let \(\Cat{A}\) be an abelian category.
 \[
-A_n \to B_n
+A_n \longrightarrow B_n
 \]
 be an inverse system of maps of \(\DerCat{\Cat{A}}\). Assume
 \begin{enumerate}
@@ -210,7 +215,11 @@ and the pro-object \((B_n)\).
 
 \begin{proof}
 We can inductively extend the maps \(A_n \to B_n\) to an inverse system of
-\term[key=distinguished-triangle]{distinguished triangles} \(A_n \to B_n \to C_n \to \Shift{A_n}{1}\) by
+\term[key=distinguished-triangle]{distinguished triangles}
+\[
+A_n \longrightarrow B_n \longrightarrow C_n \longrightarrow \Shift{A_n}{1}
+\]
+by
 axiom \RefItem{definition-triangulated-category-item-tr3}{TR3}. By \RefStmt{Lemma}{lemma-pro-isomorphism} it suffices to prove
 that \(C_n\) is pro-zero. By \RefStmt{Lemma}{lemma-essentially-constant-cohomology}
 it suffices to show that \(\Cohomology{p}{C_n}\) is pro-zero for each \(p\).

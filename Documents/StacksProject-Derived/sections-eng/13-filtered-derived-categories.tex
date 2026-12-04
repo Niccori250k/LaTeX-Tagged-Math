@@ -19,8 +19,8 @@ harder and it allows us to apply the discussion to the spectral sequences of
 \RefStmt{Remark}{remark-functorial-ss}.
 
 \medskip\noindent
-\StacksExtCite{0120}{We will use the notation regarding filtered objects introduced in
-Homology, Section}.
+We will use the notation regarding filtered objects introduced in
+\StacksExtCite{0120}[Homology]{Section}.
 The category of filtered objects of \(\Cat{A}\) is
 denoted \(\Fil(\Cat{A})\).
 All filtrations will be decreasing by fiat.
@@ -40,10 +40,10 @@ a functor
 \(\gr^p \colon \Fil^f(\Cat{A}) \to \Cat{A}\).
 There is a functor
 \[
-\gr = \BigDirectSum\nolimits_{p \in \Integer} \gr^p \colon \Fil^f(\Cat{A}) \to \Gr(\Cat{A})
+\gr = \BigDirectSum_{p \in \Integer} \gr^p \colon \Fil^f(\Cat{A}) \longrightarrow \Gr(\Cat{A})
 \]
 where \(\Gr(\Cat{A})\) is the category of graded objects of
-\(\Cat{A}\), see \StacksExtCite{0125}{Homology, Definition}.
+\(\Cat{A}\), see \StacksExtCite{0125}[Homology]{Definition}.
 Finally, there is a functor
 \[
 (\Forget F) \colon \Fil^f(\Cat{A}) \longrightarrow \Cat{A}
@@ -52,18 +52,18 @@ which associates to the filtered object \((A, F)\) the underlying object
 of \(\Cat{A}\).
 The category \(\Fil^f(\Cat{A})\) is an additive category, but not
 abelian in general, see
-\StacksExtCite{0108}{Homology, Example}.
+\StacksExtCite{0108}[Homology]{Example}.
 
 \medskip\noindent
 Because the functors \(\gr^p\), \(\gr\), \((\Forget F)\)
 are additive they induce \term[key=exact-functor]{exact functors} of \term[key=triangulated-category]{triangulated categories}
 \[
 \gr^p, (\Forget F) \colon \HomotCat{\Fil^f(\Cat{A})}
-\to
+\longrightarrow
 \HomotCat{\Cat{A}}
 \quad\text{and}\quad
 \gr \colon \HomotCat{\Fil^f(\Cat{A})}
-\to
+\longrightarrow
 \HomotCat{\Gr(\Cat{A})}
 \]
 by
@@ -190,8 +190,8 @@ which contains \(f\). Then \(\Cplx{M}\) is \term[key=filtered-acyclic]{filtered 
 Hence by the corresponding lemma for \(\HomotCat{\Cat{A}}\) it suffices
 to show that a \term[key=filtered-acyclic]{filtered acyclic} complex is an \term[key=acyclic]{acyclic} complex if
 we forget the filtration.
-\StacksExtCite{05QH}{This follows from
-Homology, Lemma}.
+This follows from
+\StacksExtCite{05QH}[Homology]{Lemma}.
 \end{proof}
 
 \begin{definition}[\StacksTag{05S4}]\label{definition-filtered-derived-bounded}
@@ -238,8 +238,8 @@ complex.
 \end{lemma}
 
 \begin{proof}
-Suppose that \(\Cohomology{n}{\gr(\Cplx{K})} = 0\) for all \(n < a\). \StacksExtCite{05QH}{By
-Homology, Lemma}
+Suppose that \(\Cohomology{n}{\gr(\Cplx{K})} = 0\) for all \(n < a\). By
+\StacksExtCite{05QH}[Homology]{Lemma}
 the sequence
 \[
 K^{a - 2} \overto{d^{a - 2}} K^{a - 1} \overto{d^{a - 1}} K^a
@@ -250,12 +250,12 @@ is an exact sequence of objects of \(\Cat{A}\) and the morphisms
 and the map \(\gr(\ImOp(d^{a - 1})) \to \gr(K^a)\)
 is injective with image equal to the image of
 \(\gr(K^{a - 1}) \to \gr(K^a)\), see
-\StacksExtCite{0127}{Homology, Lemma}.
+\StacksExtCite{0127}[Homology]{Lemma}.
 This means that the map \(\Cplx{K} \to \TruncGe{a}\Cplx{K}\)
 into the truncation
 \[
 \TruncGe{a}\Cplx{K} =
-(\ldots \to 0 \to \Quot{K^a}{\ImOp(d^{a - 1})} \to K^{a + 1} \to \ldots)
+(\ldots \longrightarrow 0 \longrightarrow \Quot{K^a}{\ImOp(d^{a - 1})} \longrightarrow K^{a + 1} \longrightarrow \ldots)
 \]
 is a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphism}. This proves \RefItem{lemma-filtered-complex-cohomology-bounded-item-1}{(1)}. The proof of \RefItem{lemma-filtered-complex-cohomology-bounded-item-2}{(2)}
 is dual to the proof of \RefItem{lemma-filtered-complex-cohomology-bounded-item-1}{(1)}. Part \RefItem{lemma-filtered-complex-cohomology-bounded-item-3}{(3)} follows formally from \RefItem{lemma-filtered-complex-cohomology-bounded-item-1}{(1)} and \RefItem{lemma-filtered-complex-cohomology-bounded-item-2}{(2)}.

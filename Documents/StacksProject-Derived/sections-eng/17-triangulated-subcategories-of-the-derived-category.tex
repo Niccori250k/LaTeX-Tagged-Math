@@ -8,7 +8,7 @@ certain strictly full \term[key=saturated]{saturated} \term[key=triangulated-sub
 
 \medskip\noindent
 Let \(\Cat{B} \subset \Cat{A}\) be a weak Serre subcategory, see
-\StacksExtCite{02MO}{Homology, Definition} and
+\StacksExtCite{02MO}[Homology]{Definition} and
 \StacksExtCite{0754}{Lemma}.
 We let \(\DerCatSub{\Cat{B}}{\Cat{A}}\) the full subcategory of
 \(\DerCat{\Cat{A}}\) whose objects are
@@ -18,8 +18,9 @@ We let \(\DerCatSub{\Cat{B}}{\Cat{A}}\) the full subcategory of
 \SetBuilder{X \in \Ob(\DerCat{\Cat{A}})}{\Cohomology{n}{X} \text{ is an object of }\Cat{B}\text{ for all }n}
 \]
 We also define
-\(\DerCatSub[+]{\Cat{B}}{\Cat{A}} =
-\DerCat[+]{\Cat{A}} \cap \DerCatSub{\Cat{B}}{\Cat{A}}\)
+\[
+\DerCatSub[+]{\Cat{B}}{\Cat{A}} = \DerCat[+]{\Cat{A}} \cap \DerCatSub{\Cat{B}}{\Cat{A}}
+\]
 and similarly for the other bounded versions.
 
 \begin{lemma}[\StacksTag{06UQ}]\label{lemma-cohomology-in-serre-subcategory}
@@ -35,7 +36,10 @@ It is clear that \(\DerCatSub{\Cat{B}}{\Cat{A}}\) is an additive subcategory
 preserved under the translation functors.
 If \(X \DirectSum Y\) is in \(\DerCatSub{\Cat{B}}{\Cat{A}}\), then
 both \(\Cohomology{n}{X}\) and \(\Cohomology{n}{Y}\) are kernels of maps between maps of objects
-of \(\Cat{B}\) as \(\Cohomology{n}{X \DirectSum Y} = \Cohomology{n}{X} \DirectSum \Cohomology{n}{Y}\).
+of \(\Cat{B}\) as
+\[
+\Cohomology{n}{X \DirectSum Y} = \Cohomology{n}{X} \DirectSum \Cohomology{n}{Y}.
+\]
 Hence both \(X\) and \(Y\) are in \(\DerCatSub{\Cat{B}}{\Cat{A}}\). By
 \RefStmt{Lemma}{lemma-triangulated-subcategory}
 it therefore suffices to show that given a \term[key=distinguished-triangle]{distinguished triangle}
@@ -43,7 +47,7 @@ it therefore suffices to show that given a \term[key=distinguished-triangle]{dis
 then \(Z\) is an object of \(\DerCatSub{\Cat{B}}{\Cat{A}}\). The long exact
 cohomology sequence \RefEq{equation-long-exact-cohomology-sequence-D}
 and the definition of a weak Serre subcategory (see
-\StacksExtCite{02MO}{Homology, Definition})
+\StacksExtCite{02MO}[Homology]{Definition})
 show that \(\Cohomology{n}{Z}\) is an object of \(\Cat{B}\) for all \(n\).
 Thus \(Z\) is an object of \(\DerCatSub{\Cat{B}}{\Cat{A}}\).
 \end{proof}
@@ -76,7 +80,7 @@ displayed functor is an equivalence.
 Now, suppose that \(\Cat{B}\) is a Serre subcategory of \(\Cat{A}\).
 In this case we have the \term[key=quotient-functor]{quotient functor}
 \(\Cat{A} \to \QuotCat{\Cat{A}}{\Cat{B}}\), see
-\StacksExtCite{02MS}{Homology, Lemma}.
+\StacksExtCite{02MS}[Homology]{Lemma}.
 In this case \(\DerCatSub{\Cat{B}}{\Cat{A}}\) is the kernel of the functor
 \(\DerCat{\Cat{A}} \to \DerCat{\QuotCat{\Cat{A}}{\Cat{B}}}\).
 Thus we obtain a canonical functor
@@ -99,7 +103,7 @@ is essentially surjective.
 \begin{proof}
 We will use the description of the category \(\QuotCat{\Cat{A}}{\Cat{B}}\)
 in the proof of
-\StacksExtCite{02MS}{Homology, Lemma}.
+\StacksExtCite{02MS}[Homology]{Lemma}.
 Let \((\Cplx{X}, \Cplx{d})\) be a complex of \(\QuotCat{\Cat{A}}{\Cat{B}}\).
 This means that \(X^i\) is an object of \(\Cat{A}\) and
 \(d^i \colon X^i \to X^{i + 1}\) is a morphism in \(\QuotCat{\Cat{A}}{\Cat{B}}\)
@@ -200,7 +204,7 @@ In this case we know the compositions \(d^n \CompOp d^{n - 1}\)
 are zero in \(\QuotCat{\Cat{A}}{\Cat{B}}\). If for \(n > 0\) we replace
 \(X^n\) by
 \[
-(X')^n = \Quot{X^n}{\Sum\nolimits_{0 < k \leq n} \ImOp(\ImOp(X^{k - 2} \to X^k) \to X^n)}
+(X')^n = \Quot{X^n}{\Sum_{0 < k \leq n} \ImOp(\ImOp(X^{k - 2} \longrightarrow X^k) \longrightarrow X^n)}
 \]
 then the compositions \(d^n \CompOp d^{n - 1}\) are zero for \(n \geq 0\).
 (Similarly to the second paragraph above we obtain an isomorphism of
@@ -208,8 +212,8 @@ complexes
 \((\Cplx{X}, \Cplx{d}) \to (\Cplx{X'}, \Cplx{d'})\).)
 Finally, for \(n < 0\) we replace \(X^n\) by
 \[
-(X')^n = \BigInter\nolimits_{n \leq k < 0}
-\Inv*{X^n \to X^k}\Ker(X^k \to X^{k + 2})
+(X')^n = \BigInter_{n \leq k < 0}
+\Inv*{X^n \longrightarrow X^k}\Ker(X^k \longrightarrow X^{k + 2})
 \]
 and we argue in the same manner to get a complex in \(\Cat{A}\)
 whose image in \(\QuotCat{\Cat{A}}{\Cat{B}}\) is isomorphic to the given one.
@@ -228,7 +232,10 @@ and similarly for the bounded versions.
 \end{lemma}
 
 \begin{proof}
-The functor \(D(v) \colon \DerCat{\Cat{A}} \to \DerCat{\QuotCat{\Cat{A}}{\Cat{B}}}\)
+The functor
+\[
+D(v) \colon \DerCat{\Cat{A}} \longrightarrow \DerCat{\QuotCat{\Cat{A}}{\Cat{B}}}
+\]
 is essentially surjective by
 \RefStmt{Lemma}{lemma-derived-of-quotient}.
 For an object \(X\) of \(\DerCat{\Cat{A}}\) the adjunction mapping
@@ -279,7 +286,7 @@ To prove the claim, using the assumption of the lemma we first choose
 \(C^i \subset \Ker(d^i \colon X^i \to X^{i + 1})\), \(C^i \in \Ob(\Cat{B})\)
 surjecting onto \(\Cohomology{i}{\Cplx{X}}\). Setting
 \(D^i = C^i + d^{i - 1}(B^{i - 1}) + B^i\) we find a subcomplex
-\(\Cplx{D}\) satisfying (2) and (3) such that
+\(\Cplx{D}\) satisfying \RefItem{proof-lemma-fully-faithful-embedding-item-2}{(2)} and \RefItem{proof-lemma-fully-faithful-embedding-item-3}{(3)} such that
 \(\Cohomology{i}{\Cplx{D}} \to \Cohomology{i}{\Cplx{X}}\) is surjective for all \(i \in \Integer\).
 For any choice of \(E^i \subset X^i\) with \(E^i \in \Ob(\Cat{B})\) and
 \(d^i(E^i) \subset D^{i + 1} + E^{i + 1}\) we see that setting

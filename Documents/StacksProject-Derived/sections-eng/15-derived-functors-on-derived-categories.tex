@@ -9,9 +9,9 @@ additive functor between abelian categories.
 Here \(F \colon \Cat{A} \to \Cat{B}\) is an additive functor between
 abelian categories. This induces \term[key=exact-functor]{exact functors}
 \[
-F \colon \HomotCat{\Cat{A}} \to \HomotCat{\Cat{B}}, \quad
-\HomotCat[+]{\Cat{A}} \to \HomotCat[+]{\Cat{B}}, \quad
-\HomotCat[-]{\Cat{A}} \to \HomotCat[-]{\Cat{B}}.
+F \colon \HomotCat{\Cat{A}} \longrightarrow \HomotCat{\Cat{B}}, \quad
+\HomotCat[+]{\Cat{A}} \longrightarrow \HomotCat[+]{\Cat{B}}, \quad
+\HomotCat[-]{\Cat{A}} \longrightarrow \HomotCat[-]{\Cat{B}}.
 \]
 See \RefStmt{Lemma}{lemma-additive-exact-homotopy-category}.
 We also denote \(F\) the composition \(\HomotCat{\Cat{A}} \to \DerCat{\Cat{B}}\),
@@ -81,7 +81,7 @@ Parts \RefItem{lemma-irrelevant-item-3}{(3)} and \RefItem{lemma-irrelevant-item-
 \noindent
 Given an object \(A\) of an abelian category \(\Cat{A}\) we get a complex
 \[
-\Shift{A}{0} = ( \ldots \to 0 \to A \to 0 \to \ldots )
+\Shift{A}{0} = ( \ldots \longrightarrow 0 \longrightarrow A \longrightarrow 0 \longrightarrow \ldots )
 \]
 where \(A\) is placed in degree zero. Hence a functor
 \(\Cat{A} \to \HomotCat{\Cat{A}}\), \(A \mapsto \Shift{A}{0}\).
@@ -163,7 +163,9 @@ maps \(d^j \colon P^j \to P^{j + 1}\) for \(j \geq n\), and surjective maps
 \end{diagramdisplay}
 is commutative, such that \(d^{j + 1} \CompOp d^j = 0\) for \(j \geq n\),
 such that \(\alpha\) induces isomorphisms
-\(\Quot{\Ker(d^j)}{\ImOp(d^{j - 1})} \to \Cohomology{j}{\Cplx{K}}\)
+\[
+\Quot{\Ker(d^j)}{\ImOp(d^{j - 1})} \longrightarrow \Cohomology{j}{\Cplx{K}}
+\]
 for \(j > n\), and such that \(\alpha \colon \Ker(d^n) \to \Ker(d_K^n)\)
 is surjective. Then we choose a surjection
 \[
@@ -220,7 +222,7 @@ surjective \term[key=quasi-isomorphism]{quasi-isomorphism} \(\alpha \colon \Cplx
 \medskip\noindent
 Proof of part \RefItem{lemma-subcategory-left-resolution-item-2}{(2)}. The assumption implies that the morphism
 \(\TruncLe{a}\Cplx{K} \to \Cplx{K}\)
-(\StacksExtCite{0118}{Homology, Section})
+(\StacksExtCite{0118}[Homology]{Section})
 is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
 Apply part \RefItem{lemma-subcategory-left-resolution-item-1}{(1)} to find \(\Cplx{P} \to \TruncLe{a}\Cplx{K}\).
 The composition \(\Cplx{P} \to \Cplx{K}\) is the desired \term[key=quasi-isomorphism]{quasi-isomorphism}.
@@ -254,9 +256,17 @@ following properties:
 \begin{enumerate}
 \item\label{lemma-subcategory-right-acyclics-item-1} every object of \(\Cat{A}\) is a subobject of an element of
 \(\ObjSet{I}\),
-\item\label{lemma-subcategory-right-acyclics-item-2} for any short exact sequence \(0 \to P \to Q \to R \to 0\) of
+\item\label{lemma-subcategory-right-acyclics-item-2} for any short exact sequence
+\[
+0 \longrightarrow P \longrightarrow Q \longrightarrow R \longrightarrow 0
+\]
+of
 \(\Cat{A}\) with \(P, Q \in \ObjSet{I}\), then \(R \in \ObjSet{I}\),
-and \(0 \to F(P) \to F(Q) \to F(R) \to 0\) is exact.
+and
+\[
+0 \longrightarrow F(P) \longrightarrow F(Q) \longrightarrow F(R) \longrightarrow 0
+\]
+is exact.
 \end{enumerate}
 Then every object of \(\ObjSet{I}\) is \term[key=acyclic]{acyclic} for \(\RDer{F}\).
 \end{lemma}
@@ -279,19 +289,24 @@ we have \(\Shift{F(A)}{0} \to F(\Cplx{I})\) is a \term[key=quasi-isomorphism]{qu
 To see this suppose that \(I^n = 0\) for \(n < n_0\). Of course we may assume
 that \(n_0 < 0\). Starting with \(n = n_0\) we prove inductively that
 \(\ImOp(d^{n - 1}) = \Ker(d^n)\) and \(\ImOp(d^{-1})\)
-are elements of \(\ObjSet{I}\) using property (2) and the exact sequences
+are elements of \(\ObjSet{I}\) using property \RefItem{lemma-subcategory-right-acyclics-item-2}{(2)} and the exact sequences
 \[
-0 \to \Ker(d^n) \to I^n \to \ImOp(d^n) \to 0.
+0 \longrightarrow \Ker(d^n) \longrightarrow I^n \longrightarrow \ImOp(d^n) \longrightarrow 0.
 \]
-Moreover, property (2) also guarantees that the complex
+Moreover, property \RefItem{lemma-subcategory-right-acyclics-item-2}{(2)} also guarantees that the complex
 \[
-0 \to F(I^{n_0}) \to F(I^{n_0 + 1}) \to \ldots \to F(I^{-1}) \to
-F(\ImOp(d^{-1})) \to 0
+0 \longrightarrow F(I^{n_0}) \longrightarrow F(I^{n_0 + 1}) \longrightarrow \ldots \longrightarrow F(I^{-1}) \longrightarrow
+F(\ImOp(d^{-1})) \longrightarrow 0
 \]
 is exact. The exact sequence
-\(0 \to \ImOp(d^{-1}) \to I^0 \to \Quot{I^0}{\ImOp(d^{-1})} \to 0\)
+\[
+0 \longrightarrow \ImOp(d^{-1}) \longrightarrow I^0 \longrightarrow \Quot{I^0}{\ImOp(d^{-1})} \longrightarrow 0
+\]
 implies that \(\Quot{I^0}{\ImOp(d^{-1})}\) is an element of \(\ObjSet{I}\).
-The exact sequence \(0 \to A \to \Quot{I^0}{\ImOp(d^{-1})} \to \ImOp(d^0) \to 0\)
+The exact sequence
+\[
+0 \longrightarrow A \longrightarrow \Quot{I^0}{\ImOp(d^{-1})} \longrightarrow \ImOp(d^0) \longrightarrow 0
+\]
 then implies that \(\ImOp(d^0) = \Ker(d^1)\) is an elements of
 \(\ObjSet{I}\) and from then on one continues as before to show that
 \(\ImOp(d^{n - 1}) = \Ker(d^n)\) is an element of \(\ObjSet{I}\)
@@ -308,9 +323,17 @@ following properties:
 \begin{enumerate}
 \item\label{lemma-subcategory-left-acyclics-item-1} every object of \(\Cat{A}\) is a quotient of an element of
 \(\ObjSet{P}\),
-\item\label{lemma-subcategory-left-acyclics-item-2} for any short exact sequence \(0 \to P \to Q \to R \to 0\) of
+\item\label{lemma-subcategory-left-acyclics-item-2} for any short exact sequence
+\[
+0 \longrightarrow P \longrightarrow Q \longrightarrow R \longrightarrow 0
+\]
+of
 \(\Cat{A}\) with \(Q, R \in \ObjSet{P}\), then \(P \in \ObjSet{P}\),
-and \(0 \to F(P) \to F(Q) \to F(R) \to 0\) is exact.
+and
+\[
+0 \longrightarrow F(P) \longrightarrow F(Q) \longrightarrow F(R) \longrightarrow 0
+\]
+is exact.
 \end{enumerate}
 Then every object of \(\ObjSet{P}\) is \term[key=acyclic]{acyclic} for \(\LDer{F}\).
 \end{lemma}

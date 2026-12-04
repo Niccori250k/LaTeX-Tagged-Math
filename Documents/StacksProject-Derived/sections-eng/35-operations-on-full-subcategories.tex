@@ -34,8 +34,10 @@ We warn the reader that this notation is not universally accepted.
 \begin{lemma}[\StacksTag{0FX1}]\label{lemma-associativity-star}
 Let \(\Cat{T}\) be a \term[key=triangulated-category]{triangulated category}.
 Given full subcategories \(\Cat{A}\), \(\Cat{B}\), \(\Cat{C}\)
-we have \((\Cat{A} \ExtProd \Cat{B}) \ExtProd \Cat{C} =
-\Cat{A} \ExtProd (\Cat{B} \ExtProd \Cat{C})\).
+we have
+\[
+(\Cat{A} \ExtProd \Cat{B}) \ExtProd \Cat{C} = \Cat{A} \ExtProd (\Cat{B} \ExtProd \Cat{C}).
+\]
 \end{lemma}
 
 \begin{proof}
@@ -48,17 +50,22 @@ then by Axiom \RefItem{definition-triangulated-category-item-tr4}{TR4} we have \
 Let \(\Cat{T}\) be a \term[key=triangulated-category]{triangulated category}.
 Given full subcategories \(\Cat{A}\), \(\Cat{B}\)
 we have
-\(\SmdHull(\Cat{A}) \ExtProd \SmdHull(\Cat{B}) \subset
-\SmdHull(\Cat{A} \ExtProd \Cat{B})\) and
-\(\SmdHull(\SmdHull(\Cat{A}) \ExtProd \SmdHull(\Cat{B})) =
-\SmdHull(\Cat{A} \ExtProd \Cat{B})\).
+\[
+\SmdHull(\Cat{A}) \ExtProd \SmdHull(\Cat{B}) \subset \SmdHull(\Cat{A} \ExtProd \Cat{B})
+\]
+and
+\[
+\SmdHull(\SmdHull(\Cat{A}) \ExtProd \SmdHull(\Cat{B})) = \SmdHull(\Cat{A} \ExtProd \Cat{B}).
+\]
 \end{lemma}
 
 \begin{proof}
 Suppose we have a \term[key=distinguished-triangle]{distinguished triangle} \(A_1 \to X \to B_1\) where
 \(A_1 \DirectSum A_2 \in \Ob(\Cat{A})\) and \(B_1 \DirectSum B_2 \in \Ob(\Cat{B})\).
 Then we obtain a \term[key=distinguished-triangle]{distinguished triangle}
-\(A_1 \DirectSum A_2 \to A_2 \DirectSum X \DirectSum B_2 \to B_1 \DirectSum B_2\)
+\[
+A_1 \DirectSum A_2 \longrightarrow A_2 \DirectSum X \DirectSum B_2 \longrightarrow B_1 \DirectSum B_2
+\]
 which proves that \(X\) is in \(\SmdHull(\Cat{A} \ExtProd \Cat{B})\).
 This proves the inclusion. The equality follows trivially from this.
 \end{proof}
@@ -73,7 +80,10 @@ Let \(\Cat{T}\) be a \term[key=triangulated-category]{triangulated category}. Gi
 \begin{proof}
 Namely, if \(A \to X \to B\) and \(A' \to X' \to B'\) are \term[key=distinguished-triangle]{distinguished triangles}
 and \(A, A' \in \AddHull(\Cat{A})\) and \(B, B' \in \AddHull(\Cat{B})\) then
-\(A \DirectSum A' \to X \DirectSum X' \to B \DirectSum B'\) is a \term[key=distinguished-triangle]{distinguished triangle}
+\[
+A \DirectSum A' \longrightarrow X \DirectSum X' \longrightarrow B \DirectSum B'
+\]
+is a \term[key=distinguished-triangle]{distinguished triangle}
 with \(A \DirectSum A' \in \AddHull(\Cat{A})\) and \(B \DirectSum B' \in \AddHull(\Cat{B})\).
 The result for \(\SmdHull(\AddHull(\Cat{A}))\) is trivial.
 \end{proof}
@@ -154,18 +164,26 @@ a subset of \(\Ob(\Cat{D})\) also. Let \(K\) be an object of \(\Cat{D}\).
 \begin{enumerate}
 \item\label{lemma-in-cone-n-item-1} Let \(b \geq a\) and assume \(\Cohomology{i}{K}\) is zero for \(i \not \in \ClosedInt{a}{b}\)
 and \(\Cohomology{i}{K} \in \ObjSet{E}\) if \(i \in \ClosedInt{a}{b}\). Then \(K\) is in
-\(\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)})\).
+\[
+\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)}).
+\]
 \item\label{lemma-in-cone-n-item-2} Let \(b \geq a\) and assume \(\Cohomology{i}{K}\) is zero for \(i \not \in \ClosedInt{a}{b}\)
 and \(\Cohomology{i}{K} \in \SmdHull(\AddHull(\ObjSet{E}))\) if \(i \in \ClosedInt{a}{b}\). Then \(K\) is in
-\(\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)})\).
+\[
+\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)}).
+\]
 \item\label{lemma-in-cone-n-item-3} Let \(b \geq a\) and assume \(K\) can be represented by a complex \(\Cplx{K}\)
 with \(K^i = 0\) for \(i \not \in \ClosedInt{a}{b}\) and \(K^i \in \ObjSet{E}\) for
 \(i \in \ClosedInt{a}{b}\). Then \(K\) is in
-\(\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)})\).
+\[
+\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)}).
+\]
 \item\label{lemma-in-cone-n-item-4} Let \(b \geq a\) and assume \(K\) can be represented by a complex \(\Cplx{K}\)
 with \(K^i = 0\) for \(i \not \in \ClosedInt{a}{b}\) and \(K^i \in \SmdHull(\AddHull(\ObjSet{E}))\) for
 \(i \in \ClosedInt{a}{b}\). Then \(K\) is in
-\(\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)})\).
+\[
+\SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{a}{b})^{\ExtProd (b - a + 1)}).
+\]
 \end{enumerate}
 \end{lemma}
 
@@ -176,7 +194,7 @@ on \(b - a\). If \(b - a = 0\), then \(K\) is isomorphic to \(\Shift{\Cohomology
 in \(\Cat{D}\) and the result is immediate. If \(b - a > 0\), then
 we consider the \term[key=distinguished-triangle]{distinguished triangle}
 \[
-\TruncLe{b - 1}\Cplx{K} \to \Cplx{K} \to \Shift{K^b}{-b}
+\TruncLe{b - 1}\Cplx{K} \longrightarrow \Cplx{K} \longrightarrow \Shift{K^b}{-b}
 \]
 and we conclude by induction on \(b - a\). We omit the proof of \RefItem{lemma-in-cone-n-item-3}{(3)} and \RefItem{lemma-in-cone-n-item-4}{(4)}.
 \end{proof}
@@ -188,7 +206,10 @@ to an abelian category \(\Cat{A}\).
 Let \(a \leq b\) and \(\ObjSet{E} \subset \Ob(\Cat{T})\)
 be a subset such that \(\Cohomology{i}{E} = 0\) for \(E \in \ObjSet{E}\)
 and \(i \not \in \ClosedInt{a}{b}\).
-Then for \(X \in \SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{-m}{m})^{\ExtProd n})\)
+Then for
+\[
+X \in \SmdHull(\AddHull(\ShiftRange{\ObjSet{E}}{-m}{m})^{\ExtProd n})
+\]
 we have \(\Cohomology{i}{X} = 0\) for \(i \not \in \ClosedInt{-m + na}{m + nb}\).
 \end{lemma}
 

@@ -22,11 +22,11 @@ Let \(E_i\), \(i \in I\) be a set of \term[key=compact-object]{compact objects} 
 that the set of objects \(\Family{E_i}\) is preserved under shifts. Consider pairs
 \((i, a)\) where \(i \in I\) and \(a \in H(E_i)\) and set
 \[
-X_1 = \BigDirectSum\nolimits_{(i, a)} E_i
+X_1 = \BigDirectSum_{(i, a)} E_i
 \]
 Since \(H(X_1) = \Prod_{(i, a)} H(E_i)\) we see that \((a)_{(i, a)}\)
 defines an element \(a_1 \in H(X_1)\). Set \(H_1 = \Hom_{\Cat{D}}(- , X_1)\).
-By Yoneda's lemma (\StacksExtCite{001P}{Categories, Lemma})
+By Yoneda's lemma (\StacksExtCite{001P}[Categories]{Lemma})
 the element \(a_1\) defines a natural transformation \(H_1 \to H\).
 
 \medskip\noindent
@@ -35,14 +35,17 @@ We are going to inductively construct \(X_n\) and transformations
 Namely, we apply the procedure
 above to the functor \(\Ker(H_n \to H)\) to get an object
 \[
-K_{n + 1} = \BigDirectSum\nolimits_{(i, k),\ k \in \Ker(H_n(E_i) \to H(E_i))} E_i
+K_{n + 1} = \BigDirectSum_{(i, k),\ k \in \Ker(H_n(E_i) \to H(E_i))} E_i
 \]
-and a transformation \(\Hom_{\Cat{D}}(-, K_{n + 1}) \to \Ker(H_n \to H)\).
+and a transformation
+\[
+\Hom_{\Cat{D}}(-, K_{n + 1}) \longrightarrow \Ker(H_n \longrightarrow H).
+\]
 By Yoneda's lemma the composition \(\Hom_{\Cat{D}}(-, K_{n + 1}) \to H_n\)
 gives a morphism \(K_{n + 1} \to X_n\). We choose
 a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-K_{n + 1} \to X_n \to X_{n + 1} \to \Shift{K_{n + 1}}{1}
+K_{n + 1} \longrightarrow X_n \longrightarrow X_{n + 1} \longrightarrow \Shift{K_{n + 1}}{1}
 \]
 in \(\Cat{D}\). The element \(a_n \in H(X_n)\) maps to zero
 in \(H(K_{n + 1})\) by construction. Since \(H\) is \term[key=cohomological]{cohomological}
@@ -52,24 +55,24 @@ we can lift it to an element \(a_{n + 1} \in H(X_{n + 1})\).
 We claim that \(X = \HoColim X_n\) represents \(H\). Applying \(H\)
 to the defining \term[key=distinguished-triangle]{distinguished triangle}
 \[
-\BigDirectSum X_n \to
-\BigDirectSum X_n \to X \to
+\BigDirectSum X_n \longrightarrow
+\BigDirectSum X_n \longrightarrow X \longrightarrow
 \BigDirectSum \Shift{X_n}{1}
 \]
 we obtain an exact sequence
 \[
-\Prod H(X_n) \leftarrow 
-\Prod H(X_n) \leftarrow 
+\Prod H(X_n) \longleftarrow 
+\Prod H(X_n) \longleftarrow 
 H(X)
 \]
 Thus there exists an element \(a \in H(X)\) mapping to \((a_n)\)
 in \(\Prod H(X_n)\). Hence a natural transformation
 \(\Hom_{\Cat{D}}(- , X) \to H\) such that
 \[
-\Hom_{\Cat{D}}(-, X_1) \to
-\Hom_{\Cat{D}}(-, X_2) \to
-\Hom_{\Cat{D}}(-, X_3) \to \ldots \to
-\Hom_{\Cat{D}}(-, X) \to H
+\Hom_{\Cat{D}}(-, X_1) \longrightarrow
+\Hom_{\Cat{D}}(-, X_2) \longrightarrow
+\Hom_{\Cat{D}}(-, X_3) \longrightarrow \ldots \longrightarrow
+\Hom_{\Cat{D}}(-, X) \longrightarrow H
 \]
 commutes. For each \(i\) the map \(\Hom_{\Cat{D}}(E_i, X) \to H(E_i)\)
 is surjective, by construction of \(X_1\). On the other hand, by construction
@@ -87,7 +90,7 @@ we see that \(\Hom_{\Cat{D}}(E_i, X) \to H(E_i)\) is injective.
 To finish the proof, consider the subcategory
 \[
 \Cat{D'} =
-\SetBuilder{Y \in \Ob(\Cat{D})}{\Hom_{\Cat{D}}(\Shift{Y}{n}, X) \to H(\Shift{Y}{n})
+\SetBuilder{Y \in \Ob(\Cat{D})}{\Hom_{\Cat{D}}(\Shift{Y}{n}, X) \longrightarrow H(\Shift{Y}{n})
 \text{ is an isomorphism for all }n}
 \]
 As \(\Hom_{\Cat{D}}(-, X) \to H\) is a transformation between
@@ -119,13 +122,13 @@ into direct sums. Then \(F\) has an exact right adjoint.
 \begin{proof}
 For an object \(Y\) of \(\Cat{D'}\) consider the contravariant functor
 \[
-\Cat{D} \to \AbCat,\quad W \mapsto \Hom_{\Cat{D'}}(F(W), Y)
+\Cat{D} \longrightarrow \AbCat,\quad W \longmapsto \Hom_{\Cat{D'}}(F(W), Y)
 \]
 This is a \term[key=cohomological]{cohomological} functor as \(F\) is exact and transforms direct sums
 into products as \(F\) transforms direct sums into direct sums. Thus by
 \RefStmt{Lemma}{lemma-brown} we find an object \(X\) of \(\Cat{D}\) such that
 \(\Hom_{\Cat{D}}(W, X) = \Hom_{\Cat{D'}}(F(W), Y)\).
-\StacksExtCite{0A8B}{The existence of the adjoint follows from
-Categories, Lemma}.
+The existence of the adjoint follows from
+\StacksExtCite{0A8B}[Categories]{Lemma}.
 Exactness follows from \RefStmt{Lemma}{lemma-adjoint-is-exact}.
 \end{proof}

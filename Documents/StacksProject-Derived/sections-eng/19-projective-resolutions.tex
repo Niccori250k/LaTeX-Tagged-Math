@@ -21,7 +21,7 @@ that:
 Hence \(\Cplx{P} \to \Shift{A}{0}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
 In other words the complex
 \[
-\ldots \to P^{-1} \to P^0 \to A \to 0 \to \ldots
+\ldots \longrightarrow P^{-1} \longrightarrow P^0 \longrightarrow A \longrightarrow 0 \longrightarrow \ldots
 \]
 is \term[key=acyclic]{acyclic}. Let \(\Cplx{K}\) be a complex in \(\Cat{A}\).
 A \term[key=projective-resolution]{projective resolution} of \(\Cplx{K}\) is a complex
@@ -174,7 +174,9 @@ Dual to
 Let \(\Cat{A}\) be an abelian category.
 Assume \(\Cat{A}\) has enough projectives.
 For any short exact sequence
-\(0 \to \Cplx{A} \to \Cplx{B} \to \Cplx{C} \to 0\)
+\[
+0 \longrightarrow \Cplx{A} \longrightarrow \Cplx{B} \longrightarrow \Cplx{C} \longrightarrow 0
+\]
 of \(\Comp^{+}(\Cat{A})\) there exists a
 commutative diagram in \(\Comp^{+}(\Cat{A})\)
 \begin{diagramdisplay}
@@ -227,8 +229,9 @@ objects,
 \item\label{lemma-precise-vanishing-item-3} \(\Cohomology{i}{\Cplx{K}} = 0\) for \(i \geq n\).
 \end{enumerate}
 Then
-\(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{P}, \Cplx{K}) =
-\Hom_{\DerCat{\Cat{A}}}(\Cplx{P}, \Cplx{K}) = 0\).
+\[
+\Hom_{\HomotCat{\Cat{A}}}(\Cplx{P}, \Cplx{K}) = \Hom_{\DerCat{\Cat{A}}}(\Cplx{P}, \Cplx{K}) = 0.
+\]
 \end{lemma}
 
 \begin{proof}
@@ -241,7 +244,10 @@ Note that there is a \term[key=distinguished-triangle]{distinguished triangle}
 by \RefStmt{Remark}{remark-truncation-distinguished-triangle}. Hence, by
 \RefStmt{Lemma}{lemma-representable-homological}
 it suffices to prove
-\(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{P}, \TruncLe{n - 1}\Cplx{K}) = 0\) and
+\[
+\Hom_{\HomotCat{\Cat{A}}}(\Cplx{P}, \TruncLe{n - 1}\Cplx{K}) = 0
+\]
+and
 \(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{P}, \TruncGe{n} \Cplx{K}) = 0\).
 The first vanishing is trivial and the second is
 \RefStmt{Lemma}{lemma-projective-into-acyclic-is-zero}.

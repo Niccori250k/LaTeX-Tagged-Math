@@ -20,7 +20,7 @@ that:
 Hence \(\Shift{A}{0} \to \Cplx{I}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
 In other words the complex
 \[
-\ldots \to 0 \to A \to I^0 \to I^1 \to \ldots
+\ldots \longrightarrow 0 \longrightarrow A \longrightarrow I^0 \longrightarrow I^1 \longrightarrow \ldots
 \]
 is \term[key=acyclic]{acyclic}.
 Let \(\Cplx{K}\) be a complex in \(\Cat{A}\).
@@ -86,8 +86,8 @@ with \(\Cplx{L}\) \term[key=bounded-below]{bounded below}.
 \begin{proof}
 Omitted. For the second statement use
 \(\Cplx{L} = \TruncGe{n}\Cplx{K}\) for
-some \(n \ll 0\). \StacksExtCite{0118}{See
-Homology, Section}
+some \(n \ll 0\). See
+\StacksExtCite{0118}[Homology]{Section}
 for the definition of the truncation \(\TruncGe{n}\).
 \end{proof}
 
@@ -196,8 +196,9 @@ is an exact sequence of abelian groups, see
 At this point
 \RefStmt{Lemma}{lemma-acyclic-is-zero}
 guarantees that the outer two groups are zero and hence
-\(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{L}, \Cplx{I}) =
-\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I})\).
+\[
+\Hom_{\HomotCat{\Cat{A}}}(\Cplx{L}, \Cplx{I}) = \Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I}).
+\]
 \end{remark}
 
 \begin{lemma}[\StacksTag{013P}]\label{lemma-morphisms-lift}
@@ -298,7 +299,9 @@ It remains to prove the equality \RefEq{equation-qis}.
 The reader is encouraged to argue this for themselves with a suitable
 diagram chase. Nonetheless here is our argument.
 Note that the inclusion
-\(\alpha(d^{n - 1}(K^{n - 1})) \subset \alpha(K^n) \cap d^{n - 1}(L^{n - 1})\)
+\[
+\alpha(d^{n - 1}(K^{n - 1})) \subset \alpha(K^n) \cap d^{n - 1}(L^{n - 1})
+\]
 is obvious. Take an object \(T\) of \(\Cat{A}\) and a morphism
 \(x \colon T \to L^n\) whose image is contained in the subobject
 \(\alpha(K^n) \cap d^{n - 1}(L^{n - 1})\).
@@ -349,7 +352,7 @@ Hence we may assume \(\alpha^n \colon K^n \to L^n\) is the
 inclusion of a direct summand for all \(n\). Thus we get a
 short exact sequence of complexes
 \[
-0 \to \Cplx{K} \to \Cplx{L} \to \Cplx{M} \to 0
+0 \longrightarrow \Cplx{K} \longrightarrow \Cplx{L} \longrightarrow \Cplx{M} \longrightarrow 0
 \]
 which is termwise split and such that \(\Cplx{M}\) is \term[key=acyclic]{acyclic}.
 We choose splittings \(L^n = K^n \DirectSum M^n\), so we have
@@ -412,7 +415,9 @@ shows that \(\beta\) is homotopic to zero also, i.e., \(b = 0\).
 Let \(\Cat{A}\) be an abelian category.
 Assume \(\Cat{A}\) has enough injectives.
 For any short exact sequence
-\(0 \to \Cplx{A} \to \Cplx{B} \to \Cplx{C} \to 0\)
+\[
+0 \longrightarrow \Cplx{A} \longrightarrow \Cplx{B} \longrightarrow \Cplx{C} \longrightarrow 0
+\]
 of \(\Comp^{+}(\Cat{A})\) there exists a
 commutative diagram in \(\Comp^{+}(\Cat{A})\)
 \begin{diagramdisplay}
@@ -460,7 +465,7 @@ Step 1. Choose an \term[key=injective-resolution]{injective resolution} \(\Cplx{
 \RefStmt{Lemma}{lemma-injective-resolutions-exist}) or use the given one.
 Recall that \(\Comp^{+}(\Cat{A})\) is an
 abelian category, see
-\StacksExtCite{0114}{Homology, Lemma}.
+\StacksExtCite{0114}[Homology]{Lemma}.
 Hence we may form the pushout along
 the map \(\Cplx{A} \to \Cplx{I}\) to get
 \begin{diagramdisplay}
@@ -492,19 +497,22 @@ the map \(\Cplx{A} \to \Cplx{I}\) to get
   \end{tikzpicture}
 \end{diagramdisplay}
 Because of the \(5\)-lemma and the last assertion of
-\StacksExtCite{0117}{Homology, Lemma}
+\StacksExtCite{0117}[Homology]{Lemma}
 the map \(\Cplx{B} \to \Cplx{E}\) is a \term[key=quasi-isomorphism]{quasi-isomorphism}.
 Note that the lower short exact sequence is termwise split, see
-\StacksExtCite{0136}{Homology, Lemma}.
+\StacksExtCite{0136}[Homology]{Lemma}.
 Hence it suffices to prove the lemma when
-\(0 \to \Cplx{A} \to \Cplx{B} \to \Cplx{C} \to 0\) is
+\[
+0 \longrightarrow \Cplx{A} \longrightarrow \Cplx{B} \longrightarrow \Cplx{C} \longrightarrow 0
+\]
+is
 termwise split.
 
 \medskip\noindent
 Step 2. Choose splittings. In other words, write
 \(B^n = A^n \DirectSum C^n\). Denote \(\delta \colon \Cplx{C} \to \Shift{\Cplx{A}}{1}\)
 the morphism as in
-\StacksExtCite{011J}{Homology, Lemma}.
+\StacksExtCite{011J}[Homology]{Lemma}.
 Choose \term[key=injective-resolution]{injective resolutions} \(f_1 \colon \Cplx{A} \to \Cplx{I_{1}}\)
 and \(f_3 \colon \Cplx{C} \to \Cplx{I_{3}}\). (If \(\Cplx{A}\) is a complex of
 injectives, then use \(\Cplx{I_{1}} = \Cplx{A}\). If \(A^n = C^n = 0\) for

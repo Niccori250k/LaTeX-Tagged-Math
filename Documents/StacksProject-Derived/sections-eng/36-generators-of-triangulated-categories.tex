@@ -14,7 +14,7 @@ of \(\Cat{D}\). Denote \(\TriHull[1]{E}\) the strictly full subcategory
 of \(\Cat{D}\) consisting of objects in \(\Cat{D}\) isomorphic to
 direct summands of finite direct sums
 \[
-\BigDirectSum\nolimits_{i = 1, \ldots, r} \Shift{E}{n_i}
+\BigDirectSum_{i = 1, \ldots, r} \Shift{E}{n_i}
 \]
 of shifts of \(E\). It is clear that in the notation of
 \RefSec{section-operate-on-full} we have
@@ -26,7 +26,7 @@ subcategory of \(\Cat{D}\) consisting of objects of \(\Cat{D}\)
 isomorphic to direct summands of objects \(X\) which fit into a \term[key=distinguished-triangle]{distinguished
 triangle}
 \[
-A \to X \to B \to \Shift{A}{1}
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}
 \]
 where \(A\) is an object of \(\TriHull[1]{E}\) and \(B\) an object of
 \(\TriHull[n - 1]{E}\). In the notation of
@@ -41,7 +41,7 @@ necessarily closed under ``taking \term[key=cone]{cones}'' or ``extensions'', he
 necessarily a \term[key=triangulated-subcategory]{triangulated subcategory}. This will be true for the
 subcategory
 \[
-\TriHull{E} = \BigUnion\nolimits_n \TriHull[n]{E}
+\TriHull{E} = \BigUnion_n \TriHull[n]{E}
 \]
 as will be shown in the lemmas below.
 
@@ -52,18 +52,26 @@ of \(\Cat{T}\). For \(n \geq 1\) we have
 \TriHull[n]{E} =
 \SmdHull(\TriHull[1]{E} \ExtProd \ldots \ExtProd \TriHull[1]{E}) =
 \SmdHull({\TriHull[1]{E}}^{\ExtProd n}) =
-\BigUnion\nolimits_{m \geq 1} \SmdHull(\AddHull(\ShiftRange{E}{-m}{m})^{\ExtProd n})
+\BigUnion_{m \geq 1} \SmdHull(\AddHull(\ShiftRange{E}{-m}{m})^{\ExtProd n})
 \]
-For \(n, n' \geq 1\) we have \(\TriHull[n + n']{E} =
-\SmdHull(\TriHull[n]{E} \ExtProd \TriHull[n']{E})\).
+For \(n, n' \geq 1\) we have
+\[
+\TriHull[n + n']{E} = \SmdHull(\TriHull[n]{E} \ExtProd \TriHull[n']{E}).
+\]
 \end{lemma}
 
 \begin{proof}
 The left equality in the displayed formula follows from
 \RefStmt{Lemma}{lemma-associativity-star} and \RefStmt{Lemma}{lemma-smd-star}
 and induction. The middle equality is a matter of notation.
-Since \(\TriHull[1]{E} = \SmdHull(\AddHull(\ShiftRange{E}{-\infty}{\infty})])\)
-and since \(\ShiftRange{E}{-\infty}{\infty} = \BigUnion_{m \geq 1} \ShiftRange{E}{-m}{m}\)
+Since
+\[
+\TriHull[1]{E} = \SmdHull(\AddHull(\ShiftRange{E}{-\infty}{\infty})])
+\]
+and since
+\[
+\ShiftRange{E}{-\infty}{\infty} = \BigUnion_{m \geq 1} \ShiftRange{E}{-m}{m}
+\]
 we see from \RefStmt{Remark}{remark-operations-unions} and
 \RefStmt{Lemma}{lemma-smd-star} that we get the equality on the right.
 Then the final statement follows from the remark and the
@@ -74,8 +82,8 @@ corresponding statement of \RefStmt{Lemma}{lemma-cone-n}.
 Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Let \(E\) be an object
 of \(\Cat{D}\). The subcategory
 \[
-\TriHull{E} = \BigUnion\nolimits_n \TriHull[n]{E}
-= \BigUnion\nolimits_{n, m \geq 1} \SmdHull(\AddHull(\ShiftRange{E}{-m}{m})^{\ExtProd n})
+\TriHull{E} = \BigUnion_n \TriHull[n]{E}
+= \BigUnion_{n, m \geq 1} \SmdHull(\AddHull(\ShiftRange{E}{-m}{m})^{\ExtProd n})
 \]
 is a strictly full, \term[key=saturated]{saturated}, \term[key=triangulated-subcategory]{triangulated subcategory} of \(\Cat{D}\)
 and it is the smallest such subcategory of \(\Cat{D}\) containing
@@ -88,7 +96,11 @@ The equality on the right follows from
 It is clear that \(\TriHull{E} = \BigUnion \TriHull[n]{E}\)
 contains \(E\), is preserved under shifts, direct sums, direct summands.
 If \(A \in \TriHull[a]{E}\) and \(B \in \TriHull[b]{E}\)
-and if \(A \to X \to B \to \Shift{A}{1}\) is a \term[key=distinguished-triangle]{distinguished triangle}, then
+and if
+\[
+A \longrightarrow X \longrightarrow B \longrightarrow \Shift{A}{1}
+\]
+is a \term[key=distinguished-triangle]{distinguished triangle}, then
 \(X \in \TriHull[a + b]{E}\) by \RefStmt{Lemma}{lemma-generated-by-E-explicit}.
 Hence \(\BigUnion \TriHull[n]{E}\) is also preserved under extensions
 and it follows that it is a \term[key=triangulated-subcategory]{triangulated subcategory}. 
@@ -192,7 +204,11 @@ Suppose that
 \begin{enumerate}
 \item\label{remark-check-on-generator-item-1} if \(K_i \in \Cat{D}\), \(i = 1, \ldots, r\) with
 \(T(K_i)\) for \(i = 1, \ldots, r\), then \(T(\BigDirectSum K_i)\),
-\item\label{remark-check-on-generator-item-2} if \(K \to L \to M \to \Shift{K}{1}\) is a \term[key=distinguished-triangle]{distinguished triangle} and
+\item\label{remark-check-on-generator-item-2} if
+\[
+K \longrightarrow L \longrightarrow M \longrightarrow \Shift{K}{1}
+\]
+is a \term[key=distinguished-triangle]{distinguished triangle} and
 \(T\) holds for two, then \(T\) holds for the third object,
 \item\label{remark-check-on-generator-item-3} if \(T(K \DirectSum L)\) then \(T(K)\) and \(T(L)\), and
 \item\label{remark-check-on-generator-item-4} \(T(\Shift{E}{n})\) holds for all \(n\).

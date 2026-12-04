@@ -9,9 +9,9 @@ Let \(\Cat{D}\) be an additive category with arbitrary direct
 sums. A \term[def, key=compact-object]{compact object} of \(\Cat{D}\) is an object \(K\)
 such that the map
 \[
-\BigDirectSum\nolimits_{i \in I} \Hom_{\Cat{D}}(K, E_i)
+\BigDirectSum_{i \in I} \Hom_{\Cat{D}}(K, E_i)
 \longrightarrow
-\Hom_{\Cat{D}}(K, \BigDirectSum\nolimits_{i \in I} E_i)
+\Hom_{\Cat{D}}(K, \BigDirectSum_{i \in I} E_i)
 \]
 is bijective for any set \(I\) and objects
 \(E_i \in \Ob(\Cat{D})\) parametrized by \(i \in I\).
@@ -34,7 +34,7 @@ Let \((X, Y, Z, f, g, h)\) be a \term[key=distinguished-triangle]{distinguished 
 with \(X\) and \(Y\) compact. Then it follows from
 \RefStmt{Lemma}{lemma-representable-homological}
 and the five lemma
-(\StacksExtCite{05QB}{Homology, Lemma})
+(\StacksExtCite{05QB}[Homology]{Lemma})
 that \(Z\) is a \term[key=compact-object]{compact object} too. It is clear that if \(X \DirectSum Y\)
 is compact, then \(X\), \(Y\) are \term[key=compact-object]{compact objects} too. Hence
 \(\Cat{D_c}\) is a \term[key=saturated]{saturated} \term[key=triangulated-subcategory]{triangulated subcategory}.
@@ -53,7 +53,9 @@ X = \HoColim X_n
 \]
 where \(X_1\) is a direct sum of shifts of the \(E_i\) and each transition
 morphism fits into a \term[key=distinguished-triangle]{distinguished triangle}
-\(Y_n \to X_n \to X_{n + 1} \to \Shift{Y_n}{1}\)
+\[
+Y_n \longrightarrow X_n \longrightarrow X_{n + 1} \longrightarrow \Shift{Y_n}{1}
+\]
 where \(Y_n\) is a direct sum of shifts of the \(E_i\).
 \end{lemma}
 
@@ -66,13 +68,15 @@ morphism \(X_1 \to X\). Given \(X_n \to X\) we set
 all triples \((i, m, \varphi)\) such that \(i \in I\), \(m \in \Integer\), and
 \(\varphi \colon \Shift{E_i}{m} \to X_n\) is a morphism such that \(\Shift{E_i}{m} \to X_n \to X\)
 is zero. Choose a \term[key=distinguished-triangle]{distinguished triangle}
-\(Y_n \to X_n \to X_{n + 1} \to \Shift{Y_n}{1}\)
+\[
+Y_n \longrightarrow X_n \longrightarrow X_{n + 1} \longrightarrow \Shift{Y_n}{1}
+\]
 and let \(X_{n + 1} \to X\) be any morphism such that \(X_n \to X_{n + 1} \to X\)
 is the given one; such a morphism exists by our choice of \(Y_n\).
 We obtain a morphism \(\HoColim X_n \to X\) by the construction
 of our maps \(X_n \to X\). Choose a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-C \to \HoColim X_n \to X \to \Shift{C}{1}
+C \longrightarrow \HoColim X_n \longrightarrow X \longrightarrow \Shift{C}{1}
 \]
 Let \(\Shift{E_i}{m} \to C\) be a morphism. Since \(E_i\) is compact,
 \RefStmt{Lemma}{lemma-commutes-with-countable-sums}
@@ -133,7 +137,7 @@ By induction the morphism \(C' \to X_{n - 1}\) factors through
 for some finite subset \(I'' \subset I\). Choose a \term[key=distinguished-triangle]{distinguished
 triangle}
 \[
-E' \to E'' \to E \to \Shift{E'}{1}
+E' \longrightarrow E'' \longrightarrow E \longrightarrow \Shift{E'}{1}
 \]
 then \(E\) is an object of \(\TriHull{\BigDirectSum_{i \in I' \cup I''} E_i}\).
 By construction and the axioms of a \term[key=triangulated-category]{triangulated category} we can choose

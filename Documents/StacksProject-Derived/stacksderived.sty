@@ -41,6 +41,9 @@
 \PassOptionsToPackage{style=alphabetic,sorting=nyt}{biblatex}
 \RequirePackage[biblatex,typearea,div=9,theorems=none,termlinks=norm,diagrams=true,set-sep=mid]{mathpaper}
 \emergencystretch=3em
+\hypersetup{
+  urlcolor=teal!50!black,
+}
 
 % ============================================================================
 % 4. Theorem Environments, Unique PDF Destinations & Semantic Blocks
@@ -58,8 +61,6 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{remarks}[theorem]{Remarks}
-
-\RegisterTermScopeEnv{situation, remarks, slogan, reference}
 
 \SetTermClickable{bounded-complex}{false}
 \SetTermClickable{special-direct-system}{false}
@@ -98,7 +99,7 @@
 
 \NewDocumentEnvironment{reference}{}{%
   \par\addvspace{0.45\baselineskip}%
-  \noindent\textbf{Reference.}\enspace\ignorespaces
+  \normalfont\noindent\textbf{Reference.}\enspace\ignorespaces
 }{%
   \par\addvspace{0.45\baselineskip}%
 }
@@ -113,7 +114,11 @@
 \NewDocumentCommand{\StacksTag}{m}{\href{https://stacks.math.columbia.edu/tag/#1}{\texttt{#1}}}
 \NewDocumentCommand{\StacksExtRef}{m m}{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
 \NewDocumentCommand{\StacksExtTag}{m}{\href{https://stacks.math.columbia.edu/tag/#1}{Tag~\texttt{#1}}}
-\NewDocumentCommand{\StacksExtCite}{m m}{\href{https://stacks.math.columbia.edu/tag/#1}{#2 (Tag~\texttt{#1})}}
+\NewDocumentCommand{\StacksExtCite}{m o m}{%
+  \IfValueTF{#2}%
+    {\href{https://stacks.math.columbia.edu/tag/#1}{#2, #3 (Tag~\texttt{#1})}}%
+    {\href{https://stacks.math.columbia.edu/tag/#1}{#3 (Tag~\texttt{#1})}}%
+}
 \NewDocumentCommand{\StacksExtParen}{m}{\href{https://stacks.math.columbia.edu/tag/#1}{(Tag~\texttt{#1})}}
 \NewDocumentCommand{\SourceFile}{m}{\texttt{#1}}
 \NewDocumentCommand{\CommitHash}{m}{\texttt{#1}}
@@ -141,13 +146,17 @@
 % ============================================================================
 % 7. PDF Bookmark Fallbacks (outside \ExplSyntaxOn; %-terminated lines)
 % ============================================================================
+\makeatletter
+\NewExpandableDocumentCommand{\sp@pdf@extcite}{m o m}{%
+  \IfValueTF{#2}{#2, #3 (Tag #1)}{#3 (Tag #1)}%
+}
 \AddToHook{package/hyperref/after}{%
   \pdfstringdefDisableCommands{%
     \def\RefItem#1#2{#2}%
     \def\StacksTag#1{#1}%
     \def\StacksExtRef#1#2{#2}%
     \def\StacksExtTag#1{Tag #1}%
-    \def\StacksExtCite#1#2{#2 (Tag #1)}%
+    \let\StacksExtCite\sp@pdf@extcite
     \def\StacksExtParen#1{(Tag #1)}%
     \def\SourceFile#1{#1}%
     \def\CommitHash#1{#1}%
@@ -181,6 +190,7 @@
     \def\StupidGe#1{σ_{≥#1}}%
   }%
 }
+\makeatother
 
 % ============================================================================
 % 8. Derived-Category Chapter-Specific Semantic MathML 4 Intent Macros

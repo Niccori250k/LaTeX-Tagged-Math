@@ -7,10 +7,13 @@ In this section we construct the \term[key=derived-category]{derived category} o
 Before we do this recall that the functors
 \(\Cohomology{i}{} \colon \Comp(\Cat{A}) \to \Cat{A}\)
 factor through \(\HomotCat{\Cat{A}}\), see
-\StacksExtCite{0116}{Homology, Lemma}.
+\StacksExtCite{0116}[Homology]{Lemma}.
 Moreover, in
-\StacksExtCite{011H}{Homology, Definition}
-we have defined identifications \(\Cohomology{i}{\Shift{\Cplx{K}}{n}} = \Cohomology{i + n}{\Cplx{K}}\).
+\StacksExtCite{011H}[Homology]{Definition}
+we have defined identifications
+\[
+\Cohomology{i}{\Shift{\Cplx{K}}{n}} = \Cohomology{i + n}{\Cplx{K}}.
+\]
 At this point it makes sense to redefine
 \[
 \Cohomology{i}{\Cplx{K}} = \Cohomology{0}{\Shift{\Cplx{K}}{i}}
@@ -28,10 +31,16 @@ is \term[key=homological]{homological}.
 \begin{proof}
 Because \(\Cohomology{0}{}\) is a functor, and by our definition of \term[key=distinguished-triangle]{distinguished triangles}
 it suffices to prove that given a termwise split short exact sequence
-of complexes \(0 \to \Cplx{A} \to \Cplx{B} \to \Cplx{C} \to 0\)
-the sequence \(\Cohomology{0}{\Cplx{A}} \to \Cohomology{0}{\Cplx{B}} \to \Cohomology{0}{\Cplx{C}}\)
-is exact. \StacksExtCite{0117}{This follows from
-Homology, Lemma}.
+of complexes
+\[
+0 \longrightarrow \Cplx{A} \longrightarrow \Cplx{B} \longrightarrow \Cplx{C} \longrightarrow 0
+\]
+the sequence
+\[
+\Cohomology{0}{\Cplx{A}} \longrightarrow \Cohomology{0}{\Cplx{B}} \longrightarrow \Cohomology{0}{\Cplx{C}}
+\]
+is exact. This follows from
+\StacksExtCite{0117}[Homology]{Lemma}.
 \end{proof}
 
 \noindent
@@ -40,7 +49,7 @@ In particular, this lemma implies that a \term[key=distinguished-triangle]{disti
 cohomology sequence
 \begin{equation}
 \label{equation-long-exact-cohomology-sequence-D}
-\ldots \to \Cohomology{i}{X} \overto{\Cohomology{i}{f}} \Cohomology{i}{Y} \overto{\Cohomology{i}{g}} \Cohomology{i}{Z} \overto{\Cohomology{i}{h}} \Cohomology{i + 1}{X} \to \ldots
+\ldots \longrightarrow \Cohomology{i}{X} \overto{\Cohomology{i}{f}} \Cohomology{i}{Y} \overto{\Cohomology{i}{g}} \Cohomology{i}{Z} \overto{\Cohomology{i}{h}} \Cohomology{i + 1}{X} \longrightarrow \ldots
 \end{equation}
 see \RefEq{equation-long-exact-cohomology-sequence}. Moreover, there is
 a compatibility with the \term[key=long-exact-sequence]{long exact sequence} of cohomology associated to
@@ -51,16 +60,16 @@ sequence} of complexes (see
 \RefStmt{Definition}{definition-split-ses}),
 then the cohomology sequence above agrees with the one defined using the
 snake lemma, see
-\StacksExtCite{0117}{Homology, Lemma}
+\StacksExtCite{0117}[Homology]{Lemma}
 and for agreement of sequences, see
-\StacksExtCite{011K}{Homology, Lemma}.
+\StacksExtCite{011K}[Homology]{Lemma}.
 
 \medskip\noindent
 Recall that a complex \(\Cplx{K}\) is \term[def, key=acyclic]{acyclic} if \(\Cohomology{i}{\Cplx{K}} = 0\)
 for all \(i \in \Integer\). Moreover, recall that a morphism of complexes
 \(f \colon \Cplx{K} \to \Cplx{L}\) is a \term[def, key=quasi-isomorphism]{quasi-isomorphism} if and only if
-\(\Cohomology{i}{f}\) is an isomorphism for all \(i\). \StacksExtCite{0115}{See
-Homology, Definition}.
+\(\Cohomology{i}{f}\) is an isomorphism for all \(i\). See
+\StacksExtCite{0115}[Homology]{Definition}.
 
 \begin{lemma}[\StacksTag{05RT}]\label{lemma-acyclic}
 Let \(\Cat{A}\) be an abelian category. The full subcategory
@@ -70,7 +79,10 @@ The corresponding \term[key=saturated]{saturated} multiplicative system (see
 \RefStmt{Lemma}{lemma-operations})
 of \(\HomotCat{\Cat{A}}\) is the set \(\Qis(\Cat{A})\)
 of \term[key=quasi-isomorphism]{quasi-isomorphisms}. In particular, the kernel of the localization
-functor \(Q \colon \HomotCat{\Cat{A}} \to \LocCat{\Qis(\Cat{A})}{\HomotCat{\Cat{A}}}\)
+functor
+\[
+Q \colon \HomotCat{\Cat{A}} \longrightarrow \LocCat{\Qis(\Cat{A})}{\HomotCat{\Cat{A}}}
+\]
 is \(\Ac(\Cat{A})\) and the functor \(\Cohomology{0}{}\) factors through \(Q\).
 \end{lemma}
 
@@ -100,16 +112,14 @@ whose composition with the \term[key=quotient-functor]{quotient functor} gives b
 we introduce the strictly full \term[key=saturated]{saturated} \term[key=triangulated-subcategory]{triangulated subcategories}
 \(\DerCat[+]{\Cat{A}}, \DerCat[-]{\Cat{A}}, \DerCat[b]{\Cat{A}}\)
 whose sets of objects are
-\[
-\begin{matrix}
-\Ob(\DerCat[+]{\Cat{A}}) =
+\begin{align*}
+\Ob(\DerCat[+]{\Cat{A}}) &=
 \SetBuilder{X \in \Ob(\DerCat{\Cat{A}})}{\Cohomology{n}{X} = 0\text{ for all }n \ll 0} \\
-\Ob(\DerCat[-]{\Cat{A}}) =
+\Ob(\DerCat[-]{\Cat{A}}) &=
 \SetBuilder{X \in \Ob(\DerCat{\Cat{A}})}{\Cohomology{n}{X} = 0\text{ for all }n \gg 0} \\
-\Ob(\DerCat[b]{\Cat{A}}) =
+\Ob(\DerCat[b]{\Cat{A}}) &=
 \SetBuilder{X \in \Ob(\DerCat{\Cat{A}})}{\Cohomology{n}{X} = 0\text{ for all }\Abs{n} \gg 0}
-\end{matrix}
-\]
+\end{align*}
 The category \(\DerCat[b]{\Cat{A}}\) is called the \term[def, key=bounded-derived-category]{bounded derived category} of \(\Cat{A}\).
 \end{definition}
 
@@ -125,10 +135,10 @@ In this chapter, we consistently work with ``small'' abelian categories
 category \(\Cat{A}\), it isn't clear that the \term[key=derived-category]{derived category}
 \(\DerCat{\Cat{A}}\) exists, because it isn't clear that morphisms in the
 \term[key=derived-category]{derived category} are sets. In fact, in general they aren't, see
-\StacksExtCite{07JT}{Examples, Lemma}.
+\StacksExtCite{07JT}[Examples]{Lemma}.
 However, if \(\Cat{A}\) is a Grothendieck abelian category, and given
 \(\Cplx{K}, \Cplx{L}\) in \(\HomotCat{\Cat{A}}\), then by
-\StacksExtCite{079P}{Injectives, Theorem}
+\StacksExtCite{079P}[Injectives]{Theorem}
 there exists a \term[key=quasi-isomorphism]{quasi-isomorphism} \(\Cplx{L} \to \Cplx{I}\) to a
 \term[key=k-injective]{K-injective} complex \(\Cplx{I}\) and \RefStmt{Lemma}{lemma-K-injective} shows that
 \[
@@ -182,8 +192,8 @@ complex.
 Pick \(a \ll 0 \ll b\) and set \(\Cplx{M} = \TruncLe{b}\Cplx{K}\),
 \(\Cplx{L} = \TruncGe{a}\Cplx{K}\), and
 \(\Cplx{N} = \TruncLe{b}\Cplx{L} = \TruncGe{a}\Cplx{M}\).
-\StacksExtCite{0118}{See
-Homology, Section}
+See
+\StacksExtCite{0118}[Homology]{Section}
 for the truncation functors.
 \end{proof}
 
@@ -243,7 +253,7 @@ of \term[key=triangulated-category]{triangulated categories}
 The initial statements follow from
 \RefStmt{Lemma}{lemma-acyclic-general}
 by considering the restriction of the \term[key=homological]{homological} functor \(\Cohomology{0}{}\).
-The statement on kernels in \RefItem{lemma-bounded-derived-item-1}{(1)}, (2), (3) is a consequence of the
+The statement on kernels in \RefItem{lemma-bounded-derived-item-1}{(1)}, \RefItem{lemma-bounded-derived-item-2}{(2)}, \RefItem{lemma-bounded-derived-item-3}{(3)} is a consequence of the
 definitions in each case.
 Each of the functors is essentially surjective by
 \RefStmt{Lemma}{lemma-complex-cohomology-bounded}.
@@ -280,8 +290,9 @@ This finishes the proof that the functor in \RefItem{lemma-bounded-derived-item-
 The proof of \RefItem{lemma-bounded-derived-item-2}{(2)} is dual to the proof of \RefItem{lemma-bounded-derived-item-1}{(1)}.
 To prove \RefItem{lemma-bounded-derived-item-3}{(3)} we may use the result of \RefItem{lemma-bounded-derived-item-2}{(2)}. Hence it suffices to
 prove that the functor
-\(\LocCat{\Qis^b(\Cat{A})}{\HomotCat[b]{\Cat{A}}}
-\to \LocCat{\Qis^{-}(\Cat{A})}{\HomotCat[-]{\Cat{A}}}\)
+\[
+\LocCat{\Qis^b(\Cat{A})}{\HomotCat[b]{\Cat{A}}} \longrightarrow \LocCat{\Qis^{-}(\Cat{A})}{\HomotCat[-]{\Cat{A}}}
+\]
 is fully faithful. The argument given in the previous paragraph
 applies directly to show this where we consistently work with complexes
 which are already \term[key=bounded-above]{bounded above}.

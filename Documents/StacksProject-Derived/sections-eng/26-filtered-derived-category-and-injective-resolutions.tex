@@ -11,15 +11,15 @@ of \(\Cat{A}\).
 \medskip\noindent
 The category \(\Fil^f(\Cat{A})\) is an example of an
 exact category, see
-\StacksExtCite{05SF}{Injectives, Remark}.
+\StacksExtCite{05SF}[Injectives]{Remark}.
 A special role is played by the strict morphisms, see
-\StacksExtCite{0123}{Homology, Definition},
+\StacksExtCite{0123}[Homology]{Definition},
 i.e., the morphisms \(f\) such that \(\Coim(f) = \ImOp(f)\).
 We will say that a complex \(A \to B \to C\) in \(\Fil^f(\Cat{A})\) is
 \term[def, key=exact-resolution-functor]{exact} if the sequence \(\gr(A) \to \gr(B) \to \gr(C)\)
 is exact in \(\Cat{A}\). This implies that \(A \to B\) and \(B \to C\)
 are strict morphisms, see
-\StacksExtCite{05QH}{Homology, Lemma}.
+\StacksExtCite{05QH}[Homology]{Lemma}.
 
 \begin{definition}[\StacksTag{015P}]\label{definition-filtered-complexes-notation}
 Let \(\Cat{A}\) be an abelian category.
@@ -57,7 +57,7 @@ given by \(F^nI' = 0\) for \(n > p\) and \(F^nI' = I' = F^pI\) for
 \(n \leq p\). Note that \(I' \to I\) is a strict monomorphism too.
 The fact that \(u\) is a strict monomorphism implies that
 \(F^pI \to \Quot{A}{F^{p + 1}(A)}\) is injective, see
-\StacksExtCite{0127}{Homology, Lemma}.
+\StacksExtCite{0127}[Homology]{Lemma}.
 Choose a splitting \(s \colon \Quot{A}{F^{p + 1}A} \to F^pI\) in \(\Cat{A}\).
 The induced morphism \(s' \colon A \to I'\) is a strict morphism of
 filtered objects splitting the composition \(I' \to I \to A\).
@@ -82,7 +82,7 @@ Then there exists a morphism \(g \colon B \to I\) such that \(f = g \CompOp u\).
 \begin{proof}
 The pushout \(f' \colon I \to I \amalg_A B\) of \(f\) by \(u\) is a strict
 monomorphism, see
-\StacksExtCite{05SM}{Homology, Lemma}.
+\StacksExtCite{05SM}[Homology]{Lemma}.
 Hence the result follows formally from
 \RefStmt{Lemma}{lemma-split-strict-monomorphism}.
 \end{proof}
@@ -124,11 +124,11 @@ a \term[key=filtered-injective]{filtered injective} object of \(\Cat{A}\). Denot
 map \(I^1 \to I^2\). And so on. This works because each
 of the sequences
 \[
-0 \to \Coker(u_n) \to I^{n + 1} \to \Coker(u_{n + 1}) \to 0
+0 \longrightarrow \Coker(u_n) \longrightarrow I^{n + 1} \longrightarrow \Coker(u_{n + 1}) \longrightarrow 0
 \]
 is short exact, i.e., induces a short exact sequence on applying
-\(\gr\). \StacksExtCite{0127}{To see this use
-Homology, Lemma}.
+\(\gr\). To see this use
+\StacksExtCite{0127}[Homology]{Lemma}.
 \end{proof}
 
 \begin{lemma}[\StacksTag{05TU}]\label{lemma-filtered-injective-right-resolution-map}
@@ -159,7 +159,7 @@ there exists a commutative diagram
 As \(\Shift{A}{0} \to \Cplx{I}\) and \(\Shift{C}{0} \to \Cplx{J}\) are \term[key=filtered-quasi-isomorphism]{filtered
 quasi-isomorphisms} we conclude that \(a \colon A \to I^0\), \(b \colon B \to J^0\)
 and all the morphisms \(d_I^n\), \(d_J^n\) are strict, see
-\StacksExtCite{05QH}{Homology, Lemma}.
+\StacksExtCite{05QH}[Homology]{Lemma}.
 We will inductively construct the maps \(f^n\) in the following
 commutative diagram
 \begin{diagramdisplay}
@@ -209,7 +209,11 @@ again. And so on.
 
 \begin{lemma}[\StacksTag{05TV}]\label{lemma-filtered-injective-right-resolution-ses}
 Let \(\Cat{A}\) be an abelian category with enough injectives.
-Let \(0 \to A \to B \to C \to 0\) be a short exact sequence in
+Let
+\[
+0 \longrightarrow A \longrightarrow B \longrightarrow C \longrightarrow 0
+\]
+be a short exact sequence in
 \(\Fil^f(\Cat{A})\).
 Given \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphisms} \(\Shift{A}{0} \to \Cplx{I}\) and
 \(\Shift{C}{0} \to \Cplx{J}\) where \(\Cplx{I}, \Cplx{J}\) are complexes of
@@ -293,7 +297,10 @@ As \(c\) is a strict monomorphism and \(I^1\) is \term[key=filtered-injective]{f
 we can find \(\delta^0 \colon J^0 \to I^1\), see
 \RefStmt{Lemma}{lemma-injective-property-filtered-injective}.
 Because \(B \to C\) is a strict epimorphism and because
-\(B \to I^0 \to I^1 \to I^2\) is zero, we see that
+\[
+B \longrightarrow I^0 \longrightarrow I^1 \longrightarrow I^2
+\]
+is zero, we see that
 \(C \to I^1 \to I^2\) is zero. Hence \(d_I^1 \CompOp \delta^0\)
 is zero on \(C \Iso \ImOp(c)\).
 Hence \(d_I^1 \CompOp \delta^0\) factors through a unique morphism
@@ -332,29 +339,27 @@ each \(K^n \to I^n\) a strict monomorphism.
 After replacing \(\Cplx{K}\) by a shift (which is harmless for the proof)
 we may assume that \(K^n = 0\) for \(n < 0\). Consider the
 short exact sequences
-\[
-\begin{matrix}
-0 \to \Ker(d_K^0) \to K^0 \to \Coim(d_K^0) \to 0 \\
-0 \to \Ker(d_K^1) \to K^1 \to \Coim(d_K^1) \to 0 \\
-0 \to \Ker(d_K^2) \to K^2 \to \Coim(d_K^2) \to 0 \\
+\begin{gather*}
+0 \longrightarrow \Ker(d_K^0) \longrightarrow K^0 \longrightarrow \Coim(d_K^0) \longrightarrow 0 \\
+0 \longrightarrow \Ker(d_K^1) \longrightarrow K^1 \longrightarrow \Coim(d_K^1) \longrightarrow 0 \\
+0 \longrightarrow \Ker(d_K^2) \longrightarrow K^2 \longrightarrow \Coim(d_K^2) \longrightarrow 0 \\
 \ldots
-\end{matrix}
-\]
+\end{gather*}
 of the exact category \(\Fil^f(\Cat{A})\)
 and the maps \(u_i \colon \Coim(d_K^i) \to \Ker(d_K^{i + 1})\).
 For each \(i \geq 0\) we may choose \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphisms}
-\[
-\begin{matrix}
-\Shift{\Ker(d_K^i)}{0} \to \Cplx{I_{ker, i}} \\
-\Shift{\Coim(d_K^i)}{0} \to \Cplx{I_{coim, i}}
-\end{matrix}
-\]
+\begin{align*}
+\Shift{\Ker(d_K^i)}{0} &\longrightarrow \Cplx{I_{ker, i}} \\
+\Shift{\Coim(d_K^i)}{0} &\longrightarrow \Cplx{I_{coim, i}}
+\end{align*}
 with \(I_{ker, i}^n, I_{coim, i}^n\) \term[key=filtered-injective]{filtered injective} and zero for \(n < 0\), see
 \RefStmt{Lemma}{lemma-filtered-injective-right-resolution-single-object}.
 By
 \RefStmt{Lemma}{lemma-filtered-injective-right-resolution-map}
 we may lift \(u_i\) to a morphism of complexes
-\(\Cplx{u_{i}} \colon \Cplx{I_{coim, i}} \to \Cplx{I_{ker, i + 1}}\).
+\[
+\Cplx{u_{i}} \colon \Cplx{I_{coim, i}} \longrightarrow \Cplx{I_{ker, i + 1}}.
+\]
 Finally, for each \(i \geq 0\) we may complete the diagrams
 \begin{diagramdisplay}
   \begin{tikzpicture}[
@@ -421,15 +426,15 @@ The upper row is a complex of complexes and each complex consists of
 \term[key=filtered-injective]{filtered injective} objects with no nonzero objects in degree \(< 0\).
 Thus we obtain a double complex by setting \(I^{a, b} = I_a^b\) and using
 \[
-d_1^{a, b} \colon I^{a, b} = I_a^b \to I_{a + 1}^b = I^{a + 1, b}
+d_1^{a, b} \colon I^{a, b} = I_a^b \longrightarrow I_{a + 1}^b = I^{a + 1, b}
 \]
 the map \(d_a^b\) and using for
 \[
-d_2^{a, b} \colon I^{a, b} = I_a^b \to I_a^{b + 1} = I^{a, b + 1}
+d_2^{a, b} \colon I^{a, b} = I_a^b \longrightarrow I_a^{b + 1} = I^{a, b + 1}
 \]
 the map \(d_{I_a}^b\). Denote \(\Tot(\DblCplx{I})\)
 the total complex associated to this double complex, see
-\StacksExtCite{012Z}{Homology, Definition}.
+\StacksExtCite{012Z}[Homology]{Definition}.
 Observe that the maps \(\Shift{K^n}{0} \to \Cplx{I_{n}}\) come from maps
 \(K^n \to I^{n, 0}\) which give rise to a map of complexes
 \[
@@ -439,8 +444,8 @@ We claim this is a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorph
 As \(\gr(-)\) is an additive functor, we see that
 \(\gr(\Tot(\DblCplx{I})) =
 \Tot(\gr(\DblCplx{I}))\).
-\StacksExtCite{0133}{Thus we can use
-Homology, Lemma}
+Thus we can use
+\StacksExtCite{0133}[Homology]{Lemma}
 to conclude that
 \(\gr(\Cplx{K}) \to \gr(\Tot(\DblCplx{I}))\)
 is a \term[key=quasi-isomorphism]{quasi-isomorphism} as desired.
@@ -463,13 +468,11 @@ such that \(\alpha^n = h \CompOp d\). Thus \(\alpha\) will be homotopic
 to the morphism of complexes \(\beta\) defined by
 \[
 \beta^j =
-\left\{
-\begin{matrix}
-0 & \text{if} & j \leq n \\
-\alpha^{n + 1} - d \CompOp h & \text{if} & j = n + 1 \\
-\alpha^j & \text{if} & j > n + 1
-\end{matrix}
-\right.
+\begin{cases}
+0 & \text{if } j \leq n \\
+\alpha^{n + 1} - d \CompOp h & \text{if } j = n + 1 \\
+\alpha^j & \text{if } j > n + 1
+\end{cases}
 \]
 This will clearly prove the lemma (by induction).
 To prove the existence of \(h\) note that
@@ -477,10 +480,10 @@ To prove the existence of \(h\) note that
 \(\alpha^{n - 1} = 0\). Since \(\Cplx{K}\) is \term[key=filtered-acyclic]{filtered acyclic}
 we see that \(d_K^{n - 1}\) and \(d_K^n\) are strict and that
 \[
-0 \to \ImOp(d_K^{n - 1}) \to K^n \to \ImOp(d_K^n) \to 0
+0 \longrightarrow \ImOp(d_K^{n - 1}) \longrightarrow K^n \longrightarrow \ImOp(d_K^n) \longrightarrow 0
 \]
 is an exact sequence of the exact category \(\Fil^f(\Cat{A})\), see
-\StacksExtCite{05QH}{Homology, Lemma}.
+\StacksExtCite{05QH}[Homology]{Lemma}.
 Hence we can think of \(\alpha^n\) as a map into \(I^n\) defined
 on \(\ImOp(d_K^n)\).
 Using that \(\ImOp(d_K^n) \to K^{n + 1}\) is a strict monomorphism
@@ -500,7 +503,7 @@ be a \term[key=filtered-quasi-isomorphism]{filtered quasi-isomorphism}.
 Then the map
 \[
 \Hom_{\HomotCat{\Fil^f(\Cat{A})}}(\Cplx{L}, \Cplx{I})
-\to
+\longrightarrow
 \Hom_{\HomotCat{\Fil^f(\Cat{A})}}(\Cplx{K}, \Cplx{I})
 \]
 is bijective.
@@ -542,8 +545,9 @@ is an exact sequence of abelian groups, see
 At this point
 \RefStmt{Lemma}{lemma-filtered-acyclic-is-zero}
 guarantees that the outer two groups are zero and hence
-\(\Hom_{\HomotCat{\Cat{A}}}(\Cplx{L}, \Cplx{I}) =
-\Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I})\).
+\[
+\Hom_{\HomotCat{\Cat{A}}}(\Cplx{L}, \Cplx{I}) = \Hom_{\HomotCat{\Cat{A}}}(\Cplx{K}, \Cplx{I}).
+\]
 
 \medskip\noindent
 Proof of \RefItem{lemma-morphisms-into-filtered-injective-complex-item-2}{(2)}.
@@ -614,7 +618,7 @@ category \(\Cat{A}\) with enough injectives, such as
 \(\Family[i\in I]{A_i}\) there is an abelian subcategory
 \(\Cat{A'} \subset \Cat{A}\) containing all of them
 and having enough injectives, see
-\StacksExtCite{0010}{Sets, Lemma}.
+\StacksExtCite{0010}[Sets]{Lemma}.
 Thus we may use the lemma above for \(\Cat{A'}\).
 This essentially means that if we use a set worth of diagrams, etc
 then we will never run into trouble using the lemma.
@@ -627,7 +631,7 @@ Let \(T \colon \Cat{A} \to \Cat{B}\) be a left \term[key=exact-functor]{exact fu
 conflict too much with our use of the letter \(F\) to indicate
 filtrations.) Note that \(T\) induces an additive functor
 \[
-T \colon \Fil^f(\Cat{A}) \to \Fil^f(\Cat{B})
+T \colon \Fil^f(\Cat{A}) \longrightarrow \Fil^f(\Cat{B})
 \]
 by the rule \(T(A, F) = (T(A), F)\) where \(F^pT(A) = T(F^pA)\) which makes
 sense as \(T\) is left exact. (Warning: It may not be the case that
@@ -670,9 +674,9 @@ Next, we note that for a \term[key=filtered-injective]{filtered injective} objec
 a (noncanonical) decomposition
 \begin{equation}
 \label{equation-decompose}
-I \Iso \BigDirectSum\nolimits_{p \in \Integer} I_p,
+I \Iso \BigDirectSum_{p \in \Integer} I_p,
 \quad\text{with}\quad
-F^pI = \BigDirectSum\nolimits_{q \geq p} I_q
+F^pI = \BigDirectSum_{q \geq p} I_q
 \end{equation}
 by
 \RefStmt{Lemma}{lemma-filtered-injective}.
@@ -680,7 +684,7 @@ Hence if \(T\) is any additive functor \(T \colon \Cat{A} \to \Cat{B}\)
 then we get an additive functor
 \begin{equation}
 \label{equation-extend-T}
-T_{ext} \colon \Cat{I^f} \to \Fil^f(\Cat{B})
+T_{ext} \colon \Cat{I^f} \longrightarrow \Fil^f(\Cat{B})
 \end{equation}
 by setting \(T_{ext}(I) = \BigDirectSum T(I_p)\) with
 \(F^pT_{ext}(I) = \BigDirectSum_{q \geq p} T(I_q)\). Note that we have the
@@ -688,7 +692,7 @@ property \(\gr(T_{ext}(I)) = T(\gr(I))\) by construction.
 Hence we obtain a functor
 \begin{equation}
 \label{equation-extend-T-complexes}
-T_{ext} \colon \HomotCat[+]{\Cat{I^f}} \to \HomotCat[+]{\Fil^f(\Cat{B})}
+T_{ext} \colon \HomotCat[+]{\Cat{I^f}} \longrightarrow \HomotCat[+]{\Fil^f(\Cat{B})}
 \end{equation}
 which commutes with \(\gr\). Then we define
 \RefEq{equation-filtered-derived-functor} by the composition
@@ -716,13 +720,11 @@ as functors \(\FiltDerCat[+]{\Cat{A}} \to \DerCat[+]{\Cat{B}}\).
 \medskip\noindent
 The filtered derived functor \(\RDer{T}\) \RefEq{equation-filtered-derived-functor}
 induces functors
-\[
-\begin{matrix}
-\RDer{T} \colon \Fil^f(\Cat{A}) \to \FiltDerCat[+]{\Cat{B}}, \\
-\RDer{T} \colon \Comp^{+}(\Fil^f(\Cat{A})) \to \FiltDerCat[+]{\Cat{B}}, \\
-\RDer{T} \colon KF^{+}(\Cat{A}) \to \FiltDerCat[+]{\Cat{B}}.
-\end{matrix}
-\]
+\begin{align*}
+\RDer{T} &\colon \Fil^f(\Cat{A}) \longrightarrow \FiltDerCat[+]{\Cat{B}}, \\
+\RDer{T} &\colon \Comp^{+}(\Fil^f(\Cat{A})) \longrightarrow \FiltDerCat[+]{\Cat{B}}, \\
+\RDer{T} &\colon KF^{+}(\Cat{A}) \longrightarrow \FiltDerCat[+]{\Cat{B}}.
+\end{align*}
 Note that since \(\Fil^f(\Cat{A})\), and
 \(\Comp^{+}(\Fil^f(\Cat{A}))\) are no longer
 abelian it does not make sense to say that \(\RDer{T}\) restricts to
@@ -764,9 +766,9 @@ Consider the complex \(\RDer{T}(\Cplx{K}) = T_{ext}(\Cplx{I})\), see
 Thus we can consider the spectral sequence
 \((E_r, d_r)_{r \geq 0}\) associated to
 this as a filtered complex in \(\Cat{B}\), see
-\StacksExtCite{012K}{Homology, Section}.
-\StacksExtCite{012M}{By
-Homology, Lemma}
+\StacksExtCite{012K}[Homology]{Section}.
+By
+\StacksExtCite{012M}[Homology]{Lemma}
 we have \(E_1^{p, q} = \Cohomology{p + q}{\gr^p(T(\Cplx{I}))}\).
 By Equation \RefEq{equation-decompose} we have
 \(E_1^{p, q} = \Cohomology{p + q}{T(\gr^p(\Cplx{I}))}\), and
@@ -777,8 +779,8 @@ is an \term[key=injective-resolution]{injective resolution}. Hence
 
 \medskip\noindent
 On the other hand, each \(I^n\) has a finite filtration and hence
-each \(T(I^n)\) has a finite filtration. \StacksExtCite{012W}{Thus we may apply
-Homology, Lemma}
+each \(T(I^n)\) has a finite filtration. Thus we may apply
+\StacksExtCite{012W}[Homology]{Lemma}
 to conclude that the spectral sequence is bounded, converges to
 \(\Cohomology{n}{T(\Cplx{I})} = \RDer[n]{T}(\Cplx{K})\)
 moreover inducing finite filtrations on each of the terms.
@@ -812,7 +814,7 @@ there exists a diagram
 which commutes up to homotopy. Hence we get a morphism of filtered
 complexes \(T(\Cplx{I}) \to T(\Cplx{J})\) which gives rise to the
 morphism of spectral sequences, see
-\StacksExtCite{012O}{Homology, Lemma}.
+\StacksExtCite{012O}[Homology]{Lemma}.
 The last statement follows from this.
 \end{proof}
 
@@ -829,10 +831,10 @@ spectral sequences \({}'E\) and \({}''E\) of
 \medskip\noindent
 First spectral sequence. Consider the ``stupid'' filtration on \(\Cplx{K}\)
 obtained by setting \(F^p(\Cplx{K}) = \StupidGe{p}(\Cplx{K})\), see
-\StacksExtCite{0118}{Homology, Section}.
+\StacksExtCite{0118}[Homology]{Section}.
 Note that this stupid in the sense that
 \(d(F^p(\Cplx{K})) \subset F^{p + 1}(\Cplx{K})\), compare
-\StacksExtCite{012N}{Homology, Lemma}.
+\StacksExtCite{012N}[Homology]{Lemma}.
 Note that \(\gr^p(\Cplx{K}) = \Shift{K^p}{-p}\) with this filtration.
 According to \RefStmt{Lemma}{lemma-ss-filtered-derived} there is a spectral sequence
 with \(E_1\) term
@@ -841,14 +843,14 @@ E_1^{p, q} = \RDer[p + q]{T}(\Shift{K^p}{-p}) = \RDer[q]{T}(K^p)
 \]
 as in the spectral sequence \({}'E_r\). Observe moreover that the differentials
 \(E_1^{p, q} \to E_1^{p + 1, q}\) agree with the differentials in \('{}E_1\), see
-\StacksExtCite{012N}{Homology, Lemma} part (2)
+\StacksExtCite{012N}[Homology]{Lemma} part (2)
 and the description of \({}'d_1\) in the proof of
 \RefStmt{Lemma}{lemma-two-ss-complex-functor}.
 
 \medskip\noindent
 Second spectral sequence. Consider the filtration on the complex \(\Cplx{K}\)
 obtained by setting \(F^p(\Cplx{K}) = \TruncLe{-p}(\Cplx{K})\), see
-\StacksExtCite{0118}{Homology, Section}.
+\StacksExtCite{0118}[Homology]{Section}.
 The minus sign is necessary
 to get a decreasing filtration. Note that
 \(\gr^p(\Cplx{K})\) is \term[key=quasi-isomorphic]{quasi-isomorphic} to \(\Shift{\Cohomology{-p}{\Cplx{K}}}{p}\)

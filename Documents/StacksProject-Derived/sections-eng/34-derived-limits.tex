@@ -11,7 +11,7 @@ We say an object \(K\) is a \term[def, key=derived-limit]{derived limit}, or a
 \term[def, key=homotopy-limit]{homotopy limit} of the system \((K_n)\) if
 the product \(\Prod K_n\) exists and there is a \term[key=distinguished-triangle]{distinguished triangle}
 \[
-K \to \Prod K_n \to \Prod K_n \to \Shift{K}{1}
+K \longrightarrow \Prod K_n \longrightarrow \Prod K_n \longrightarrow \Shift{K}{1}
 \]
 where the map \(\Prod K_n \to \Prod K_n\) is given
 by \((k_n) \mapsto (k_n - f_{n + 1}(k_{n + 1}))\). If this is the
@@ -26,12 +26,12 @@ of the category of abelian groups is an example of a \term[key=triangulated-cate
 where all \term[key=derived-limit]{derived limits} exist.
 
 \medskip\noindent
-The nonuniqueness makes it hard to pin down the \term[key=derived-limit]{derived limit}. \StacksExtCite{0919}{In
-More on Algebra, Lemma}
+The nonuniqueness makes it hard to pin down the \term[key=derived-limit]{derived limit}. In
+\StacksExtCite{0919}[More on Algebra]{Lemma}
 the reader finds an exact sequence
 \[
-0 \to \Rlim[1] \Hom(L, \Shift{K_n}{-1}) \to \Hom(L, \Rlim K_n)
-\to \Lim \Hom(L, K_n) \to 0
+0 \longrightarrow \Rlim[1] \Hom(L, \Shift{K_n}{-1}) \longrightarrow \Hom(L, \Rlim K_n)
+\longrightarrow \Lim \Hom(L, K_n) \longrightarrow 0
 \]
 describing the \(\Hom\)s into a \term[key=derived-limit]{derived limit} in terms of the
 usual \(\Hom\)s.
@@ -88,7 +88,7 @@ Then \(\Prod K_n\) is represented by \(\Prod \Cplx{I_{n}}\), see
 Let \(\Cat{D}\) be a \term[key=triangulated-category]{triangulated category}. Let \((K_n)\) and \((L_n)\) be
 inverse systems of objects of \(\Cat{D}\) with \term[key=derived-limit]{derived limits} \(K\) and \(L\).
 Suppose we have a morphism \(a \colon (K_n) \to (L_n)\) of pro-objects, see
-\StacksExtCite{0G2W}{Categories, Example}.
+\StacksExtCite{0G2W}[Categories]{Example}.
 This means we are given maps \(a_n \colon K_{m(n)} \to L_n\). We may assume
 \(m(1) < m(2) < m(3) < \ldots\) and that the maps \(a_n\) are compatible
 with the transition maps in the systems. Then we can consider the maps
@@ -126,7 +126,7 @@ is commutative and by \RefItem{definition-triangulated-category-item-tr3}{TR3} w
 a morphism of \term[key=distinguished-triangle]{distinguished triangles}. We warn the reader that
 the map \(K \to L\) is not unique. We will see later, that if \(a\)
 is a pro-isomorphism, then \(K \to L\) is an isomorphism, see
-\StacksExtCite{0H9L}{More on Algebra, Lemma}.
+\StacksExtCite{0H9L}[More on Algebra]{Lemma}.
 \end{remark}
 
 \begin{remark}[\StacksTag{0H72}]\label{remark-map-into-derived-limit-truncations}
@@ -151,7 +151,7 @@ of the \term[key=homotopy-limit]{homotopy limit}). Namely, for \(i \in \Integer\
 the composition
 \[
 \Cohomology{i}{\Cplx{K}} \overto{\Cohomology{i}{c}} \Cohomology{i}{\Rlim \TruncGe{-n}\Cplx{K}}
-\to \Cohomology{i}{\TruncGe{-m}\Cplx{K}} = \Cohomology{i}{\Cplx{K}}
+\longrightarrow \Cohomology{i}{\TruncGe{-m}\Cplx{K}} = \Cohomology{i}{\Cplx{K}}
 \]
 is the identity. Hence \(\Cohomology{i}{c}\) is an isomorphism if and only if the
 second map is an isomorphism. This is independent of \(c\) and also
@@ -186,7 +186,7 @@ for all \(n \geq 1\). Set \(C_1^p = I_1^p\). The complex
 \(I^p = \Prod_{n \geq 1} C_n^p\). Fix \(p \in \Integer\).
 We claim there is a split short exact sequence
 \[
-0 \to I^p \to \Prod I_n^p \to \Prod I_n^p \to 0
+0 \longrightarrow I^p \longrightarrow \Prod I_n^p \longrightarrow \Prod I_n^p \longrightarrow 0
 \]
 of objects of \(\Cat{A}\). Here the first map is given by
 the projection maps \(I^p \to I_n^p\) and the second map
@@ -195,7 +195,7 @@ by \((x_n) \mapsto (x_n - f^p_{n + 1}(x_{n + 1}))\) where
 The splitting comes from the map \(\Prod I_n^p \to \Prod C_n^p = I^p\).
 We obtain a termwise split short exact sequence of complexes
 \[
-0 \to \Cplx{I} \to \Prod \Cplx{I_{n}} \to \Prod \Cplx{I_{n}} \to 0
+0 \longrightarrow \Cplx{I} \longrightarrow \Prod \Cplx{I_{n}} \longrightarrow \Prod \Cplx{I_{n}} \longrightarrow 0
 \]
 Hence a corresponding \term[key=distinguished-triangle]{distinguished triangle} in \(\HomotCat{\Cat{A}}\)
 and \(\DerCat{\Cat{A}}\). By \RefStmt{Lemma}{lemma-product-K-injective}
@@ -260,14 +260,14 @@ By \RefStmt{Lemma}{lemma-difficulty-K-injectives} it suffices to show that
 \(K \to \Rlim\TruncGe{-n}K\) is an isomorphism for all \(K\) in \(\DerCat{\Cat{A}}\).
 Consider the defining \term[key=distinguished-triangle]{distinguished triangle}
 \[
-\Rlim\TruncGe{-n}K \to
-\Prod \TruncGe{-n}K \to
-\Prod \TruncGe{-n}K \Shift{\to
+\Rlim\TruncGe{-n}K \longrightarrow
+\Prod \TruncGe{-n}K \longrightarrow
+\Prod \TruncGe{-n}K \Shift{\longrightarrow
 (\Rlim\TruncGe{-n}K)}{1}
 \]
 By \RefStmt{Lemma}{lemma-products} we have
 \[
-\Cohomology{p}{\Prod \TruncGe{-n}K} = \Prod\nolimits_{p \geq -n} \Cohomology{p}{K}
+\Cohomology{p}{\Prod \TruncGe{-n}K} = \Prod_{p \geq -n} \Cohomology{p}{K}
 \]
 It follows in a straightforward manner from the long exact cohomology
 sequence of the displayed \term[key=distinguished-triangle]{distinguished triangle}

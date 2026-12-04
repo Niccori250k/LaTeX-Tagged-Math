@@ -13,6 +13,8 @@
 \ExplSyntaxOn
 \tl_new:N \l__mp_terms_mode_tl
 \tl_set:Nn \l__mp_terms_mode_tl { norm }
+\tl_new:N \l__mp_terms_scope_tl
+\tl_set:Nn \l__mp_terms_scope_tl { section }
 \tl_new:N \l__mp_terms_map_tl
 \bool_new:N \l__mp_terms_auto_hooks_bool
 
@@ -23,6 +25,12 @@
     mode / all  .code:n = { \tl_set:Nn \l__mp_terms_mode_tl { all } },
     mode / off  .code:n = { \tl_set:Nn \l__mp_terms_mode_tl { off } },
     mode .initial:n = norm,
+    scope .choice:,
+    scope / section    .code:n = { \tl_set:Nn \l__mp_terms_scope_tl { section } },
+    scope / subsection .code:n = { \tl_set:Nn \l__mp_terms_scope_tl { subsection } },
+    scope / statement  .code:n = { \tl_set:Nn \l__mp_terms_scope_tl { statement } },
+    scope / none       .code:n = { \tl_set:Nn \l__mp_terms_scope_tl { none } },
+    scope .initial:n = section,
     termmap    .tl_set:N   = \l__mp_terms_map_tl,
     termmap    .initial:n  = {},
     auto-hooks .bool_set:N = \l__mp_terms_auto_hooks_bool,
@@ -211,11 +219,22 @@
 
 \bool_if:NT \l__mp_terms_auto_hooks_bool
   {
-    \RegisterTermSectionCmd{chapter, section, subsection}
-    \RegisterTermScopeEnv{
-      theorem, lemma, proposition, corollary,
-      definition, remark, example, examples, proof, namedtheorem
-    }
+    \str_case:Vn \l__mp_terms_scope_tl
+      {
+        { section }
+          { \RegisterTermSectionCmd{part, chapter, section} }
+        { subsection }
+          { \RegisterTermSectionCmd{part, chapter, section, subsection} }
+        { statement }
+          {
+            \RegisterTermSectionCmd{part, chapter, section, subsection}
+            \RegisterTermScopeEnv{
+              theorem, lemma, proposition, corollary,
+              definition, remark, example, examples, proof, namedtheorem
+            }
+          }
+        { none } { }
+      }
   }
 
 \AtEndDocument{\directlua{mp_terms.report_missing()}}

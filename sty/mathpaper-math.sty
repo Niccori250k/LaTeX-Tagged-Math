@@ -15,7 +15,7 @@
     notation .choice:,
     notation / original .code:n = { \bool_set_false:N \l__mp_modern_notation_bool },
     notation / modern   .code:n = { \bool_set_true:N  \l__mp_modern_notation_bool },
-    notation .initial:n = original,
+    notation .initial:n = modern,
     set-sep  .tl_set:N  = \l__mp_math_set_sep_tl,
     set-sep  .initial:n = colon,
   }
@@ -315,13 +315,13 @@
 \newcommand{\Spec}{\mp@intent{spectrum}{\operatorname{Spec}}}                % Spectrum of a ring
 \newcommand{\trdeg}{\mp@intent{transcendence-degree}{\operatorname{trdeg}}}  % Transcendence degree
 
-\newcommand{\Sum}{\mathop{\mp@intent{sum}{\sum}}}                            % Sum
-\newcommand{\BigUnion}{\mathop{\mp@intent{union}{\bigcup}}}                  % Indexed union
-\newcommand{\BigInter}{\mathop{\mp@intent{intersection}{\bigcap}}}           % Indexed intersection
+\newcommand{\Sum}{\mathop{\mp@intent{sum}{\sum}}\displaylimits}                            % Sum
+\newcommand{\BigUnion}{\mathop{\mp@intent{union}{\bigcup}}\displaylimits}                  % Indexed union
+\newcommand{\BigInter}{\mathop{\mp@intent{intersection}{\bigcap}}\displaylimits}           % Indexed intersection
 
 \newcommand{\DirectSum}{\mathbin{\mp@intent{direct-sum}{\oplus}}}            % Binary direct sum
-\newcommand{\BigDirectSum}{\mathop{\mp@intent{direct-sum}{\bigoplus}}}       % Indexed direct sum
-\newcommand{\Prod}{\mathop{\mp@intent{product}{\prod}}}                      % Indexed product
+\newcommand{\BigDirectSum}{\mathop{\mp@intent{direct-sum}{\bigoplus}}\displaylimits}       % Indexed direct sum
+\newcommand{\Prod}{\mathop{\mp@intent{product}{\prod}}\displaylimits}                      % Indexed product
 \newcommand{\CompOp}{\mathbin{\mp@intent{composition}{\circ}}}               % Morphism composition
 \newcommand{\Iso}{\mathrel{\mp@intent{isomorphic-to}{\cong}}}                % Isomorphism relation
 
@@ -344,8 +344,8 @@
 \newcommand{\Mor}{\mp@intent{morphisms}{\operatorname{Mor}}}                 % Class of morphisms
 \newcommand{\Arrows}{\mp@intent{arrows}{\operatorname{Arrows}}}              % Arrows of a category
 \newcommand{\Coim}{\mp@intent{coimage}{\operatorname{Coim}}}                 % Coimage
-\newcommand{\colim}{\mp@intent{colimit}{\operatorname{colim}}}               % Colimit
-\newcommand{\Lim}{\mathop{\mp@intent{limit}{\lim}}}                          % Limit
+\newcommand{\colim}{\mathop{\mp@intent{colimit}{\operatorname{colim}}}\displaylimits}               % Colimit
+\newcommand{\Lim}{\mathop{\mp@intent{limit}{\lim}}\displaylimits}                          % Limit
 
 \NewDocumentCommand{\Cplx}{m}{%                                              % Cochain/chain complex K^\bullet
   \mp@intentgroup{chain-complex($x)}{{\mp@arg{x}{#1}}^{\bullet}}%
@@ -413,7 +413,7 @@
 \newcommand{\Comp}{\mp@intent{category-of-complexes}{\operatorname{Comp}}}   % Category of complexes
 \newcommand{\Qis}{\mp@intent{quasi-isomorphisms}{\operatorname{Qis}}}        % Quasi-isomorphisms
 \newcommand{\Ext}{\mp@intent{ext-functor}{\operatorname{Ext}}}               % Ext functor
-\newcommand{\HoColim}{\mp@intent{homotopy-colimit}{\operatorname{hocolim}}}  % Homotopy colimit
+\newcommand{\HoColim}{\mathop{\mp@intent{homotopy-colimit}{\operatorname{hocolim}}}\displaylimits}  % Homotopy colimit
 \NewDocumentCommand{\Rlim}{o}{%                                              % Derived inverse limit Rlim or R^i lim
   \IfValueTF{#1}%
     {\mp@intent{derived-limit($i)}{R^{\mp@arg{i}{#1}}\lim}}%
@@ -498,21 +498,44 @@
 \NewDocumentCommand{\longonto}{}{\mp_long_extensible:nnnn{1.6em}{21A0}{↠}{surjective-map-to}}
 \NewDocumentCommand{\longisoto}{O{1.6em}}{\mp_long_extensible:nnnn{#1}{2972}{⥲}{isomorphism-to}}
 \NewDocumentCommand{\longisofrom}{O{1.6em}}{\mp_long_extensible:nnnn{#1}{2B49}{⭉}{isomorphism-from}}
-\ExplSyntaxOff
 
-\NewDocumentCommand{\overto}{O{2em} m}{%
-  \mp@ifeq{#2}{\sim}%
-    {\longisoto[#1]}%
-    {\mathrel{\mp@intentgroup{maps-via($f)}{\Uoverdelimiter width #1 0 "2192 {\mp@arg{f}{#2}}}}}%
-}
-\NewDocumentCommand{\overfrom}{O{2em} m}{%
-  \mp@ifeq{#2}{\sim}%
-    {\longisofrom[#1]}%
-    {\mathrel{\mp@intentgroup{maps-from-via($f)}{\Uoverdelimiter width #1 0 "2190 {\mp@arg{f}{#2}}}}}%
-}
-\NewDocumentCommand{\overinto}{O{2em} m}{%
-  \mathrel{\mp@intentgroup{embeds-via($f)}{\Uoverdelimiter width #1 0 "21AA {\mp@arg{f}{#2}}}}%
-}
+\newattribute\g__mp_overarrow_attr
+\lua_now:e { mp_overarrow = require('mathpaper-math') }
+\AddToHook{begindocument/end}
+  {
+    \lua_now:e { mp_overarrow.register_callback('g__mp_overarrow_attr') }
+  }
+
+\cs_new_protected:Npn \__mp_over_arrow:nnnn #1 #2 #3 #4
+  {
+    \mathrel
+      {
+        \mp_mml_intent_group:nn {#3}
+          {
+            \g__mp_overarrow_attr = 1 \scan_stop:
+            \Uoverdelimiter ~ width ~ #1 ~ 0 ~ "#2 ~ { \g__mp_overarrow_attr = 0 \scan_stop: \mp_mml_arg:nn { f } {#4} }
+            \g__mp_overarrow_attr = 0 \scan_stop:
+          }
+      }
+  }
+
+\NewDocumentCommand{\overto}{O{2em} m}
+  {
+    \tl_if_eq:nnTF {#2} { \sim }
+      { \longisoto [#1] }
+      { \__mp_over_arrow:nnnn {#1} { 2192 } { maps-via($f) } {#2} }
+  }
+\NewDocumentCommand{\overfrom}{O{2em} m}
+  {
+    \tl_if_eq:nnTF {#2} { \sim }
+      { \longisofrom [#1] }
+      { \__mp_over_arrow:nnnn {#1} { 2190 } { maps-from-via($f) } {#2} }
+  }
+\NewDocumentCommand{\overinto}{O{2em} m}
+  {
+    \__mp_over_arrow:nnnn {#1} { 21AA } { embeds-via($f) } {#2}
+  }
+\ExplSyntaxOff
 
 % ============================================================================
 % 7. PDF Bookmark String Fallbacks

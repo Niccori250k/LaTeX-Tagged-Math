@@ -8,12 +8,16 @@
 % ============================================================================
 \ExplSyntaxOn
 \bool_new:N \l__mp_modern_notation_bool
+\tl_new:N   \l__mp_math_set_sep_tl
+\tl_set:Nn  \l__mp_math_set_sep_tl { colon }
 \DeclareKeys[mathpaper-math]
   {
     notation .choice:,
     notation / original .code:n = { \bool_set_false:N \l__mp_modern_notation_bool },
     notation / modern   .code:n = { \bool_set_true:N  \l__mp_modern_notation_bool },
     notation .initial:n = original,
+    set-sep  .tl_set:N  = \l__mp_math_set_sep_tl,
+    set-sep  .initial:n = colon,
   }
 \ProcessKeyOptions[mathpaper-math]
 
@@ -117,13 +121,110 @@
       {\IfNoValueTF{#2}{\mp@braces{\mp@arg{x}{#3}}}{\mp@braces[#2]{\mp@arg{x}{#3}}}}%
   }%
 }
-\NewDocumentCommand{\SetBuilder}{s o m m}{%             % Set-builder / comprehension {a : P(a)}
-  \mp@intent{set(such-that:infix($x,$p))}{%
-    \IfBooleanTF{#1}%
-      {\mp@braces*{\mp@arg{x}{#3} : \mp@arg{p}{#4}}}%
-      {\IfNoValueTF{#2}{\mp@braces{\mp@arg{x}{#3} : \mp@arg{p}{#4}}}{\mp@braces[#2]{\mp@arg{x}{#3} : \mp@arg{p}{#4}}}}%
-  }%
+\newcommand{\mp@sb@colon}{:}
+\newcommand{\mp@sb@semi}{\mathrel{;}}
+\newcommand{\mp@sb@mid@norm}{\mid}
+\newcommand{\mp@sb@mid@auto}{\;\middle\vert\;}
+\newcommand{\mp@sb@mid@sized}[1]{\mathrel{#1\vert}}
+
+\ExplSyntaxOn
+\tl_new:N \l__mp_sb_sep_tl
+\tl_new:N \l__mp_sb_size_tl
+\tl_new:N \l__mp_sb_tmp_tl
+\tl_new:N \l__mp_sb_sep_out_tl
+\bool_new:N \l__mp_sb_is_size_bool
+
+\DeclareKeys[mathpaper-math/setbuilder]
+  {
+    sep       .tl_set:N = \l__mp_sb_sep_tl,
+    size      .tl_set:N = \l__mp_sb_size_tl,
+    colon     .code:n   = { \tl_set:Nn \l__mp_sb_sep_tl { colon } },
+    mid       .code:n   = { \tl_set:Nn \l__mp_sb_sep_tl { mid } },
+    bar       .code:n   = { \tl_set:Nn \l__mp_sb_sep_tl { mid } },
+    semicolon .code:n   = { \tl_set:Nn \l__mp_sb_sep_tl { semicolon } },
+  }
+
+\cs_new_protected:Npn \__mp_sb_resolve_mid:n #1
+  {
+    \IfBooleanTF {#1}
+      { \tl_set:Nn \l__mp_sb_sep_out_tl { \mp@sb@mid@auto } }
+      {
+        \exp_args:NV \tl_if_blank:nTF \l__mp_sb_size_tl
+          { \tl_set:Nn \l__mp_sb_sep_out_tl { \mp@sb@mid@norm } }
+          { \tl_set:Ne \l__mp_sb_sep_out_tl { \exp_not:N \mp@sb@mid@sized { \exp_not:V \l__mp_sb_size_tl } } }
+      }
+  }
+
+\cs_new_protected:Npn \__mp_setbuilder_emit:nnnnn #1 #2 #3 #4 #5
+  {
+    \mp_mml_intent:nn { set(such-that:infix($x,$p)) }
+      {
+        \IfBooleanTF {#1}
+          { \mp@braces * { \mp_mml_arg:nn { x } {#4} #3 \mp_mml_arg:nn { p } {#5} } }
+          {
+            \tl_if_blank:nTF {#2}
+              { \mp@braces { \mp_mml_arg:nn { x } {#4} #3 \mp_mml_arg:nn { p } {#5} } }
+              { \mp@braces [#2] { \mp_mml_arg:nn { x } {#4} #3 \mp_mml_arg:nn { p } {#5} } }
+          }
+      }
+  }
+\cs_generate_variant:Nn \__mp_setbuilder_emit:nnnnn { nVVnn }
+
+\NewDocumentCommand{\SetBuilder}{s o m m}
+  {
+    \tl_set_eq:NN \l__mp_sb_sep_tl \l__mp_math_set_sep_tl
+    \tl_clear:N \l__mp_sb_size_tl
+    \IfValueT {#2}
+      {
+        \tl_set:Nn \l__mp_sb_tmp_tl {#2}
+        \tl_trim_spaces:N \l__mp_sb_tmp_tl
+        \bool_set_false:N \l__mp_sb_is_size_bool
+        \clist_map_inline:nn { \big, \Big, \bigg, \Bigg }
+          {
+            \exp_args:NV \tl_if_eq:nnT \l__mp_sb_tmp_tl {##1}
+              {
+                \tl_set_eq:NN \l__mp_sb_size_tl \l__mp_sb_tmp_tl
+                \bool_set_true:N \l__mp_sb_is_size_bool
+                \clist_map_break:
+              }
+          }
+        \bool_if:NF \l__mp_sb_is_size_bool
+          { \keys_set:nn { mathpaper-math/setbuilder } {#2} }
+      }
+    \exp_args:NV \tl_if_eq:nnTF \l__mp_sb_sep_tl { \mid }
+      { \tl_set:Nn \l__mp_sb_sep_tl { mid } }
+      { \tl_trim_spaces:N \l__mp_sb_sep_tl }
+    \str_case:VnF \l__mp_sb_sep_tl
+      {
+        { colon }     { \tl_set:Nn \l__mp_sb_sep_out_tl { \mp@sb@colon } }
+        { : }         { \tl_set:Nn \l__mp_sb_sep_out_tl { \mp@sb@colon } }
+        { semicolon } { \tl_set:Nn \l__mp_sb_sep_out_tl { \mp@sb@semi } }
+        { ; }         { \tl_set:Nn \l__mp_sb_sep_out_tl { \mp@sb@semi } }
+        { mid }       { \__mp_sb_resolve_mid:n {#1} }
+        { bar }       { \__mp_sb_resolve_mid:n {#1} }
+        { | }         { \__mp_sb_resolve_mid:n {#1} }
+      }
+      { \tl_set_eq:NN \l__mp_sb_sep_out_tl \l__mp_sb_sep_tl }
+    \__mp_setbuilder_emit:nVVnn {#1} \l__mp_sb_size_tl \l__mp_sb_sep_out_tl {#3} {#4}
+  }
+\ExplSyntaxOff
+\NewDocumentCommand{\SetDesc}{m}{%                                           % Multi-line braced set { ... }
+  \mp@intent{set($x)}{\left\{\mp@arg{x}{#1}\right\}}%
 }
+\NewDocumentCommand{\Family}{o m}{%                                          % Family {x_i} or {x_i}_{i in I}
+  \IfValueTF{#1}%
+    {\mp@intentgroup{indexed-family($x,$i)}{\{\mp@arg{x}{#2}\}_{\mp@arg{i}{#1}}}}%
+    {\mp@intent{family($x)}{\{\mp@arg{x}{#2}\}}}%
+}
+\NewDocumentCommand{\SysFamily}{o m}{%                                       % System / tuple family (K_n, f_n) or (K_n)_i
+  \IfValueTF{#1}%
+    {\mp@intentgroup{indexed-system($x,$i)}{(\mp@arg{x}{#2})_{\mp@arg{i}{#1}}}}%
+    {\mp@intent{system($x)}{(\mp@arg{x}{#2})}}%
+}
+\NewDocumentCommand{\ClosedInt}{m m}{%                                       % Closed interval [a, b]
+  \mp@intent{closed-interval($a,$b)}{[\mp@arg{a}{#1}, \mp@arg{b}{#2}]}%
+}
+
 \newcommand{\Natural}{\mp@intent{natural-numbers}{\symbb{N}}}        % Natural numbers
 \newcommand{\Integer}{\mp@intent{integers}{\symbb{Z}}}               % Integers
 \newcommand{\Rational}{\mp@intent{rational-numbers}{\symbb{Q}}}      % Rational numbers
@@ -214,12 +315,28 @@
 \newcommand{\Spec}{\mp@intent{spectrum}{\operatorname{Spec}}}                % Spectrum of a ring
 \newcommand{\trdeg}{\mp@intent{transcendence-degree}{\operatorname{trdeg}}}  % Transcendence degree
 
+\newcommand{\Sum}{\mathop{\mp@intent{sum}{\sum}}}                            % Sum
+\newcommand{\BigUnion}{\mathop{\mp@intent{union}{\bigcup}}}                  % Indexed union
+\newcommand{\BigInter}{\mathop{\mp@intent{intersection}{\bigcap}}}           % Indexed intersection
+
+\newcommand{\DirectSum}{\mathbin{\mp@intent{direct-sum}{\oplus}}}            % Binary direct sum
+\newcommand{\BigDirectSum}{\mathop{\mp@intent{direct-sum}{\bigoplus}}}       % Indexed direct sum
+\newcommand{\Prod}{\mathop{\mp@intent{product}{\prod}}}                      % Indexed product
+\newcommand{\CompOp}{\mathbin{\mp@intent{composition}{\circ}}}               % Morphism composition
+\newcommand{\Iso}{\mathrel{\mp@intent{isomorphic-to}{\cong}}}                % Isomorphism relation
+
 % ============================================================================
 % 4b. Category Theory & Homological Algebra
 % ============================================================================
-\NewDocumentCommand{\Cat}{m}{%                                               % Category \mathcal{C}
-  \mp@intent{category}{\symcal{#1}}%
-}
+\ExplSyntaxOn
+\cs_new_protected:Npn \mp_cat_render:n #1
+  {
+    \mp_mml_intent_group:nn { category }
+      { \symcal { \tl_head:n {#1} } \tl_tail:n {#1} }
+  }
+\NewDocumentCommand{\Cat}{m}{\mp_cat_render:n{#1}}
+\ExplSyntaxOff
+
 \NewDocumentCommand{\OppCat}{m}{%                                            % Opposite category C^{opp}
   \mp@intentgroup{opposite-category($c)}{{\mp@arg{c}{#1}}^{\mathrm{opp}}}%
 }
@@ -228,12 +345,7 @@
 \newcommand{\Arrows}{\mp@intent{arrows}{\operatorname{Arrows}}}              % Arrows of a category
 \newcommand{\Coim}{\mp@intent{coimage}{\operatorname{Coim}}}                 % Coimage
 \newcommand{\colim}{\mp@intent{colimit}{\operatorname{colim}}}               % Colimit
-
-\newcommand{\DirectSum}{\mathbin{\mp@intent{direct-sum}{\oplus}}}            % Binary direct sum
-\newcommand{\BigDirectSum}{\mathop{\mp@intent{direct-sum}{\bigoplus}}}       % Indexed direct sum
-\newcommand{\Prod}{\mathop{\mp@intent{product}{\prod}}}                      % Indexed product
-\newcommand{\CompOp}{\mathbin{\mp@intent{composition}{\circ}}}               % Morphism composition
-\newcommand{\Iso}{\mathrel{\mp@intent{isomorphic-to}{\cong}}}                % Isomorphism relation
+\newcommand{\Lim}{\mathop{\mp@intent{limit}{\lim}}}                          % Limit
 
 \NewDocumentCommand{\Cplx}{m}{%                                              % Cochain/chain complex K^\bullet
   \mp@intentgroup{chain-complex($x)}{{\mp@arg{x}{#1}}^{\bullet}}%
@@ -241,16 +353,72 @@
 \NewDocumentCommand{\DblCplx}{m}{%                                           % Double complex I^{\bullet,\bullet}
   \mp@intentgroup{double-complex($x)}{{\mp@arg{x}{#1}}^{\bullet,\bullet}}%
 }
-\NewDocumentCommand{\Shift}{m}{%                                             % Shift/translation functor [n]
-  \mp@intent{shift($n)}{[\mp@arg{n}{#1}]}%
+\NewDocumentCommand{\Shift}{s m m}{%                                         % Shift \Shift{X}{n}, \Shift*{X+Y}{n}, \Shift{}{n}, \Shift{}{}
+  \mp@ifblank{#2}%
+    {\mp@ifblank{#3}%
+      {\mp@intent{shift-functor}{[\ ]}}%
+      {\mp@intent{shift-functor($n)}{[\mp@arg{n}{#3}]}}}%
+    {\IfBooleanTF{#1}%
+      {\mp@intent{shift($x,$n)}{(\mp@arg{x}{#2})[\mp@arg{n}{#3}]}}%
+      {\mp@intent{shift($x,$n)}{\mp@arg{x}{#2}[\mp@arg{n}{#3}]}}}%
 }
-\newcommand{\ShiftOp}{\mp@intent{shift-functor}{[\ ]}}                       % Bare shift functor [ ]
+\NewDocumentCommand{\Cohomology}{o m m}{%                                    % Cohomology H^k(X), H^k_I(X), or functor H^k
+  \mp@ifblank{#3}%
+    {\IfValueTF{#1}%
+      {\mp@intentgroup{cohomology-functor($k,$s)}{H^{\mp@arg{k}{#2}}_{\mp@arg{s}{#1}}}}%
+      {\mp@intentgroup{cohomology-functor($k)}{H^{\mp@arg{k}{#2}}}}}%
+    {\IfValueTF{#1}%
+      {\mp@intent{cohomology($k,$s,$x)}{H^{\mp@arg{k}{#2}}_{\mp@arg{s}{#1}}(\mp@arg{x}{#3})}}%
+      {\mp@intent{cohomology($k,$x)}{H^{\mp@arg{k}{#2}}(\mp@arg{x}{#3})}}}%
+}
+\NewDocumentCommand{\Homology}{o m m}{%                                      % Homology H_k(X) or functor H_k
+  \mp@ifblank{#3}%
+    {\IfValueTF{#1}%
+      {\mp@intentgroup{homology-functor($k,$s)}{H_{\mp@arg{k}{#2}}^{\mp@arg{s}{#1}}}}%
+      {\mp@intentgroup{homology-functor($k)}{H_{\mp@arg{k}{#2}}}}}%
+    {\IfValueTF{#1}%
+      {\mp@intent{homology($k,$s,$x)}{H_{\mp@arg{k}{#2}}^{\mp@arg{s}{#1}}(\mp@arg{x}{#3})}}%
+      {\mp@intent{homology($k,$x)}{H_{\mp@arg{k}{#2}}(\mp@arg{x}{#3})}}}%
+}
+\NewDocumentCommand{\Inv}{s m}{%                                             % Inverse morphism/functor f^{-1} or (s')^{-1}
+  \IfBooleanTF{#1}%
+    {\mp@intentgroup{inverse($f)}{(\mp@arg{f}{#2})^{-1}}}%
+    {\mp@intentgroup{inverse($f)}{{\mp@arg{f}{#2}}^{-1}}}%
+}
+\NewDocumentCommand{\LocCat}{s m m}{%                                        % Localized category S^{-1}D or (S')^{-1}D
+  \IfBooleanTF{#1}%
+    {\mp@intent{localized-category($s,$c)}{(\mp@arg{s}{#2})^{-1}\mp@arg{c}{#3}}}%
+    {\mp@intent{localized-category($s,$c)}{{\mp@arg{s}{#2}}^{-1}\mp@arg{c}{#3}}}%
+}
+\NewDocumentCommand{\QuotCat}{m m}{%                                         % Quotient category D / B
+  \mp@intent{quotient-category($c,$b)}{\mp@arg{c}{#1} / \mp@arg{b}{#2}}%
+}
+\NewDocumentCommand{\SliceCat}{m m}{%                                        % Slice / comma category X / S
+  \mp@intent{slice-category($x,$s)}{\mp@arg{x}{#1} / \mp@arg{s}{#2}}%
+}
+\NewDocumentCommand{\CosliceCat}{m m}{%                                      % Coslice / comma category S / X
+  \mp@intent{coslice-category($s,$x)}{\mp@arg{s}{#1} / \mp@arg{x}{#2}}%
+}
+\NewDocumentCommand{\EqClass}{m}{%                                           % Equivalence / cohomology class [x]
+  \mp@intent{equivalence-class($x)}{[\mp@arg{x}{#1}]}%
+}
+\NewDocumentCommand{\GrothGrp}{m}{%                                          % Grothendieck group K_0(D)
+  \mp@intent{grothendieck-group($c)}{K_{0}(\mp@arg{c}{#1})}%
+}
+\NewDocumentCommand{\KClass}{m}{%                                            % Class [X] in K_0
+  \mp@intent{grothendieck-class($x)}{[\mp@arg{x}{#1}]}%
+}
+
 \newcommand{\Cone}{\mp@intent{mapping-cone}{\operatorname{Cone}}}            % Mapping cone
 \newcommand{\Comp}{\mp@intent{category-of-complexes}{\operatorname{Comp}}}   % Category of complexes
 \newcommand{\Qis}{\mp@intent{quasi-isomorphisms}{\operatorname{Qis}}}        % Quasi-isomorphisms
 \newcommand{\Ext}{\mp@intent{ext-functor}{\operatorname{Ext}}}               % Ext functor
 \newcommand{\HoColim}{\mp@intent{homotopy-colimit}{\operatorname{hocolim}}}  % Homotopy colimit
-\newcommand{\Rlim}{\mp@intent{derived-limit}{R\lim}}                         % Derived inverse limit
+\NewDocumentCommand{\Rlim}{o}{%                                              % Derived inverse limit Rlim or R^i lim
+  \IfValueTF{#1}%
+    {\mp@intent{derived-limit($i)}{R^{\mp@arg{i}{#1}}\lim}}%
+    {\mp@intent{derived-limit}{R\lim}}%
+}
 
 \NewDocumentCommand{\HomotCat}{o m}{%                                        % Homotopy category K(A), K^+(A), ...
   \IfValueTF{#1}%
@@ -272,10 +440,12 @@
     {\mp@intent{right-derived-functor($i,$f)}{R^{\mp@arg{i}{#1}}\mp@arg{f}{#2}}}%
     {\mp@intent{right-derived-functor($f)}{R\mp@arg{f}{#2}}}%
 }
-\NewDocumentCommand{\LDer}{o m}{%                                            % Left derived functor LF or L_i F
-  \IfValueTF{#1}%
-    {\mp@intent{left-derived-functor($i,$f)}{L_{\mp@arg{i}{#1}}\mp@arg{f}{#2}}}%
-    {\mp@intent{left-derived-functor($f)}{L\mp@arg{f}{#2}}}%
+\NewDocumentCommand{\LDer}{s o m}{%                                          % Left derived functor LF, L_i F, or L^i F
+  \IfValueTF{#2}%
+    {\IfBooleanTF{#1}%
+      {\mp@intent{left-derived-functor($i,$f)}{L^{\mp@arg{i}{#2}}\mp@arg{f}{#3}}}%
+      {\mp@intent{left-derived-functor($i,$f)}{L_{\mp@arg{i}{#2}}\mp@arg{f}{#3}}}}%
+    {\mp@intent{left-derived-functor($f)}{L\mp@arg{f}{#3}}}%
 }
 \NewDocumentCommand{\OrthLeft}{m}{%                                          % Left orthogonal {}^\perp B
   \mp@intentgroup{left-orthogonal($x)}{{}^{\perp}\mp@arg{x}{#1}}%
@@ -369,6 +539,10 @@
         \def\Arrows{Arrows}%
         \def\Coim{Coim}%
         \def\colim{colim}%
+        \def\Lim{lim}%
+        \def\Sum{Σ}%
+        \def\BigUnion{⋃}%
+        \def\BigInter{⋂}%
         \def\DirectSum{⊕}%
         \def\BigDirectSum{⊕}%
         \def\Prod{∏}%
@@ -376,8 +550,15 @@
         \def\Iso{≅}%
         \def\Cplx#1{#1^•}%
         \def\DblCplx#1{#1^{•,•}}%
-        \def\Shift#1{[#1]}%
-        \def\ShiftOp{[ ]}%
+        \def\Shift#1#2{#1[#2]}%
+        \def\Inv#1{#1^{-1}}%
+        \def\QuotCat#1#2{#1/#2}%
+        \def\SliceCat#1#2{#1/#2}%
+        \def\CosliceCat#1#2{#1/#2}%
+        \def\ClosedInt#1#2{[#1,#2]}%
+        \def\EqClass#1{[#1]}%
+        \def\GrothGrp#1{K0(#1)}%
+        \def\KClass#1{[#1]}%
         \def\Cone{Cone}%
         \def\Comp{Comp}%
         \def\Qis{Qis}%

@@ -11,6 +11,8 @@
 \tl_new:N   \l__mp_sfrac_scale_tl
 \tl_new:N   \l__mp_notation_tl
 \tl_set:Nn  \l__mp_notation_tl { original }
+\tl_new:N   \l__mp_set_sep_tl
+\tl_set:Nn  \l__mp_set_sep_tl { colon }
 \tl_new:N   \l__mp_termlinks_mode_tl
 \tl_set:Nn  \l__mp_termlinks_mode_tl { norm }
 \tl_new:N   \l__mp_termmap_tl
@@ -49,6 +51,9 @@
     notation / original .code:n = { \tl_set:Nn \l__mp_notation_tl { original } },
     notation / modern   .code:n = { \tl_set:Nn \l__mp_notation_tl { modern } },
     notation .initial:n = original,
+
+    set-sep  .tl_set:N  = \l__mp_set_sep_tl,
+    set-sep  .initial:n = colon,
 
     termlinks .choice:,
     termlinks / norm .code:n = { \tl_set:Nn \l__mp_termlinks_mode_tl { norm } },
@@ -213,6 +218,7 @@
 % 4. Tag-Safe Semantic Text Helpers
 % ============================================================================
 \NewCommandCopy{\personname}{\textsc}
+\ProvideDocumentCommand{\strong}{m}{\textbf{#1}}
 
 \ExplSyntaxOn
 \box_new:N \l__mp_ul_box
@@ -383,6 +389,7 @@
   \pdfstringdefDisableCommands{%
     \def\textsc#1{#1}%
     \def\personname#1{#1}%
+    \def\strong#1{#1}%
   }%
   \AddToHook{env/equation/before}{\stepcounter{mpeqid}}%
   \providecommand*{\theHequation}{}%
@@ -408,7 +415,10 @@
       { mathpaper-terms }
   }
 \exp_args:Ne \PassOptionsToPackage
-  { notation = \l__mp_notation_tl }
+  {
+    notation = \l__mp_notation_tl,
+    set-sep  = { \exp_not:V \l__mp_set_sep_tl }
+  }
   { mathpaper-math }
 \ExplSyntaxOff
 

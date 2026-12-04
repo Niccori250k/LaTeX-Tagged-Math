@@ -274,11 +274,12 @@
     \def\sperrTight#1{#1}%
     \def\personname#1{#1}%
     \def\RaisedInitial#1{#1}%
+    \def\RiemannTitleBlock#1#2#3#4{#1 #2 #3 #4}%
+    \def\RiemannEditorNote#1{#1}%
     \def\Diff#1{d#1}%
     \def\DiffSq#1{d#1²}%
     \def\DiffParenSq#1{(d#1)²}%
     \def\InitDiff#1{d#1⁰}%
-    \def\Sum{Σ}%
     \def\Const{const.}%
     \def\Vinculum#1#2{(#2)}%
     \def\CoordTuple#1{(#1)}%
@@ -286,8 +287,21 @@
 }
 
 % ============================================================================
-% 9. Semantic MathML 4 Intent Macros (defined outside \ExplSyntaxOn)
+% 9. Semantic Document Header & MathML 4 Intent Macros
 % ============================================================================
+\NewDocumentCommand{\RiemannTitleBlock}{m m m m}{%
+  \begin{center}%
+    {\large #1}\\[0.45\baselineskip]%
+    {\Large\bfseries #2}\\[0.65\baselineskip]%
+    {\small #3}\\[0.35\baselineskip]%
+    {\large #4}%
+  \end{center}%
+}
+\NewDocumentCommand{\RiemannEditorNote}{m}{%
+  \begin{center}%
+    {\footnotesize #1}%
+  \end{center}%
+}
 \NewDocumentCommand{\Diff}{m}{%
   \MmlIntent{differential($x)}{d\MmlArg{x}{#1}}%
 }
@@ -300,7 +314,6 @@
 \NewDocumentCommand{\InitDiff}{m}{%
   \MmlIntentGroup{initial-differential($x)}{d\MmlArg{x}{#1}^{0}}%
 }
-\NewDocumentCommand{\Sum}{}{\MmlIntent{sum}{\sum}}
 \NewDocumentCommand{\Const}{}{\MmlIntent{constant}{\operatorname{const.}}}
 \NewDocumentCommand{\Vinculum}{m m}{\MmlIntentGroup{#1}{\overline{#2}}}
 \NewDocumentCommand{\CoordTuple}{m}{\MmlIntent{tuple($x)}{(\MmlArg{x}{#1})}}

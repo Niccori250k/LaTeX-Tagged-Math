@@ -157,7 +157,10 @@
   \renewcommand{\@evenfoot}{}%
   \renewcommand{\@oddhead}{%
     \ifodd\c@page
-      \hfil{\footnotesize ÜB. D. HYPOTHESEN, WELCHE DER GEOMETRIE ZU GRUNDE LIEGEN.}\hfil\llap{\small\thepage}%
+      \hfil{\footnotesize\csname __riemann_if_english:nn\endcsname
+        {ON THE HYPOTHESES WHICH LIE AT THE FOUNDATIONS OF GEOMETRY.}%
+        {ÜB. D. HYPOTHESEN, WELCHE DER GEOMETRIE ZU GRUNDE LIEGEN.}%
+      }\hfil\llap{\small\thepage}%
     \else
       \rlap{\small\thepage}\hfil{\footnotesize B. \textls[75]{RIEMANN},}\hfil
     \fi
@@ -169,9 +172,9 @@
   \renewcommand{\@evenfoot}{}%
   \renewcommand{\@oddhead}{%
     \ifodd\c@page
-      \hfil{\footnotesize\textls[75]{ÜBERSICHT}.}\hfil\llap{\small\thepage}%
+      \hfil{\footnotesize\textls[75]{\csname __riemann_if_english:nn\endcsname{OVERVIEW}{ÜBERSICHT}}.}\hfil\llap{\small\thepage}%
     \else
-      \rlap{\small\thepage}\hfil{\footnotesize\textls[75]{ÜBERSICHT}.}\hfil
+      \rlap{\small\thepage}\hfil{\footnotesize\textls[75]{\csname __riemann_if_english:nn\endcsname{OVERVIEW}{ÜBERSICHT}}.}\hfil
     \fi
   }%
   \let\@evenhead\@oddhead
@@ -273,6 +276,7 @@
     \def\sperr#1{#1}%
     \def\sperrTight#1{#1}%
     \def\personname#1{#1}%
+    \def\langspan#1#2{#2}%
     \def\RaisedInitial#1{#1}%
     \def\RiemannTitleBlock#1#2#3#4{#1 #2 #3 #4}%
     \def\RiemannEditorNote#1{#1}%

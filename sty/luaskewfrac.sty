@@ -1,90 +1,139 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{luaskewfrac}[2026/11/24 Scaled skewed fractions via LuaTeX \Uskewed]
+\ProvidesExplPackage{luaskewfrac}{2026/12/09}{2.0}{Scaled skewed fractions via LuaTeX \Uskewed}
 
 % Require LuaTeX (\Uskewed, \mathstyle, \newattribute, and Lua callback API).
-\ifdefined\directlua\else
-  \PackageError{luaskewfrac}{LuaLaTeX is required}{%
-    The luaskewfrac package uses LuaTeX's \string\Uskewed\space primitive and Lua callbacks.}
-\fi
+\msg_new:nnn { luaskewfrac } { luatex-required }
+  {
+    LuaLaTeX ~ is ~ required. ~ The ~ luaskewfrac ~ package ~ uses ~
+    LuaTeX's ~ \token_to_str:N \Uskewed \c_space_tl primitive ~ and ~ Lua ~ callbacks.
+  }
+\sys_if_engine_luatex:F
+  { \msg_critical:nn { luaskewfrac } { luatex-required } }
 
 % Package option: scale=<factor> (default 0.80, i.e., 80% of enclosing style).
-\ExplSyntaxOn
-\tl_new:N \l__luaskewfrac_scale_tl
-\DeclareKeys[luaskewfrac]{
-  scale .tl_set:N = \l__luaskewfrac_scale_tl,
-  scale .initial:n = 0.80,
-}
+% Stored as integer scaled by 10000 so it can sit directly in the noad attribute.
+\int_new:N \l__luaskewfrac_scale_int
+\DeclareKeys[luaskewfrac]
+  {
+    scale .code:n =
+      { \int_set:Nn \l__luaskewfrac_scale_int { \fp_eval:n { round( (#1) * 10000 ) } } },
+    scale .initial:n = 0.80,
+  }
 \ProcessKeyOptions[luaskewfrac]
 
 % Allow runtime adjustment of numerator/denominator scale factor (e.g. 0.80).
-\NewDocumentCommand{\SetSkewFracScale}{m}{%
-  \tl_set:Nn \l__luaskewfrac_scale_tl {#1}%
-}
-\cs_new:Npn \luaskewfrac@scale {\l__luaskewfrac_scale_tl}
-\ExplSyntaxOff
+\NewDocumentCommand{\SetSkewFracScale}{m}
+  { \int_set:Nn \l__luaskewfrac_scale_int { \fp_eval:n { round( (#1) * 10000 ) } } }
 
 % Unicode U+2044 FRACTION SLASH as middle delimiter for \Uskewed; relies on
 % OTF SkewedFractionHorizontalGap / SkewedFractionVerticalGap (no 'exact').
-\newcommand{\luaskewfracslash}{\Udelimiter "0 "0 "2044}
+\cs_new:Npn \luaskewfracslash
+  { \Udelimiter ~ 0 ~ 0 ~ "2044 \scan_stop: }
 
-% Attribute marking \Uskewed fraction noads whose numerator and denominator
-% should be remapped to the scaled mirror families (100..115).
-\newattribute\luaskewfrac@attr
+% Attribute encoding 10000 * scale on \Uskewed fraction noads whose numerator
+% and denominator should be scaled by Lua via pdf_setmatrix.
+\newattribute \l__luaskewfrac_attr
 
 % Load Lua helper and install callback after document math setup (and after luamml).
-\directlua{luaskewfrac = require('luaskewfrac')}
-\AddToHook{begindocument/end}{%
-  \directlua{luaskewfrac.register_callback('luaskewfrac@attr')}%
-}
+\lua_now:n { luaskewfrac = require('luaskewfrac') }
+\AddToHook{begindocument/end}
+  { \lua_now:n { luaskewfrac.register_callback('l__luaskewfrac_attr') } }
 
-\newcount\luaskewfrac@fam
-\def\luaskewfrac@lastsig{}
+\tl_new:N \l__luaskewfrac_delim_tl
+\tl_new:N \l__luaskewfrac_tmp_tl
+\str_new:N \l__luaskewfrac_tmp_str
 
-% Lazily build or refresh mirror families 100..115 whenever the active math
-% font triple (textfont0, scriptfont0, scriptscriptfont0) or scale changes.
-\newcommand{\luaskewfrac@ensure@fams}{%
-  \edef\luaskewfrac@sig{\number\fontid\textfont0:\number\fontid\scriptfont0:\number\fontid\scriptscriptfont0:\luaskewfrac@scale}%
-  \ifx\luaskewfrac@lastsig\luaskewfrac@sig
-  \else
-    \xdef\luaskewfrac@lastsig{\luaskewfrac@sig}%
-    \begingroup
-    \luaskewfrac@fam=0
-    \def\luaskewfrac@famlist{}%
-    \loop\ifnum\luaskewfrac@fam<16
-      \ifnum\fontid\textfont\luaskewfrac@fam>0
-        \edef\luaskewfrac@famlist{\luaskewfrac@famlist\number\luaskewfrac@fam,\number\fontid\textfont\luaskewfrac@fam,\number\fontid\scriptfont\luaskewfrac@fam,\number\fontid\scriptscriptfont\luaskewfrac@fam;}%
-      \fi
-      \advance\luaskewfrac@fam by 1
-    \repeat
-    \directlua{luaskewfrac.setup_from_string('\luaskewfrac@famlist', \luaskewfrac@scale, '\luaskewfrac@sig')}%
-    \endgroup
-  \fi
-}
+\cs_new:Npn \__luaskewfrac_char_to_int:n #1
+  { \int_eval:n { `#1 } }
+\cs_generate_variant:Nn \__luaskewfrac_char_to_int:n { e }
 
-% Typeset a skewed fraction #1/#2 keeping the enclosing TeX style's proportions
-% scaled by \luaskewfrac@scale, without wrapping in {...} so surrounding
-% punctuation/relation spacing remains native.
-\NewDocumentCommand{\sfrac}{m m}{%
-  \luaskewfrac@ensure@fams
-  \begingroup\luaskewfrac@attr=1\relax
-  \ifcase\mathstyle
-    {{\displaystyle #1} \Uskewed \luaskewfracslash {\displaystyle #2}}%
-  \or
-    {{\crampeddisplaystyle #1} \Uskewed \luaskewfracslash {\crampeddisplaystyle #2}}%
-  \or
-    {{\textstyle #1} \Uskewed \luaskewfracslash {\textstyle #2}}%
-  \or
-    {{\crampedtextstyle #1} \Uskewed \luaskewfracslash {\crampedtextstyle #2}}%
-  \or
-    {{\scriptstyle #1} \Uskewed \luaskewfracslash {\scriptstyle #2}}%
-  \or
-    {{\crampedscriptstyle #1} \Uskewed \luaskewfracslash {\crampedscriptstyle #2}}%
-  \or
-    {{\scriptscriptstyle #1} \Uskewed \luaskewfracslash {\scriptscriptstyle #2}}%
-  \else
-    {{\crampedscriptscriptstyle #1} \Uskewed \luaskewfracslash {\crampedscriptscriptstyle #2}}%
-  \fi
-  \endgroup
-}
+% Build a 100%-scaled family-0 delimiter token from a codepoint integer.
+\cs_new_protected:Npn \__luaskewfrac_set_delim_from_cp:nN #1#2
+  {
+    \tl_set:Ne #2
+      { \exp_not:N \Udelimiter ~ 0 ~ 0 ~ \int_eval:n {#1} \exp_not:N \scan_stop: }
+  }
+
+% Resolve custom middle delimiter #1 into token list variable #3 (#2 controls
+% one-step expansion of non-protected user macros).
+\cs_new_protected:Npn \__luaskewfrac_resolve_delim_step:nnN #1#2#3
+  {
+    \tl_if_blank:nTF {#1}
+      { \tl_set:Nn #3 { \luaskewfracslash } }
+      {
+        \tl_if_single_token:nTF {#1}
+          {
+            \bool_lazy_and:nnTF
+              {#2}
+              { \bool_lazy_and_p:nn { \token_if_macro_p:N #1 } { \token_if_expandable_p:N #1 } }
+              {
+                \tl_set:No \l__luaskewfrac_tmp_tl #1
+                \tl_trim_spaces:N \l__luaskewfrac_tmp_tl
+                \__luaskewfrac_resolve_delim_step:VnN \l__luaskewfrac_tmp_tl { \c_false_bool } #3
+              }
+              {
+                \bool_lazy_or:nnTF
+                  { \token_if_eq_catcode_p:NN #1 . }
+                  { \token_if_eq_catcode_p:NN #1 a }
+                  {
+                    \__luaskewfrac_set_delim_from_cp:nN
+                      { \__luaskewfrac_char_to_int:e { \exp_args:Ne \str_item:nn { \token_to_meaning:N #1 } { -1 } } }
+                      #3
+                  }
+                  { \tl_set:Nn #3 {#1} }
+              }
+          }
+          {
+            \str_set:Nn \l__luaskewfrac_tmp_str {#1}
+            \str_if_eq:eeTF { \str_head:N \l__luaskewfrac_tmp_str } { " }
+              {
+                \__luaskewfrac_set_delim_from_cp:nN
+                  { \exp_args:Ne \int_from_hex:n { \str_tail:N \l__luaskewfrac_tmp_str } }
+                  #3
+              }
+              { \tl_set:Nn #3 {#1} }
+          }
+      }
+  }
+\cs_generate_variant:Nn \__luaskewfrac_resolve_delim_step:nnN { VnN }
+
+\cs_new_protected:Npn \__luaskewfrac_resolve_delim:nN #1#2
+  {
+    \tl_set:Nn \l__luaskewfrac_tmp_tl {#1}
+    \tl_trim_spaces:N \l__luaskewfrac_tmp_tl
+    \__luaskewfrac_resolve_delim_step:VnN \l__luaskewfrac_tmp_tl { \c_true_bool } #2
+  }
+
+\cs_new_protected:Npn \__luaskewfrac_typeset:nnn #1#2#3
+  {
+    \int_case:nnF { \mathstyle }
+      {
+        { 0 } { { { \displaystyle #1 } \Uskewed #2 { \displaystyle #3 } } }
+        { 1 } { { { \crampeddisplaystyle #1 } \Uskewed #2 { \crampeddisplaystyle #3 } } }
+        { 2 } { { { \textstyle #1 } \Uskewed #2 { \textstyle #3 } } }
+        { 3 } { { { \crampedtextstyle #1 } \Uskewed #2 { \crampedtextstyle #3 } } }
+        { 4 } { { { \scriptstyle #1 } \Uskewed #2 { \scriptstyle #3 } } }
+        { 5 } { { { \crampedscriptstyle #1 } \Uskewed #2 { \crampedscriptstyle #3 } } }
+        { 6 } { { { \scriptscriptstyle #1 } \Uskewed #2 { \scriptscriptstyle #3 } } }
+      }
+      { { { \crampedscriptscriptstyle #1 } \Uskewed #2 { \crampedscriptscriptstyle #3 } } }
+  }
+\cs_generate_variant:Nn \__luaskewfrac_typeset:nnn { nVn }
+
+% Typeset a skewed fraction #1/#3 (with optional middle delimiter #2, default
+% \luaskewfracslash) keeping the enclosing TeX style's proportions scaled via
+% pdf_setmatrix, without wrapping in {...} so surrounding spacing stays native.
+\NewDocumentCommand{\sfrac}{m o m}
+  {
+    \group_begin:
+    \l__luaskewfrac_attr = \l__luaskewfrac_scale_int
+    \IfNoValueTF {#2}
+      { \__luaskewfrac_typeset:nnn {#1} { \luaskewfracslash } {#3} }
+      {
+        \__luaskewfrac_resolve_delim:nN {#2} \l__luaskewfrac_delim_tl
+        \__luaskewfrac_typeset:nVn {#1} \l__luaskewfrac_delim_tl {#3}
+      }
+    \group_end:
+  }
 
 \endinput
